@@ -471,6 +471,26 @@ body[data-view="home"] .pill.dark { background: var(--tw-navy); color: #fff; }
 .tw-demo b { color: var(--tw-navy); }
 .tw-small { font-size: 15px; margin: 4px 0 0; }
 .tw-block { width: 100%; margin-top: 20px; }
+/* Homepage trial preview: illustrative, with a working native details disclosure. */
+.tw-preview { min-width: 0; }
+.tw-preview h4 { color: var(--tw-navy); font-size: 16px; line-height: 1.4; margin: 0; }
+.tw-preview-disclaimer { color: var(--tw-muted); font-size: 14px; line-height: 1.5; margin: 8px 0 0; }
+.tw-preview-location { display: flex; align-items: center; gap: 7px; color: var(--tw-muted); font-size: 15px; margin: 0; }
+.tw-preview-location svg { flex: none; }
+.tw-preview-reasons { list-style: none; display: grid; gap: 10px; margin: 10px 0 0; padding: 0; font-size: 15px; }
+.tw-preview-reasons li { display: flex; align-items: flex-start; gap: 9px; }
+.tw-preview-reasons li > span { display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%; background: #e3eee5; color: #285b40; font-weight: 700; }
+.tw-preview-reasons li.tw-preview-uncertain > span { background: #f1ede1; color: #5c4d36; }
+.tw-preview-details { border: 1px solid #d8dce7; border-radius: 12px; margin: 18px 0; }
+.tw-preview-details summary { padding: 13px 14px; color: var(--tw-navy); font-weight: 700; cursor: pointer; }
+.tw-preview-details summary:focus-visible { outline: 3px solid var(--tw-cobalt); outline-offset: 2px; border-radius: 10px; }
+.tw-preview-detail-body { padding: 0 14px 14px; }
+.tw-preview-detail-body h4:not(:first-child) { margin-top: 14px; }
+.tw-preview-question { background: #eef3ed; border-radius: 12px; padding: 15px; margin-bottom: 14px; }
+.tw-preview-link { margin: 20px 0 0; font-size: 15px; }
+.tw-preview-link a { color: var(--tw-cobalt); font-weight: 700; }
+@media (max-width: 450px) { .tw-preview { padding: 20px; } .tw-preview h3 { font-size: 22px; } }
+
 .tw-carer { background: #e9edff; border-radius: 28px; padding: 50px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
 .tw-paper { background: #fff; border-radius: 16px; padding: 25px; transform: rotate(-2deg); box-shadow: 0 12px 32px rgba(35,51,99,.08); }
 .tw-paper h3 { margin: 10px 0 14px; }
@@ -1044,48 +1064,49 @@ body[data-view="results"] #topCta { display: none; }
     <section class="tw-wrap tw-section tw-split" aria-labelledby="twHow">
       <div>
         <p class="tw-eyebrow">A small first step</p>
-        <h2 id="twHow" class="tw-h2">From searching to a conversation that matters.</h2>
-        <p class="tw-body">No medical expertise needed. Start with a few simple answers, then explore studies at your own pace.</p>
+        <h2 id="twHow" class="tw-h2">Complicated research. Clear explanations.</h2>
+        <p class="tw-body">See what a clinical trial is studying, why it appeared in your search and what you could ask your cancer care team. You don't need to understand medical research to get started.</p>
         <ol class="tw-steps">
-          <li><span class="tw-num" aria-hidden="true">1</span><div><b>Tell us a little</b>Choose a cancer type and location. Not sure? That's okay.</div></li>
-          <li><span class="tw-num" aria-hidden="true">2</span><div><b>Understand your options</b>See plain-English study descriptions, and each Australian site's status as the registry reports it.</div></li>
-          <li><span class="tw-num" aria-hidden="true">3</span><div><b>Prepare for your appointment</b>Save studies to your shortlist and print a summary to discuss with your oncologist.</div></li>
+          <li><span class="tw-num" aria-hidden="true">1</span><div><b>Tell us a little</b>Answer four simple questions. Not sure about an answer? That's okay.</div></li>
+          <li><span class="tw-num" aria-hidden="true">2</span><div><b>Understand your options</b>Open a free account to see studies explained in everyday language, with locations and reported recruitment status.</div></li>
+          <li><span class="tw-num" aria-hidden="true">3</span><div><b>Feel more prepared</b>Save studies and print a summary to discuss with your oncologist. Searching doesn't commit you to taking part.</div></li>
         </ol>
+        <p class="tw-preview-link"><a href="#about">How we find and explain studies</a></p>
       </div>
-      <article class="tw-demo" aria-label="Example listing, fictional study">
-        <p class="tw-demo-label">Example listing · Fictional study</p>
-        <span class="tw-chip">Illustration only · not a real study</span>
-        <h3>Studying a new combination of medicines for breast cancer</h3>
-        <p class="tw-small">Example city · Phase 2 research</p>
+      <article class="tw-demo tw-preview" aria-labelledby="twExampleTitle">
+        <p class="tw-demo-label">A look at your results</p>
+        <p class="tw-preview-disclaimer">Fictional example only — not a real clinical trial.</p>
+        <span class="tw-chip">Recruiting · example status</span>
+        <h3 id="twExampleTitle">A study testing a new treatment for breast cancer</h3>
+        <p class="tw-preview-location"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Sydney, NSW · Example location</p>
         <hr>
-        <b>Why this appeared</b>
-        <p class="tw-small">Matches the cancer type and state chosen. Treatment history and eligibility still need checking with the study team.</p>
+        <h4>What is being studied?</h4>
+        <p class="tw-small">Researchers are looking at whether a new medicine, given alongside an existing cancer treatment, could improve outcomes.</p>
         <hr>
-        <b>What to ask your doctor</b>
-        <p class="tw-small">Would this study be worth exploring in my situation? How does it compare with my current treatment?</p>
-        <a class="pill outline lg tw-block" href="#start?who=self" data-find>Search real registry listings</a>
+        <h4>Why this appeared</h4>
+        <ul class="tw-preview-reasons">
+          <li><span aria-hidden="true">&#10003;</span>The study includes the cancer type you selected.</li>
+          <li><span aria-hidden="true">&#10003;</span>The registry reports a recruiting site in your chosen state.</li>
+          <li class="tw-preview-uncertain"><span aria-hidden="true">?</span>Your treatment history and eligibility still need to be checked with the study team.</li>
+        </ul>
+        <details class="tw-preview-details">
+          <summary>View example study details</summary>
+          <div class="tw-preview-detail-body">
+            <h4>Who may be able to join?</h4>
+            <p class="tw-small">This example includes adults with a particular type of breast cancer. Real studies have specific requirements for age, cancer type and previous treatments.</p>
+            <h4>What would taking part involve?</h4>
+            <p class="tw-small">Visit frequency, treatment length, possible side effects, travel and costs would need to be discussed with the study team.</p>
+            <h4>Where does the information come from?</h4>
+            <p class="tw-small">Real results link to the original public registry records and show the available Australian site information.</p>
+          </div>
+        </details>
+        <div class="tw-preview-question">
+          <h4>What to ask your doctor</h4>
+          <p class="tw-small">Could this study be relevant to my cancer and treatment history? What are the possible benefits and risks?</p>
+        </div>
+        <p class="tw-preview-disclaimer">A search result is not a confirmed match or a treatment recommendation.</p>
+        <a class="pill dark lg tw-block" href="#start?who=self" data-find>Find trials for myself <span aria-hidden="true">&#8599;</span></a>
       </article>
-    </section>
-
-
-    <section class="tw-wrap tw-section" aria-labelledby="twSources">
-      <div class="tw-intro">
-        <p class="tw-eyebrow">Evidence, not promises</p>
-        <h2 id="twSources" class="tw-h2">Know where the information comes from.</h2>
-        <p>Trialwise aims to make public registry information easier to understand. Always confirm local recruitment and eligibility with the study team.</p>
-      </div>
-      <div class="tw-sources">
-        <article class="tw-source"><a href="https://clinicaltrials.gov/" target="_blank" rel="noopener">ClinicalTrials.gov <span aria-hidden="true">&#8599;</span></a><p>International public study registry.</p></article>
-        <article class="tw-source"><a href="https://www.anzctr.org.au/" target="_blank" rel="noopener">ANZCTR <span aria-hidden="true">&#8599;</span></a><p>Australian New Zealand Clinical Trials Registry.</p></article>
-        <article class="tw-source"><a href="https://www.healthdirect.gov.au/healthcare-and-services/general-health/clinical-trials" target="_blank" rel="noopener">healthdirect <span aria-hidden="true">&#8599;</span></a><p>Information about trial benefits, risks and taking part.</p></article>
-        <article class="tw-source"><a href="https://www.cancer.org.au/cancer-information/screening-tests-and-treatments/treatment/clinical-trials" target="_blank" rel="noopener">Cancer Council <span aria-hidden="true">&#8599;</span></a><p>Patient information about clinical trials and cancer research.</p></article>
-      </div>
-      <ul class="tw-facts">
-        <li>Searches <b>ClinicalTrials.gov</b> each time you search, plus a dated copy of the Australian registry (ANZCTR) when one is loaded.</li>
-        <li>Shows each <b>Australian site's</b> recruitment status as the registry reports it, and says when it isn't stated.</li>
-        <li>No drug company or hospital pays to be listed or ranked.</li>
-      </ul>
-      <p class="tw-micro">No affiliation with the linked registries or organisations is implied.</p>
     </section>
 
     <section class="tw-end" aria-labelledby="twEnd">
