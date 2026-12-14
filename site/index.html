@@ -725,7 +725,7 @@ dialog.sheet::backdrop { background: rgba(14,22,40,.45); }
 /* ---------- Bottom tab bar (signed in, small screens) ---------- */
 .tabbar { display: none; }
 @media (max-width: 720px) {
-  body.signed-in .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #fff; border-top: 1px solid #dde2f2; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+  body.signed-in .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #fff; border-top: 1px solid #dde2f2; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
   body.signed-in[data-view="start"] .tabbar { display: none; }
   body.signed-in main { padding-bottom: 84px; }
   .tabbar a { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 52px; justify-content: center; font-size: 12px; color: var(--muted); text-decoration: none; }
@@ -752,6 +752,79 @@ dialog.sheet::backdrop { background: rgba(14,22,40,.45); }
 @media (prefers-reduced-motion: reduce) { .tw-hero-bg i { animation: none; } }
 @media (max-width: 850px) { .tw-hero-bg i { filter: blur(50px); } .tw-hero-bg .b1 { width: 80vw; height: 80vw; } .tw-hero-bg .b2 { width: 70vw; height: 70vw; top: 40vh; } }
 .lifecycle { padding-left: 22px; } .lifecycle li { margin: 8px 0; }
+/* ---------- My Trialwise app shell (owner's concept) ---------- */
+#view-my { max-width: 1320px; }
+.my-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 32px; }
+.my-side { position: sticky; top: 92px; align-self: start; }
+.my-side .eyebrow { margin: 0 12px 10px; }
+#mySide { display: flex; flex-direction: column; gap: 4px; }
+#mySide a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 12px; border-radius: 12px; color: var(--tw-navy, #1f2a5c); text-decoration: none; }
+#mySide a:hover { background: #eef1ec; }
+#mySide a[aria-current="page"] { background: #e5eee7; font-weight: 600; }
+#mySide .num, .tabbar .num { margin-left: auto; font-size: 12px; background: var(--tw-navy, #1f2a5c); color: #fff; border-radius: 99px; padding: 1px 7px; font-weight: 600; }
+.my-sidehelp { margin: 24px 12px; color: var(--muted); }
+.my-main { min-width: 0; }
+.my-main .eyebrow { color: #427568; }
+#myTitle { font-size: clamp(32px, 4vw, 46px); font-weight: 500; letter-spacing: -.03em; margin: 2px 0 6px; color: var(--tw-navy, #1f2a5c); }
+.my-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr); gap: 20px; align-items: start; }
+.my-stack { display: grid; gap: 18px; }
+.my-card { margin: 0; border-radius: 18px; }
+.my-stack .my-card, .my-main > div > .my-card { margin-bottom: 0; }
+.my-main #myBody > .my-card + .my-card { margin-top: 18px; }
+.my-new { background: #e5eee7; color: var(--ink); border-radius: 18px; padding: 26px; margin: 0; }
+.my-new .eyebrow { color: #427568; }
+.my-new h2 { color: var(--tw-navy, #1f2a5c); font-size: 28px; font-weight: 500; letter-spacing: -.02em; margin: 4px 0 8px; }
+.my-new p:not(.eyebrow) { color: #46594f; margin: 0 0 16px; }
+.my-new .btn.white { background: var(--tw-navy, #1f2a5c); color: #fff; border-color: var(--tw-navy, #1f2a5c); }
+.btn.ghost-light { background: transparent; border-color: transparent; color: var(--tw-navy, #1f2a5c); }
+.my-sec-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.my-sec-head h2, .my-card > h2 { font-size: 19px; margin: 0 0 2px; font-weight: 600; color: var(--tw-navy, #1f2a5c); }
+.my-card .muted, .my-event .muted, .my-trial .muted, .my-res .muted { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
+.my-trial { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line-soft, #e6e9f4); }
+.my-trial:first-of-type { border-top: 0; padding-top: 4px; }
+.my-trial .info { flex: 1; min-width: 0; }
+.my-trial h3, .my-event h3 { font-size: 16px; margin: 4px 0 2px; color: var(--tw-navy, #1f2a5c); }
+.stage { min-height: 44px; border: 1px solid #cdd6d1; border-radius: 10px; background: #fff; color: var(--tw-navy, #1f2a5c); padding: 8px 10px; font: inherit; font-size: 14px; max-width: 100%; }
+.tc-stage { display: inline-flex; flex-direction: column; gap: 2px; }
+.my-status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #4b5567; }
+.my-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--st-unk); }
+.my-status.st-rec { color: #186b41; } .my-status.st-rec::before { background: #25814c; }
+.my-status.st-soon { color: #8a5a00; } .my-status.st-soon::before { background: var(--st-soon); }
+.my-status.st-closed { color: #a3241a; } .my-status.st-closed::before { background: var(--st-closed); }
+.my-next { margin: 14px 0 12px; }
+.my-chips { margin: 12px 0 4px; }
+.my-rows { display: grid; grid-template-columns: auto 1fr; margin: 0; }
+.my-rows dt, .my-rows dd { padding: 10px 0; border-bottom: 1px solid var(--line-soft, #e6e9f4); margin: 0; font-size: 15px; }
+.my-rows dt { color: var(--muted); } .my-rows dd { text-align: right; font-weight: 600; }
+.my-rows dt:last-of-type, .my-rows dd:last-of-type { border-bottom: 0; }
+.my-res { background: #f3f0e7; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.my-res h3 { font-size: 20px; font-weight: 500; margin: 0; color: var(--tw-navy, #1f2a5c); }
+.my-res a { font-weight: 600; margin-top: 6px; }
+.my-res-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.my-ctrl { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+.my-arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #dde2f2; background: #fff; color: var(--tw-navy, #1f2a5c); font-size: 22px; cursor: pointer; }
+.my-event { border: 1px solid var(--line-soft, #e6e9f4); border-radius: 14px; padding: 16px 18px; margin-top: 12px; }
+.my-event .row { margin-top: 10px; }
+.my-event ul { margin: 8px 0 0; padding-left: 18px; }
+.my-badge { display: inline-block; font-size: 12px; background: #e8ecf5; color: var(--tw-navy, #1f2a5c); border-radius: 99px; padding: 3px 9px; font-weight: 600; }
+.my-badge.warn { background: #fdf1d8; color: #7a4f00; }
+.my-toggle { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line-soft, #e6e9f4); cursor: pointer; }
+.my-toggle input { width: 22px; height: 22px; flex: none; accent-color: var(--tw-navy, #1f2a5c); margin-top: 2px; }
+.my-field { display: grid; gap: 6px; padding: 14px 0; border-bottom: 1px solid var(--line-soft, #e6e9f4); }
+.my-field label { font-weight: 600; font-size: 15px; }
+.my-field select { min-height: 44px; border: 1px solid #cdd6d1; border-radius: 10px; padding: 8px 10px; font: inherit; background: #fff; }
+.bell-btn { gap: 6px; }
+.bell-btn[hidden] { display: none !important; }
+@media (max-width: 1000px) { .my-grid { grid-template-columns: 1fr; } .my-layout { grid-template-columns: 170px minmax(0, 1fr); gap: 18px; } }
+@media (max-width: 720px) {
+  .my-layout { display: block; } .my-side { display: none; }
+  body.signed-in .tabbar { grid-template-columns: repeat(5, 1fr); }
+  .tabbar a { font-size: 11px; position: relative; }
+  .tabbar .num { position: absolute; top: 2px; right: 18%; }
+  .my-trial { flex-wrap: wrap; } .my-trial .stage { width: 100%; }
+  .my-new { padding: 20px; } .my-new h2 { font-size: 24px; }
+  .top-ctas .bell-btn { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -777,6 +850,7 @@ dialog.sheet::backdrop { background: rgba(14,22,40,.45); }
       <button class="nav-logout" id="navLogout" type="button" hidden>Sign out</button>
     </nav>
     <div class="top-ctas">
+      <a class="pill outline bell-btn" href="#my?p=discover" id="bellBtn" hidden aria-label="Updates"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><b class="count">0</b></a>
       <a class="pill outline" href="#shortlist" data-nav="shortlist">Shortlist <span class="count" id="shortCount" aria-label="saved studies">0</span></a>
       <a class="pill dark" href="#start" id="topCta">Find my trials</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span aria-hidden="true"></span></button>
@@ -785,12 +859,7 @@ dialog.sheet::backdrop { background: rgba(14,22,40,.45); }
 </header>
 <div class="demo-banner chrome hidden" id="demoBanner" role="note"><b>Preview</b> · Fictional people and studies only · Nothing here is saved, sent or shared, and no account is created. Please don't enter real information.</div>
 
-<nav class="tabbar" id="tabbar" aria-label="My Trialwise">
-  <a href="#my" data-nav="my"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
-  <a href="#results" data-nav="results"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Find trials</a>
-  <a href="#shortlist" data-nav="shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>Shortlist</a>
-  <a href="#me" data-nav="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg>Profile</a>
-</nav>
+<nav class="tabbar" id="tabbar" aria-label="My Trialwise pages"></nav>
 <main id="main" tabindex="-1">
   <!-- ============ Home ============ -->
   <section id="view-home" class="view">
@@ -997,8 +1066,11 @@ dialog.sheet::backdrop { background: rgba(14,22,40,.45); }
 
   <!-- ============ My Trialwise (signed in) ============ -->
   <section id="view-my" class="view hidden">
-    <h1 id="myTitle" tabindex="-1">My Trialwise</h1>
-    <div id="myBody"></div>
+    <div class="my-layout">
+      <nav class="my-side" aria-label="My Trialwise"><p class="eyebrow">My Trialwise</p><div id="mySide"></div>
+        <p class="small my-sidehelp">Your choices, at your pace. Trial discovery is not medical advice.<br><a href="https://www.cancer.org.au/support-and-services" target="_blank" rel="noopener">Find cancer support <span aria-hidden="true">&#8599;</span></a></p></nav>
+      <div class="my-main"><p class="eyebrow" id="myEyebrow">My Trialwise</p><h1 id="myTitle" tabindex="-1">My Trialwise</h1><div id="myBody"></div></div>
+    </div>
   </section>
   <section id="view-me" class="view hidden">
     <h1 tabindex="-1">My account</h1>
@@ -1768,7 +1840,7 @@ window.GLOSSARY = {
       ${sentence ? `<p class="tc-purpose">${gloss(sentence)}</p>` : ""}
       ${x ? changesHTML(x) : ""}
       <div class="tc-why"><h4>Why this appeared</h4><ul class="why">${top.map(whyLi).join("")}</ul></div>
-      ${x ? checkHTML(x) + `<div class="tc-actions noprint"><label class="switch sel"><input type="checkbox" data-select="${idAttr}" ${x.selected ? "checked" : ""}> <span>Include in my appointment printout</span></label><button class="btn" data-remove="${idAttr}">Remove</button></div>` : ""}
+      ${x ? checkHTML(x) + `<div class="tc-actions noprint"><label class="tc-stage"><span class="small">My progress</span>${stageSelect(x)}</label><label class="switch sel"><input type="checkbox" data-select="${idAttr}" ${x.selected ? "checked" : ""}> <span>Include in my appointment printout</span></label><button class="btn" data-remove="${idAttr}">Remove</button></div>` : ""}
       <details class="full"><summary class="tc-more"><span class="when-closed">View study details</span><span class="when-open">Hide study details</span></summary>
         <div class="full-body">
           <p class="tc-where"><b>Where:</b> ${esc(whereLine(c))}</p>
@@ -1982,7 +2054,7 @@ window.GLOSSARY = {
       if (!t.provenance) t.provenance = t.source === "ANZCTR" ? [{ source: "ANZCTR", id: t.id, snapshot: null }] : [{ source: "CTGOV", id: t.id, updated: t.updated, retrievedAt: x.savedAt }];
       out[id] = { t, savedAt: x.savedAt || new Date().toISOString(), savedStatus: x.savedStatus || normStatus(t.status), savedGlobal: normStatus(x.savedGlobal || x.savedStatus || t.status),
         savedSites: x.savedSites || snapshotSites(t), check: x.check || { lastOkAt: x.checkedAt || null, outcome: x.checkedAt ? "ok" : "saved" },
-        changes: x.changes || [], selected: x.selected ?? i < MAX_SELECT };
+        changes: x.changes || [], selected: x.selected ?? i < MAX_SELECT, stage: x.stage || "To review" };
     });
     return out;
   }
@@ -2003,13 +2075,14 @@ window.GLOSSARY = {
     const selected = Object.values(shortlist).filter(x => x.selected).length < MAX_SELECT;
     // savedStatus is kept so a rollback to the previous version reads these entries correctly.
     shortlist[t.id] = { t, savedAt: new Date().toISOString(), savedStatus: normStatus(t.status), savedGlobal: normStatus(t.status), savedSites: snapshotSites(t),
-      check: { lastOkAt: null, outcome: "saved" }, changes: [], selected };
+      check: { lastOkAt: null, outcome: "saved" }, changes: [], selected, stage: "To review" };
   }
   function setSaved(id, on) {
     if (on && !session) return openSignIn("save", () => setSaved(id, true));
     if (on) { addSaved(findStudy(id)); toast(`Added to your shortlist. Keep exploring. <a href="#shortlist">View shortlist</a>`); }
     else removeSaved(id);
     persist(); updateCount(); refreshSaveButtons(id);
+    if (document.body.dataset.view === "my") renderMy();
   }
   function removeSaved(id) {
     if (!shortlist[id]) return;
@@ -2404,64 +2477,182 @@ window.GLOSSARY = {
   }
   const BELL = `<svg viewBox="0 0 24 24" width="26" height="26"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
 
-  // ---------- My Trialwise (signed-in home) ----------
+  // ---------- My Trialwise: signed-in app (owner's dashboard concept, 14 Dec 2026) ----------
+  // Pages: Overview, Discover, My trials, For you, Settings. Real registry data only.
+  const STAGES = ["To review", "Ready to discuss", "Discussed with care team", "Contacted study team", "Screening underway", "Not pursuing"];
+  const MY_PAGES = [["overview", "Overview", '<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>'], ["discover", "Discover", '<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>'],
+    ["trials", "My trials", '<path d="M6 3h12v18l-6-4-6 4z"/>'], ["foryou", "For you", '<path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/>'],
+    ["settings", "Settings", '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#fff"/><circle cx="16" cy="12" r="2" fill="#fff"/><circle cx="10" cy="18" r="2" fill="#fff"/>']];
+  const myIcon = d => `<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const stageOf = x => STAGES.includes(x.stage) ? x.stage : "To review";
+  const stageSelect = x => `<select class="stage" data-stage="${esc(x.t.id)}" aria-label="My progress for ${esc(plainTitle(x.t))}">${STAGES.map(s => `<option${stageOf(x) === s ? " selected" : ""}>${s}</option>`).join("")}</select>`;
+  function setStage(id, stage) {
+    const x = shortlist[id]; if (!x || !STAGES.includes(stage)) return;
+    x.stage = stage;
+    // "Ready to discuss" puts the study on the appointment printout (up to the printout limit).
+    if (stage === "Ready to discuss" && !x.selected && Object.values(shortlist).filter(y => y.selected).length < MAX_SELECT) x.selected = true;
+    if (stage === "Not pursuing") x.selected = false;
+    persist(); toast("Your progress was updated. These are your own notes, not a clinical assessment.");
+    if (document.body.dataset.view === "my") renderMy(); else if (document.body.dataset.view === "shortlist") renderShortlist();
+    document.querySelector(`[data-stage="${CSS.escape(id)}"]`)?.focus();
+  }
+  document.addEventListener("change", e => { const s = e.target.closest("select[data-stage]"); if (s) setStage(s.dataset.stage, s.value); });
+
+  // Discover: meaningful, real changes only. New local studies since last visit, and site status changes on saved studies.
+  function myEvents() {
+    const out = [];
+    if (profile && cur && cur.key === cancerQuery(profile)) {
+      const seen = new Set(session.seen || []);
+      cur.studies.filter(t => classify(t, profile.state).group === "local" && !seen.has(t.id))
+        .forEach(t => out.push({ kind: "new", t, label: "New study listed" }));
+    }
+    const readAt = session.changesReadAt ? Date.parse(session.changesReadAt) : 0;
+    Object.values(shortlist).filter(x => x.changes?.length).forEach(x => {
+      const at = Date.parse(x.check?.lastOkAt || 0);
+      out.push({ kind: "change", t: x.t, x, label: "Change at a saved study", unread: at > readAt });
+    });
+    return out;
+  }
+  const unreadCount = () => session ? myEvents().filter(e => e.kind === "new" || e.unread).length : 0;
+  function markAllRead() {
+    if (cur && profile) { const s = new Set(session.seen || []); cur.studies.forEach(t => s.add(t.id)); session.seen = [...s]; }
+    session.changesReadAt = new Date().toISOString(); saveSession(); syncBell();
+    toast("Updates marked as read."); renderMy();
+  }
+  function syncBell() {
+    const b = $("#bellBtn"); if (!b) return;
+    b.hidden = !session; const n = unreadCount();
+    b.querySelector("b").textContent = n; b.setAttribute("aria-label", `Updates: ${n} new`);
+  }
+  const evRow = e => {
+    const c = classify(e.t, profile?.state), [sk, sl] = localLabel(c), saved = !!shortlist[e.t.id];
+    const where = c.recHere[0] || c.here[0] || c.sites[0];
+    return `<article class="my-event"><span class="my-badge${e.kind === "change" ? " warn" : ""}">${esc(e.label)}</span>
+      <h3>${gloss(plainTitle(e.t))}</h3><span class="my-status st-${sk}">${esc(sl.replace(/^Registry reports recruiting/, "Recruiting"))}</span>
+      <p class="muted">${esc(where ? [where.city, where.state].filter(Boolean).join(", ") : "Location not stated")} · ${esc(studyKind(e.t))}</p>
+      ${e.kind === "change" ? `<ul class="small">${e.x.changes.map(ch => `<li>${esc(ch.what)}: ${esc(STATUS_LABEL[ch.from] || ch.from)} → <b>${esc(STATUS_LABEL[ch.to] || ch.to)}</b></li>`).join("")}</ul>` : ""}
+      <div class="row">${saved ? `<a class="btn sm" href="#my?p=trials">In my trials</a>` : `<button class="btn sm primary" data-save="${esc(e.t.id)}">Save to my trials</button>`}<a class="btn sm ghost" href="#results">See in results</a></div></article>`;
+  };
+  const trialRow = x => {
+    const c = classify(x.t, profile?.state || x.profile?.state), [sk, sl] = localLabel(c);
+    const where = c.recHere[0] || c.here[0] || c.sites[0];
+    return `<div class="my-trial"><div class="info"><span class="my-status st-${sk}">${esc(sl.replace(/^Registry reports recruiting/, "Recruiting"))}</span>
+      <h3>${gloss(plainTitle(x.t))}</h3><p class="muted">${esc(where ? [where.city, where.state].filter(Boolean).join(", ") : "Location not stated")} · ${esc(studyKind(x.t))}</p></div>${stageSelect(x)}</div>`;
+  };
+  function forYou() {
+    const k = cancerKey(profile || {}), name = k === "unsure" ? "cancer" : cancerLabel(profile).toLowerCase();
+    return [
+      { cat: "Your condition", title: `Understanding ${name}`, desc: "Plain-English information about this cancer, its common types and how it's usually treated.", href: k === "unsure" ? "#resources" : `#resources/cancer/${k}`, src: "Trialwise resources" },
+      { cat: "Treatments", title: "Types of treatment, explained", desc: "What words like immunotherapy, monotherapy or adjuvant mean in a trial listing.", href: "#resources", src: "Trialwise resources" },
+      { cat: "Appointments", title: "Questions to ask your treating team", desc: "Prepare for conversations about trials and your other options.", href: "https://www.cancer.org.au/cancer-information", src: "Cancer Council Australia", ext: true },
+      { cat: "Practical support", title: "Support for you and the people beside you", desc: "Emotional and practical support, including Cancer Council's 13 11 20 information line.", href: "https://www.cancer.org.au/support-and-services", src: "Cancer Council Australia", ext: true }
+    ];
+  }
+  const resCard = r => `<article class="my-res"><p class="eyebrow">${esc(r.cat)}</p><h3>${esc(r.title)}</h3><p class="muted">${esc(r.desc)}</p><a href="${esc(r.href)}"${r.ext ? ' target="_blank" rel="noopener"' : ""}>${esc(r.src)}${r.ext ? ' <span aria-hidden="true">&#8599;</span>' : " &rarr;"}</a></article>`;
+  let resIdx = 0;
+  const myNavHTML = (page, n = 0) => MY_PAGES.map(([k, t, d]) => `<a href="#my${k === "overview" ? "" : "?p=" + k}" ${k === page ? 'aria-current="page"' : ""}>${myIcon(d)}<span>${t}</span>${k === "discover" && n ? `<b class="num">${n}</b>` : ""}</a>`).join("");
+
   function changed(kind) {
     if (kind === "treatment") { toast("Update your answers and we'll search again."); location.hash = "#start?edit=1"; return; }
-    if (kind === "tests") { toast("Thanks. Adding test results is in preview: nothing you enter there is saved."); location.hash = "#profile"; return; }
+    if (kind === "location") { toast("Choose where you'd like to look, then we'll search again."); location.hash = "#start?edit=1"; return; }
+    if (kind === "tests") { toast("Adding test results is in preview: nothing you enter there is saved."); location.hash = "#profile"; return; }
     session.checkedAt = new Date().toISOString(); saveSession();
     toast("Thanks. We'll keep looking with the same answers."); renderMy();
   }
   let myJob = null;
   function renderMy() {
     const box = $("#myBody"); if (!box) return;
-    if (!session) { box.innerHTML = `<div class="card my-signin"><h2>Save trials and get updates</h2><p>Create a free account to keep a shortlist, pick up where you left off, and hear when new studies open. No password: we email you a code.</p><button class="btn primary" data-signin="signin">Sign in or create an account</button></div>`; $("#myTitle").textContent = "My Trialwise"; return; }
-    const p = profile, carer = acctCarer();
-    $("#myTitle").textContent = `Welcome back${session.name ? ", " + session.name : ""}.`;
+    const q = new URLSearchParams((location.hash.split("?")[1]) || "");
+    const page = MY_PAGES.some(x => x[0] === q.get("p")) ? q.get("p") : "overview";
+    if (!session) {
+      $("#myTitle").textContent = "My Trialwise"; $("#mySide").innerHTML = "";
+      box.innerHTML = `<div class="card my-signin"><h2>Save trials and get updates</h2><p>Create a free account to keep a shortlist, track your progress with each study, and hear when new studies open. No password: we email you a code.</p><button class="btn primary" data-signin="signin">Sign in or create an account</button></div>`;
+      return;
+    }
+    const p = profile, carer = acctCarer(), they = carer ? "their" : "your";
     const fresh = p && cur && cur.key === cancerQuery(p);
     if (p && !fresh && !myJob) myJob = search(false).finally(() => { myJob = null; if (document.body.dataset.view === "my") renderMy(); });
-    const seen = new Set(session.seen || []);
-    const newIds = fresh ? localIds().filter(id => !seen.has(id)) : [];
+    const events = myEvents(), unread = events.filter(e => e.kind === "new" || e.unread), newIds = events.filter(e => e.kind === "new");
     const saved = Object.values(shortlist), changes = saved.filter(x => x.changes?.length).length;
+    const ready = saved.filter(x => stageOf(x) === "Ready to discuss");
     const tr = { no: "Not started treatment", current: "Currently receiving treatment", past: "Treated in the past" }[p?.treated];
-    const n = v => fresh || v !== "new" ? null : "…";
-    box.innerHTML = `
-      <p class="my-sub">${p ? esc([cancerLabel(p), p.state === "any" ? "Anywhere in Australia" : p.state, tr].filter(Boolean).join(" · ")) : "No search yet"}${carer ? " · for someone you support" : ""}</p>
+    $("#mySide").innerHTML = myNavHTML(page, unread.length); $("#tabbar").innerHTML = myNavHTML(page, unread.length);
+    const titles = { overview: `Welcome back${session.name ? ", " + session.name : ""}.`, discover: "New study updates", trials: carer ? "Studies we're considering" : "Studies I'm considering", foryou: "Useful information, at your pace.", settings: "Settings" };
+    $("#myTitle").textContent = titles[page];
+    $("#myEyebrow").textContent = page === "overview" ? "My Trialwise" : MY_PAGES.find(x => x[0] === page)[1];
+    const search1 = p ? [cancerLabel(p), p.state === "any" ? "Anywhere in Australia" : p.state, tr].filter(Boolean).join(" · ") : "No search yet";
+    let html = "";
+    if (page === "overview") html = `
+      <p class="my-sub">${esc(search1)}${carer ? " · for someone you support" : ""}</p>
       <div class="my-metrics" role="list">
-        <a role="listitem" class="metric" href="#results?new=1"><b>${n("new") ?? newIds.length}</b><span>New ${newIds.length === 1 ? "study" : "studies"}</span></a>
-        <a role="listitem" class="metric" href="#shortlist"><b>${saved.length}</b><span>Saved ${saved.length === 1 ? "trial" : "trials"}</span></a>
-        <a role="listitem" class="metric" href="#shortlist"><b>${changes}</b><span>Status ${changes === 1 ? "change" : "changes"}</span></a>
+        <a role="listitem" class="metric" href="#my?p=discover"><b>${fresh || !p ? newIds.length : "…"}</b><span>New ${newIds.length === 1 ? "study" : "studies"}</span></a>
+        <a role="listitem" class="metric" href="#my?p=trials"><b>${saved.length}</b><span>Saved ${saved.length === 1 ? "trial" : "trials"}</span></a>
+        <a role="listitem" class="metric" href="#my?p=discover"><b>${changes}</b><span>Status ${changes === 1 ? "change" : "changes"}</span></a>
       </div>
-      ${p ? `<div class="my-new">
-        <p class="eyebrow">New since your last visit</p>
-        <h2>${fresh ? (newIds.length ? `${plural(newIds.length, "study", "studies")} to explore` : "Nothing new yet. We'll keep looking.") : "Checking the registries…"}</h2>
-        <a class="btn white" href="#results${newIds.length ? "?new=1" : ""}">${newIds.length ? "Explore new studies" : "See all my results"}</a></div>`
-        : `<div class="my-new"><h2>Start with four simple questions</h2><a class="btn white" href="#start">Find trials</a></div>`}
-      <div class="card my-card"><h2>Has anything changed since we last spoke?</h2>
-        <div class="my-chips"><button class="mchip" data-changed="treatment">New treatment</button><button class="mchip" data-changed="tests">New test results</button><button class="mchip" data-changed="none">No changes</button></div>
-        ${session.checkedAt ? `<p class="small">Last confirmed ${fmtStamp(session.checkedAt)}.</p>` : ""}</div>
-      <div class="card my-card"><p class="eyebrow">Your next appointment</p><h2>${saved.length ? `${plural(saved.length, "saved trial")} to discuss with ${carer ? "their" : "your"} oncologist` : "Save trials to discuss with " + (carer ? "their" : "your") + " oncologist"}</h2>
-        <a class="btn primary" href="${saved.length ? "#shortlist" : "#results"}">${saved.length ? "Prepare my shortlist" : "Find trials to save"}</a></div>
-      <div class="card my-card my-alerts"><span class="bell" aria-hidden="true">${BELL}</span><div><h2>Trial alerts are ${session.alerts ? "on" : "off"}</h2>
-        <p class="small">${session.alerts ? `We'll email ${esc(session.email)} when new studies or local sites open that may be relevant.` : "Turn on alerts to hear when new studies or local sites open."}</p></div>
-        <button class="btn sm" data-alerts-toggle>${session.alerts ? "Turn off" : "Turn on alerts"}</button></div>
-      ${session.demo ? `<p class="small my-note"><b>Preview:</b> email sign-in isn't connected yet, so this account and its shortlist are kept in this browser only.</p>` : ""}`;
+      <div class="my-grid"><div class="my-stack">
+        ${p ? `<section class="my-new"><p class="eyebrow">New since your last visit</p>
+          <h2>${fresh ? (unread.length ? `${plural(unread.length, "update")} to explore` : "You're up to date. We'll keep looking.") : "Checking the registries…"}</h2>
+          <p>${fresh ? `Based on ${they} search for ${esc(cancerLabel(p).toLowerCase())} in ${esc(p.state === "any" ? "Australia" : p.state)}. Medical requirements still need checking.` : ""}</p>
+          <a class="btn white" href="#my?p=discover">${unread.length ? "View study updates" : "See past updates"} &rarr;</a> <a class="btn ghost-light" href="#my?p=settings">Manage alerts</a></section>`
+          : `<section class="my-new"><h2>Start with four simple questions</h2><a class="btn white" href="#start">Find trials</a></section>`}
+        <section class="card my-card"><div class="my-sec-head"><div><h2>My trials</h2><p class="muted">${plural(saved.length, "saved study", "saved studies")} · ${ready.length} ready to discuss</p></div><a class="btn sm" href="#my?p=trials">View all</a></div>
+          ${saved.length ? saved.slice(0, 3).map(trialRow).join("") : `<p class="muted">No saved studies yet. Use the bookmark on any study to save it here.</p>`}
+          <p class="my-next">${saved.length ? `<b>Your next appointment:</b> ${plural(saved.length, "saved trial")} to discuss with ${they} oncologist.` : ""}</p>
+          <a class="btn primary" href="${saved.length ? "#shortlist" : "#results"}">${saved.length ? "Prepare my shortlist" : "Find trials to save"}</a></section>
+        <section class="card my-card"><h2>Has anything changed since we last spoke?</h2><p class="muted">You can skip any question.</p>
+          <div class="my-chips"><button class="mchip" data-changed="treatment">New treatment</button><button class="mchip" data-changed="tests">New test results</button><button class="mchip" data-changed="location">My location</button><button class="mchip" data-changed="none">No changes</button></div>
+          ${session.checkedAt ? `<p class="small">Last confirmed ${fmtStamp(session.checkedAt)}.</p>` : ""}</section>
+      </div><div class="my-stack">
+        <section class="card my-card"><div class="my-sec-head"><h2>${carer ? "Their search" : "Your search"}</h2><a class="btn sm ghost" href="#start?edit=1">Edit</a></div>
+          <dl class="my-rows"><dt>Cancer type</dt><dd>${esc(p ? cancerLabel(p) : "Not chosen")}</dd><dt>Location</dt><dd>${esc(p ? (p.state === "any" ? "Anywhere in Australia" : p.state) : "Not chosen")}</dd><dt>Treatment</dt><dd>${esc(tr || "Not sure")}</dd></dl>
+          <p class="notice">More detail may help find relevant studies. You can always say you're not sure.</p></section>
+        <section class="card my-card"><div class="my-sec-head"><h2>For you</h2><a class="btn sm ghost" href="#my?p=foryou">See all</a></div>
+          <div id="myRes">${resCard(forYou()[resIdx % forYou().length])}</div>
+          <div class="my-ctrl"><button class="my-arrow" data-res="-1" aria-label="Previous resource">&lsaquo;</button><span class="muted">${resIdx % forYou().length + 1} of ${forYou().length}</span><button class="my-arrow" data-res="1" aria-label="Next resource">&rsaquo;</button></div></section>
+        <section class="card my-card my-alerts"><span class="bell" aria-hidden="true">${BELL}</span><div><h2>Trial alerts are ${session.pause ? "paused" : session.alerts ? "on" : "off"}</h2>
+          <p class="small">${session.alerts && !session.pause ? `${esc(session.freq || "Weekly summary")} to ${esc(session.email)}.` : "Choose what you want to hear about."}</p></div>
+          <a class="btn sm" href="#my?p=settings">Manage</a></section>
+      </div></div>`;
+    if (page === "discover") html = `<p class="my-sub">Meaningful changes to studies, not repeated notifications.</p>
+      <div class="card my-card"><div class="my-sec-head"><h2>${unread.length ? "New for you" : "Previous updates"}</h2>${events.length ? `<button class="btn sm ghost" data-mark-read>Mark all as read</button>` : ""}</div>
+      ${!fresh && p ? `<p class="muted">Checking the registries…</p>` : events.length ? events.map(evRow).join("") : `<p class="muted">No new studies or status changes since your last visit. We'll keep looking${session.alerts ? " and email you when something changes" : ""}.</p>`}
+      <p class="notice">A registry report doesn't guarantee eligibility or a place. Status changes come from re-checking ${they} saved studies.</p></div>`;
+    if (page === "trials") html = `<p class="my-sub">Keep track of ${they} next step. These are ${they} own notes, not clinical assessments.</p>
+      <div class="card my-card">${saved.length ? `<p class="muted">${plural(saved.length, "saved study", "saved studies")}</p>${saved.map(trialRow).join("")}` : `<p class="muted">No saved studies yet. Use the bookmark on any study in ${they} results.</p>`}
+      <div class="row" style="margin-top:14px"><a class="btn primary" href="#shortlist">Prepare for my appointment</a><a class="btn" href="#results">Find more studies</a></div>
+      <p class="small">Recruitment status and ${they} personal progress are separate. Studies marked "Ready to discuss" go on the appointment printout.</p></div>`;
+    if (page === "foryou") html = `<p class="my-sub">Information for ${esc(p ? cancerLabel(p).toLowerCase() : "people affected by cancer")}.</p>
+      <div class="my-res-list">${forYou().map(resCard).join("")}</div>
+      <p class="small">External links go to patient education from other organisations. Trialwise doesn't endorse a treatment or give medical advice.</p>`;
+    if (page === "settings") html = `<p class="my-sub">Manage ${they} profile and choose what you hear from Trialwise.</p>
+      <div class="card my-card"><div class="my-sec-head"><div><h2>Profile</h2><p class="muted">${esc(search1)}</p></div><a class="btn sm" href="#start?edit=1">Edit answers</a></div>
+        <p class="small">Adding more detail, like test results, is in preview: <a href="#profile">see how it would work</a>.</p></div>
+      <div class="card my-card"><h2>Trial alerts</h2>
+        <label class="my-toggle"><span><b>Email updates</b><br><span class="muted">New relevant studies and changes to saved trials, sent to ${esc(session.email)}</span></span><input type="checkbox" data-pref="alerts" ${session.alerts ? "checked" : ""}></label>
+        <div class="my-field"><label for="myFreq">How often</label><select id="myFreq" data-pref="freq">${["Weekly summary", "As new updates appear", "Monthly summary"].map(f => `<option${(session.freq || "Weekly summary") === f ? " selected" : ""}>${f}</option>`).join("")}</select></div>
+        <label class="my-toggle"><span><b>Educational resource updates</b><br><span class="muted">Optional information about ${esc(p ? cancerLabel(p).toLowerCase() : "cancer")}</span></span><input type="checkbox" data-pref="education" ${session.education ? "checked" : ""}></label>
+        <label class="my-toggle"><span><b>Pause all notifications</b><br><span class="muted">Take a break without losing ${they} shortlist.</span></span><input type="checkbox" data-pref="pause" ${session.pause ? "checked" : ""}></label>
+        <p class="notice">${session.demo ? "Preview: email isn't connected yet, so nothing is sent. " : ""}Sponsored research invitations are separate and off. They're in preview while consent rules are reviewed.</p></div>
+      <div class="card my-card"><h2>Account</h2><dl class="my-rows"><dt>Email</dt><dd>${esc(session.email)}</dd><dt>Account for</dt><dd>${session.type === "carer" ? "Someone I support" : "Me"}</dd>${session.name ? `<dt>First name</dt><dd>${esc(session.name)}</dd>` : ""}</dl>
+        <div class="row" style="margin-top:12px"><button class="btn" data-signout>Sign out</button><button class="btn ghost" data-forget>Delete my details from this browser</button></div></div>`;
+    box.innerHTML = html;
+    syncBell();
   }
-  function renderMe() {
-    const box = $("#meBody"); if (!box) return;
-    if (!session) { box.innerHTML = `<div class="card"><p>You're not signed in.</p><button class="btn primary" data-signin="signin">Sign in or create an account</button></div>`; return; }
-    box.innerHTML = `<div class="card"><dl class="involve">
-        <dt>Email</dt><dd>${esc(session.email)}</dd>
-        <dt>Account for</dt><dd>${session.type === "carer" ? "Someone I support" : "Me"}</dd>
-        ${session.name ? `<dt>First name</dt><dd>${esc(session.name)}</dd>` : ""}
-        <dt>My search</dt><dd>${profile ? esc(profileSummary(profile)) : "No search yet"} · <a href="#start?edit=1">Edit answers</a></dd>
-        <dt>Trial alerts</dt><dd>${session.alerts ? "On" : "Off"} · <button class="link-btn" data-alerts-toggle>${session.alerts ? "Turn off" : "Turn on"}</button></dd></dl>
-      <p class="small">Building a fuller profile, with your permission, is in preview: <a href="#profile">see how it would work</a>.</p>
-      <div class="row"><button class="btn" data-signout>Sign out</button><button class="btn ghost" data-forget>Delete my details from this browser</button></div></div>`;
-  }
+  document.addEventListener("change", e => {
+    const f = e.target.closest("[data-pref]"); if (!f || !session) return;
+    const k = f.dataset.pref; session[k] = f.type === "checkbox" ? f.checked : f.value; saveSession();
+    toast(k === "pause" ? (f.checked ? "Notifications paused." : "Notifications resumed.") : k === "alerts" ? (f.checked ? "Trial alerts are on." : "Trial alerts are off.") : "Saved.");
+  });
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-mark-read]")) return markAllRead();
+    const r = e.target.closest("[data-res]"); if (r) { resIdx = (resIdx + +r.dataset.res + forYou().length) % forYou().length; $("#myRes").innerHTML = resCard(forYou()[resIdx]); r.parentElement.querySelector(".muted").textContent = `${resIdx + 1} of ${forYou().length}`; }
+  });
+  function renderMe() { location.replace("#my?p=settings"); }
   function syncAccount() {
     const a = $("#navAccount"), out = $("#navLogout");
     a.innerHTML = session ? (acctCarer() ? "My carer workspace" : "My Trialwise") : "Sign in";
-    a.href = session ? "#my" : "#me";
+    a.href = session ? "#my" : "#me"; syncBell();
+    if (session && document.body.dataset.view !== "my") $("#tabbar").innerHTML = myNavHTML(document.body.dataset.view === "shortlist" ? "trials" : "");
     a.toggleAttribute("data-signin", !session);
     out.hidden = !session;
     document.body.classList.toggle("signed-in", !!session);
