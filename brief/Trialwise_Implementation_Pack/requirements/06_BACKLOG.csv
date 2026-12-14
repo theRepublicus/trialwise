@@ -1,0 +1,17 @@
+Priority,Audit IDs,Task,Tests,Acceptance,Status
+P0,"A02,A03",Site status normalisation and local filtering,T01-T05,Correct site status and unknown; no closed local match,To do
+P0,"A04,A05,A07","Evidence-based relevance, titles and missing data",T06-T08,"No false eligibility, precise labels",To do
+P0,"A10,A12","Provenance, dedup, caching and fetch race",T09-T12,"Correct dates, count and failure states",To do
+P0,A09,Saved site status changes and recheck failures,T17-T18,Per-site diff and honest last-check date,To do
+P1,"A01,A11","Home CTA, guest search, edit profile","T13-T14,T20",Results before registration; preserve answers,To do
+P1,"A06,A07",Compact results and expanded details,"T01-T08,T31",Static card; local site availability primary,To do
+P1,A08,Shortlist save/remove and undo,T15-T16,No forced redirect; immediate removal,To do
+P1,A09,Appointment report,T19,Selected trials with status/source/questions,To do
+P2,"A13,A15",Demo account and dashboard,"T20-T22,T34","No real auth, profiles or contact persistence",To do
+P2,A15,Progressive cancer-specific profile,"T22,T34",Optional dated answers with skip,To do
+P2,A15,Update inbox and consent preferences,"T23-T26,T34",Separate purposes/channels; no real messaging,To do
+P2,A15,Carer and clinician support workspace,"T27,T31,T34","Independent cases, statuses, print",To do
+P2,"A14,A15",Sponsor campaign preview and patient invitation,"T28-T30,T34","Approval gates, consent, no launch",To do
+P2,A14,Privacy/about and funding disclosures,T29-T30,Clear independence and no data sales,To do
+P2,ALL,Regression accessibility and security checks,T31-T34,"Test evidence, no unsafe network or state",To do
+P3,ALL,Production architecture and governance signoff,05_DATA_CONSENT_SAFETY.md,Documentation only; separate approval before activation,To do
