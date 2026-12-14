@@ -48,9 +48,11 @@ test("T03 NOT_YET_RECRUITING appears only in the opt-in opening-soon group", asy
 
 test("T04 missing site status (incl. ANZCTR) is unknown, with snapshot date", async () => {
   const p = await openPage(browser); await results(p);
-  const def = await ids(p);
-  assert.ok(!def.includes("DEMO-T04") && !def.includes("ACTRN12699000011"));
-  await p.check("#incVerify");
+  // Audit round 2: unknown status is visible by default, but only in its own section, never among local recruiting studies.
+  const inGroup = g => p.$$eval(`#list .grp-${g} .tcard`, els => els.map(e => e.dataset.id));
+  const local = await inGroup("local"), verify = await inGroup("verify");
+  assert.ok(!local.includes("DEMO-T04") && !local.includes("ACTRN12699000011"), local.join(","));
+  assert.ok(verify.includes("DEMO-T04") && verify.includes("ACTRN12699000011"), verify.join(","));
   assert.match(await card(p, "DEMO-T04").locator(".pill").textContent(), /Site status not stated/);
   const anz = card(p, "ACTRN12699000011");
   assert.match(await anz.locator(".pill").textContent(), /Site status not stated/);
@@ -100,8 +102,9 @@ test("T08 missing ages and logistics are 'not stated', enrolment is a target", a
   assert.match(text, /aren't published in the registry listing/);
   assert.doesNotMatch(text, /any age|\bfree\b|places available now|spots/i);
   assert.match(await card(p, "DEMO-T10").locator(".tc-kind").textContent(), /Observational study/);
-  // Titles come from the registry, not a generic template.
-  assert.equal(new Set(await p.$$eval("#list .tc-title", e => e.map(x => x.textContent))).size, (await ids(p)).length);
+  // Plain titles come from each study's own registry fields; the registry title is always kept beside it.
+  assert.equal(new Set(await p.$$eval("#list .tc-reg", e => e.map(x => x.textContent))).size, (await ids(p)).length);
+  assert.match(await card(p, "DEMO-T10").locator(".tc-title").textContent(), /^Observational study of people with breast cancer$/);
 });
 
 // ---------- P0: provenance, dedup, caching, race ----------
@@ -444,7 +447,8 @@ test("T32 untrusted registry text and URL parameters are escaped", async () => {
   const p = await openPage(browser, { reg }); await results(p);
   await p.check("#incVerify");
   const c = card(p, "DEMO-X01");
-  assert.match(await c.locator(".tc-title").textContent(), /<img src=x onerror/);
+  assert.match(await c.locator(".tc-reg").textContent(), /<img src=x onerror/);
+  assert.match(await c.locator(".tc-title").textContent(), /<svg onload/);
   await c.locator("summary").click(); await c.hover(); await p.waitForTimeout(200);
   assert.equal(await p.evaluate(() => window.__xss), undefined);
   assert.equal(await p.locator("#list img[src=x], #list script, #list svg[onload]").count(), 0);

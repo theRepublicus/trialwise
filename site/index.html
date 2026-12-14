@@ -371,6 +371,7 @@ details.full { margin-top: 12px; }
 .stack { display: grid; gap: 8px; margin-bottom: 12px; }
 .person { justify-content: flex-start; flex-direction: column; align-items: flex-start; border-radius: 16px; text-align: left; height: auto; padding: 10px 14px; }
 .person.active { background: var(--accent-soft); border-color: var(--accent); }
+.person .small { color: var(--ink-2); }
 .filter { margin-bottom: 12px; }
 .d-study h3 { margin: 10px 0 4px; color: #000; font-weight: 500; }
 .d-ev h3 { margin: 10px 0 4px; color: #000; font-weight: 500; }
@@ -505,6 +506,32 @@ body[data-view="home"] .pill.dark { background: var(--tw-navy); color: #fff; }
   .tw-a { padding: 0 20px 20px; }
   .tw-end { padding: 50px 0; }
 }
+
+/* ===== Audit round 2: result sections, sort/filter, plain titles, carer toggle ===== */
+.res-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 4px 0 14px; padding: 14px 16px; background: var(--surface, #f7f8fa); border-radius: 14px; }
+.rc-field { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--ink); }
+.rc-field label { font-weight: 600; }
+.rc-field select, .rc-field input { min-width: 0; width: 100%; min-height: 44px; }
+.rc-field { flex: 1 1 180px; } .rc-text { flex: 2 1 240px; }
+.rc-fresh { min-height: 44px; }
+.rc-wrap { margin: 4px 0 14px; } .rc-wrap > summary { list-style: none; color: var(--ink); margin-bottom: 8px; }
+.rc-wrap > summary::-webkit-details-marker { display: none; } .rc-wrap .res-controls { margin: 0; }
+.grp { margin: 0 0 22px; display: flex; flex-direction: column; gap: 16px; }
+.grp > .group-h { margin-bottom: 0; }
+.grp-note { margin: -6px 0 0; font-size: 15px; color: var(--ink-2); max-width: 760px; }
+.grp-verify { background: #fffbeb; border: 1px dashed #d6a23a; border-radius: 16px; padding: 16px; }
+.grp-verify > .group-h::before { content: "?"; display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 8px; border-radius: 50%; background: #8a5a00; color: #fff; font-size: 15px; vertical-align: 3px; }
+.grp-not, .grp-elsewhere { opacity: 1; }
+.tc-reg { margin: 0 0 6px; font-size: 14px; color: var(--ink-2); }
+.tc-plain { margin: 8px 0 4px; color: var(--ink); }
+.empty .gaps { text-align: left; max-width: 620px; margin: 10px auto; }
+.q-who { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 18px; background: #eef1f8; border-radius: 999px; }
+.q-who-b { min-height: 44px; border: 0; background: transparent; color: var(--ink); border-radius: 999px; padding: 8px 16px; font-size: 15px; }
+.q-who-b[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 4px rgba(11,26,94,.15); font-weight: 600; }
+.tw-facts { margin: 0 0 14px; padding-left: 20px; max-width: 860px; font-size: 16px; color: #3e4a55; }
+.tw-facts li { margin: 6px 0; }
+.tw-carer .tw-actions .pill { flex-wrap: wrap; }
+@media (max-width: 640px) { .res-controls { padding: 12px; } .rc-field, .rc-text { flex-basis: 100%; } .grp-verify { padding: 12px; margin-inline: -4px; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
@@ -615,8 +642,8 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
         <h1>Explore clinical trials <em>together.</em></h1>
         <p class="tw-lede">Discover emerging cancer treatments, understand your options and prepare for conversations with your cancer care team. Explore clinical trials across Australia.</p>
         <div class="tw-actions">
-          <a class="pill dark lg" href="#start" data-find>Find trials for myself <span aria-hidden="true">&#8599;</span></a>
-          <a class="pill outline lg" href="#support">I'm helping someone I love</a>
+          <a class="pill dark lg" href="#start?who=self" data-find>Find trials for myself <span aria-hidden="true">&#8599;</span></a>
+          <a class="pill outline lg" href="#start?who=carer" data-find>I'm helping someone I love</a>
         </div>
         <p class="tw-micro">Free to explore. No account needed to search. No obligation to join.</p>
       </div>
@@ -624,7 +651,7 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
         <svg aria-hidden="true" focusable="false" viewBox="0 0 580 530" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="580" height="530" fill="#dce7db"/><circle cx="305" cy="183" r="157" fill="#f5e6cd"/><path d="M0 413Q170 378 298 418T580 398V530H0Z" fill="#b4c9b8"/><path d="M70 530V418Q70 382 107 382H466Q505 382 505 421V530" fill="#9fae91"/><path d="M120 530V442H455V530" fill="#c7c4a6"/><path d="M49 387Q55 330 31 296M49 360Q89 319 93 288M48 366Q20 336 8 332" fill="none" stroke="#637f65" stroke-width="5" stroke-linecap="round"/><path d="M30 309Q-2 301 2 273Q28 277 30 309M75 321Q68 288 100 280Q103 304 75 321" fill="#839b7d"/><path d="M525 385V299M525 335Q486 314 486 289M525 346Q551 313 570 310" fill="none" stroke="#637f65" stroke-width="4"/><path d="M525 315Q496 277 526 252Q548 275 525 315M500 310Q469 311 473 282Q494 283 500 310M550 331Q552 301 580 300Q577 327 550 331" fill="#829b7d"/><!-- person left --><path d="M120 530L139 371Q145 316 182 296L250 281Q278 292 290 324L305 415L276 530Z" fill="#344a73"/><path d="M185 282L186 254L233 246L246 288Q222 315 185 282" fill="#c99b82"/><path d="M172 206Q161 172 187 145Q224 119 258 151Q284 172 267 225Q260 259 229 271Q199 274 182 244Z" fill="#d5a88c"/><path d="M172 225Q145 184 167 151Q188 114 235 130Q274 137 275 177Q253 162 222 168Q198 174 180 202L180 225Z" fill="#e6ddd0"/><path d="M173 181Q190 151 218 150M178 166Q203 134 234 141" stroke="#bfb3a6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M215 209Q221 206 227 209M248 208Q254 207 257 210M234 211L233 226L239 228M226 240Q238 245 247 238" stroke="#73584b" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M168 335Q154 371 176 417L264 446Q287 452 296 435L212 394L212 355" fill="#425984"/><path d="M263 430Q282 420 296 429L320 439Q330 449 315 454L285 448Z" fill="#d5a88c"/><!-- person right --><path d="M295 530L301 349Q307 303 342 287L409 279Q449 294 467 339L491 530Z" fill="#c69175"/><path d="M348 283L353 248L400 243L414 284Q391 311 348 283" fill="#ad765c"/><path d="M341 160Q369 132 406 149Q436 165 432 216Q428 246 404 263Q367 275 344 247Q331 227 333 204Z" fill="#b98266"/><path d="M331 214Q309 182 323 147Q345 112 390 121Q436 126 446 170L444 284Q424 294 408 268L419 209Q402 167 374 162Q353 183 339 204Z" fill="#493d39"/><path d="M335 180Q350 139 385 142M411 148Q435 171 430 215" fill="none" stroke="#66534a" stroke-width="3" stroke-linecap="round"/><path d="M354 211Q361 208 366 210M387 209Q393 207 397 209M376 212L373 227L379 229M366 240Q377 247 389 239" stroke="#623f35" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M429 333Q441 380 404 411L315 454Q293 460 284 445L359 396L382 350" fill="#d2a088"/><path d="M315 443Q295 430 281 433L261 442Q249 449 261 456L290 459Z" fill="#b98266"/><path d="M115 530L137 479Q191 472 239 499L270 530M302 530L330 484Q405 466 475 495L495 530" fill="#293a54"/><path d="M259 449Q275 454 290 451" fill="none" stroke="#805a48" stroke-width="2" stroke-linecap="round"/></svg>
         <span class="tw-art-note">Made for people, not just patients.</span>
       </div>
-      <button class="tw-scroll" type="button" data-scroll-next aria-label="Scroll down to learn more"><span>Scroll to learn more</span><i aria-hidden="true"></i></button>
+      <button class="tw-scroll" type="button" data-scroll-next><span>Scroll to learn more</span><i aria-hidden="true"></i></button>
     </div>
 
     <div class="tw-wrap">
@@ -704,7 +731,7 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
         <hr>
         <b>What to ask your doctor</b>
         <p class="tw-small">Would this study be worth exploring in my situation? How does it compare with my current treatment?</p>
-        <a class="pill outline lg tw-block" href="#start" data-find>Search real registry listings</a>
+        <a class="pill outline lg tw-block" href="#start?who=self" data-find>Search real registry listings</a>
       </article>
     </section>
 
@@ -714,8 +741,8 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
           <p class="tw-eyebrow">For the person beside them</p>
           <h2 id="twCarers" class="tw-h2">Helping someone you love shouldn't mean searching alone.</h2>
           <p class="tw-body">Understand medical language, keep track of studies and bring useful questions to appointments together. The person with cancer stays in control of what they share and what they choose.</p>
-          <div class="tw-actions"><a class="pill dark lg" href="#support">Explore the carer workspace <span class="tag">Preview</span></a></div>
-          <p class="tw-micro">It's okay to take a break. Exploring a trial is never an obligation. The workspace preview uses fictional people only.</p>
+          <div class="tw-actions"><a class="pill dark lg" href="#start?who=carer" data-find>Search for someone you support <span aria-hidden="true">&#8599;</span></a><a class="pill outline lg" href="#support">Carer workspace <span class="tag">Preview</span></a></div>
+          <p class="tw-micro">It's okay to take a break. Exploring a trial is never an obligation. The search uses real registry listings; the workspace preview uses fictional people only.</p>
         </div>
         <div class="tw-paper" aria-label="Example appointment notes">
           <p class="tw-demo-label">Example appointment notes</p>
@@ -730,31 +757,6 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
       </div>
     </section>
 
-    <div class="sheet rail-sheet">
-      <div class="rail-head"><h2 class="heading">Start where you are</h2><p class="muted">Pick one to begin. You can say "I'm not sure" at any step.</p></div>
-      <div class="tiles tw-tiles">
-        <a class="tile" href="#start?treated=no" style="--img:url(img/people-1.jpg);--fallback:linear-gradient(135deg,#0b1a5e,#3a5ee0)"><span>I've just been diagnosed</span><i class="chip" aria-hidden="true">&#8599;</i></a>
-        <a class="tile" href="#start?treated=current" style="--img:url(img/people-2.jpg);--fallback:linear-gradient(135deg,#3a5ee0,#8ea2e6)"><span>I'm having treatment</span><i class="chip" aria-hidden="true">&#8599;</i></a>
-        <a class="tile" href="#start?spread=back" style="--img:url(img/people-3.jpg);--fallback:linear-gradient(135deg,#26346f,#6f86d9)"><span>My cancer has come back</span><i class="chip" aria-hidden="true">&#8599;</i></a>
-      </div>
-      <h3 class="tw-rail-title">Or start with a cancer type</h3>
-      <div class="rail" id="cancerRail"></div>
-    </div>
-
-    <div class="sheet split">
-      <div class="split-photo" style="--img:url(img/people-4.jpg)"></div>
-      <div class="split-text">
-        <h2 class="heading">Free, independent and clear about what we know.</h2>
-        <ul class="checks">
-          <li>Searches <b>ClinicalTrials.gov</b> each time you search, plus a dated copy of the Australian registry (ANZCTR).</li>
-          <li>Shows each <b>Australian site's</b> recruitment status as the registry reports it, and says when it isn't stated.</li>
-          <li>No drug company or hospital pays to be listed or ranked.</li>
-          <li><b>No account needed.</b> Your answers and shortlist stay in this browser until you clear them.</li>
-        </ul>
-        <a class="pill dark lg" href="#start" data-find>Find my trials</a>
-      </div>
-    </div>
-
     <section class="tw-wrap tw-section" aria-labelledby="twSources">
       <div class="tw-intro">
         <p class="tw-eyebrow">Evidence, not promises</p>
@@ -767,17 +769,14 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
         <article class="tw-source"><a href="https://www.healthdirect.gov.au/healthcare-and-services/general-health/clinical-trials" target="_blank" rel="noopener">healthdirect <span aria-hidden="true">&#8599;</span></a><p>Information about trial benefits, risks and taking part.</p></article>
         <article class="tw-source"><a href="https://www.cancer.org.au/cancer-information/screening-tests-and-treatments/treatment/clinical-trials" target="_blank" rel="noopener">Cancer Council <span aria-hidden="true">&#8599;</span></a><p>Patient information about clinical trials and cancer research.</p></article>
       </div>
+      <ul class="tw-facts">
+        <li>Searches <b>ClinicalTrials.gov</b> each time you search, plus a dated copy of the Australian registry (ANZCTR) when one is loaded.</li>
+        <li>Shows each <b>Australian site's</b> recruitment status as the registry reports it, and says when it isn't stated.</li>
+        <li>No drug company or hospital pays to be listed or ranked.</li>
+        <li><b>No account needed.</b> Your answers and shortlist stay in this browser until you clear them.</li>
+      </ul>
       <p class="tw-micro">No affiliation with the linked registries or organisations is implied.</p>
     </section>
-
-    <div class="sheet updates-sheet">
-      <div>
-        <span class="tag">Preview</span>
-        <h2 class="heading" style="margin-top:10px">Want to hear when new studies open?</h2>
-        <p class="muted">Explore how optional updates, a profile you can refine over time and a carer workspace could work. Fictional examples only.</p>
-      </div>
-      <a class="pill outline lg" href="#dashboard">Explore My Trialwise</a>
-    </div>
 
     <section class="tw-end" aria-labelledby="twEnd">
       <div class="tw-wrap">
@@ -785,8 +784,8 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
         <h2 id="twEnd" class="tw-h2">Start with a question, not a commitment.</h2>
         <p>Explore what's being researched. Take what you learn to your next appointment. Decide together with your care team.</p>
         <div class="tw-actions">
-          <a class="pill dark lg" href="#start" data-find>Find trials for myself</a>
-          <a class="pill outline lg" href="#support">Help someone I love</a>
+          <a class="pill dark lg" href="#start?who=self" data-find>Find trials for myself</a>
+          <a class="pill outline lg" href="#start?who=carer" data-find>Help someone I love</a>
         </div>
       </div>
     </section>
@@ -797,7 +796,7 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
     <div class="res-head">
       <div>
         <h1 id="resTitle" tabindex="-1">Studies to explore</h1>
-        <p class="res-sub">Based on your search, not confirmed eligibility.</p>
+        <p class="res-sub" id="resSub">Based on your search, not confirmed eligibility.</p>
         <p class="res-sub" id="profChip"></p>
       </div>
       <div class="row">
@@ -808,11 +807,23 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
     <fieldset class="res-tools">
       <legend class="small">Also show</legend>
       <label class="switch"><input type="checkbox" id="incSoon"> <span>Opening soon in <span class="stName"></span> (<span id="nSoon">0</span>)</span></label>
-      <label class="switch"><input type="checkbox" id="incVerify"> <span>Site status not stated or needs checking (<span id="nVerify">0</span>)</span></label>
+      <label class="switch"><input type="checkbox" id="incVerify" checked> <span>Recruitment status not confirmed (<span id="nVerify">0</span>)</span></label>
       <label class="switch" id="otherWrap"><input type="checkbox" id="otherStates"> <span>Recruiting in other states (<span id="nOther">0</span>)</span></label>
-      <label class="switch"><input type="checkbox" id="incNot"> <span>Not recruiting in <span class="stName"></span> (<span id="nNot">0</span>)</span></label>
+      <label class="switch"><input type="checkbox" id="incNot"> <span>No confirmed recruiting site in <span class="stName"></span> (<span id="nNot">0</span>)</span></label>
     </fieldset>
-    <p class="legend" aria-label="Site status colours"><span><i class="sdot rec"></i>Recruiting</span><span><i class="sdot soon"></i>Not yet recruiting</span><span><i class="sdot not"></i>Not recruiting</span><span><i class="sdot closed"></i>Closed</span><span><i class="sdot unk"></i>Not stated or needs checking</span></p>
+    <details class="rc-wrap" id="rcWrap"><summary class="btn sm">Sort and filter <span class="small" id="rcActive"></span></summary>
+    <div class="res-controls" role="group" aria-label="Sort and filter studies">
+      <div class="rc-field"><label for="sortBy">Sort within each section</label>
+        <select id="sortBy"><option value="suggested">Suggested order</option><option value="updated">Most recently updated</option><option value="sites">Most recruiting sites in my area</option><option value="phaseLate">Later phase first</option><option value="phaseEarly">Earlier phase first</option></select></div>
+      <div class="rc-field"><label for="fType">Study type</label>
+        <select id="fType"><option value="">All study types</option><option value="TREATMENT">Treatment</option><option value="SUPPORTIVE_CARE">Supportive care</option><option value="DIAGNOSTIC">Diagnosis or monitoring</option><option value="OBSERVATIONAL">Observational (no treatment assigned)</option><option value="OTHER">Other or not stated</option></select></div>
+      <div class="rc-field"><label for="fPhase">Phase</label>
+        <select id="fPhase"><option value="">Any phase</option><option value="1">Phase 1 (including early phase 1)</option><option value="2">Phase 2</option><option value="3">Phase 3</option><option value="4">Phase 4</option><option value="none">No phase stated</option></select></div>
+      <div class="rc-field rc-text"><label for="fText">Search within these results</label><input type="search" id="fText" placeholder="e.g. immunotherapy, Westmead" autocomplete="off"></div>
+      <label class="switch rc-fresh"><input type="checkbox" id="fFresh"> <span>Hide listings not updated in the last 12 months</span></label>
+      <button class="btn sm ghost" id="fReset" type="button">Clear sort and filters</button>
+    </div></details>
+    <p class="legend" aria-label="Site status colours"><span><i class="sdot rec"></i>Registry reports recruiting</span><span><i class="sdot soon"></i>Not yet recruiting</span><span><i class="sdot not"></i>No confirmed recruiting site</span><span><i class="sdot closed"></i>Closed</span><span><i class="sdot unk"></i>Not stated or needs checking</span></p>
     <div id="srcNotice"></div>
     <p class="small anz-top" id="anzTop"></p>
     <p class="status" id="status" aria-live="polite"></p>
@@ -854,13 +865,13 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
     <div class="prose">
       <p><b>Free and independent.</b> All clinical trial listings are free to access. No drug company, hospital or recruiter pays to be listed or ranked. Identifiable health information is not sold.</p>
       <p><b>Funding disclosure.</b> In future, research organisations may fund clearly identified recruitment communications. These would be labelled as sponsored, need your separate permission, and would never change the order of search results. This is not switched on: the sponsor and update features on this site are previews with fictional data.</p>
-      <p><b>How results are ordered.</b> Studies the registry reports as recruiting at a site in your chosen state come first, then studies whose listed conditions name your cancer type, then the most recently updated. Payment never affects this.</p>
+      <p><b>How results are ordered.</b> Studies the registry reports as recruiting at a site in your chosen state come first. Next is a separate section for studies whose recruitment status isn't confirmed. Within each section the suggested order puts studies whose listed conditions name your cancer type first, then the most recently updated. You can change the order within sections and filter by study type, phase or keyword. Payment never affects any of this.</p>
       <p><b>What "recruiting" means here.</b> We show each Australian site's status as ClinicalTrials.gov reports it. If a site's status isn't stated, we say so rather than assume it's open. Our copy of the Australian registry (ANZCTR) doesn't include site-level status, so those studies are shown as "needs checking" with the date of our copy. A registry saying "recruiting" doesn't guarantee a place.</p>
       <p><b>No match scores.</b> We never show figures like "98% match". A study showing up does not mean you're eligible or that it's right for you. Only your doctor and the study team can tell you that.</p>
-      <p><b>Your privacy.</b> There are no accounts and no analytics or advertising trackers. Your search answers and shortlist are saved in this browser (localStorage) so they're there when you come back. That isn't secure medical storage: anyone using this browser can see them. Searches go from your device to ClinicalTrials.gov and include only the cancer type and "Australia". Hospital photos are only fetched from Wikipedia if you ask for them on a study.</p>
+      <p><b>Your privacy.</b> There are no real accounts (the account pages are previews) and no analytics or advertising trackers. Your search answers and shortlist are saved in this browser (localStorage) so they're there when you come back. That isn't secure medical storage: anyone using this browser can see them. Searches go from your device to ClinicalTrials.gov and include only the cancer type and "Australia". Hospital photos are only fetched from Wikipedia if you ask for them on a study.</p>
       <p><button class="btn" data-clear-local>Clear my saved answers and shortlist from this browser</button></p>
       <p class="small" id="clearAbout"></p>
-      <p><b>Previews.</b> "My Trialwise", "People I support" and "For researchers" show how future features could work. They use fictional people and studies, keep everything in memory until you reload, and never send messages, create accounts or share information.</p>
+      <p><b>Previews.</b> "Account", "My Trialwise", "People I support" and "For researchers" show how future features could work. They use fictional people and studies, keep everything in memory until you reload, and never send messages, create accounts or share information.</p>
       <p><b>Messaging trial teams: coming soon.</b> Registry contact details are often a company's global line rather than the Australian site team. Where a listing names an Australian contact for a recruiting site, we show it in the study's details.</p>
     </div>
   </section>
@@ -883,7 +894,7 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
   <div class="foot">
     <div><a class="brand light" href="#home">Trialwise</a><p>Free, independent cancer trial search for Australians. For discussion with your treating team. Not medical advice.</p></div>
     <div><h4>Find trials</h4><a href="#start" data-find>Find my trials</a><a href="#shortlist">My shortlist</a><a href="#words">Medical words</a><a href="#about">How we stay neutral</a></div>
-    <div><h4>Previews</h4><a href="#dashboard">My Trialwise</a><a href="#support">People I support</a><a href="#research">For researchers</a></div>
+    <div><h4>Previews</h4><a href="#account">Account</a><a href="#dashboard">My Trialwise</a><a href="#support">People I support</a><a href="#research">For researchers</a></div>
     <div><h4>Sources</h4><a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a><a href="https://www.anzctr.org.au" target="_blank" rel="noopener">ANZCTR</a></div>
   </div>
 </footer>
@@ -896,6 +907,10 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
     <a class="quiz-exit" href="#home" id="qExit" aria-label="Cancel and go back">&times;</a>
   </header>
   <div class="quiz-body">
+    <div class="q-who" role="group" aria-label="Who is this search for?">
+      <button type="button" class="q-who-b" data-who="self" aria-pressed="true">For me</button>
+      <button type="button" class="q-who-b" data-who="carer" aria-pressed="false">For someone I support</button>
+    </div>
     <p class="q-step" id="qStep"></p>
     <div class="q-bar" aria-hidden="true"><i id="qBar"></i></div>
     <h1 class="q-title" id="qTitle" tabindex="-1"></h1>
@@ -1071,6 +1086,17 @@ window.GLOSSARY = {
   // Allowed values for each quiz key (used to validate URL parameters and stored answers).
   const ALLOWED = {};
   QUIZ.forEach(q => (q.groups || [q]).forEach(g => { ALLOWED[g.key] = new Set(g.options.map(o => o[0])); }));
+  ALLOWED.who = new Set(["self", "carer"]);   // who the search is for: the person with cancer, or someone supporting them
+  // Carer wording for the same questions. Values and logic are identical; only the wording changes.
+  const CARER = {
+    cancer: { title: "What type of cancer does the person you're helping have?", sub: "Choose the closest match. Only share what they're comfortable with. They stay in control of any decision." },
+    cancerOther: { help: "Pick the nearest match. Their doctor can confirm later." },
+    spread: { label: "Their situation", title: "What have they been told about their cancer?", help: "Optional. You don't need to know their cancer stage. Trialwise doesn't use this to decide which studies they can join.",
+      labels: { distant: "It has spread to other parts of their body" } },
+    treated: { title: "Their treatment and location", help: "We show studies with a recruiting site in the chosen state first. Travel help is sometimes available." },
+    "g:treated": { title: "Have they started cancer treatment?", labels: { no: "No, they've recently been diagnosed", current: "Yes, they're receiving treatment", past: "They've had treatment in the past" } },
+    "g:state": { title: "Where could they take part?" }
+  };
 
   const PHASE = {
     EARLY_PHASE1: ["Early phase 1", "A very first study in a small number of people"],
@@ -1091,7 +1117,7 @@ window.GLOSSARY = {
   // ---------- status: exact enums only ----------
   const STATUS_ENUM = ["RECRUITING","NOT_YET_RECRUITING","ACTIVE_NOT_RECRUITING","ENROLLING_BY_INVITATION","COMPLETED","WITHDRAWN","TERMINATED","SUSPENDED"];
   const CLOSED = new Set(["COMPLETED","WITHDRAWN","TERMINATED","SUSPENDED"]);
-  const normStatus = s => { const u = String(s ?? "").trim().toUpperCase(); return STATUS_ENUM.includes(u) ? u : "UNKNOWN"; };
+  const normStatus = s => { const u = String(s ?? "").trim().toUpperCase().replace(/[\s,]+/g, "_"); return STATUS_ENUM.includes(u) ? u : "UNKNOWN"; };
   const STATUS_KEY = { RECRUITING: "rec", NOT_YET_RECRUITING: "soon", ACTIVE_NOT_RECRUITING: "not", ENROLLING_BY_INVITATION: "not",
     COMPLETED: "closed", WITHDRAWN: "closed", TERMINATED: "closed", SUSPENDED: "closed", UNKNOWN: "unk" };
   const STATUS_LABEL = { RECRUITING: "Recruiting", NOT_YET_RECRUITING: "Not yet recruiting", ACTIVE_NOT_RECRUITING: "Active, not recruiting",
@@ -1172,10 +1198,11 @@ window.GLOSSARY = {
   const cancerLabel = p => CANCERS[cancerKey(p)][0];
   const cancerQuery = p => CANCERS[cancerKey(p)][1];
   const isANZ = t => t.source === "ANZCTR";
-  const anzUrl = id => `https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=${encodeURIComponent(String(id).replace(/^ACTRN/i, ""))}`;
+  const actrn = id => String(id || "").trim().replace(/^(ACTRN\d+)p$/i, "$1");
+  const anzUrl = id => `https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=${encodeURIComponent(actrn(id).replace(/^ACTRN/i, ""))}`;
   const ctUrl = id => `https://clinicaltrials.gov/study/${encodeURIComponent(id)}`;
   const trialUrl = t => isANZ(t) ? anzUrl(t.id) : ctUrl(t.id);
-  const clean = x => (x || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const clean = x => actrn(x).toUpperCase().replace(/[^A-Z0-9]/g, "");
   const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + "s")}`;
 
   function norm(st, retrievedAt) {
@@ -1224,21 +1251,29 @@ window.GLOSSARY = {
         if (!r.ok) { anzError = r.status !== 404 ? "unavailable" : "missing"; anzPromise = null; return null; }
         const j = await r.json(); anzError = false;
         anz = Object.assign({}, j, { trials: (j.trials || []).map(t => Object.assign({}, t, {
+          id: actrn(t.id), secondaryIds: (t.secondaryIds || []).map(actrn), officialTitle: t.officialTitle || t.title,
           status: normStatus(t.status), central: [], sponsorClass: ANZ_SPONSOR[(t.sponsorType || "").toLowerCase()] || "OTHER",
           // ANZCTR exports have no site-level status: every site stays UNKNOWN.
           au: (t.au || []).map(l => Object.assign({}, l, { status: "UNKNOWN", statusSource: null, contacts: [] })),
           interventions: (t.interventions || []).map(i => ({ name: i.name, type: /drug|biolog/i.test((i.codes || []).join(" ")) ? "DRUG" : /lifestyle|behaviour/i.test((i.codes || []).join(" ")) ? "BEHAVIORAL" : "OTHER" })),
-          provenance: [{ source: "ANZCTR", id: t.id, snapshot: j.snapshot }]
+          provenance: [{ source: "ANZCTR", id: actrn(t.id), snapshot: j.snapshot }]
         })) });
         return anz;
       } catch { anzError = "unavailable"; anzPromise = null; return null; }
     })();
     return anzPromise;
   }
+  // ANZCTR copy: match the search words OR the structured-condition pattern (e.g. "Bowel cancer" for colorectal searches).
   function anzMatches(p) {
     if (!anz) return [];
+    const key = cancerKey(p);
+    if (key === "unsure") return anz.trials.slice();
     const terms = cancerQuery(p).split(/\s+OR\s+/i).map(x => x.trim().toLowerCase()).filter(Boolean);
-    return anz.trials.filter(t => { const hay = [t.title, t.summary, ...(t.conditions || [])].join(" ").toLowerCase(); return terms.some(x => hay.includes(x)); });
+    const re = COND_RE[key];
+    return anz.trials.filter(t => {
+      const hay = [t.title, t.officialTitle, t.summary, ...(t.conditions || [])].join(" ").toLowerCase();
+      return terms.some(x => hay.includes(x)) || (re && [t.title, t.officialTitle, ...(t.conditions || [])].some(x => re.test(x || "")));
+    });
   }
   // Merge ClinicalTrials.gov and ANZCTR records that share a registry ID: one study, both provenances.
   function mergeSources(ct, anzList) {
@@ -1268,23 +1303,29 @@ window.GLOSSARY = {
     const any = !state || state === "any";
     const sites = dedupSites(t.au);
     const here = any ? sites : sites.filter(l => l.state === state);
-    const away = any ? [] : sites.filter(l => l.state !== state);
+    const away = any ? [] : sites.filter(l => l.state && l.state !== state);
+    const unplaced = any ? [] : sites.filter(l => !l.state);          // site listed without a state: location unknown
     const recHere = here.filter(l => l.status === "RECRUITING");
     const recAway = away.filter(l => l.status === "RECRUITING");
-    let group, conflict = false;
+    // "open" = the overall status doesn't rule recruitment out. UNKNOWN overall status is not treated as open or closed.
+    const open = !CLOSED.has(g) && g !== "ACTIVE_NOT_RECRUITING" && g !== "ENROLLING_BY_INVITATION";
+    let group, conflict = false, reason = null;
     if (recHere.length && g === "RECRUITING") group = "local";
-    else if (recHere.length) { group = "verify"; conflict = true; }
+    else if (recHere.length && g === "UNKNOWN") { group = "verify"; reason = "global"; }
+    else if (recHere.length) { group = "verify"; conflict = true; reason = "conflict"; }
     else if (here.some(l => l.status === "NOT_YET_RECRUITING") && (g === "RECRUITING" || g === "NOT_YET_RECRUITING")) group = "soon";
-    else if (here.some(l => l.status === "UNKNOWN") && !CLOSED.has(g) && g !== "ACTIVE_NOT_RECRUITING") group = "verify";
+    else if (here.some(l => l.status === "UNKNOWN") && open) { group = "verify"; reason = "status"; }
+    else if (!here.length && unplaced.some(l => l.status === "UNKNOWN" || l.status === "RECRUITING") && open) { group = "verify"; reason = "location"; }
     else if (g === "RECRUITING" && recAway.length) group = "elsewhere";
     else group = "not";
-    return { group, conflict, global: g, any, state, sites, here, away, recHere, recAway };
+    return { group, conflict, reason, global: g, any, state, sites, here, away, unplaced, recHere, recAway };
   }
   function localLabel(c) {
     const where = c.any ? "Australia" : c.state;
     if (c.group === "local") return ["rec", `Registry reports recruiting in ${where}`];
     if (c.group === "soon") return ["soon", `Not yet recruiting in ${where}`];
-    if (c.group === "verify") return ["unk", c.conflict ? "Needs checking: registry information conflicts" : "Site status not stated"];
+    if (c.group === "verify") return ["unk", { conflict: "Needs checking: registry information conflicts", global: "Needs checking: overall study status not stated",
+      location: "Needs checking: site location not stated" }[c.reason] || "Site status not stated"];
     return ["not", `No confirmed recruiting site in ${where}`];
   }
   function whereLine(c) {
@@ -1293,14 +1334,15 @@ window.GLOSSARY = {
     const parts = [];
     if (c.any) {
       const states = [...new Set(c.recHere.map(l => l.state).filter(Boolean))];
-      parts.push(c.recHere.length ? `Recruiting at ${count(c.recHere)}${states.length ? " in " + states.join(", ") : ""}` : `${plural(c.sites.length, "Australian site")} listed, none confirmed recruiting`);
+      parts.push(c.recHere.length ? `${c.group === "local" ? "Recruiting at " + count(c.recHere) : count(c.recHere) + " listed as recruiting"}${states.length ? " in " + states.join(", ") : ""}` : `${plural(c.sites.length, "Australian site")} listed, none confirmed recruiting`);
     } else {
-      if (c.recHere.length) parts.push(`Recruiting at ${count(c.recHere)} in ${c.state}`);
+      if (c.recHere.length) parts.push(c.group === "local" ? `Recruiting at ${count(c.recHere)} in ${c.state}` : `${count(c.recHere)} in ${c.state} listed as recruiting`);
       else if (c.here.length) parts.push(`${plural(c.here.length, "site")} in ${c.state}: ${[...new Set(c.here.map(l => STATUS_LABEL[l.status].toLowerCase()))].join(", ")}`);
       else parts.push(`No site listed in ${c.state}`);
+      if (c.unplaced.length) parts.push(`${plural(c.unplaced.length, "site")} with no state given`);
       if (otherStates.length) parts.push(`recruiting in ${otherStates.join(", ")}`);
     }
-    if (c.conflict) parts.push(`overall study status: ${STATUS_LABEL[c.global].toLowerCase()}`);
+    if (c.conflict || c.reason === "global") parts.push(`overall study status: ${STATUS_LABEL[c.global].toLowerCase()}`);
     return parts.join(" · ");
   }
 
@@ -1341,7 +1383,10 @@ window.GLOSSARY = {
     out.push(cond);
     const loc = { local: ["listed", `Registry reports recruiting at ${plural(c.recHere.length, "site")} in ${c.any ? "Australia" : c.state}`],
       soon: ["unknown", `A site in ${c.state} is listed as not yet recruiting`],
-      verify: ["unknown", c.conflict ? `A site is listed as recruiting, but the study's overall status is “${STATUS_LABEL[c.global]}”. Check with the study team.` : `Site status isn't stated for ${c.any ? "the Australian sites" : c.state + " sites"}${isANZ(t) || t.provenance.some(x => x.source === "ANZCTR") ? " (our ANZCTR copy has no site status)" : ""}`],
+      verify: ["unknown", c.reason === "conflict" ? `A site is listed as recruiting, but the study's overall status is “${STATUS_LABEL[c.global]}”. Check with the study team.`
+        : c.reason === "global" ? `A site is listed as recruiting, but the study's overall status isn't stated. Check with the study team.`
+        : c.reason === "location" ? `Australian sites are listed without a state, so we can't tell if one is in ${c.state}. Check with the study team.`
+        : `Site status isn't stated for ${c.any ? "the Australian sites" : c.state + " sites"}${isANZ(t) || t.provenance.some(x => x.source === "ANZCTR") ? " (our ANZCTR copy has no site status)" : ""}`],
       elsewhere: ["unknown", `No confirmed recruiting site in ${c.state}. Registry reports recruiting in ${[...new Set(c.recAway.map(l => l.state))].join(", ")}`],
       not: ["unknown", `No confirmed recruiting site in ${c.any ? "Australia" : c.state}`] }[c.group];
     out.push({ kind: loc[0], text: loc[1] });
@@ -1366,6 +1411,36 @@ window.GLOSSARY = {
     if (ph) parts.push(ph);
     if (t.allocation === "RANDOMIZED") parts.push("randomised");
     return parts.join(" · ");
+  }
+  // Plain-English title: built only from this study's structured registry fields (type, purpose,
+  // interventions, conditions). No efficacy words, no profile-based wording. The registry title is always shown with it.
+  const PROPER = /^(Hodgkin|Merkel|Ewing|Kaposi|Wilms|Waldenstr\S*|Burkitt|Non-Hodgkin)$/i;
+  const sentenceCase = s => String(s || "").trim().split(/\s+/).map(w => /\d/.test(w) || /^[A-Z0-9\-/()]{2,}$/.test(w) || PROPER.test(w.replace(/[^\w-]/g, "")) ? w : w.toLowerCase()).join(" ");
+  const cut = (s, n) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s; };
+  function plainTitle(t) {
+    if (isANZ(t)) return t.title || t.officialTitle || "Untitled study";      // ANZCTR's public title is written for the public
+    const type = String(t.studyType || "").toUpperCase(), purpose = String(t.purpose || "").toUpperCase();
+    const names = [...new Set((t.interventions || []).map(i => i.name).filter(n => n && !/placebo/i.test(n)))];
+    const what = names.length ? names.slice(0, 2).map(n => cut(n, 60)).join(" and ") + (names.length > 2 ? " and other treatments" : "") : "";
+    const conds = [...new Set((t.conditions || []).filter(Boolean).map(sentenceCase))];
+    const cond = conds.length ? cut(conds.slice(0, 2).join(" and "), 90) + (conds.length > 2 ? " and related conditions" : "") : "";
+    const forWho = cond ? ` for people with ${cond}` : "";
+    if (type === "OBSERVATIONAL") return cond ? `Observational study of people with ${cond}` : "Observational study (no treatment is assigned)";
+    if (type === "EXPANDED_ACCESS") return `Expanded access to ${what || "an unapproved treatment"}${forWho}`;
+    const kind = { DIAGNOSTIC: "Diagnostic study", SUPPORTIVE_CARE: "Supportive care study", SCREENING: "Screening study", PREVENTION: "Prevention study",
+      HEALTH_SERVICES_RESEARCH: "Health services study" }[purpose];
+    if (kind) return what ? `${kind} of ${what}${forWho}` : `${kind}${forWho}`;
+    if (what) return `Studying ${what}${forWho}`;
+    return t.title || t.officialTitle || "Untitled study";
+  }
+  function plainSummary(t) {
+    const out = [];
+    if (String(t.studyType || "").toUpperCase() === "OBSERVATIONAL") out.push("Researchers collect information over time. The study doesn't assign a treatment.");
+    const ph = (t.phases || []).filter(x => PHASE[x]?.[1]);
+    if (ph.length) out.push(ph.map(x => `${PHASE[x][0]}: ${PHASE[x][1].toLowerCase()}.`).join(" "));
+    if (t.allocation === "RANDOMIZED") out.push("People are put into groups by chance.");
+    if ((t.interventions || []).some(i => /placebo/i.test(i.name || ""))) out.push("Some people may receive a placebo.");
+    return out.join(" ");
   }
   function ageText(t) {
     const a = x => String(x || "").replace(/\s*Years?/i, "").trim();
@@ -1407,7 +1482,7 @@ window.GLOSSARY = {
   }
   function contactHTML(t) {
     const ci = contactInfo(t);
-    if (ci.ok) return `<div class="contact"><b>Australian contact listed for a recruiting site.</b> Talk to your doctor first. They can refer you directly.
+    if (ci.ok) return `<div class="contact"><b>${isANZ(t) ? "Contact listed in the ANZCTR record." : "Australian contact listed for a recruiting site."}</b>${isANZ(t) ? " Site recruitment status isn't stated, so check it with them." : ""} Talk to your doctor first. They can refer you directly.
       <ul>${ci.sites.map(s => s.contacts.slice(0, 2).map(c => `<li>${esc(s.facility)}${s.city ? ", " + esc(s.city) : ""}: ${esc(c.name || "Trial team")}${c.phone ? " · " + esc(c.phone) : ""}${c.email ? " · " + esc(c.email) : ""}</li>`).join("")).join("")}</ul>
       <span class="small">Contact details come from the registry and haven't been verified by Trialwise.</span></div>`;
     return `<div class="contact soon"><b>Contact through your doctor.</b> ${!ci.fresh ? "This listing may be out of date." : "This listing doesn't name an Australian contact for a recruiting site."}</div>`;
@@ -1477,11 +1552,15 @@ window.GLOSSARY = {
     const idAttr = esc(t.id);
     return `<article class="tcard st-${sk}" data-id="${idAttr}" aria-labelledby="h-${idAttr}">
       <div class="tc-top"><span class="pill st-${sk}"><i class="sdot ${sk}" aria-hidden="true"></i>${esc(sl)}</span><span class="tc-id">${idAttr}${fi.length > 1 ? " · also " + esc(fi.slice(1).map(f => f.id).join(", ")) : ""}</span></div>
-      <h3 class="tc-title" id="h-${idAttr}">${gloss(t.title || t.officialTitle || "Untitled study")}${t.acronym ? ` <span class="tc-acr">(${esc(t.acronym)})</span>` : ""}</h3>
+      <h3 class="tc-title" id="h-${idAttr}">${gloss(plainTitle(t))}</h3>
+      ${isANZ(t) && (!t.officialTitle || t.officialTitle === t.title)
+        ? `<p class="tc-reg"><span class="small">Public title from the ANZCTR record</span>${t.acronym ? ` <span class="tc-acr">(${esc(t.acronym)})</span>` : ""}</p>`
+        : `<p class="tc-reg"><span class="small">${isANZ(t) ? "Scientific title" : "Registry title"}:</span> ${gloss(isANZ(t) ? t.officialTitle : (t.title || t.officialTitle || "Not stated"))}${t.acronym ? ` <span class="tc-acr">(${esc(t.acronym)})</span>` : ""}</p>`}
       <p class="tc-kind">${esc(studyKind(t))}</p>
       <p class="tc-where">${esc(whereLine(c))}</p>
       ${x ? changesHTML(x) : ""}
-      <p class="tc-purpose">${gloss(firstSentence(t.summary) || "")}</p>
+      ${plainSummary(t) ? `<p class="tc-plain">${gloss(plainSummary(t))}</p>` : ""}
+      ${t.summary ? `<p class="tc-purpose"><span class="small">From the registry:</span> ${gloss(firstSentence(t.summary))}</p>` : ""}
       <div class="tc-why"><h4>Why this appeared</h4><ul class="why">${ev.slice(0, opts.compact ? 3 : 6).map(e => `<li class="r-${e.kind}"><span class="ic" aria-hidden="true">${ICON[e.kind]}</span><span>${esc(e.text)}</span></li>`).join("")}</ul></div>
       ${x ? checkHTML(x) : `<p class="tc-fresh">${fi.map(freshText).join("<br>")}</p>`}
       <div class="tc-actions noprint">
@@ -1492,13 +1571,14 @@ window.GLOSSARY = {
         <div class="full-body">
           <h4>Registry records</h4>
           <ul class="prov">${fi.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.src)} ${esc(f.id)}</a> · ${freshText(f)}</li>`).join("")}</ul>
-          <p><b>Official title:</b> ${gloss(t.officialTitle || t.title)}</p>
+          <p><b>Registry title:</b> ${gloss(t.title || t.officialTitle)}</p>
+          <p><b>Official (scientific) title:</b> ${gloss(t.officialTitle || t.title)}</p>
           <p><b>Run by:</b> ${esc(t.sponsor || "not stated")}${SPONSOR[t.sponsorClass] ? ", " + SPONSOR[t.sponsorClass] : ""}</p>
           <p><b>Type of study:</b> ${esc(studyKind(t))}.${(t.phases || []).filter(x => PHASE[x]?.[1]).map(x => " " + esc(PHASE[x][0]) + ": " + esc(PHASE[x][1].toLowerCase()) + ".").join("")}${t.allocation === "RANDOMIZED" ? " Randomised: people are put into groups by chance." : ""}</p>
           ${tested ? `<p><b>Being studied:</b> ${esc(tested)}</p>` : ""}
           <p><b>Overall study status:</b> ${STATUS_LABEL[c.global]} <span class="small">(registry value ${esc(c.global)})</span>. This is for the whole study, worldwide. Site status is listed below.</p>
           <h4>Australian sites</h4>${siteRows(t, c)}
-          ${c.conflict ? `<p class="notice warn">A site is listed as recruiting but the overall study status is “${STATUS_LABEL[c.global]}”. Don't assume it's open: check with the study team.</p>` : ""}
+          ${c.conflict || c.reason === "global" ? `<p class="notice warn">A site is listed as recruiting but the overall study status is “${STATUS_LABEL[c.global]}”. Don't assume it's open: check with the study team.</p>` : ""}
           <button class="btn sm" data-photos="${idAttr}">Show hospital photos from Wikipedia</button><div class="photos small" aria-live="polite"></div>
           <p class="small">Fetching photos sends the hospital names to Wikipedia. Photos may not show the exact site.</p>
           <h4>Who can join (as listed)</h4>
@@ -1511,26 +1591,63 @@ window.GLOSSARY = {
           <h4>Who can and can't join (original wording)</h4><div class="criteria">${gloss(t.criteria || "Not provided in our copy.")}</div>
           ${contactHTML(t)}
         </div></details>
-      <p class="tc-note">This doesn't confirm you're eligible, or that the study is right for you. Your doctor and the study team decide that.</p>
+      <p class="tc-note">${p.who === "carer" ? "This doesn't confirm they're eligible, or that the study is right for them. Their doctor and the study team decide that." : "This doesn't confirm you're eligible, or that the study is right for you. Your doctor and the study team decide that."}</p>
     </article>`;
   }
 
   // ---------- results ----------
   const GROUP_HEAD = { local: st => `Recruiting in ${st}`, soon: st => `Not yet recruiting in ${st}`,
-    verify: () => "Site status not stated or needs checking", elsewhere: () => "Recruiting in other states", not: st => `Not recruiting in ${st}` };
-  function orderStudies(studies, p) {
+    verify: () => "Recruitment status not confirmed", elsewhere: () => "Recruiting in other states", not: st => `No confirmed recruiting site in ${st}` };
+  const GROUP_NOTE = {
+    verify: "These studies list Australian sites, but the registry doesn't say whether they're recruiting, doesn't say where the site is, or gives conflicting information. Missing information doesn't mean a study is closed: ask the study team or your doctor to check.",
+    not: "None of these studies' sites in your area are listed as recruiting right now. Their sites may be closed, finished or not yet open."
+  };
+  // Filters and sorting: organic only (registry data and the visitor's choices). No commercial input.
+  const typeKey = t => { const ty = String(t.studyType || "").toUpperCase(), pu = String(t.purpose || "").toUpperCase();
+    return ty === "OBSERVATIONAL" ? "OBSERVATIONAL" : ["TREATMENT", "SUPPORTIVE_CARE", "DIAGNOSTIC"].includes(pu) ? pu : "OTHER"; };
+  const phaseNums = t => (t.phases || []).map(x => ({ EARLY_PHASE1: 1, PHASE1: 1, PHASE2: 2, PHASE3: 3, PHASE4: 4 }[x])).filter(Boolean);
+  function filterState() {
+    return { sort: $("#sortBy").value, type: $("#fType").value, phase: $("#fPhase").value, text: $("#fText").value.trim().toLowerCase(), fresh: $("#fFresh").checked };
+  }
+  function passes(t, f) {
+    if (f.type && typeKey(t) !== f.type) return false;
+    if (f.phase === "none" ? phaseNums(t).length : f.phase && !phaseNums(t).includes(+f.phase)) return false;
+    if (f.fresh && !isANZ(t) && t.updated && monthsSince(t.updated) > STALE_MONTHS) return false;
+    if (f.text) {
+      const hay = [plainTitle(t), t.title, t.officialTitle, t.acronym, t.id, t.summary, t.sponsor, ...(t.conditions || []), ...(t.interventions || []).map(i => i.name),
+        ...dedupSites(t.au).flatMap(l => [l.facility, l.city, l.state])].join(" ").toLowerCase();
+      if (!f.text.split(/\s+/).every(w => hay.includes(w))) return false;
+    }
+    return true;
+  }
+  function orderStudies(studies, p, sort = "suggested") {
     const key = cancerKey(p);
     const fresh = t => { const d = toDate(t.updated || t.provenance?.[0]?.snapshot); return d && !isNaN(d) ? -d.getTime() : 0; };
-    // Organic order only: local recruiting group, documented condition, freshness, stable ID. No commercial input.
+    const maxPh = t => Math.max(0, ...phaseNums(t));
+    const by = {
+      // Suggested: documented condition, then freshness, then stable ID.
+      suggested: (a, b) => a.r - b.r || fresh(a.t) - fresh(b.t),
+      updated: (a, b) => fresh(a.t) - fresh(b.t),
+      sites: (a, b) => b.c.recHere.length - a.c.recHere.length || a.r - b.r || fresh(a.t) - fresh(b.t),
+      phaseLate: (a, b) => (maxPh(b.t) || -1) - (maxPh(a.t) || -1) || a.r - b.r,
+      phaseEarly: (a, b) => (maxPh(a.t) || 9) - (maxPh(b.t) || 9) || a.r - b.r
+    }[sort] || ((a, b) => a.r - b.r);
     return studies.map(t => ({ t, c: classify(t, p.state), r: conditionEvidence(t, key).rank ?? 2 }))
-      .sort((a, b) => a.r - b.r || fresh(a.t) - fresh(b.t) || String(a.t.id).localeCompare(String(b.t.id)));
+      .sort((a, b) => by(a, b) || String(a.t.id).localeCompare(String(b.t.id)));
   }
   function applyFilters() {
     if (!cur) return;
     const p = profile || {}; const any = !p.state || p.state === "any"; const st = any ? "Australia" : p.state;
-    const rows = orderStudies(cur.studies, p);
+    const f = filterState();
+    const all = orderStudies(cur.studies, p, f.sort);
+    const rows = all.filter(r => passes(r.t, f));
+    const hiddenByFilters = all.length - rows.length;
+    const filtering = !!(f.type || f.phase || f.text || f.fresh);
+    $("#fReset").classList.toggle("hidden", !filtering && f.sort === "suggested");
+    $("#rcActive").textContent = filtering || f.sort !== "suggested" ? "(on)" : "";
     const groups = { local: [], soon: [], verify: [], elsewhere: [], not: [] };
     rows.forEach(r => groups[r.c.group].push(r));
+    const localAll = all.filter(r => r.c.group === "local").length;
     document.querySelectorAll(".stName").forEach(s => s.textContent = st);
     $("#nSoon").textContent = groups.soon.length; $("#nVerify").textContent = groups.verify.length;
     $("#nOther").textContent = groups.elsewhere.length; $("#nNot").textContent = groups.not.length;
@@ -1539,31 +1656,52 @@ window.GLOSSARY = {
     const ordered = ["local", "soon", "verify", "elsewhere", "not"].filter(g => on[g]).flatMap(g => groups[g].map(r => Object.assign({ g }, r)));
     let html = "", lastG = null;
     ordered.slice(0, shown).forEach(r => {
-      if (r.g !== lastG) { html += `<h2 class="group-h">${esc(GROUP_HEAD[r.g](st))} <span class="small">(${groups[r.g].length})</span></h2>`; lastG = r.g; }
+      if (r.g !== lastG) {
+        if (lastG) html += `</section>`;
+        html += `<section class="grp grp-${r.g}" aria-labelledby="gh-${r.g}"><h2 class="group-h" id="gh-${r.g}">${esc(GROUP_HEAD[r.g](st))} <span class="small">(${groups[r.g].length})</span></h2>${GROUP_NOTE[r.g] ? `<p class="grp-note">${esc(GROUP_NOTE[r.g])}</p>` : ""}`;
+        lastG = r.g;
+      }
       html += trialHTML(r.t);
     });
+    if (lastG) html += `</section>`;
     if (ordered.length > shown) html += `<button class="btn-big more-btn" id="moreBtn">Show ${Math.min(20, ordered.length - shown)} more studies</button>`;
-    if (!groups.local.length) {
-      html = `<div class="empty card" id="noLocal"><h2>No recruiting sites found in ${any ? "Australia" : "your preferred area"} right now.</h2>
-        <p>Try other locations or opt in to updates. Your treating team may know of studies not listed here.</p>
-        <div class="row" style="justify-content:center">${!any && groups.elsewhere.length ? `<button class="btn primary" data-show-other>Show ${plural(groups.elsewhere.length, "study", "studies")} recruiting in other states</button>` : ""}
-        <a class="btn" href="#account?from=noresults">Get updates when studies open (preview)</a></div></div>` + html;
-    }
+    if (!ordered.length && hiddenByFilters) {
+      html = `<div class="empty card" id="noMatch"><h2>No studies match your filters.</h2><p>${plural(hiddenByFilters, "study is", "studies are")} hidden by the filters you chose. This isn't a finding that there are no trials.</p><button class="btn primary" data-clear-filters>Clear sort and filters</button></div>`;
+    } else if (!groups.local.length) html = noLocalHTML(groups, any, st, filtering && localAll > 0) + html;
     $("#list").innerHTML = html;
     const sites = groups.local.reduce((n, r) => n + r.c.recHere.length, 0);
     const anzCount = cur.studies.filter(t => t.provenance.some(x => x.source === "ANZCTR")).length;
-    $("#status").textContent = `${plural(groups.local.length, "study", "studies")} with a recruiting site in ${st} (${plural(sites, "site")})` +
-      (ordered.length > groups.local.length ? ` · ${ordered.length - groups.local.length} more shown below` : "") +
+    $("#status").textContent = (cur.ctOk ? "" : "ClinicalTrials.gov couldn't be checked · ") +
+      `${plural(groups.local.length, "study", "studies")} with a recruiting site in ${st} (${plural(sites, "site")})` +
+      (groups.verify.length && on.verify ? ` · ${plural(groups.verify.length, "study", "studies")} with recruitment status not confirmed, in a separate section` : "") +
+      (ordered.length > groups.local.length + (on.verify ? groups.verify.length : 0) ? ` · ${ordered.length - groups.local.length - (on.verify ? groups.verify.length : 0)} more shown below` : "") +
+      (hiddenByFilters ? ` · ${hiddenByFilters} hidden by your filters` : "") +
       (anzCount ? ` · ${anzCount} from the Australian registry copy` : "");
     renderSourceNotices();
     renderPromo("#resPromo", "results");
     const mb = $("#moreBtn"); if (mb) mb.onclick = () => { shown += 20; applyFilters(); };
   }
+  // Empty local results: say exactly what was and wasn't checked. Never "no trials".
+  function noLocalHTML(groups, any, st, filteredOut) {
+    const place = any ? "Australia" : st;
+    const gaps = [];
+    if (!cur.ctOk) gaps.push("We couldn't reach ClinicalTrials.gov, so these results only include our copy of the Australian registry.");
+    if (cur.incomplete) gaps.push("The registry returned more studies than we could check, so some may be missing.");
+    if (!cur.anzOk) gaps.push("Studies listed only on the Australian registry (ANZCTR) aren't included. <a href=\"" + anzSearchUrl() + "\" target=\"_blank\" rel=\"noopener\">Search ANZCTR directly</a>.");
+    if (filteredOut) gaps.push("Your filters are hiding studies with a recruiting site here. <button class=\"link-btn\" data-clear-filters>Clear sort and filters</button>");
+    const head = !cur.ctOk ? `We couldn't check which studies are recruiting in ${place}.` : `No study in these results confirms a recruiting site in ${place}.`;
+    return `<div class="empty card" id="noLocal" role="status"><h2>${esc(head)}</h2>
+      <p><b>This is not a finding that there are no trials.</b> ${groups.verify.length ? `${plural(groups.verify.length, "study lists", "studies list")} Australian sites whose recruitment status isn't stated or needs checking. They're shown below, and some may be open.` : ""}</p>
+      ${gaps.length ? `<ul class="gaps">${gaps.map(g => `<li>${g}</li>`).join("")}</ul>` : ""}
+      <p>Try other locations or opt in to updates. Your treating team may know of studies not listed online.</p>
+      <div class="row" style="justify-content:center">${!any && groups.elsewhere.length ? `<button class="btn primary" data-show-other>Show ${plural(groups.elsewhere.length, "study", "studies")} recruiting in other states</button>` : ""}
+      <a class="btn" href="#account?from=noresults">Get updates when studies open (preview)</a></div></div>`;
+  }
   function renderSourceNotices() {
     const n = [];
     if (!cur.ctOk) n.push(`<div class="notice err" role="alert"><b>We couldn't refresh ClinicalTrials.gov.</b> This is not a finding of no trials. ${cur.lastOkAt ? "Last successful check: " + fmtStamp(cur.lastOkAt) + "." : "No successful check yet in this visit."} ${cur.anzOk ? "Showing only studies from our ANZCTR copy." : ""} <button class="btn sm" data-retry>Try again</button></div>`);
     if (cur.incomplete) n.push(`<div class="notice warn">ClinicalTrials.gov returned more than ${(MAX_PAGES * PAGE_SIZE).toLocaleString("en-AU")} records for this search. Only the first ${(MAX_PAGES * PAGE_SIZE).toLocaleString("en-AU")} were checked, so some studies may be missing.</div>`);
-    if (!cur.anzOk) n.push(`<div class="notice warn">${anzError === "missing" ? "Our copy of the Australian registry (ANZCTR) isn't available on this site, so studies listed only on ANZCTR are missing." : "We couldn't load our copy of the Australian registry (ANZCTR), so studies listed only there are missing."} <a href="https://www.anzctr.org.au/" target="_blank" rel="noopener">Search ANZCTR</a></div>`);
+    if (!cur.anzOk) n.push(`<div class="notice warn">${anzError === "missing" ? "Our copy of the Australian registry (ANZCTR) isn't on this site yet" : "We couldn't load our copy of the Australian registry (ANZCTR)"}, so studies listed only on ANZCTR aren't in these results. That doesn't mean there are none. <a href="${anzSearchUrl()}" target="_blank" rel="noopener">Search ANZCTR for ${esc(anzTerm())}</a></div>`);
     $("#srcNotice").innerHTML = n.join("");
     $("#ctNote").innerHTML = cur.ctOk
       ? `<a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a> ${cur.cached ? `results retrieved at ${fmtStamp(cur.at)} (a saved copy from earlier in this visit). <button class="link-btn" data-retry>Refresh now</button>` : `checked at ${fmtStamp(cur.at)}.`} Each study also shows when its registry record was last updated.`
@@ -1577,9 +1715,10 @@ window.GLOSSARY = {
   const anzTerm = () => { const k = cancerKey(profile || {}); return k === "unsure" ? "cancer" : cancerLabel(profile).toLowerCase(); };
   const anzSearchUrl = () => "https://www.anzctr.org.au/TrialSearch.aspx?isBasic=True&searchTxt=" + encodeURIComponent(anzTerm());
   function renderProfile() {
-    const key = cancerKey(profile);
+    const key = cancerKey(profile), carer = profile.who === "carer";
     $("#resTitle").textContent = key === "unsure" ? "Studies to explore" : `${cancerLabel(profile)}: studies to explore`;
-    $("#profChip").textContent = "Your search: " + profileSummary(profile);
+    $("#resSub").textContent = carer ? "For someone you support. Based on what you told us, not confirmed eligibility. They decide what happens next." : "Based on your search, not confirmed eligibility.";
+    $("#profChip").textContent = (carer ? "Searching for someone you support: " : "Your search: ") + profileSummary(profile);
   }
   function profileSummary(p) {
     const sp = { local: "Not spread", nearby: "Spread nearby", distant: "Spread to other parts", back: "Came back after treatment" }[p.spread];
@@ -1590,7 +1729,8 @@ window.GLOSSARY = {
     if (!profile) { location.hash = "#start"; return; }
     renderProfile();
     shown = 20;
-    const key = cancerQuery(profile);
+    const asked = profile;              // the answers this search is for
+    const key = cancerQuery(asked);
     const hit = cache.get(key);
     if (!force && hit && Date.now() - hit.at < CACHE_TTL && hit.ctOk) { cur = Object.assign({}, hit, { cached: hit.served++ > 0 }); return applyFilters(); }
     const gen = ++searchGen; searchCtrl?.abort(); searchCtrl = new AbortController();
@@ -1598,14 +1738,14 @@ window.GLOSSARY = {
     $("#list").innerHTML = ""; $("#srcNotice").innerHTML = ""; $("#resPromo").innerHTML = "";
     $("#status").textContent = "Checking the registries…";
     const [ct] = await Promise.allSettled([
-      fetchStudies({ "query.cond": key, "query.locn": "Australia", "filter.overallStatus": "RECRUITING,NOT_YET_RECRUITING", sort: "LastUpdatePostDate:desc" }, searchCtrl.signal),
+      fetchStudies({ "query.cond": key, "query.locn": "Australia", "filter.overallStatus": "RECRUITING,NOT_YET_RECRUITING,UNKNOWN", sort: "LastUpdatePostDate:desc" }, searchCtrl.signal),
       loadAnz()
     ]);
-    if (gen !== searchGen) return; // a newer search started: drop this response
+    if (gen !== searchGen || cancerQuery(profile || {}) !== key) return; // a newer search or changed answers: drop this response
     const ctOk = ct.status === "fulfilled";
     const prev = cache.get(key);
     const ctStudies = ctOk ? ct.value.studies.filter(t => t.au.length) : [];
-    const studies = mergeSources(ctStudies, anzMatches(profile));
+    const studies = mergeSources(ctStudies, anzMatches(asked));
     const at = ctOk ? new Date(ct.value.retrievedAt).getTime() : Date.now();
     const res = { key, studies, at, ctOk, anzOk: !!anz, incomplete: ctOk && ct.value.incomplete, lastOkAt: ctOk ? at : prev?.lastOkAt || null, served: 1 };
     if (ctOk) cache.set(key, res); else if (prev) prev.lastOkAt = res.lastOkAt;
@@ -1676,11 +1816,16 @@ window.GLOSSARY = {
     "What are the possible risks and burdens: extra visits, tests, travel and costs? Are any costs covered?",
     "Would joining affect other treatments I could have later?", "Can you refer me, or contact the study team for me?",
     "Are there studies not listed online that might suit me?"];
+  const QUESTIONS_CARER = ["Do they meet the requirements to join any of these studies?", "How would each study compare with their standard treatment options?",
+    "What are the possible risks and burdens for them: extra visits, tests, travel and costs? Are any costs covered?",
+    "Would joining affect other treatments they could have later?", "Can you refer them, or contact the study team for them?",
+    "Are there studies not listed online that might suit them?"];
+  const questionsFor = p => p?.who === "carer" ? QUESTIONS_CARER : QUESTIONS;
   function renderShortlist() {
     const items = Object.values(shortlist);
     const nSel = items.filter(x => x.selected).length;
     $("#shortList").innerHTML = items.length
-      ? `<div class="card qcard"><h2>Questions for my doctor</h2><ol>${QUESTIONS.map(q => `<li>${esc(q)}</li>`).join("")}</ol></div>` + items.map(x => trialHTML(x.t, { entry: x })).join("")
+      ? `<div class="card qcard"><h2>${profile?.who === "carer" ? "Questions for their doctor" : "Questions for my doctor"}</h2><ol>${questionsFor(profile).map(q => `<li>${esc(q)}</li>`).join("")}</ol></div>` + items.map(x => trialHTML(x.t, { entry: x })).join("")
       : `<div class="empty card"><h2>No studies saved yet</h2><p>Save studies while you browse. They'll appear here, ready to take to your doctor.</p><a class="btn primary" href="${profile ? "#results" : "#start"}">Find studies</a></div>`;
     $("#printBtn").disabled = !nSel; $("#recheckBtn").disabled = !items.length;
     $("#shortStatus").textContent = items.length ? `${plural(items.length, "study", "studies")} saved · ${nSel} selected for printing (up to ${MAX_SELECT})` : "";
@@ -1695,9 +1840,19 @@ window.GLOSSARY = {
     });
     return out;
   }
+  let recheckGen = 0, rechecking = false;
   async function recheck() {
+    if (rechecking) return;                       // one re-check at a time
     const ids = Object.keys(shortlist); if (!ids.length) return;
+    // Remember exactly which saved entries this check is for; anything removed or re-saved meanwhile is left alone.
+    const snap = new Map(ids.map(id => [id, shortlist[id].savedAt]));
+    const gen = ++recheckGen; rechecking = true;
+    const btn = $("#recheckBtn"); btn.disabled = true; btn.setAttribute("aria-busy", "true");
     $("#shortStatus").textContent = "Re-checking registry status…";
+    try { await recheckRun(ids, snap, gen); }
+    finally { rechecking = false; btn.removeAttribute("aria-busy"); btn.disabled = !Object.keys(shortlist).length; }
+  }
+  async function recheckRun(ids, snap, gen) {
     const now = new Date().toISOString();
     const ctIds = ids.filter(id => !isANZ(shortlist[id].t));
     let fresh = new Map(), failed = false;
@@ -1705,10 +1860,16 @@ window.GLOSSARY = {
       try { (await fetchStudies({ "filter.ids": ctIds.join(",") })).studies.forEach(t => fresh.set(t.id, t)); }
       catch { failed = true; }
     }
-    if (ids.some(id => isANZ(shortlist[id].t))) await loadAnz();
-    let ok = 0, bad = 0, missing = 0;
+    const hadAnz = ids.some(id => shortlist[id] && isANZ(shortlist[id].t));
+    if (hadAnz) await loadAnz();
+    if (gen !== recheckGen) return;               // shortlist cleared while we waited
+    // Merge in changes another tab made while we waited, then only touch entries that are still the same saved item.
+    syncFromStorage(false);
+    let ok = 0, bad = 0, missing = 0, skipped = 0;
     ids.forEach(id => {
-      const x = shortlist[id]; x.check = Object.assign({}, x.check, { lastAttemptAt: now });
+      const x = shortlist[id];
+      if (!x || x.savedAt !== snap.get(id)) { skipped++; return; }
+      x.check = Object.assign({}, x.check, { lastAttemptAt: now });
       if (isANZ(x.t)) { x.check.outcome = "snapshot"; return; }
       if (failed) { x.check.outcome = "failed"; bad++; return; }
       const t = fresh.get(id);
@@ -1723,18 +1884,34 @@ window.GLOSSARY = {
     $("#shortStatus").textContent = failed
       ? `Couldn't reach ClinicalTrials.gov at ${fmtTime(now)}. Nothing was updated; each study shows its last successful check.`
       : `Checked ${ok} of ${ctIds.length} ClinicalTrials.gov ${ctIds.length === 1 ? "study" : "studies"} at ${fmtTime(now)}.` + (missing ? ` ${missing} not returned by the registry.` : "") + (ids.length > ctIds.length ? " ANZCTR studies can't be re-checked live." : "");
+    if (skipped) $("#shortStatus").textContent += ` ${plural(skipped, "study was", "studies were")} removed or changed during the check and left as they are.`;
   }
+  // Another tab changed the saved answers or shortlist: pick up the change instead of overwriting it.
+  function syncFromStorage(render = true) {
+    const before = JSON.stringify(profile);
+    profile = validProfile(load(LS.profile, null));
+    const fresh = migrateShortlist(load(LS.short, {}));
+    Object.keys(shortlist).forEach(id => { if (!fresh[id]) delete shortlist[id]; });
+    Object.entries(fresh).forEach(([id, x]) => { const mine = shortlist[id]; if (!mine || mine.savedAt !== x.savedAt) shortlist[id] = x; else mine.selected = x.selected; });
+    updateCount();
+    if (!render) return;
+    const v = document.body.dataset.view;
+    if (v === "shortlist") renderShortlist();
+    else if (v === "results") { if (!profile) location.hash = "#start"; else if (JSON.stringify(profile) !== before) search(false); else applyFilters(); }
+  }
+  window.addEventListener("storage", e => { if (e.key === null || e.key === LS.short || e.key === LS.profile) { recheckGen++; syncFromStorage(true); } });
   function printSheet(entries, { title, intro, profileLine }) {
     const today = new Date().toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
     $("#printSheet").innerHTML = `<h1>${esc(title)}</h1>
       <p>Prepared ${today} with Trialwise (free, independent). ${esc(intro)}</p>
-      ${profileLine ? `<p><b>About me (self-reported):</b> ${esc(profileLine)}</p>` : ""}
-      <h2>My questions</h2><ol class="p-questions">${QUESTIONS.map(q => `<li>${esc(q)}</li>`).join("")}</ol>
+      ${profileLine ? `<p><b>${profile?.who === "carer" ? "About the person I support (as I reported it)" : "About me (self-reported)"}:</b> ${esc(profileLine)}</p>` : ""}
+      <h2>${profile?.who === "carer" ? "Our questions" : "My questions"}</h2><ol class="p-questions">${questionsFor(profile).map(q => `<li>${esc(q)}</li>`).join("")}</ol>
       ${entries.map((x, i) => { const t = x.t; const p = profile || {}; const c = classify(t, p.state); const ci = contactInfo(t);
         const ev = evidence(t, p, c); const ck = x.check || {};
         const local = c.sites.filter(l => c.any || l.state === p.state);
         const others = c.sites.filter(l => !(c.any || l.state === p.state));
-        return `<div class="p-trial"><h3>${i + 1}. ${esc(t.title || t.officialTitle)}</h3><table>
+        return `<div class="p-trial"><h3>${i + 1}. ${esc(plainTitle(t))}</h3><table>
+          <tr><td>Registry title</td><td>${esc(t.title || t.officialTitle || "Not stated")}</td></tr>
           <tr><td>Registry</td><td>${freshInfo(t).map(f => `${esc(f.src)} ${esc(f.id)} · ${esc(f.url)}`).join("<br>")}</td></tr>
           <tr><td>Type</td><td>${esc(studyKind(t))} · run by ${esc(t.sponsor || "not stated")}</td></tr>
           <tr><td>Overall status</td><td>${STATUS_LABEL[c.global]}</td></tr>
@@ -1752,7 +1929,7 @@ window.GLOSSARY = {
   function printShortlist() {
     const entries = Object.values(shortlist).filter(x => x.selected);
     if (!entries.length) return toast("Select at least one study to print.");
-    printSheet(entries, { title: "Clinical trials I'd like to discuss", intro: "Information comes from public registries. Dates show when it was last checked.",
+    printSheet(entries, { title: profile?.who === "carer" ? "Clinical trials we'd like to discuss" : "Clinical trials I'd like to discuss", intro: "Information comes from public registries. Dates show when it was last checked.",
       profileLine: $("#printProfile").checked && profile ? profileSummary(profile) : "" });
   }
   function toggleSelect(id, on, box) {
@@ -1766,7 +1943,7 @@ window.GLOSSARY = {
   function clearLocal() {
     if (!confirm("Clear your saved answers and shortlist from this browser?")) return;
     [LS.profile, LS.short, LS.account, LS.photos].forEach(k => { try { localStorage.removeItem(k); } catch {} });
-    profile = null; shortlist = {}; cur = null; cache.clear(); updateCount();
+    profile = null; shortlist = {}; cur = null; cache.clear(); updateCount(); recheckGen++;
     toast("Your saved answers and shortlist were cleared from this browser.");
     if (document.body.dataset.view === "shortlist") renderShortlist();
     const c = $("#clearAbout"); if (c) c.textContent = "Cleared.";
@@ -1784,6 +1961,9 @@ window.GLOSSARY = {
   const steps = () => QUIZ.filter(q => !q.onlyIf || q.onlyIf(answers));
   const groupsOf = q => q.groups || [q];
   const stepDone = q => groupsOf(q).every(g => answers[g.key]);
+  const isCarer = () => answers.who === "carer";
+  const qText = (q, f) => (isCarer() && CARER[q.key]?.[f]) || q[f];
+  const optLabel = (g, v, l) => (isCarer() && (CARER["g:" + g.key]?.labels?.[v] || (!CARER["g:" + g.key] && CARER[g.key]?.labels?.[v]))) || l;
   function optsHTML(g) {
     const photos = g.options.filter(o => o[2]);
     if (photos.length) return `<div class="q-photos">` + photos.map(([v, l, img]) =>
@@ -1791,18 +1971,20 @@ window.GLOSSARY = {
       `<div class="q-opts grid">` + g.options.filter(o => !o[2]).map(([v, l]) => `<button class="q-opt" data-k="${g.key}" data-v="${v}" aria-pressed="${answers[g.key] === v}">${esc(l)}</button>`).join("") + `</div>`;
     return (g.postcode ? `<div class="q-pc"><label for="qPostcode">Postcode</label><input id="qPostcode" inputmode="numeric" maxlength="4" placeholder="e.g. 2010" value="${esc(answers.postcode || "")}" autocomplete="off"><span class="small">or choose a state</span></div>` : "") +
       `<div class="q-opts${g.grid ? " grid" : ""}${g.key === "state" ? " states" : ""}" role="group" aria-label="${esc(g.title || g.key)}">` +
-      g.options.map(([v, l]) => `<button class="q-opt${g.grid ? "" : " radio"}" data-k="${g.key}" data-v="${v}" aria-pressed="${answers[g.key] === v}"${g.key === "state" && v !== "any" ? ` title="${esc(stateName(v))}"` : ""}>${esc(l)}</button>`).join("") + `</div>`;
+      g.options.map(([v, l]) => `<button class="q-opt${g.grid ? "" : " radio"}" data-k="${g.key}" data-v="${v}" aria-pressed="${answers[g.key] === v}"${g.key === "state" && v !== "any" ? ` title="${esc(stateName(v))}"` : ""}>${esc(optLabel(g, v, l))}</button>`).join("") + `</div>`;
   }
   function renderQuiz() {
     const box = $("#qOptions");
     const list = steps(); qi = Math.min(qi, list.length - 1); const q = list[qi];
     const main = list.filter(x => x.key !== "cancerOther"); const n = q.key === "cancerOther" ? 1 : main.indexOf(q) + 1;
-    $("#qStep").textContent = `${editing ? "Editing your answers · " : ""}Step ${n} of ${main.length} · ${q.label}`;
+    $("#qStep").textContent = `${editing ? "Editing your answers · " : ""}Step ${n} of ${main.length} · ${qText(q, "label")}`;
     $("#qBar").style.width = (n / main.length * 100) + "%";
-    $("#qTitle").textContent = q.title; $("#qSub").textContent = q.sub || ""; $("#qHelp").textContent = q.help;
+    $("#qTitle").textContent = qText(q, "title"); $("#qSub").textContent = qText(q, "sub") || ""; $("#qHelp").textContent = qText(q, "help");
+    document.querySelectorAll("[data-who]").forEach(b => b.setAttribute("aria-pressed", (answers.who || "self") === b.dataset.who));
+    $("#view-start").setAttribute("aria-label", isCarer() ? "Find trials for someone I support" : "Find trials for me");
     $("#view-start").classList.toggle("centered", !!q.centered);
     box.className = q.groups ? "q-groups" : "";
-    box.innerHTML = q.groups ? q.groups.map(g => `<fieldset class="q-group"><legend>${esc(g.title)}</legend>${optsHTML(g)}</fieldset>`).join("") : optsHTML(q);
+    box.innerHTML = q.groups ? q.groups.map(g => `<fieldset class="q-group"><legend>${esc((isCarer() && CARER["g:" + g.key]?.title) || g.title)}</legend>${optsHTML(g)}</fieldset>`).join("") : optsHTML(q);
     const last = qi === list.length - 1;
     $("#qNext").textContent = last ? "Show my trials" : "Next";
     $("#qNext").classList.toggle("hidden", !(stepDone(q) && (last || q.groups || editing)));
@@ -1835,6 +2017,7 @@ window.GLOSSARY = {
     editing = !!profile && raw.get("edit") === "1";
     if (editing) answers = Object.assign({}, profile, pre);
     else answers = pre;
+    if (!answers.who) answers.who = "self";
     qi = 0;
     if (!editing) { const list = steps(); while (qi < list.length - 1 && groupsOf(list[qi]).every(g => pre[g.key])) qi++; }
     renderQuiz();
@@ -1885,6 +2068,8 @@ window.GLOSSARY = {
   document.addEventListener("click", e => {
     const g = e.target.closest("abbr.g"); if (g) showTip(g); else hideTip();
     const o = e.target.closest(".q-opt, .q-photo"); if (o) return choose(o.dataset.k, o.dataset.v);
+    const w = e.target.closest("[data-who]"); if (w) { answers.who = w.dataset.who; renderQuiz(); return w.focus(); }
+    if (e.target.closest("[data-clear-filters]")) return clearFilters();
     const s = e.target.closest("[data-save]"); if (s) return setSaved(s.dataset.save, !shortlist[s.dataset.save]);
     const rm = e.target.closest("[data-remove]"); if (rm) return removeSaved(rm.dataset.remove);
     if (e.target.closest("[data-undo]")) return undoRemove();
@@ -1899,18 +2084,34 @@ window.GLOSSARY = {
   });
   $("#qNext").onclick = next;
   $("#qBack").onclick = () => { if (qi > 0) { qi--; renderQuiz(); } };
-  ["#otherStates", "#incSoon", "#incVerify", "#incNot"].forEach(s => $(s).addEventListener("change", () => { shown = 20; applyFilters(); }));
+  ["#otherStates", "#incSoon", "#incVerify", "#incNot", "#sortBy", "#fType", "#fPhase", "#fFresh"].forEach(s => $(s).addEventListener("change", () => { shown = 20; applyFilters(); }));
+  let textTimer = null;
+  $("#fText").addEventListener("input", () => { clearTimeout(textTimer); textTimer = setTimeout(() => { shown = 20; applyFilters(); }, 250); });
+  function clearFilters() {
+    $("#sortBy").value = "suggested"; $("#fType").value = ""; $("#fPhase").value = ""; $("#fText").value = ""; $("#fFresh").checked = false;
+    shown = 20; applyFilters(); $("#sortBy").focus();
+  }
+  $("#fReset").onclick = clearFilters;
+  // Open on wider screens; on phones the controls start folded so results come first.
+  if (matchMedia("(min-width: 641px)").matches) $("#rcWrap").open = true;
   $("#printBtn").onclick = printShortlist;
   $("#recheckBtn").onclick = recheck;
 
   $("#wordsBody").innerHTML = Object.keys(window.GLOSSARY).filter(k => !/^(tumor|leukemia|randomized|solid tumor)$/.test(k)).sort()
     .map(k => `<tr><td>${esc(k.replace(/^./, c => c.toUpperCase()))}</td><td>${esc(window.GLOSSARY[k])}</td></tr>`).join("");
 
-  const RAIL = [["breast","#0b1a5e"],["lung","#26346f"],["prostate","#3a5ee0"],["bowel","#5b74d6"],["blood","#8a4b5e"],["pancreas","#4d6b8a"],["melanoma","#6b5a8e"],["ovary","#2f6f7a"],["unsure","#1d2124"]];
-  $("#cancerRail").innerHTML = RAIL.map(([k, c]) => `<a class="r-card" href="#start?${QUIZ[0].options.some(o => o[0] === k) ? "cancer=" + k : "cancer=other&cancerOther=" + k}"><div class="r-img" style="background:linear-gradient(160deg, ${c}, ${c}cc 60%, #8ea2e6)"><span>${esc(k === "unsure" ? "I'm not sure" : CANCERS[k][0])}</span></div><h3>${esc(k === "unsure" ? "Not sure yet" : CANCERS[k][0])}</h3><p class="muted">${k === "unsure" ? "See all cancer trials near you" : "See recruiting trials"}</p></a>`).join("");
+  // The home page cancer-type rail was removed (audit round 2); quiz step 1 offers the same choices.
 
   // Pure functions, exposed read-only for the fixture tests and the preview module.
-  window.TrialwiseCore = Object.freeze({ normStatus, classify, localLabel, evidence, conditionEvidence, topicEvidence, mergeSources,
+  // Quiz link for a cancer key and state (used by the carer preview to start a real search).
+  const startHref = ({ cancer = "unsure", state = "any", who = "self" } = {}) => {
+    const q = new URLSearchParams({ who });
+    if (QUIZ[0].options.some(o => o[0] === cancer)) q.set("cancer", cancer); else if (CANCERS[cancer]) { q.set("cancer", "other"); q.set("cancerOther", cancer); } else q.set("cancer", "unsure");
+    if (ALLOWED.state.has(state)) q.set("state", state);
+    return "#start?" + q.toString();
+  };
+  window.TrialwiseCore = Object.freeze({ normStatus, classify, localLabel, whereLine, plainTitle, plainSummary, anzMatchesFor: (p, list) => { const keep = anz; anz = { trials: list }; try { return anzMatches(p); } finally { anz = keep; } }, startHref, mergeSources,
+    evidence, conditionEvidence, topicEvidence,
     studyKind, ageText, sexText, diffSites, snapshotSites, esc, STATUS_LABEL, CANCERS, STATES, stateName, fmtStamp, fmtDate, toast });
   window.TrialwiseApp = { route, printRaw: html => { $("#printSheet").innerHTML = html; window.print(); }, toast, esc };
 
@@ -1930,8 +2131,11 @@ window.GLOSSARY = {
   const $ = s => document.querySelector(s);
   const now = () => new Date().toISOString();
   const stamp = iso => new Date(iso).toLocaleString("en-AU", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
-  const SL = { RECRUITING: "Recruiting", NOT_YET_RECRUITING: "Not yet recruiting", UNKNOWN: "Status not stated" };
-  const CANCER = { breast: "Breast cancer", lung: "Lung cancer", bowel: "Bowel cancer", prostate: "Prostate cancer", melanoma: "Melanoma", pancreas: "Pancreatic cancer", other: "Another cancer", unsure: "Not sure" };
+  const Core = window.TrialwiseCore;
+  // Same wording as live results, so a fictional card never reads more certain than a real one.
+  const SL = { RECRUITING: "Listed as recruiting", NOT_YET_RECRUITING: "Not yet recruiting", UNKNOWN: "Site status not stated" };
+  // Same cancer list as the live quiz.
+  const CANCER = Object.assign(Object.fromEntries(Object.entries(Core.CANCERS).filter(([k]) => k !== "unsure").map(([k, v]) => [k, v[0]])), { unsure: "Not sure" });
   const STATES = ["NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT", "any"];
   const stLabel = s => s === "any" ? "Anywhere" : s;
 
@@ -1998,7 +2202,7 @@ window.GLOSSARY = {
     };
     [["new:DEMO-03", "new", "New study listed", "A new fictional study about exercise during breast cancer treatment has been listed in VIC.", "DEMO-03"],
      ["site:DEMO-02:S2:NOT_YET_RECRUITING", "site", "A NSW site is opening soon", "Example Cancer Centre West (fictional) is listed as not yet recruiting for DEMO-02.", "DEMO-02"],
-     ["saved:DEMO-01:S1:RECRUITING", "saved", "A study you saved was re-checked", "DEMO-01 is still listed as recruiting at Example Hospital North (fictional). Checked 10 Dec 2026.", "DEMO-01"]
+     ["saved:DEMO-01:S1:RECRUITING", "saved", "A study you saved was re-checked", "DEMO-01 is still listed as recruiting at Example Hospital North (fictional). The registry was checked 10 Dec 2026.", "DEMO-01"]
     ].forEach(([key, type, title, body, sid]) => addEvent(D, { key, type, title, body, study: sid, at: t0 }));
     return D;
   }
@@ -2072,7 +2276,7 @@ window.GLOSSARY = {
     const changes = D.events.filter(e => e.type === "saved" || e.type === "site").length;
     const next = pq(D.profile.cancer).find(([id]) => !D.profile.answers[id] && !D.profile.skipped[id]);
     const alerts = D.prefs.pause ? "Paused" : (D.prefs.email || D.prefs.sms) ? "On" : "Off";
-    return head(D.account ? `Welcome back (demo ${D.accountType})` : "My Trialwise", `Your trial journey in one place. ${D.account ? "Demo account: nothing is saved." : "You're browsing the preview without a demo account."}`) + note() +
+    return head("My Trialwise", `Your trial journey in one place. ${D.account ? "Demo account: nothing is saved." : "You're browsing the preview without a demo account."}`) + note() +
       `<div class="metrics">${metric(unread, "New updates")}${metric(D.saved.size, "Saved studies (fictional)")}${metric(changes, "Site changes")}</div>
       <div class="dgrid">
         <div class="card dark-card"><h2>New research information</h2><p>${unread ? `${unread} update${unread === 1 ? "" : "s"} to review.` : "No new studies since your last visit. That's normal."} Last checked ${stamp(D.lastRefresh)}.</p><a class="btn" href="#updates">View my updates</a></div>
@@ -2161,13 +2365,14 @@ window.GLOSSARY = {
     const counts = STAGES.map(s => [s, Object.values(c?.track || {}).filter(v => v === s).length]);
     const tracked = Object.entries(c?.track || {}).filter(([, s]) => D.caseFilter === "all" || s === D.caseFilter);
     const potential = c ? STUDIES.filter(s => (c.cancer === "unsure" || s.cancer === c.cancer) && (c.state === "any" || s.sites.some(x => x.state === c.state)) && !c.track[s.id]) : [];
-    return head(D.account && D.accountType === "carer" ? "Welcome back (demo carer)" : "People I support", "For carers, family and clinicians. Each person has their own profile, studies and progress. Fictional people only.") + note() +
+    return head("People I support", "For carers, family and clinicians. Each person has their own profile, studies and progress. Fictional people only.") + note() +
       `<div class="dlayout"><aside class="card"><h2>People</h2><div class="stack">${D.cases.map(x => `<button class="btn person${x.id === D.active ? " active" : ""}" data-d="case:${x.id}" aria-pressed="${x.id === D.active}">${esc(x.alias)} · ${esc(CANCER[x.cancer])}<span class="small">${esc(x.role)}</span></button>`).join("")}
         ${btn("+ Add a person", "addCase", "primary")}</div>
         <p class="small">Real sharing between a patient and carer would need the patient's permission, access you can revoke, and an audit trail. Not built yet.</p></aside>
       <div>${c ? `<div class="card"><div class="row"><h2 style="margin:0">${esc(c.alias)}</h2><span class="tag">${esc(c.role)}</span></div>
           <div class="dgrid3">${sel("Cancer type", "c.cancer", Object.entries(CANCER), c.cancer, "dcC")}${sel("Location", "c.state", STATES.map(s => [s, stLabel(s)]), c.state, "dcS")}${sel("My role", "c.role", [["Carer", "Carer"], ["Family or friend", "Family or friend"], ["Clinician", "Clinician"]], c.role, "dcR")}</div>
-          <div class="row">${btn("Print ready-to-discuss", "printCase")}${btn("Remove this person", "removeCase", "ghost")}</div></div>
+          <div class="row"><a class="btn primary" href="${esc(Core.startHref({ cancer: c.cancer, state: c.state, who: "carer" }))}">Search real registry listings for ${esc(c.alias)}</a>${btn("Print ready-to-discuss", "printCase")}${btn("Remove this person", "removeCase", "ghost")}</div>
+          <p class="small">The real search uses this person's cancer type and location only. Nothing from this preview is saved or shared.</p></div>
         <div class="metrics">${counts.slice(0, 3).map(([s, n]) => metric(n, s)).join("")}</div>
         <h2 class="group-h">Tracked studies</h2>
         <div class="row filter" role="group" aria-label="Filter by progress">${[["all", "All"]].concat(STAGES.map(s => [s, s])).map(([v, l]) => `<button class="btn sm${D.caseFilter === v ? " active" : ""}" aria-pressed="${D.caseFilter === v}" data-d="filter:${v}">${esc(l)} (${v === "all" ? Object.keys(c.track).length : counts.find(x => x[0] === v)[1]})</button>`).join("")}</div>
@@ -2320,7 +2525,7 @@ window.GLOSSARY = {
   }
   function syncNav() {
     const a = $("#navAccount"), out = $("#navLogout"); if (!a || !out) return;
-    a.innerHTML = D.account ? `${D.accountType === "carer" ? "My carer workspace" : "My Trialwise"} <span class="tag">Demo</span>` : `Account <span class="tag">Preview</span>`;
+    a.innerHTML = D.account ? `${D.accountType === "carer" ? "People I support" : "My Trialwise"} <span class="tag">Preview</span>` : `Account <span class="tag">Preview</span>`;
     a.href = !D.account ? "#account" : D.accountType === "carer" ? "#support" : "#dashboard";
     out.hidden = !D.account;
   }

@@ -1,0 +1,31 @@
+name: Tests
+# Runs on every pull request and push, and is called by the Pages deploy so nothing deploys untested.
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]   # main is tested by the deploy workflow, which calls this one
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: ANZCTR import unit tests
+        run: python3 -m unittest discover -s tests/python -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/e2e/package-lock.json
+      - name: Install test dependencies
+        working-directory: tests/e2e
+        run: npm ci
+      - name: Check Google Chrome is available
+        run: google-chrome --version
+      - name: Acceptance and regression tests (fixtures only, no live registry calls)
+        working-directory: tests/e2e
+        run: npm test

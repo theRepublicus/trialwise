@@ -74,7 +74,7 @@ export const XSS = [
 ];
 
 export const ANZ = {
-  source: "ANZCTR export", snapshot: "2026-11-30", count: 2,
+  source: "ANZCTR export", snapshot: "2026-11-30", count: 3,
   trials: [
     { source: "ANZCTR", id: "ACTRN12699000009", secondaryIds: ["DEMO-T09"], title: "DEMO T09 dual registered study (ANZCTR copy)",
       status: "RECRUITING", updated: null, phases: ["PHASE2"], summary: "Fictional.", conditions: ["Breast cancer"],
@@ -85,6 +85,15 @@ export const ANZ = {
       status: "RECRUITING", updated: null, phases: ["PHASE2"], summary: "Fictional ANZCTR-only study.", conditions: ["Breast cancer"],
       interventions: [], criteria: "Inclusion criteria:\nAdults\n\nExclusion criteria:\nNone", minAge: "", maxAge: "", sex: "",
       sponsor: "Example Hospital (fictional)", sponsorType: "Hospital", contacts: [],
-      au: [{ facility: "Example Private Hospital", city: "Sydney", state: "NSW", status: null, contacts: [] }] }
+      au: [{ facility: "Example Private Hospital", city: "Sydney", state: "NSW", status: null, contacts: [] }] },
+    // Regression (audit round 2): condition says "Bowel cancer" (not "colorectal"), ID keeps ANZCTR's trailing "p",
+    // registry status wording, a scientific title, and one site with no state.
+    { source: "ANZCTR", id: "ACTRN12699000012p", secondaryIds: [], title: "DEMO A12 exercise program during bowel cancer treatment",
+      officialTitle: "DEMO A12: a randomised controlled trial of supervised exercise in colorectal adenocarcinoma",
+      status: "Recruiting", updated: null, phases: ["NA"], summary: "Fictional ANZCTR-only bowel study.", conditions: ["Bowel cancer"],
+      interventions: [], criteria: "Inclusion criteria:\nAdults\n\nExclusion criteria:\nNone", minAge: "18 Years", maxAge: "", sex: "",
+      sponsor: "Example University (fictional)", sponsorType: "University",
+      contacts: [{ name: "Example Contact", email: "a12@example.org", phone: "", country: "Australia" }],
+      au: [{ facility: "Example Regional Hospital", city: "", state: "", status: null, contacts: [] }] }
   ]
 };
