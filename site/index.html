@@ -136,6 +136,9 @@ details.full { margin-top: 0; }
 details.full[open] summary { margin-bottom: 12px; }
 .full-body { font-size: 15px; color: var(--ink); }
 .tc-note { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
+.res-help { margin: 16px 0; } .res-help h3 { margin-top: 0; }
+.tc-travel { background: var(--soft, #f5f7f6); border-radius: 10px; padding: 12px 14px; margin: 8px 0 12px; }
+.tc-travel p { margin: 0 0 6px; } .tc-travel p:last-child { margin: 0; }
 .contact ul { margin: 6px 0; padding-left: 18px; }
 .qcard { background: var(--accent-soft); border: 0; }
 .qcard ol { margin: 8px 0 0; padding-left: 20px; color: var(--ink); }
@@ -1154,6 +1157,8 @@ body[data-view="results"] #topCta { display: none; }
         <select id="sortBy"><option value="suggested">Suggested order</option><option value="updated">Most recently updated</option><option value="sites">Most recruiting sites in my area</option><option value="phaseLate">Later phase first</option><option value="phaseEarly">Earlier phase first</option></select></div>
       <div class="rc-field"><label for="fType">Study type</label>
         <select id="fType"><option value="">All study types</option><option value="TREATMENT">Treatment</option><option value="SUPPORTIVE_CARE">Supportive care</option><option value="DIAGNOSTIC">Diagnosis or monitoring</option><option value="OBSERVATIONAL">Observational (no treatment assigned)</option><option value="OTHER">Other or not stated</option></select></div>
+      <div class="rc-field"><label for="fApproach">What's being tested</label>
+        <select id="fApproach"><option value="">Any approach</option><option value="med">Medicines (including immunotherapy)</option><option value="rad">Radiation therapy</option><option value="surg">Surgery or a procedure</option><option value="dev">A device or test</option><option value="life">Exercise, diet or support</option></select></div>
       <div class="rc-field"><label for="fPhase">Phase</label>
         <select id="fPhase"><option value="">Any phase</option><option value="1">Phase 1 (including early phase 1)</option><option value="2">Phase 2</option><option value="3">Phase 3</option><option value="4">Phase 4</option><option value="none">No phase stated</option></select></div>
       <div class="rc-field rc-text"><label for="fText">Search within these results</label><input type="search" id="fText" placeholder="e.g. immunotherapy, Westmead" autocomplete="off"></div>
@@ -1165,6 +1170,11 @@ body[data-view="results"] #topCta { display: none; }
     <p class="status" id="status" aria-live="polite"></p>
     <div class="list" id="list"></div>
     <div id="resPromo"></div>
+    <section class="card res-help" aria-labelledby="resHelpH">
+      <h3 id="resHelpH">Talk it through with someone, for free</h3>
+      <p>Cancer Council's information and support line is staffed by cancer nurses and health professionals. They can help you understand clinical trials, prepare questions for your doctor, and find practical and financial help.</p>
+      <p><a class="btn sm" href="tel:131120">Call 13 11 20</a> <span class="small">Free and confidential. Weekdays, business hours. Not a recruiter: they don't sign you up to studies.</span></p>
+    </section>
     <div class="sources card">
       <h3>Where these studies come from</h3>
       <p class="small" id="anzNote"></p>
@@ -1999,6 +2009,22 @@ window.GLOSSARY = {
   }
   const BOOKMARK = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
   const PIN = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>`;
+  // Travel and costs: state rules checked 14 Dec 2026 (IPTAAS non-commercial clinical trial fact sheet;
+  // Australian Cancer Trials "Taking part in a clinical trial should not cost you more money").
+  const IPTAAS = "https://www.iptaas.health.nsw.gov.au/for-patients";
+  function travelHTML(t, p) {
+    const company = t.sponsorClass === "INDUSTRY";
+    const st = p.state && p.state !== "any" ? p.state : "";
+    const sponsorLine = company
+      ? "This study is run by a company. Ask the study team whether the study pays for travel and accommodation: company-run studies often do, and you shouldn't be out of pocket."
+      : "Ask the study team whether the study helps with travel and accommodation. Taking part shouldn't cost you more than your usual care.";
+    const stateLine = st === "NSW"
+      ? (company
+        ? `In NSW, the government travel scheme (<a href="${IPTAAS}" target="_blank" rel="noopener">IPTAAS</a>) doesn't cover company-run studies.`
+        : `In NSW, the government travel scheme (<a href="${IPTAAS}" target="_blank" rel="noopener">IPTAAS</a>) can help with non-commercial studies registered on ANZCTR, if you travel more than 100 km one way and the study itself doesn't pay for travel.`)
+      : `${st ? `In ${esc(st)}, the` : "State"} patient travel scheme${st ? "" : "s"} usually cover${st ? "s" : ""} travel for care that isn't available locally, but may not cover clinical trials. Check with the hospital's social worker.`;
+    return `<div class="tc-travel"><p><b>Travel and costs.</b> ${sponsorLine}</p><p class="small">${stateLine} Cancer Council (13 11 20) can also tell you about practical and financial help.</p></div>`;
+  }
   function trialHTML(t, opts = {}) {
     const p = opts.profile || profile || {};
     const c = classify(t, p.state);
@@ -2057,7 +2083,8 @@ window.GLOSSARY = {
           <dl class="involve"><dt>Age</dt><dd>${esc(ageText(t))}</dd><dt>Sex</dt><dd>${esc(sexText(t))}</dd>
             ${t.enrol ? `<dt>Planned number of participants</dt><dd>${Number(t.enrol).toLocaleString("en-AU")} in total, across all sites and countries. This is a target, not the number of places available.</dd>` : ""}</dl>
           <h4>What taking part involves</h4>
-          <p>Visits, study length, travel help and costs aren't published in the registry listing. Ask the study team.</p>
+          <p>Visits and study length aren't published in the registry listing. Ask the study team.</p>
+          ${travelHTML(t, p)}
           ${quotes.length ? `<h4>Requirements to ask about</h4><ul class="ev">${quotes.map(e => e.quotes.map(([sec, q]) => `<li><span class="small">${sec} criteria:</span> “${gloss(q)}”</li>`).join("")).join("")}</ul>` : ""}
           <h4>Description</h4><p>${gloss(t.summary || "Not provided.")}</p>
           <h4>Who can and can't join (original wording)</h4><div class="criteria">${gloss(t.criteria || "Not provided in our copy.")}</div>
@@ -2079,11 +2106,26 @@ window.GLOSSARY = {
   const typeKey = t => { const ty = String(t.studyType || "").toUpperCase(), pu = String(t.purpose || "").toUpperCase();
     return ty === "OBSERVATIONAL" ? "OBSERVATIONAL" : ["TREATMENT", "SUPPORTIVE_CARE", "DIAGNOSTIC"].includes(pu) ? pu : "OTHER"; };
   const phaseNums = t => (t.phases || []).map(x => ({ EARLY_PHASE1: 1, PHASE1: 1, PHASE2: 2, PHASE3: 3, PHASE4: 4 }[x])).filter(Boolean);
+  // Treatment approach from the registry's intervention type (and the name, for radiotherapy and surgery listed as "other").
+  const APPROACH = { DRUG: "med", BIOLOGICAL: "med", GENETIC: "med", COMBINATION_PRODUCT: "med", RADIATION: "rad", PROCEDURE: "surg",
+    DEVICE: "dev", DIAGNOSTIC_TEST: "dev", BEHAVIORAL: "life", DIETARY_SUPPLEMENT: "life" };
+  function approaches(t) {
+    const out = new Set();
+    (t.interventions || []).forEach(i => {
+      const a = APPROACH[String(i.type || "").toUpperCase()]; if (a) out.add(a);
+      const n = String(i.name || "").toLowerCase();
+      if (/radiotherap|radiation|brachytherap|\bsbrt\b|\bsabr\b/.test(n)) out.add("rad");
+      if (/surgery|surgical|resection|ectomy\b/.test(n)) out.add("surg");
+      if (/exercise|diet|nutrition|counsel|yoga|psycholog/.test(n)) out.add("life");
+    });
+    return out;
+  }
   function filterState() {
-    return { sort: $("#sortBy").value, type: $("#fType").value, phase: $("#fPhase").value, text: $("#fText").value.trim().toLowerCase(), fresh: $("#fFresh").checked };
+    return { sort: $("#sortBy").value, type: $("#fType").value, phase: $("#fPhase").value, approach: $("#fApproach").value, text: $("#fText").value.trim().toLowerCase(), fresh: $("#fFresh").checked };
   }
   function passes(t, f) {
     if (f.type && typeKey(t) !== f.type) return false;
+    if (f.approach && !approaches(t).has(f.approach)) return false;
     if (f.phase === "none" ? phaseNums(t).length : f.phase && !phaseNums(t).includes(+f.phase)) return false;
     if (f.fresh && !isANZ(t) && t.updated && monthsSince(t.updated) > STALE_MONTHS) return false;
     if (f.text) {
@@ -2115,7 +2157,7 @@ window.GLOSSARY = {
     const all = orderStudies(cur.studies, p, f.sort);
     const rows = all.filter(r => passes(r.t, f));
     const hiddenByFilters = all.length - rows.length;
-    const filtering = !!(f.type || f.phase || f.text || f.fresh);
+    const filtering = !!(f.type || f.phase || f.approach || f.text || f.fresh);
     $("#fReset").classList.toggle("hidden", !filtering && f.sort === "suggested");
     $("#rcActive").textContent = filtering || f.sort !== "suggested" ? "(on)" : "";
     const groups = { local: [], soon: [], verify: [], elsewhere: [], not: [] };
@@ -3017,11 +3059,11 @@ window.GLOSSARY = {
   });
   $("#qNext").onclick = next;
   $("#qBack").onclick = () => { if (qi > 0) { qi--; renderQuiz(); } };
-  ["#otherStates", "#incSoon", "#incVerify", "#incNot", "#sortBy", "#fType", "#fPhase", "#fFresh"].forEach(s => $(s).addEventListener("change", () => { shown = 20; applyFilters(); }));
+  ["#otherStates", "#incSoon", "#incVerify", "#incNot", "#sortBy", "#fType", "#fPhase", "#fApproach", "#fFresh"].forEach(s => $(s).addEventListener("change", () => { shown = 20; applyFilters(); }));
   let textTimer = null;
   $("#fText").addEventListener("input", () => { clearTimeout(textTimer); textTimer = setTimeout(() => { shown = 20; applyFilters(); }, 250); });
   function clearFilters() {
-    $("#sortBy").value = "suggested"; $("#fType").value = ""; $("#fPhase").value = ""; $("#fText").value = ""; $("#fFresh").checked = false;
+    $("#sortBy").value = "suggested"; $("#fType").value = ""; $("#fPhase").value = ""; $("#fApproach").value = ""; $("#fText").value = ""; $("#fFresh").checked = false;
     shown = 20; applyFilters(); $("#sortBy").focus();
   }
   $("#fReset").onclick = clearFilters;

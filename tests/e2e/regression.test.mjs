@@ -499,3 +499,32 @@ test("T50 My Trialwise: Discover inbox shows real updates, View study opens it o
   assert.ok(await p.locator('#view-my a[href="#resources/cancer/breast"]').count() > 0, "links into Resources for the patient's cancer");
   await clean(p);
 });
+
+test("T51 US-tool gaps: treatment approach filter, travel and costs note, free nurse line", async () => {
+  const reg = registry();
+  reg.extra.push(ctStudy({ id: "DEMO-A01", title: "DEMO A01 radiation approach study", status: "RECRUITING", minAge: "18 Years",
+    interventions: [{ name: "Stereotactic body radiotherapy", type: "RADIATION" }],
+    locations: [loc("Example Hospital North", "Sydney", "New South Wales", "RECRUITING")] }));
+  const p = await openPage(browser, { reg });
+  await results(p);
+  const cards = () => p.$$eval("#list .tcard", els => els.map(e => e.dataset.id));
+  const before = await cards();
+  assert.ok(before.includes("DEMO-A01"));
+  await p.selectOption("#fApproach", "rad"); await p.waitForTimeout(80);
+  const after = await cards();
+  assert.ok(after.includes("DEMO-A01"), "radiation study stays");
+  assert.ok(after.length < before.length, "non-radiation studies are filtered out");
+  await p.click("#fReset"); await p.waitForTimeout(80);
+  assert.equal(await p.inputValue("#fApproach"), "");
+  // Travel and costs: non-commercial study, NSW profile -> IPTAAS rule with its conditions.
+  const card = p.locator('#list .tcard[data-id="DEMO-A01"]');
+  await card.locator("summary.tc-more").click();
+  const travel = await card.locator(".tc-travel").textContent();
+  assert.match(travel, /Travel and costs/);
+  assert.match(travel, /IPTAAS/); assert.match(travel, /non-commercial/); assert.match(travel, /100 km/);
+  assert.equal(await card.locator('.tc-travel a[href^="https://www.iptaas.health.nsw.gov.au/"]').count(), 1);
+  // Free, non-recruiting human help line on My matches.
+  assert.equal(await p.locator('#view-results .res-help a[href="tel:131120"]').count(), 1);
+  assert.ok(await p.locator("#view-results .res-help").isVisible());
+  await clean(p);
+});
