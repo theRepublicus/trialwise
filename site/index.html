@@ -883,6 +883,7 @@ body > footer { flex-shrink: 0; }
 @media print { body { display: block; min-height: 0; } }
 .my-signout-row { margin: 16px 0 0; }
 .my-signout-row .my-signout { margin: 0; }
+@media (max-width: 400px) { .tabbar a { font-size: 11px; white-space: nowrap; letter-spacing: -.01em; } }
 </style>
 </head>
 <body>
@@ -2630,10 +2631,10 @@ window.GLOSSARY = {
   const BELL = `<svg viewBox="0 0 24 24" width="26" height="26"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
 
   // ---------- My Trialwise: signed-in app (owner's dashboard concept, 14 Dec 2026) ----------
-  // Pages: Overview, Discover, My trials, Resources, Settings. Real registry data only.
+  // Pages: Overview, Discover, My trials, My resources, Settings. Real registry data only.
   const STAGES = ["To review", "Ready to discuss", "Discussed with care team", "Contacted study team", "Screening underway", "Not pursuing"];
   const MY_PAGES = [["overview", "Overview", '<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>'], ["discover", "Discover", '<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>'],
-    ["trials", "My trials", '<path d="M6 3h12v18l-6-4-6 4z"/>'], ["foryou", "Resources", '<path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/>'],
+    ["trials", "My trials", '<path d="M6 3h12v18l-6-4-6 4z"/>'], ["foryou", "My resources", '<path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/>'],
     ["settings", "Settings", '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#fff"/><circle cx="16" cy="12" r="2" fill="#fff"/><circle cx="10" cy="18" r="2" fill="#fff"/>']];
   const myIcon = d => `<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const stageOf = x => STAGES.includes(x.stage) ? x.stage : "To review";
@@ -2761,7 +2762,7 @@ window.GLOSSARY = {
         <section class="card my-card"><div class="my-sec-head"><h2>${carer ? "Their search" : "Your search"}</h2><a class="btn sm ghost" href="#start?edit=1">Edit</a></div>
           <dl class="my-rows"><dt>Cancer type</dt><dd>${esc(p ? cancerLabel(p) : "Not chosen")}</dd><dt>Location</dt><dd>${esc(p ? (p.state === "any" ? "Anywhere in Australia" : p.state) : "Not chosen")}</dd><dt>Treatment</dt><dd>${esc(tr || "Not sure")}</dd></dl>
           <p class="notice">More detail may help find relevant studies. You can always say you're not sure.</p></section>
-        <section class="card my-card"><div class="my-sec-head"><h2>Resources</h2><a class="btn sm ghost" href="#my?p=foryou">See all</a></div>
+        <section class="card my-card"><div class="my-sec-head"><h2>My resources</h2><a class="btn sm ghost" href="#my?p=foryou">See all</a></div>
           <div id="myRes">${resCard(forYou()[resIdx % forYou().length])}</div>
           <div class="my-ctrl"><button class="my-arrow" data-res="-1" aria-label="Previous resource">&lsaquo;</button><span class="muted">${resIdx % forYou().length + 1} of ${forYou().length}</span><button class="my-arrow" data-res="1" aria-label="Next resource">&rsaquo;</button></div></section>
         <section class="card my-card my-alerts"><span class="bell" aria-hidden="true">${BELL}</span><div><h2>Trial alerts are ${session.pause ? "paused" : session.alerts ? "on" : "off"}</h2>

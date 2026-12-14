@@ -528,7 +528,7 @@ test("T50 My Trialwise: progress stages drive the printout; Discover shows real 
   const p = await openPage(browser, { signedIn: false });
   await p.click("#demoBtn"); await p.click('#demoMenu [data-persona="returning"]');
   await p.waitForSelector("#view-my:not(.hidden) .my-new h2:not(:has-text('Checking'))");
-  for (const t of ["Overview", "Discover", "My trials", "Resources", "Settings"]) assert.equal(await p.locator("#mySide a", { hasText: t }).count(), 1, t);
+  for (const t of ["Overview", "Discover", "My trials", "My resources", "Settings"]) assert.equal(await p.locator("#mySide a", { hasText: t }).count(), 1, t);
   const bell = +(await p.textContent("#mySide .num"));
   assert.ok(bell > 0, "bell shows new updates");
   await go(p, "#my?p=discover");
