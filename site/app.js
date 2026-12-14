@@ -176,7 +176,7 @@
 
   // ---------- plain-English layer ----------
   const BASKET = /solid tumou?r|neoplasm|multiple cancer|advanced cancer|various cancer/i;
-  function plainTitle(t) {
+  function plainTitle(t, p = profile) {
     const types = new Set(t.interventions.map(i => i.type));
     const late = t.phases.includes("PHASE3"); const early = t.phases.some(p => /PHASE1|EARLY/.test(p));
     let what = "a new treatment", verb = "Testing";
@@ -186,7 +186,7 @@
     else if (types.has("BEHAVIORAL")) what = "a support or lifestyle program";
     else if (types.has("DEVICE")) what = "a medical device";
     else if (types.has("DIAGNOSTIC_TEST")) what = "a new test or scan";
-    const forWhom = BASKET.test(t.title + " " + t.conditions.join(" ")) ? "several cancer types" : cancerKey(profile || {}) === "unsure" ? "cancer" : cancerLabel(profile).toLowerCase();
+    const forWhom = BASKET.test(t.title + " " + t.conditions.join(" ")) ? "several cancer types" : cancerKey(p || {}) === "unsure" ? "cancer" : cancerLabel(p).toLowerCase();
     return `${verb} ${what} for ${forWhom}`;
   }
   function studyKind(t) {
@@ -195,16 +195,16 @@
     return [ph, kind].filter(Boolean).join(" · ");
   }
   const liveSites = t => t.au.filter(l => !/COMPLETED|WITHDRAWN|TERMINATED/.test(l.status || ""));
-  function nearestPlace(t) {
-    const st = profile?.state; const live = liveSites(t);
+  function nearestPlace(t, p = profile) {
+    const st = p?.state; const live = liveSites(t);
     const mine = live.filter(l => l.state === st); const pick = (mine.length ? mine : live)[0];
     if (!pick) return "Australian site not named";
     const place = [pick.city, pick.state].filter(Boolean).join(", ") || pick.facility || "Australia";
     const more = live.length - 1; return place + (more > 0 ? ` + ${more} more site${more > 1 ? "s" : ""}` : "");
   }
   // Reasons come from the listing's wording only. Never a score or percentage.
-  function reasons(t) {
-    const p = profile || {}; const out = []; const text = [t.title, t.officialTitle, t.summary, t.criteria, ...t.conditions].join(" ");
+  function reasons(t, p = profile || {}) {
+    const out = []; const text = [t.title, t.officialTitle, t.summary, t.criteria, ...t.conditions].join(" ");
     const states = [...new Set(t.au.map(l => l.state).filter(Boolean))];
     if (cancerKey(p) === "unsure") out.push(["q", "You weren't sure of the cancer type. Your doctor can check this one"]);
     else if (BASKET.test(t.title + " " + t.conditions.join(" "))) out.push(["ok", "Open to several cancer types, which may include yours"]);
@@ -418,8 +418,105 @@
   }
   function finishQuiz() { profile = { ...answers }; save(LS.profile, profile); lastKey = ""; location.hash = "#results"; }
 
+
+  // ---------- Support workspace (isolated, in-memory fictional-case preview) ----------
+  // The existing patient's profile and shortlist are never read or modified here.
+  const wsPeople = new Map();
+  let wsActive = null, wsNext = 1, wsTab = "tracked";
+  const WS_STAGES = ["To review", "Ready to discuss", "Discussed", "Contacted trial team", "Not pursuing"];
+  const WS_SPREAD = [["unsure","Not sure"],["local","Has not spread"],["nearby","Spread to nearby areas"],["distant","Spread to other parts"],["back","Come back after treatment"]];
+  const WS_TREATED = [["unsure","Not sure"],["no","Not started treatment"],["current","Receiving treatment"],["past","Treated in the past"]];
+  const wsOptions = (options, current) => options.map(([key,label]) => '<option value="'+esc(key)+'"'+(key===current?' selected':'')+'>'+esc(label)+'</option>').join("");
+  function wsNew() {
+    const id = "case-"+wsNext;
+    wsPeople.set(id,{id,label:"Person "+wsNext++,p:{cancer:"unsure",state:"any",spread:"unsure",treated:"unsure"},tracked:new Map(),results:[],checked:null,loading:false,error:"",request:0});
+    wsActive=id; wsTab="tracked"; renderWorkspace();
+  }
+  function wsStageCount(c, stage) { return [...c.tracked.values()].filter(x=>x.stage===stage).length; }
+  function wsSummary(c) { return [cancerLabel(c.p),c.p.state==="any"?"Anywhere in Australia":stateName(c.p.state)].join(" · "); }
+  function wsTrial(c,t,entry) {
+    const current = t.status==="RECRUITING"?"Recruiting (registry)":t.status==="NOT_YET_RECRUITING"?"Opening soon (registry)":String(t.status||"Unknown").replace(/_/g," ");
+    const local = t.au.some(l=>l.status==="RECRUITING"&&(c.p.state==="any"||l.state===c.p.state));
+    const statusNote = entry && entry.savedStatus!==t.status ? '<p class="small"><b>Registry status changed since saved.</b></p>' : "";
+    const sites = liveSites(t).map(l=>[l.facility,l.city,l.state,l.status ? String(l.status).replace(/_/g," ").toLowerCase() : "site status unknown"].filter(Boolean).join(" · ")).join("; ");
+    return '<article class="card"><div class="row"><span class="pill '+(t.status==="RECRUITING"?"good":"soon")+'">'+esc(current)+'</span><span class="small">'+freshLine(t)+'</span></div>'+
+      '<h3 style="margin-top:10px">'+esc(plainTitle(t,c.p))+'</h3><p class="small">'+esc(t.title||t.id)+'</p>'+
+      '<p>'+esc(nearestPlace(t,c.p))+' · '+esc(studyKind(t))+'</p><p class="small">'+(local?"A recruiting site is listed in the preferred area; confirm availability with the site.":"No confirmed recruiting site in the preferred area from this listing; check with the site.")+'</p>'+
+      '<p>'+gloss(firstSentence(t.summary)||t.title)+'</p><h4>Why this appeared</h4><ul class="why">'+reasons(t,c.p).map(([k,txt])=>'<li class="r-'+k+'"><span class="ic" aria-hidden="true">'+ICON[k]+'</span>'+esc(txt)+'</li>').join("")+'</ul>'+
+      '<details><summary>Original trial information</summary><p><a href="'+esc(trialUrl(t))+'" target="_blank" rel="noopener noreferrer">'+esc(t.id)+'</a> · '+esc(t.sponsor||"Sponsor not stated")+'</p><p>'+esc(sites||"Australian sites not named")+'</p><p>'+gloss(t.summary)+'</p><div class="criteria">'+gloss(t.criteria)+'</div></details>'+
+      statusNote+(entry?'<div class="ws-track"><label for="ws-stage-'+esc(t.id)+'">Trial progress</label><select id="ws-stage-'+esc(t.id)+'" data-ws-stage="'+esc(t.id)+'">'+wsOptions(WS_STAGES.map(s=>[s,s]),entry.stage)+'</select><span class="small">Saved '+esc(new Date(entry.savedAt).toLocaleDateString("en-AU"))+(entry.checkedAt?" · status checked "+esc(new Date(entry.checkedAt).toLocaleString("en-AU")):"")+'</span><button class="btn ghost sm" data-ws-remove="'+esc(t.id)+'">Remove from this person</button></div>':'<button class="btn primary ws-actions" data-ws-save="'+esc(t.id)+'">Add to review</button>')+
+      '<p class="small">A search result does not establish eligibility or treatment suitability.</p></article>';
+  }
+  function renderWorkspace() {
+    const root=$("#wsRoot"); const c=wsPeople.get(wsActive);
+    const people=[...wsPeople.values()].map(x=>'<button class="ws-person" data-ws-person="'+esc(x.id)+'" aria-pressed="'+(x.id===wsActive)+'"><b>'+esc(x.label)+'</b><small>'+esc(wsSummary(x))+'</small><small>'+x.tracked.size+' tracked · '+wsStageCount(x,"Ready to discuss")+' ready to discuss</small></button>').join("");
+    const side='<aside class="card"><h2>People</h2><div class="ws-people">'+(people||'<p class="small">No profiles yet.</p>')+'</div><button class="btn primary" data-ws-action="new">+ Add a person</button></aside>';
+    if(!c){root.innerHTML='<div class="ws-layout">'+side+'<div class="card empty"><h2>Start with a person</h2><p>Use the same four simple answers as the patient search. Keep each person’s trial shortlist separate.</p></div></div>';return;}
+    const options=Object.entries(CANCERS).map(([k,v])=>[k,k==="unsure"?"I'm not sure":v[0]]);
+    const profileForm='<form id="wsForm" class="card ws-profile"><h3>Search details</h3><div class="ws-form"><label>Cancer type<select name="cancer">'+wsOptions(options,c.p.cancer)+'</select></label><label>Preferred location<select name="state">'+wsOptions([["any","Anywhere in Australia"],...STATES],c.p.state)+'</select></label><label>Has their cancer spread or come back?<select name="spread">'+wsOptions(WS_SPREAD,c.p.spread)+'</select></label><label>Have they started treatment?<select name="treated">'+wsOptions(WS_TREATED,c.p.treated)+'</select></label></div><div class="row"><button class="btn primary" type="submit"'+(c.loading?' disabled':'')+'>Save answers and find trials</button><button class="btn ghost sm" type="button" data-ws-action="delete">Remove person</button></div><p class="small">Search sends only the cancer type and Australia to the public trial registry. Location filtering happens here.</p></form>';
+    const items=wsTab==="tracked"?[...c.tracked.values()].map(x=>wsTrial(c,x.t,x)):c.results.map(t=>wsTrial(c,t,c.tracked.get(t.id)));
+    const empty=wsTab==="tracked"?"No trials tracked yet. Find trials and add the relevant ones to review.":c.checked?"No trials found in the preferred area. Try a wider location, and ask the treating team about other trials.":"Use the search details above to find trials.";
+    const message=c.loading?"Checking trial registry…":c.error|| (c.checked?"Search checked "+new Date(c.checked).toLocaleString("en-AU"):"");
+    root.innerHTML='<div class="ws-layout">'+side+'<div><h2>'+esc(c.label)+'</h2><p class="ws-meta small">'+esc(wsSummary(c))+'</p>'+profileForm+
+      '<div class="row ws-toolbar"><button class="btn" data-ws-tab="results" aria-pressed="'+(wsTab==="results")+'">Find trials ('+c.results.length+')</button><button class="btn" data-ws-tab="tracked" aria-pressed="'+(wsTab==="tracked")+'">Tracked ('+c.tracked.size+')</button><button class="btn" data-ws-action="recheck"'+(!c.tracked.size||c.loading?' disabled':'')+'>Re-check tracked</button><button class="btn" data-ws-action="print"'+(!wsStageCount(c,"Ready to discuss")||c.loading?' disabled':'')+'>Print ready-to-discuss trials ('+wsStageCount(c,"Ready to discuss")+')</button></div>'+
+      '<p class="status" aria-live="polite">'+esc(message)+'</p><div class="ws-list">'+(items.join("")||'<div class="card empty">'+esc(empty)+'</div>')+'</div></div></div>';
+  }
+  async function wsSearch(c) {
+    const request=++c.request, p={...c.p}; c.loading=true;c.error="";c.results=[];c.checked=null;wsTab="results";renderWorkspace();
+    try {
+      let rows=await fetchStudies({"query.cond":cancerQuery(p),"query.locn":"Australia","filter.overallStatus":"RECRUITING,NOT_YET_RECRUITING",sort:"LastUpdatePostDate:desc"});
+      rows=rows.filter(t=>t.au.some(l=>/^(RECRUITING|NOT_YET_RECRUITING)$/.test(l.status||"")||!l.status));
+      await loadAnz();
+      const clean=x=>String(x||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+      const ids=new Set(rows.flatMap(t=>[t.id,...(t.secondaryIds||[])].map(clean)));
+      rows=rows.concat(anzMatches(p).filter(t=>![t.id,...(t.secondaryIds||[])].some(x=>ids.has(clean(x)))));
+      if(!wsPeople.has(c.id)||c.request!==request)return;
+      c.results=rows.filter(t=>["RECRUITING","NOT_YET_RECRUITING"].includes(t.status)&&(p.state==="any"||t.au.some(l=>l.state===p.state))).sort((a,b)=>(b.status==="RECRUITING")-(a.status==="RECRUITING")||freshMonths(a)-freshMonths(b));
+      c.checked=Date.now();
+    }catch(e){if(c.request===request)c.error="Could not reach the trial registry. Please try again.";}
+    finally{if(wsPeople.has(c.id)&&c.request===request){c.loading=false;if(wsActive===c.id&&document.body.dataset.view==="support")renderWorkspace();}}
+  }
+  async function wsRecheck(c) {
+    const request=++c.request, ids=[...c.tracked.keys()];c.loading=true;c.error="";renderWorkspace();
+    try {
+      const nct=ids.filter(id=>/^NCT/i.test(id));let fresh=nct.length?await fetchStudies({"filter.ids":nct.join(",")}):[];
+      await loadAnz(); if(anz)fresh=fresh.concat(anz.trials.filter(t=>ids.includes(t.id)));
+      if(!wsPeople.has(c.id)||c.request!==request)return;
+      fresh.forEach(t=>{const x=c.tracked.get(t.id);if(x){x.t=t;x.checkedAt=Date.now();}});
+      const missing=ids.filter(id=>!fresh.some(t=>t.id===id)).length;
+      c.error=missing?missing+" tracked trial(s) could not be refreshed. Their previous status remains displayed.":"Tracked registry entries refreshed. Confirm recruitment with the trial team.";
+    }catch(e){if(c.request===request)c.error="Could not re-check tracked trials. Previous information remains displayed.";}
+    finally{if(wsPeople.has(c.id)&&c.request===request){c.loading=false;if(wsActive===c.id&&document.body.dataset.view==="support")renderWorkspace();}}
+  }
+  function wsPrint(c) {
+    const items=[...c.tracked.values()].filter(x=>x.stage==="Ready to discuss");
+    if(!items.length)return;
+    $("#printSheet").innerHTML='<h1>Clinical trials to discuss — '+esc(c.label)+'</h1><p>'+esc(wsSummary(c))+'</p><p>Prepared '+esc(new Date().toLocaleDateString("en-AU"))+' with Trialwise. Fictional-case preview. Registry status may be out of date; confirm with the trial team.</p>'+
+      '<h3>Questions for the treating team</h3><ol class="p-questions">'+QUESTIONS.map(q=>'<li>'+esc(q)+'</li>').join("")+'</ol>'+
+      items.map(x=>'<div class="p-trial"><h3>'+esc(x.t.officialTitle||x.t.title)+'</h3><p>'+esc(x.t.id)+' · '+esc(trialUrl(x.t))+'</p><p>Registry status: '+esc(x.t.status||"Unknown")+' · last checked '+esc(new Date(x.checkedAt||x.savedAt).toLocaleDateString("en-AU"))+'</p><p>'+esc(nearestPlace(x.t,c.p))+'</p></div>').join("")+
+      '<p>Trial discovery only. These listings do not confirm eligibility or recommend treatment.</p>';
+    window.print();$("#printSheet").innerHTML="";
+  }
+  $("#wsRoot").addEventListener("submit",e=>{
+    if(e.target.id!=="wsForm")return;e.preventDefault();const c=wsPeople.get(wsActive);if(!c||c.loading)return;
+    const f=new FormData(e.target);c.p={cancer:f.get("cancer"),state:f.get("state"),spread:f.get("spread"),treated:f.get("treated")};wsSearch(c);
+  });
+  $("#wsRoot").addEventListener("click",e=>{
+    const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.wsPerson){wsActive=b.dataset.wsPerson;wsTab="tracked";renderWorkspace();return;}
+    if(b.dataset.wsAction==="new"){wsNew();return;}
+    const c=wsPeople.get(wsActive);if(!c)return;
+    if(b.dataset.wsTab){wsTab=b.dataset.wsTab;renderWorkspace();return;}
+    if(b.dataset.wsSave){const t=c.results.find(x=>x.id===b.dataset.wsSave);if(t&&!c.tracked.has(t.id)){c.tracked.set(t.id,{t,stage:"To review",savedAt:Date.now(),savedStatus:t.status});renderWorkspace();}return;}
+    if(b.dataset.wsRemove){if(confirm("Remove this trial from "+c.label+"?")){c.tracked.delete(b.dataset.wsRemove);renderWorkspace();}return;}
+    if(b.dataset.wsAction==="delete"&&confirm("Remove "+c.label+" and all their tracked trials?")){wsPeople.delete(c.id);wsActive=wsPeople.keys().next().value||null;wsTab="tracked";renderWorkspace();}
+    if(b.dataset.wsAction==="recheck"&&!c.loading)wsRecheck(c);
+    if(b.dataset.wsAction==="print")wsPrint(c);
+  });
+  $("#wsRoot").addEventListener("change",e=>{const c=wsPeople.get(wsActive), id=e.target.dataset.wsStage;if(c&&id&&c.tracked.has(id)&&WS_STAGES.includes(e.target.value)){c.tracked.get(id).stage=e.target.value;renderWorkspace();}});
+
   // ---------- routing ----------
-  const VIEWS = ["home", "start", "results", "shortlist", "words", "about"];
+  const VIEWS = ["home", "start", "results", "shortlist", "words", "about", "support"];
   function route() {
     const [rawV, qs] = (location.hash || "#home").slice(1).split("?");
     let v = rawV; if (!VIEWS.includes(v)) v = "home";
@@ -437,6 +534,7 @@
     }
     if (v === "results") search(false);
     if (v === "shortlist") renderShortlist();
+    if (v === "support") renderWorkspace();
     hideTip(); window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", route);
