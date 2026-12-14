@@ -406,6 +406,19 @@ fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; }
   #printSheet h2 { font-size: 13pt; margin: 10px 0 4px; }
   .p-foot { font-size: 9pt; color: #555; }
 }
+
+/* Quiz step 1: photo cards (2x2), then plain options */
+.quiz.centered .q-step, .quiz.centered .q-title, .quiz.centered .q-sub { text-align: center; }
+.quiz.centered .q-title { margin-bottom: 8px; }
+.quiz.centered .q-sub { margin: 0 0 24px; padding-bottom: 22px; border-bottom: 1px solid #eceef2; color: var(--ink-2); }
+.q-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.q-opt.q-photo { position: relative; aspect-ratio: 4 / 3; border: 0; padding: 0; min-height: 0; border-radius: 20px; overflow: hidden; cursor: pointer;
+  background: #26346f var(--img) center / cover no-repeat; text-align: left; transition: transform .15s, box-shadow .15s; }
+.q-opt.q-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 0) 45%, rgb(0 0 0 / .55)); }
+.q-opt.q-photo span { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 1; color: #fff; font-size: clamp(18px, 2.4vw, 24px); font-weight: 500; letter-spacing: -.01em; line-height: 1.15; text-shadow: 0 1px 10px rgb(0 0 0 / .35); }
+.q-opt.q-photo:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgb(0 0 0 / .14); }
+.q-opt.q-photo[aria-pressed="true"] { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--accent, #2b5bd7); }
+@media (max-width: 560px) { .q-photos { gap: 10px; } .q-opt.q-photo { border-radius: 16px; } .q-opt.q-photo span { left: 12px; bottom: 10px; } }
 </style>
 </head>
 <body>
@@ -770,11 +783,11 @@ window.GLOSSARY = {
   const STATES = [["NSW","New South Wales"],["VIC","Victoria"],["QLD","Queensland"],["WA","Western Australia"],
     ["SA","South Australia"],["TAS","Tasmania"],["ACT","Australian Capital Territory"],["NT","Northern Territory"]];
   const QUIZ = [
-    { key: "cancer", label: "Cancer details", title: "What type of cancer do you have?", help: "You don't need to know the exact medical name.", grid: true,
-      options: [["breast","Breast cancer"],["lung","Lung cancer"],["prostate","Prostate cancer"],["bowel","Bowel cancer"],
-        ["blood","Blood cancer"],["pancreas","Pancreatic cancer"],["other","Another cancer"],["unsure","I'm not sure"]] },
+    { key: "cancer", label: "Cancer details", title: "What type of cancer do you have?", sub: "Choose the closest match. You don't need the exact medical name.", help: "", grid: true, centered: true,
+      options: [["lung","Lung cancer","img/q-lung.jpg"],["breast","Breast cancer","img/q-breast.jpg"],["prostate","Prostate cancer","img/q-prostate.jpg"],["bowel","Bowel cancer","img/q-bowel.jpg"],
+        ["other","Another cancer"],["unsure","I'm not sure"]] },
     { key: "cancerOther", label: "Cancer details", title: "Which one is closest?", help: "Pick the nearest match. Your doctor can confirm later.", grid: true, onlyIf: a => a.cancer === "other",
-      options: [["melanoma","Melanoma or skin"],["ovary","Ovary"],["uterus","Uterus or cervix"],["brain","Brain"],["kidney","Kidney"],["bladder","Bladder"],
+      options: [["blood","Blood (leukaemia, lymphoma, myeloma)"],["pancreas","Pancreas"],["melanoma","Melanoma or skin"],["ovary","Ovary"],["uterus","Uterus or cervix"],["brain","Brain"],["kidney","Kidney"],["bladder","Bladder"],
         ["stomach","Stomach or oesophagus"],["liver","Liver or bile duct"],["headneck","Head and neck"],["thyroid","Thyroid"],["sarcoma","Sarcoma"],["meso","Mesothelioma"],["unsure","Something else"]] },
     { key: "spread", label: "Your situation", title: "What have you been told about your cancer?", help: "Optional. You don't need to know your cancer stage. Trialwise doesn't use this to decide which studies you can join.",
       options: [["local","It has not spread"],["nearby","It has spread to nearby areas"],["distant","It has spread to other parts of my body"],["back","It has come back after treatment"],["unsure","I'm not sure"]] },
@@ -1499,6 +1512,10 @@ window.GLOSSARY = {
   const groupsOf = q => q.groups || [q];
   const stepDone = q => groupsOf(q).every(g => answers[g.key]);
   function optsHTML(g) {
+    const photos = g.options.filter(o => o[2]);
+    if (photos.length) return `<div class="q-photos">` + photos.map(([v, l, img]) =>
+      `<button class="q-opt q-photo" data-k="${g.key}" data-v="${v}" aria-pressed="${answers[g.key] === v}" style="--img:url(${img})"><span>${esc(l)}</span></button>`).join("") + `</div>` +
+      `<div class="q-opts grid">` + g.options.filter(o => !o[2]).map(([v, l]) => `<button class="q-opt" data-k="${g.key}" data-v="${v}" aria-pressed="${answers[g.key] === v}">${esc(l)}</button>`).join("") + `</div>`;
     return (g.postcode ? `<div class="q-pc"><label for="qPostcode">Postcode</label><input id="qPostcode" inputmode="numeric" maxlength="4" placeholder="e.g. 2010" value="${esc(answers.postcode || "")}" autocomplete="off"><span class="small">or choose a state</span></div>` : "") +
       `<div class="q-opts${g.grid ? " grid" : ""}${g.key === "state" ? " states" : ""}" role="group" aria-label="${esc(g.title || g.key)}">` +
       g.options.map(([v, l]) => `<button class="q-opt${g.grid ? "" : " radio"}" data-k="${g.key}" data-v="${v}" aria-pressed="${answers[g.key] === v}"${g.key === "state" && v !== "any" ? ` title="${esc(stateName(v))}"` : ""}>${esc(l)}</button>`).join("") + `</div>`;
@@ -1509,7 +1526,8 @@ window.GLOSSARY = {
     const main = list.filter(x => x.key !== "cancerOther"); const n = q.key === "cancerOther" ? 1 : main.indexOf(q) + 1;
     $("#qStep").textContent = `${editing ? "Editing your answers · " : ""}Step ${n} of ${main.length} · ${q.label}`;
     $("#qBar").style.width = (n / main.length * 100) + "%";
-    $("#qTitle").textContent = q.title; $("#qSub").textContent = ""; $("#qHelp").textContent = q.help;
+    $("#qTitle").textContent = q.title; $("#qSub").textContent = q.sub || ""; $("#qHelp").textContent = q.help;
+    $("#view-start").classList.toggle("centered", !!q.centered);
     box.className = q.groups ? "q-groups" : "";
     box.innerHTML = q.groups ? q.groups.map(g => `<fieldset class="q-group"><legend>${esc(g.title)}</legend>${optsHTML(g)}</fieldset>`).join("") : optsHTML(q);
     const last = qi === list.length - 1;
@@ -1527,7 +1545,7 @@ window.GLOSSARY = {
     const q = steps()[qi]; answers[k] = v;
     if (k === "cancer" && v !== "other") delete answers.cancerOther;
     if (k === "state") answers.postcode = postcodeToState(answers.postcode || "") === v ? answers.postcode : "";
-    document.querySelectorAll(`.q-opt[data-k="${k}"]`).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
+    document.querySelectorAll(`[data-k="${k}"]`).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
     if (q.groups || qi === steps().length - 1 || editing) { $("#qNext").classList.toggle("hidden", !stepDone(q)); if (q.groups && stepDone(q) && k === "state") $("#qNext").focus(); return; }
     setTimeout(() => { qi++; renderQuiz(); }, 160);
   }
@@ -1579,7 +1597,7 @@ window.GLOSSARY = {
 
   document.addEventListener("click", e => {
     const g = e.target.closest("abbr.g"); if (g) showTip(g); else hideTip();
-    const o = e.target.closest(".q-opt"); if (o) return choose(o.dataset.k, o.dataset.v);
+    const o = e.target.closest(".q-opt, .q-photo"); if (o) return choose(o.dataset.k, o.dataset.v);
     const s = e.target.closest("[data-save]"); if (s) return setSaved(s.dataset.save, !shortlist[s.dataset.save]);
     const rm = e.target.closest("[data-remove]"); if (rm) return removeSaved(rm.dataset.remove);
     if (e.target.closest("[data-undo]")) return undoRemove();
@@ -1602,7 +1620,7 @@ window.GLOSSARY = {
     .map(k => `<tr><td>${esc(k.replace(/^./, c => c.toUpperCase()))}</td><td>${esc(window.GLOSSARY[k])}</td></tr>`).join("");
 
   const RAIL = [["breast","#0b1a5e"],["lung","#26346f"],["prostate","#3a5ee0"],["bowel","#5b74d6"],["blood","#8a4b5e"],["pancreas","#4d6b8a"],["melanoma","#6b5a8e"],["ovary","#2f6f7a"],["unsure","#1d2124"]];
-  $("#cancerRail").innerHTML = RAIL.map(([k, c]) => `<a class="r-card" href="#start?${k === "melanoma" || k === "ovary" ? "cancer=other&cancerOther=" + k : "cancer=" + k}"><div class="r-img" style="background:linear-gradient(160deg, ${c}, ${c}cc 60%, #8ea2e6)"><span>${esc(k === "unsure" ? "I'm not sure" : CANCERS[k][0])}</span></div><h3>${esc(k === "unsure" ? "Not sure yet" : CANCERS[k][0])}</h3><p class="muted">${k === "unsure" ? "See studies for any cancer" : "See studies to explore"}</p></a>`).join("");
+  $("#cancerRail").innerHTML = RAIL.map(([k, c]) => `<a class="r-card" href="#start?${QUIZ[0].options.some(o => o[0] === k) ? "cancer=" + k : "cancer=other&cancerOther=" + k}"><div class="r-img" style="background:linear-gradient(160deg, ${c}, ${c}cc 60%, #8ea2e6)"><span>${esc(k === "unsure" ? "I'm not sure" : CANCERS[k][0])}</span></div><h3>${esc(k === "unsure" ? "Not sure yet" : CANCERS[k][0])}</h3><p class="muted">${k === "unsure" ? "See all cancer trials near you" : "See recruiting trials"}</p></a>`).join("");
 
   // Pure functions, exposed read-only for the fixture tests and the preview module.
   window.TrialwiseCore = Object.freeze({ normStatus, classify, localLabel, evidence, conditionEvidence, topicEvidence, mergeSources,

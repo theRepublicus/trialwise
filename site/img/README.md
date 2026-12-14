@@ -10,3 +10,7 @@ Use only photos you have the rights to: your own, or ones licensed for free comm
 
 ## Current photos
 `people-1.jpg` to `people-4.jpg` were supplied by the site owner, who confirmed they own them (14 Dec 2026).
+
+## Quiz cancer-type photos (added 14 Dec 2026)
+`q-lung.jpg`, `q-breast.jpg`, `q-prostate.jpg`, `q-bowel.jpg` were supplied by the site owner for quiz step 1, cropped to 4:3 and resized to 800x600.
+The owner is responsible for holding a licence (and model releases) for each image. Record the source and licence here before public launch.
