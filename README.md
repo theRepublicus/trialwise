@@ -12,7 +12,7 @@ Free, independent cancer clinical trial finder for Australian patients, in plain
 - **Print for my oncologist:** a one-sheet handout with trial IDs, Australian sites, contacts and questions to ask.
 - **Contact rule:** see `RESEARCH.md` §4. In-app messaging is coming soon.
 
-Static site in `site/`. `.github/workflows/pages.yml` deploys it to **GitHub Pages** on every push to `main`.
+**Single-file demo:** the whole app (HTML, styles, glossary and script) is `site/index.html`. Images are in `site/img/`; the ANZCTR snapshot is built into `site/data/` at deploy time. No build step. `.github/workflows/pages.yml` deploys `site/` to **GitHub Pages** on every push to `main`.
 
 Run locally: `python3 -m http.server -d site` and then open http://localhost:8000.
 

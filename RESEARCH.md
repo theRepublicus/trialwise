@@ -41,17 +41,17 @@ _14 Dec 2026. Live API figures were measured that day. Sources are linked. Where
 **Decision: in-app messaging is "coming soon". Published Australian site contacts are shown only when the listing meets a quality bar.**
 - 95% of listings have a central contact, but on industry trials this is often a global sponsor line. Example: Novartis listings give a US 1-888 number and a generic inbox.
 - Only **43%** name a contact at an Australian site, and **33%** give an Australian site email.
-- Rule in `app.js` (`contactInfo`): show contacts only if an Australian site is recruiting, names a phone or email, **and** the listing was updated within 12 months. Otherwise show "Direct contact: coming soon. Ask your oncologist." The sponsor's general contact is collapsed below, labelled "may be overseas".
+- Rule in `site/index.html` (`contactInfo`): show contacts only if an Australian site is recruiting, names a phone or email, **and** the listing was updated within 12 months. Otherwise show "Direct contact: coming soon. Ask your oncologist." The sponsor's general contact is collapsed below, labelled "may be overseas".
 - What would let us switch messaging on: site-verified contacts (a site opt-in form), a consent and privacy flow under the Australian Privacy Principles, and a routing SLA from the site teams.
 
 ## 5. Colours
-The rwa.xyz look is a light, dense, data-first table UI. Its brand ink `#1D2124` comes from [Brandfetch](https://brandfetch.com/rwa.xyz). We couldn't fetch rwa.xyz itself from the build environment, so the other tokens are approximations. They are all in `:root` in `styles.css` and can be swapped in one place.
+The rwa.xyz look is a light, dense, data-first table UI. Its brand ink `#1D2124` comes from [Brandfetch](https://brandfetch.com/rwa.xyz). We couldn't fetch rwa.xyz itself from the build environment, so the other tokens are approximations. They are in the `:root` blocks of the `<style>` in `site/index.html`.
 
 ## 5b. Home page design
-The home page follows the harrison.ai/au visual system: deep navy ink, a bright blue accent bar and arrow tiles, periwinkle square motifs, large tight headlines and uppercase nav. Tokens were judged by eye from screenshots, because the site blocks automated access. Only the style is reused: no logo, copy or photography. The tokens are in `site/home.css`.
+The home page follows the harrison.ai/au visual system: deep navy ink, a bright blue accent bar and arrow tiles, periwinkle square motifs, large tight headlines and uppercase nav. Tokens were judged by eye from screenshots, because the site blocks automated access. Only the style is reused: no logo, copy or photography. The tokens are in the `<style>` block of `site/index.html`.
 
 ## 5c. Homepage design language (Dec 2026)
-The homepage follows the design language of hims.com.au: a #fafafa canvas with stacked white sheets (2rem radius, 8px gaps), a fluid type scale from 40 to 82px for display text at weight 400, one gradient word in the headline, black pill buttons, 16:9 photo tiles with an arrow chip, a coloured spotlight block with a bento grid, a 3:4 card rail, a closing split section with a checklist, and a black footer. An agent read these values from their CSS. Trialwise uses its own colours, copy and imagery. Tokens are in `site/theme.css`.
+The homepage follows the design language of hims.com.au: a #fafafa canvas with stacked white sheets (2rem radius, 8px gaps), a fluid type scale from 40 to 82px for display text at weight 400, one gradient word in the headline, black pill buttons, 16:9 photo tiles with an arrow chip, a coloured spotlight block with a bento grid, a 3:4 card rail, a closing split section with a checklist, and a black footer. An agent read these values from their CSS. Trialwise uses its own colours, copy and imagery. Tokens are in the `<style>` block of `site/index.html`.
 
 ## 6. Next steps
 1. Add ANZCTR-only trials via the WHO ICTRP export or ANZCTR's XML export, in a nightly GitHub Action. De-duplicate on NCT and ACTRN IDs.
