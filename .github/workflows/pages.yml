@@ -2,6 +2,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 20 * * *"   # daily rebuild so the live trial count and freshness badges stay current
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +20,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Convert ANZCTR export (if present)
+        run: |
+          shopt -s nullglob
+          files=(data/raw/*.zip data/raw/*.xml)
+          if [ ${#files[@]} -gt 0 ]; then
+            snap=$(git log -1 --format=%cs -- data/raw)
+            python3 scripts/anzctr_import.py "${files[@]}" --snapshot="$snap"
+          else
+            echo "No ANZCTR export in data/raw; site will show ClinicalTrials.gov results only."
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

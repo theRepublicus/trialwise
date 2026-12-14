@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SYNTHETIC TEST DATA ONLY. Not real trials. Shape follows the ANZCTR XML export. -->
+<ANZCTR_Trials>
+  <ANZCTR_Trial requestNumber="999001">
+    <actrnumber>ACTRN12699000001p</actrnumber>
+    <trial_identification><studytitle>TEST trial of exercise during chemotherapy for breast cancer</studytitle><trialacronym>TEST-1</trialacronym></trial_identification>
+    <conditions><healthcondition>Breast cancer</healthcondition><conditioncode><conditioncode1>Cancer</conditioncode1><conditioncode2>Breast</conditioncode2></conditioncode></conditions>
+    <interventions><interventions>Supervised exercise program twice weekly</interventions><interventioncode>Lifestyle</interventioncode></interventions>
+    <eligibility><inclusivecriteria>Adults with early breast cancer starting chemotherapy.</inclusivecriteria><inclusiveminage>18</inclusiveminage><inclusiveminagetype>Years</inclusiveminagetype><inclusivemaxage>No limit</inclusivemaxage><inclusivegender>Females</inclusivegender><exclusivecriteria>Unable to exercise.</exclusivecriteria></eligibility>
+    <trial_design><phase>Not Applicable</phase></trial_design>
+    <recruitment><recruitmentstatus>Recruiting</recruitmentstatus><recruitmentstate>NSW,VIC</recruitmentstate><hospital>Test Hospital A - Sydney</hospital><hospital>Test Hospital B - Melbourne</hospital><postcode>2000 - Sydney</postcode><postcode>3000 - Melbourne</postcode></recruitment>
+    <sponsorship><primarysponsortype>University</primarysponsortype><primarysponsorname>Test University</primarysponsorname></sponsorship>
+    <ethicsAndSummary><summary>This test study checks whether exercise helps people cope with chemotherapy.</summary></ethicsAndSummary>
+    <contacts><contact><title>Dr</title><name>Test Contact</name><email>test@example.org</email><phone>+61 2 0000 0000</phone><country>Australia</country><type>Contact person for public queries</type></contact>
+    <contact><name>Scientific Person</name><email>sci@example.org</email><type>Contact person for scientific queries</type></contact></contacts>
+  </ANZCTR_Trial>
+  <ANZCTR_Trial requestNumber="999002">
+    <actrnumber>ACTRN12699000002p</actrnumber>
+    <trial_identification><studytitle>TEST duplicate of a ClinicalTrials.gov lung cancer study</studytitle><secondaryid>NCT00000002</secondaryid></trial_identification>
+    <conditions><healthcondition>Non-small cell lung cancer</healthcondition></conditions>
+    <trial_design><phase>Phase 2</phase></trial_design>
+    <recruitment><recruitmentstatus>Recruiting</recruitmentstatus><hospital>Test Hospital C - Brisbane</hospital><postcode>4000 - Brisbane</postcode></recruitment>
+  </ANZCTR_Trial>
+  <ANZCTR_Trial requestNumber="999003">
+    <actrnumber>ACTRN12699000003p</actrnumber>
+    <trial_identification><studytitle>TEST asthma inhaler study</studytitle></trial_identification>
+    <conditions><healthcondition>Asthma</healthcondition></conditions>
+    <recruitment><recruitmentstatus>Recruiting</recruitmentstatus><postcode>5000 - Adelaide</postcode></recruitment>
+  </ANZCTR_Trial>
+  <ANZCTR_Trial requestNumber="999004">
+    <actrnumber>ACTRN12699000004p</actrnumber>
+    <trial_identification><studytitle>TEST closed melanoma study</studytitle></trial_identification>
+    <conditions><healthcondition>Melanoma</healthcondition></conditions>
+    <recruitment><recruitmentstatus>Closed: follow-up complete</recruitmentstatus><postcode>6000 - Perth</postcode></recruitment>
+  </ANZCTR_Trial>
+</ANZCTR_Trials>

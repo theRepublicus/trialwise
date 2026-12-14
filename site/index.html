@@ -4,158 +4,145 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trialwise: find cancer clinical trials in Australia, in plain English</title>
-<meta name="description" content="Free, independent search of recruiting cancer clinical trials in Australia. Plain-English summaries, a shortlist, and a printable sheet for your oncologist.">
+<meta name="description" content="Free, independent search of recruiting cancer clinical trials in Australia. Plain-English listings, a shortlist, and questions to take to your doctor.">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="home.css">
 </head>
 <body>
-<div class="announce">Free and independent: no drug company or hospital pays to be listed. <a href="#" data-go="about">How we stay neutral &rarr;</a></div>
-<header class="top">
+
+<!-- ============ Site chrome (hidden during the quiz) ============ -->
+<div class="announce chrome">Free and independent: no drug company or hospital pays to be listed. <a href="#about">How we stay neutral &rarr;</a></div>
+<header class="top chrome">
   <div class="top-inner">
-    <a class="brand" href="#" data-go="home">Trialwise</a>
+    <a class="brand" href="#home">Trialwise</a>
     <nav aria-label="Main">
-      <button class="navbtn" data-go="results">Trials</button>
-      <button class="navbtn" data-go="shortlist">My shortlist <span class="count" id="shortCount">0</span></button>
-      <button class="navbtn" data-go="glossary">Word list</button>
-      <button class="navbtn" data-go="about">About</button>
+      <a class="navbtn" href="#shortlist" data-nav="shortlist">My shortlist <span class="count" id="shortCount">0</span></a>
+      <a class="navbtn" href="#words" data-nav="words">Medical words</a>
+      <a class="navbtn" href="#about" data-nav="about">About</a>
     </nav>
-    <a class="cta-link" href="#start" data-scroll="start">Find a trial <span class="arrow" aria-hidden="true">&#8599;</span></a>
+    <a class="cta-link" href="#start">Find a trial <span class="arrow" aria-hidden="true">&#8599;</span></a>
   </div>
 </header>
 
 <main>
-  <!-- Start / profile -->
-  <section id="view-home">
+  <!-- ============ Home ============ -->
+  <section id="view-home" class="view">
     <div class="hero">
       <i class="px p1"></i><i class="px p2"></i><i class="px p3"></i><i class="px p4"></i><i class="px p5"></i>
       <div class="hero-inner">
         <h1>Find a cancer clinical trial in Australia, in plain English.</h1>
-        <a class="btn-arrow" href="#start" data-scroll="start">Get started <span class="arrow" aria-hidden="true">&#8599;</span></a>
+        <a class="btn-arrow" href="#start">Get started <span class="arrow" aria-hidden="true">&#8599;</span></a>
+        <p class="hero-note">Four quick questions. No sign-up.</p>
       </div>
     </div>
 
-    <div class="trust">
-      <p class="trust-lead">Live from the world's largest trial registry, checked every time you search.</p>
-      <dl class="stats">
-        <div><dt id="statTrials">&mdash;</dt><dd>cancer trials recruiting in Australia right now</dd></div>
-        <div><dt>3</dt><dd>questions to start, with no sign-up</dd></div>
-        <div><dt>$0</dt><dd>always free. No sponsor pays for a spot.</dd></div>
-      </dl>
-    </div>
+    <dl class="stats">
+      <div><dt id="statTrials">&mdash;</dt><dd>cancer trials recruiting in Australia right now</dd></div>
+      <div><dt>4</dt><dd>simple questions. You don't need to know your stage.</dd></div>
+      <div><dt>$0</dt><dd>always free. No sponsor pays for a spot.</dd></div>
+    </dl>
 
     <div class="mission">
-      <div class="tiles" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i></div>
+      <div class="photos" aria-hidden="true">
+        <div class="ph ph1"></div><div class="ph ph2"></div><div class="ph ph3"></div>
+      </div>
       <div>
         <h2 class="display">Clearer choices, sooner.</h2>
-        <p>Trial listings are written for researchers. Trialwise explains them in everyday words, so you can walk into your next appointment knowing what to ask.</p>
+        <p>Trial listings are written for researchers. We explain them in everyday words, so you can walk into your next appointment knowing what to ask.</p>
         <p>Your answers stay on your device. We don't collect your name or email, and we never sell data.</p>
+        <a class="btn-solid" href="#start">Find trials for me <span class="arrow" aria-hidden="true">&#8599;</span></a>
       </div>
     </div>
 
-    <h2 class="display section-title">Three steps from diagnosis to a conversation with your oncologist.</h2>
     <div class="how">
-      <article><span class="num">01</span><h3>Answer three questions</h3><p>Cancer type, where you live and, if you like, your age. You don't need to know your stage or test results.</p><i class="corner" aria-hidden="true"></i></article>
-      <article><span class="num">02</span><h3>Read it in plain English</h3><p>Each trial shows what's being tested, the nearest Australian sites, and when the listing was last updated. Medical words are explained when you tap them.</p><i class="corner" aria-hidden="true"></i></article>
-      <article><span class="num">03</span><h3>Print for your oncologist</h3><p>Save the trials that interest you, then print one sheet with trial IDs, sites, contacts and questions to ask.</p><i class="corner" aria-hidden="true"></i></article>
+      <article><span class="num">01</span><h3>Answer four questions</h3><p>Your cancer type, what you've been told, your treatment so far and where you live. "I'm not sure" is always an option.</p><i class="corner" aria-hidden="true"></i></article>
+      <article><span class="num">02</span><h3>See trials in plain English</h3><p>What each trial is testing, where it runs, and why it showed up for you.</p><i class="corner" aria-hidden="true"></i></article>
+      <article><span class="num">03</span><h3>Take questions to your doctor</h3><p>Save trials and print one page for your oncologist.</p><i class="corner" aria-hidden="true"></i></article>
     </div>
 
-    <h2 class="display section-title" id="start">Start here</h2>
-    <div class="card" id="onboard">
-      <div class="steps" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div id="step1">
-        <h2>What type of cancer is it?</h2>
-        <p class="small">Pick the closest match. You can change this later.</p>
-        <div class="choices" id="cancerChoices" role="group" aria-label="Cancer type"></div>
-        <div class="field hidden" id="otherWrap">
-          <label for="otherText">Type the name your doctor used</label>
-          <input type="text" id="otherText" placeholder="e.g. mesothelioma">
-        </div>
-        <div class="row"><button class="btn primary" id="next1" disabled>Next</button></div>
-      </div>
-      <div id="step2" class="hidden">
-        <h2>Where do you live?</h2>
-        <p class="small">We show trials with a site in your state first. Travel interstate is sometimes possible.</p>
-        <div class="field">
-          <label for="postcode">Postcode or state</label>
-          <div class="row">
-            <input type="text" id="postcode" inputmode="numeric" maxlength="4" placeholder="Postcode, e.g. 2010" style="min-width:160px">
-            <span class="small">or</span>
-            <select id="stateSel" aria-label="State or territory"></select>
-          </div>
-        </div>
-        <div class="row"><button class="btn ghost" data-back="1">Back</button><button class="btn primary" id="next2">Next</button></div>
-      </div>
-      <div id="step3" class="hidden">
-        <h2>A little about you <span class="small">(optional)</span></h2>
-        <div class="field">
-          <label for="age">Age</label>
-          <input type="number" id="age" min="0" max="110" placeholder="e.g. 58" style="min-width:120px">
-        </div>
-        <div class="field">
-          <label>Have you already had treatment for this cancer?</label>
-          <div class="choices" id="treatedChoices" role="group" aria-label="Previous treatment" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>
-        </div>
-        <div class="row"><button class="btn ghost" data-back="2">Back</button><button class="btn primary" id="finish">Show trials</button></div>
-        <p class="reassure">You don't need to know your cancer stage or gene test results to start. Your oncologist can help match those details later.</p>
-      </div>
+    <div class="cta-band">
+      <h2 class="display">Ready? It takes about a minute.</h2>
+      <a class="btn-arrow light" href="#start">Get started <span class="arrow" aria-hidden="true">&#8599;</span></a>
     </div>
   </section>
 
-  <!-- Results -->
-  <section id="view-results" class="hidden">
-    <h1 id="resTitle">Trials</h1>
-    <div class="toolbar">
-      <span class="chip" id="profChip"></span>
-      <button class="btn sm" data-go="home">Change answers</button>
-      <label><input type="checkbox" id="onlyState" checked> Only trials with a site in my state</label>
-      <label><input type="checkbox" id="incSoon"> Include trials opening soon</label>
-      <label>Sort <select id="sortSel"><option value="near">Sites near me</option><option value="fresh">Most recently updated</option><option value="phase">Later phase first</option></select></label>
+  <!-- ============ Results ============ -->
+  <section id="view-results" class="view hidden">
+    <div class="res-head">
+      <div>
+        <h1 id="resTitle">Trials for you</h1>
+        <p class="res-sub" id="profChip"></p>
+      </div>
+      <a class="btn sm" href="#start">Change answers</a>
+    </div>
+    <div class="res-tools">
+      <label class="switch"><input type="checkbox" id="otherStates"> <span>Show trials in other states too</span></label>
+      <label class="switch"><input type="checkbox" id="incSoon"> <span>Include trials opening soon</span></label>
     </div>
     <p class="status" id="status" aria-live="polite"></p>
     <div class="list" id="list"></div>
-    <div class="more-sources card">
-      <h3>Not every Australian trial is listed here</h3>
-      <p class="small" style="margin:0">Trialwise reads <a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a>, the largest registry, which most Australian cancer trials also use. Some trials are only on the Australian registry. Check these too, or ask your oncologist:
-      <a id="anzctrLink" href="https://www.anzctr.org.au/TrialSearch.aspx" target="_blank" rel="noopener">ANZCTR</a> ·
-      <a href="https://www.australianclinicaltrials.gov.au/" target="_blank" rel="noopener">Australian Clinical Trials</a>.</p>
+    <div class="sources card">
+      <h3>Where these trials come from</h3>
+      <p class="small" id="anzNote"></p>
+      <p class="small">Every search reads <a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a> live. Ask your oncologist about trials not listed online.</p>
     </div>
   </section>
 
-  <!-- Shortlist -->
-  <section id="view-shortlist" class="hidden">
+  <!-- ============ Shortlist ============ -->
+  <section id="view-shortlist" class="view hidden">
     <h1>My shortlist</h1>
-    <p class="lede">Take this to your next appointment. Your oncologist can tell you which trials suit your situation.</p>
-    <div class="row noprint" style="margin-bottom:14px">
-      <button class="btn primary" id="printBtn">Print for my oncologist</button>
-      <button class="btn" id="recheckBtn">Re-check status now</button>
-      <button class="btn ghost" id="clearBtn">Clear shortlist</button>
+    <p class="lede">Questions to take to your doctor, plus the trials you saved. Print this page for your next appointment.</p>
+    <div class="row noprint" style="margin-bottom:16px">
+      <button class="btn primary" id="printBtn">Print for my doctor</button>
+      <button class="btn" id="recheckBtn">Re-check status</button>
+      <button class="btn ghost" id="clearBtn">Clear</button>
     </div>
     <p class="status" id="shortStatus" aria-live="polite"></p>
     <div class="list" id="shortList"></div>
   </section>
 
-  <section id="view-glossary" class="hidden">
-    <h1>Word list</h1>
-    <p class="lede">Medical words you'll see in trial listings, in plain English. Underlined words on trial pages show these when you tap or hover.</p>
-    <dl class="glossary-list" id="glossList"></dl>
+  <!-- ============ Medical words ============ -->
+  <section id="view-words" class="view hidden">
+    <h1>Medical words, in plain English</h1>
+    <p class="lede">Words you'll see in trial listings. On trial pages, underlined words show these meanings when you tap them. The original wording is always kept in each trial's full information.</p>
+    <table class="words"><thead><tr><th>Medical language</th><th>Patient language</th></tr></thead><tbody id="wordsBody"></tbody></table>
   </section>
 
-  <section id="view-about" class="hidden">
+  <!-- ============ About ============ -->
+  <section id="view-about" class="view hidden">
     <h1>About Trialwise</h1>
-    <div class="card" style="max-width:720px">
-      <p><b>Free and independent.</b> No drug company, hospital or recruiter pays to be listed or ranked. We don't sell leads or data. Trials are ordered by distance, freshness or phase, never by sponsor.</p>
-      <p><b>Live data.</b> Every search reads ClinicalTrials.gov at that moment, so you see the latest recruiting status. Each trial shows when its team last updated the listing. Listings not updated in over 12 months are flagged, because they may be out of date.</p>
-      <p><b>Private.</b> Your answers and shortlist are stored only in this browser. Nothing is sent to us. Searches go straight from your device to ClinicalTrials.gov and include only the cancer type.</p>
-      <p><b>Not medical advice.</b> A trial listing is not a recommendation. Always talk to your oncologist before contacting a trial team or changing treatment.</p>
-      <p><b>Messaging trial teams: coming soon.</b> Registry contact details are often a company's global phone line rather than the Australian site team, so we don't offer in-app messaging yet. Where a listing names an Australian site contact, we show it.</p>
-      <p class="small">Trial data © the registries and trial sponsors, via the ClinicalTrials.gov public API. Plain-English summaries are general and may simplify details.</p>
+    <div class="prose">
+      <p><b>Free and independent.</b> No drug company, hospital or recruiter pays to be listed or ranked. We don't sell leads or data.</p>
+      <p><b>Up-to-date.</b> Every search reads ClinicalTrials.gov live. Trials that are only on the Australian registry (ANZCTR) come from a regularly refreshed copy, and are labelled with the date it was checked.</p>
+      <p><b>No match scores.</b> We never show figures like "98% match". A trial showing up does not mean you're eligible or that it's right for you. Only your doctor and the trial team can tell you that.</p>
+      <p><b>Private.</b> Your answers and shortlist stay in this browser. Searches go straight from your device to ClinicalTrials.gov and include only the cancer type.</p>
+      <p><b>Messaging trial teams: coming soon.</b> Registry contact details are often a company's global line rather than the Australian site team. Where a listing names an Australian contact, we show it in the trial's full information.</p>
+      <p class="small" id="photoCredits"></p>
     </div>
   </section>
 
   <div id="printSheet"></div>
 </main>
 
-<footer><div class="inner">Trialwise is free and independent. Not medical advice. Data from ClinicalTrials.gov, fetched live. <a href="#" data-go="about">How it works</a></div></footer>
+<footer class="chrome"><div class="inner">Trialwise is free and independent. Not medical advice. <a href="#about">How it works</a></div></footer>
+
+<!-- ============ Onboarding quiz (full screen, separate flow) ============ -->
+<section id="view-start" class="quiz hidden" aria-label="Find trials for me">
+  <header class="quiz-top">
+    <button class="quiz-back" id="qBack" aria-label="Back">&larr; Back</button>
+    <a class="brand" href="#home">Trialwise</a>
+    <a class="quiz-exit" href="#home" aria-label="Exit">&times;</a>
+  </header>
+  <div class="quiz-body">
+    <p class="q-step" id="qStep"></p>
+    <div class="q-bar"><i id="qBar"></i></div>
+    <h1 class="q-title" id="qTitle"></h1>
+    <p class="q-sub" id="qSub"></p>
+    <div id="qOptions"></div>
+    <p class="q-help" id="qHelp"></p>
+    <button class="q-next hidden" id="qNext">Next</button>
+  </div>
+</section>
 
 <script src="glossary.js"></script>
 <script src="app.js"></script>

@@ -2,7 +2,9 @@
 
 Free, independent cancer clinical trial finder for Australian patients, in plain English.
 
-- **3-question start:** cancer type, state or postcode, and optional age and prior treatment. No sign-up. Stage and gene results aren't needed.
+- **Onboarding quiz (`#start`):** a separate, full-screen flow with one question per screen. It asks cancer type, what the patient has been told, treatment so far, and location. Every question has "I'm not sure". Every call-to-action leads here.
+- **Result cards:** a plain-English title, location, study type, "What is this trial about?", "Why this trial appeared" (based on the listing's wording, never a match score), and "What would taking part involve?". The original wording sits behind "View full trial information".
+- **ANZCTR:** trials from an official ANZCTR XML export (see `data/raw/README.md`) are merged in and de-duplicated against ClinicalTrials.gov.
 - **Live data:** every search calls the [ClinicalTrials.gov API v2](https://clinicaltrials.gov/data-api/api) from the browser. It supports CORS and needs no key or backend.
 - **Plain English:** a glossary of 70+ terms is underlined in every listing. Each listing also explains its phase, sponsor type and what's being tested.
 - **Freshness flags:** each listing shows its "last updated" age. Over 12 months is flagged red.
