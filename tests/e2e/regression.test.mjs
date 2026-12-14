@@ -441,3 +441,108 @@ test("T48 demo accounts switcher: top-centre menu switches guest, patient, retur
   assert.equal(await p.evaluate(() => localStorage.getItem("tw.session")), null);
   await clean(p);
 });
+
+// ---------- 12. Resources: cancer types, treatments and medical words ----------
+test("T49 resources: nav link, cancer and treatment pages, treatment links on trial cards, fallback page, #words redirect", async () => {
+  const reg = registry();
+  reg.extra.push(ctStudy({ id: "DEMO-R01", title: "DEMO R01 resources link study", status: "RECRUITING", minAge: "18 Years",
+    summary: "This fictional study tests an immunotherapy medicine. It is used only for automated tests.",
+    interventions: [{ name: "DEMO-mab Z", type: "BIOLOGICAL" }, { name: "Stereotactic radiation", type: "RADIATION" }],
+    locations: [loc("Example Hospital North", "Sydney", "New South Wales", "RECRUITING")] }));
+  const p = await openPage(browser, { reg });
+  const h1s = () => p.$$eval("#view-resources h1", els => els.map(e => e.textContent.trim()));
+  const at = async h => { await p.waitForFunction(x => location.hash === x, h); await p.waitForTimeout(60); };
+  // Nav: "Resources" replaces "Medical words" and is marked current on every Resources page.
+  const nav = p.locator('#navLinks a[data-nav="resources"]');
+  assert.equal((await nav.textContent()).trim(), "Resources");
+  assert.equal(await p.locator('#navLinks a[href="#words"]').count(), 0);
+  await nav.click(); await at("#resources");
+  assert.deepEqual(await h1s(), ["Resources"]);
+  assert.equal(await nav.getAttribute("aria-current"), "page");
+  for (const h of ["Cancer types", "Types of treatment", "Medical words"]) assert.equal(await p.locator(`#view-resources h2:text-is("${h}")`).count(), 1, h);
+  // Cancer page: one h1, quiz link pre-filled with the cancer type, Australian sources, doctor note.
+  await p.click('#view-resources a[href="#resources/cancer/breast"]'); await at("#resources/cancer/breast");
+  assert.deepEqual(await h1s(), ["Breast cancer"]);
+  assert.equal(await p.evaluate(() => document.activeElement.textContent.trim()), "Breast cancer", "focus moves to the page heading");
+  assert.equal(await nav.getAttribute("aria-current"), "page");
+  assert.equal(await p.getAttribute('#view-resources a:has-text("Find trials for breast cancer")', "href"), "#start?who=self&cancer=breast");
+  assert.ok(await p.locator('#view-resources a[href^="https://www.cancer.org.au/"]').count() >= 1);
+  assert.match(await p.textContent("#view-resources"), /Talk to your doctor/);
+  // Treatment page.
+  await p.click('#view-resources .res-chips a[href="#resources/treatment/chemotherapy"]'); await at("#resources/treatment/chemotherapy");
+  assert.deepEqual(await h1s(), ["Chemotherapy"]);
+  for (const h of ["What it is", "How it is given", "What it might mean in a trial", "Questions to ask your doctor", "Talk to your doctor"]) assert.equal(await p.locator(`#view-resources h2:text-is("${h}")`).count(), 1, h);
+  // Treatment words on a trial card lead to their page.
+  await results(p);
+  await card(p, "DEMO-R01").locator('.tc-purpose a.g:text-is("immunotherapy")').click(); await at("#resources/treatment/immunotherapy");
+  assert.deepEqual(await h1s(), ["Immunotherapy"]);
+  // Interventions: a known treatment type goes to its guide, anything else to a fallback page.
+  await go(p, "#results"); await card(p, "DEMO-R01").locator("summary").click();
+  await card(p, "DEMO-R01").locator('a.tlink:text-is("Stereotactic radiation")').click(); await at("#resources/treatment/radiotherapy");
+  assert.deepEqual(await h1s(), ["Radiotherapy"]);
+  await go(p, "#results"); await card(p, "DEMO-R01").locator("summary").click();
+  await card(p, "DEMO-R01").locator('a.tlink:text-is("DEMO-mab Z")').click();
+  await p.waitForFunction(() => location.hash.startsWith("#resources/treatment/demo-mab-z")); await p.waitForTimeout(60);
+  assert.deepEqual(await h1s(), ["DEMO-mab Z"]);
+  assert.match(await p.textContent("#view-resources"), /We don't have a plain-English page for this yet\..*biological medicine/s);
+  // Unknown slugs never show a blank page.
+  await go(p, "#resources/treatment/not-a-real-treatment");
+  assert.deepEqual(await h1s(), ["Not a real treatment"]);
+  assert.match(await p.textContent("#view-resources"), /We don't have a plain-English page for this yet/);
+  assert.equal(await p.locator('#view-resources a[href="#resources/treatment"]').count() >= 1, true);
+  assert.equal(await p.locator('#view-resources a[href^="https://www.eviq.org.au/"]').count(), 1);
+  // Old #words link redirects to the Medical words section; treatment words there link to their guide.
+  await go(p, "#words"); await at("#resources/words");
+  assert.deepEqual(await h1s(), ["Medical words, in plain English"]);
+  assert.ok(await p.locator("#wordsBody tr").count() > 60);
+  assert.equal(await p.locator('#wordsBody a[href="#resources/treatment/chemotherapy"]').count(), 1);
+  assert.equal(await p.locator('footer a[href="#words"]').count(), 0);
+  assert.equal(await p.locator('footer a[href="#resources/words"]').count(), 1);
+  await clean(p);
+  // Accessibility, overflow and tap targets on Resources pages (desktop and 390px).
+  const axe = await readFile(require.resolve("axe-core/axe.min.js"), "utf8");
+  const found = [];
+  for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
+    const m = await openPage(browser, { viewport, reducedMotion: "reduce" });
+    for (const r of ["resources", "resources/cancer", "resources/cancer/meso", "resources/treatment", "resources/treatment/placebo", "resources/treatment/xyz", "resources/words"]) {
+      await go(m, "#" + r); await m.waitForTimeout(80);
+      assert.equal(await m.$$eval("#view-resources h1", els => els.length), 1, r + " has one h1");
+      assert.equal(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "overflow on #" + r);
+      const small = await m.$$eval("#view-resources a.btn, #view-resources .res-grid a, #view-resources .res-chips a, #view-resources .res-crumbs a", els => els
+        .filter(e => e.offsetParent).map(e => [e.textContent.trim().slice(0, 30), Math.round(e.getBoundingClientRect().height)]).filter(([, h]) => h < 44));
+      assert.deepEqual(small, [], "targets under 44px on #" + r);
+      await m.addScriptTag({ content: axe });
+      const v = await m.evaluate(async () => (await axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] } }))
+        .violations.filter(x => x.impact === "serious" || x.impact === "critical").map(x => `${x.id}: ${x.nodes.slice(0, 3).map(n => n.target.join(" ")).join(", ")}`));
+      v.forEach(x => found.push(`${viewport.width}px #${r} ${x}`));
+    }
+    await clean(m);
+  }
+  assert.deepEqual(found, []);
+});
+
+test("T50 My Trialwise: progress stages drive the printout; Discover shows real new studies; mark all read clears the bell", async () => {
+  const p = await openPage(browser, { signedIn: false });
+  await p.click("#demoBtn"); await p.click('#demoMenu [data-persona="returning"]');
+  await p.waitForSelector("#view-my:not(.hidden) .my-new h2:not(:has-text('Checking'))");
+  for (const t of ["Overview", "Discover", "My trials", "For you", "Settings"]) assert.equal(await p.locator("#mySide a", { hasText: t }).count(), 1, t);
+  const bell = +(await p.textContent("#bellBtn .count"));
+  assert.ok(bell > 0, "bell shows new updates");
+  await go(p, "#my?p=discover");
+  assert.equal(await p.locator("#view-my .my-event").count(), bell);
+  assert.match(await p.textContent("#view-my .my-event"), /New study listed/);
+  await p.click("[data-mark-read]");
+  assert.equal(await p.textContent("#bellBtn .count"), "0");
+  await go(p, "#my?p=trials");
+  const sel = p.locator("#view-my select[data-stage]").first(); const id = await sel.getAttribute("data-stage");
+  assert.equal(await sel.inputValue(), "To review");
+  await sel.selectOption("Ready to discuss");
+  assert.match(await p.textContent("#toast"), /your own notes, not a clinical assessment/);
+  const entry = await p.evaluate(i => JSON.parse(localStorage.getItem("tw.shortlist"))[i], id);
+  assert.equal(entry.stage, "Ready to discuss"); assert.equal(entry.selected, true);
+  await go(p, "#shortlist");
+  assert.equal(await p.inputValue(`#shortList select[data-stage="${id}"]`), "Ready to discuss");
+  await go(p, "#my?p=foryou");
+  assert.ok(await p.locator('#view-my a[href="#resources/cancer/breast"]').count() > 0, "links into Resources for the user's cancer");
+  await clean(p);
+});

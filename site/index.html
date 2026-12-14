@@ -145,7 +145,7 @@ table.words th { text-align: left; color: var(--ink); padding: 10px 12px 10px 0;
 table.words td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
 table.words td:first-child { color: var(--ink); width: 34%; font-weight: 500; }
 .prose { max-width: 720px; color: var(--ink); }
-#view-shortlist h1, #view-words h1, #view-about h1 { color: var(--ink); font-weight: 500; letter-spacing: -0.025em; }
+#view-shortlist h1, #view-resources h1, #view-about h1 { color: var(--ink); font-weight: 500; letter-spacing: -0.025em; }
 @media (max-width: 800px) {
   .q-opts.grid { grid-template-columns: 1fr 1fr; }
   .q-opt { padding: 14px; font-size: 16px; }
@@ -825,6 +825,40 @@ dialog.sheet::backdrop { background: rgba(14,22,40,.45); }
   .my-new { padding: 20px; } .my-new h2 { font-size: 24px; }
   .top-ctas .bell-btn { display: none !important; }
 }
+/* ===== Resources ===== */
+#view-resources .res { max-width: 860px; }
+.res-crumbs ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; padding: 0; margin: 0 0 8px; font-size: 15px; color: var(--ink-2); }
+.res-crumbs li { display: flex; align-items: center; min-width: 0; }
+.res-crumbs li + li::before { content: "\203A"; margin-right: 8px; color: var(--ink-2); }
+.res-crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+.res-crumbs [aria-current] { overflow-wrap: anywhere; }
+#view-resources h2 { color: var(--ink); font-weight: 600; margin: 28px 0 8px; }
+#view-resources .lede { max-width: 720px; }
+#view-resources p, .res-list li { color: var(--ink); max-width: 720px; }
+.res-sec { margin: 32px 0; }
+.res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 12px 0 0; }
+.res-grid a { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 64px; height: 100%; padding: 12px 16px; border: 1px solid var(--line-2); border-radius: 12px; background: #fff; color: var(--ink); text-decoration: none; }
+.res-grid a b { font-weight: 600; }
+.res-grid a span { font-size: 14px; color: var(--ink-2); line-height: 1.4; }
+.res-grid a:hover { border-color: var(--accent); background: var(--accent-soft, #edf2fe); }
+.res-list { padding-left: 22px; margin: 8px 0; }
+.res-list li { margin: 6px 0; }
+.res-chips { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.res-chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line-2); border-radius: 9999px; background: #fff; color: var(--ink); text-decoration: none; font-size: 15px; }
+.res-chips a:hover { border-color: var(--accent); }
+.res-cta { margin: 24px 0; }
+.res-cta a.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 22px; text-decoration: none; }
+.res-sources { padding-left: 22px; margin: 8px 0; }
+.res-sources li { margin: 4px 0; }
+.res-sources a { display: inline-block; padding: 8px 0; overflow-wrap: anywhere; }
+.res-doctor { margin: 36px 0 8px; padding: 16px 20px; background: var(--surface); border-left: 4px solid var(--accent); border-radius: var(--radius); }
+.res-doctor h2 { margin: 0 0 6px !important; font-size: 18px; }
+.res-doctor p { margin: 0; }
+#resWords table.words td a { color: var(--ink); text-decoration: underline dotted var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a.g { color: inherit; text-decoration: underline dotted var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a.g:hover, #resWords table.words td a:hover { text-decoration-style: solid; }
+a.tlink { color: var(--accent); }
+@media (max-width: 640px) { .res-crumbs li:last-child { display: none; } }
 </style>
 </head>
 <body>
@@ -844,7 +878,7 @@ dialog.sheet::backdrop { background: rgba(14,22,40,.45); }
     <a class="brand" href="#home" id="brandLink">Trialwise</a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <a href="#start" class="nav-find" id="navFind">Find my trials</a>
-      <a href="#words" data-nav="words">Medical words</a>
+      <a href="#resources" data-nav="resources">Resources</a>
       <a href="#about" data-nav="about">About</a>
       <a href="#me" data-nav="my" id="navAccount" data-signin>Sign in</a>
       <button class="nav-logout" id="navLogout" type="button" hidden>Sign out</button>
@@ -1092,11 +1126,13 @@ dialog.sheet::backdrop { background: rgba(14,22,40,.45); }
     <div id="shortPromo"></div>
   </section>
 
-  <!-- ============ Medical words ============ -->
-  <section id="view-words" class="view hidden">
-    <h1 tabindex="-1">Medical words, in plain English</h1>
-    <p class="lede">Words you'll see in trial listings. On trial pages, underlined words show these meanings when you tap them. The original wording is always kept in each trial's full information.</p>
-    <table class="words"><thead><tr><th>Medical language</th><th>Patient language</th></tr></thead><tbody id="wordsBody"></tbody></table>
+  <!-- ============ Resources: cancer types, treatments, medical words (rendered by the Resources script) ============ -->
+  <section id="view-resources" class="view hidden">
+    <div id="resRoot" class="res"></div>
+    <div id="resWords" class="res" hidden>
+      <table class="words"><thead><tr><th>Medical language</th><th>Patient language</th></tr></thead><tbody id="wordsBody"></tbody></table>
+    </div>
+    <div id="resEnd" class="res"></div>
   </section>
 
   <!-- ============ About ============ -->
@@ -1143,7 +1179,7 @@ dialog.sheet::backdrop { background: rgba(14,22,40,.45); }
 <footer class="chrome">
   <div class="foot">
     <div><a class="brand light" href="#home">Trialwise</a><p>Free, independent cancer trial search for Australians. For discussion with your treating team. Not medical advice.</p></div>
-    <div><h4>Find trials</h4><a href="#start" data-find>Find my trials</a><a href="#shortlist">My shortlist</a><a href="#words">Medical words</a><a href="#about">How we stay neutral</a></div>
+    <div><h4>Find trials</h4><a href="#start" data-find>Find my trials</a><a href="#shortlist">My shortlist</a><a href="#resources">Cancer and treatment guides</a><a href="#resources/words">Medical words</a><a href="#about">How we stay neutral</a></div>
     <div><h4>Previews</h4><a href="#account">Account</a><a href="#dashboard">My Trialwise</a><a href="#support">People I support</a><a href="#research">For researchers</a></div>
     <div><h4>Sources</h4><a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a><a href="https://www.anzctr.org.au" target="_blank" rel="noopener">ANZCTR</a></div>
   </div>
@@ -1256,7 +1292,13 @@ window.GLOSSARY = {
   "basket trial": "A trial open to people with different cancer types that share the same feature, such as a gene change.",
   "adverse events": "Unwanted medical problems during the study.",
   "adverse event": "An unwanted medical problem during the study.",
-  "triple-negative": "A breast cancer that lacks three common targets (oestrogen, progesterone and HER2 receptors)."
+  "triple-negative": "A breast cancer that lacks three common targets (oestrogen, progesterone and HER2 receptors).",
+  "surgery": "An operation to remove cancer, find out more about it, or ease symptoms.",
+  "radiation therapy": "Another name for radiotherapy: targeted radiation (like strong x-rays) that kills cancer cells.",
+  "bone marrow transplant": "Another name for a stem cell transplant: replacing damaged bone marrow with healthy blood-forming cells.",
+  "endocrine therapy": "Another name for hormone therapy: treatment that blocks hormones some cancers need to grow.",
+  "supportive care": "Care that helps you cope with cancer and its treatment, such as easing side effects, pain and worry.",
+  "palliative care": "Care that eases symptoms and improves quality of life. It can be given at any stage, alongside other treatment."
 };
 </script>
 <script>
@@ -1405,7 +1447,8 @@ window.GLOSSARY = {
   const gRe = new RegExp("\\b(" + gKeys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")\\b", "gi");
   const gloss = text => esc(text).replace(gRe, m => {
     const def = window.GLOSSARY[m.toLowerCase()];
-    return def ? `<abbr class="g" tabindex="0" data-def="${esc(def)}">${m}</abbr>` : m;
+    const href = def && window.TrialwiseResources?.termHref(m);   // treatment words link to their Resources page
+    return !def ? m : href ? `<a class="g" href="${esc(href)}" data-def="${esc(def)}">${m}</a>` : `<abbr class="g" tabindex="0" data-def="${esc(def)}">${m}</abbr>`;
   });
   let tipEl = null;
   function showTip(el) {
@@ -1417,9 +1460,9 @@ window.GLOSSARY = {
     tipEl.style.top = (window.scrollY + r.bottom + 6) + "px";
   }
   function hideTip() { if (tipEl) { tipEl.remove(); tipEl = null; } }
-  document.addEventListener("mouseover", e => { if (e.target.matches?.("abbr.g")) showTip(e.target); });
-  document.addEventListener("mouseout", e => { if (e.target.matches?.("abbr.g")) hideTip(); });
-  document.addEventListener("focusin", e => { if (e.target.matches?.("abbr.g")) showTip(e.target); });
+  document.addEventListener("mouseover", e => { if (e.target.matches?.(".g[data-def]")) showTip(e.target); });
+  document.addEventListener("mouseout", e => { if (e.target.matches?.(".g[data-def]")) hideTip(); });
+  document.addEventListener("focusin", e => { if (e.target.matches?.(".g[data-def]")) showTip(e.target); });
   document.addEventListener("focusout", hideTip);
   document.addEventListener("keydown", e => { if (e.key === "Escape") hideTip(); });
 
@@ -1859,7 +1902,7 @@ window.GLOSSARY = {
           <p><b>Official (scientific) title:</b> ${gloss(t.officialTitle || t.title)}</p>
           <p><b>Run by:</b> ${esc(t.sponsor || "not stated")}${SPONSOR[t.sponsorClass] ? ", " + SPONSOR[t.sponsorClass] : ""}</p>
           <p><b>Type of study:</b> ${esc(studyKind(t))}.${(t.phases || []).filter(x => PHASE[x]?.[1]).map(x => " " + esc(PHASE[x][0]) + ": " + esc(PHASE[x][1].toLowerCase()) + ".").join("")}${t.allocation === "RANDOMIZED" ? " Randomised: people are put into groups by chance." : ""}</p>
-          ${tested ? `<p><b>Being studied:</b> ${esc(tested)}</p>` : ""}
+          ${tested ? `<p><b>Being studied:</b> ${window.TrialwiseResources?.interventionsHTML(t.interventions) || esc(tested)}</p>` : ""}
           <p><b>Overall study status:</b> ${STATUS_LABEL[c.global]} <span class="small">(registry value ${esc(c.global)})</span>. This is for the whole study, worldwide. Site status is listed above.</p>
           <h4>Who can join (as listed)</h4>
           <dl class="involve"><dt>Age</dt><dd>${esc(ageText(t))}</dd><dt>Sex</dt><dd>${esc(sexText(t))}</dd>
@@ -2723,7 +2766,7 @@ window.GLOSSARY = {
   document.addEventListener("click", e => { if (!e.target.closest("#demoSwitch") && !$("#demoMenu").hidden) setDemoMenu(false); });
   $("#demoMenu").innerHTML = PERSONAS.map(p => `<button type="button" role="menuitemradio" aria-checked="false" data-persona="${p.id}"><b>${esc(p.label)}</b><span>${esc(p.desc)}</span></button>`).join("");
 
-  const VIEWS = ["home", "start", "results", "shortlist", "words", "about", "my", "me", "account", "dashboard", "profile", "updates", "preferences", "support", "research"];
+  const VIEWS = ["home", "start", "results", "shortlist", "resources", "about", "my", "me", "account", "dashboard", "profile", "updates", "preferences", "support", "research"];
   const DEMO_VIEWS = new Set(["account", "dashboard", "profile", "updates", "preferences", "support", "research"]);
   let lastView = null;
   // Mobile menu: one button opens every nav link as a panel; Escape or any navigation closes it.
@@ -2741,8 +2784,11 @@ window.GLOSSARY = {
   $("#menuBtn")?.addEventListener("click", () => setMenu($("#menuBtn").getAttribute("aria-expanded") !== "true"));
   document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setMenu(false); $("#menuBtn").focus(); } });
   function route() {
-    const [rawV, qs] = (location.hash || "#home").slice(1).split("?");
-    let v = rawV; if (!VIEWS.includes(v)) v = "home";
+    let [rawV, qs] = (location.hash || "#home").slice(1).split("?");
+    if (rawV === "words") { rawV = "resources/words"; history.replaceState(null, "", "#resources/words"); }   // old Medical words link
+    const [baseV, ...subV] = rawV.split("/");
+    let v = baseV; if (!VIEWS.includes(v)) v = "home";
+    const vk = v === "resources" ? rawV : v;   // each Resources page counts as its own view for scroll and focus
     if (v === "results" && !profile) { location.hash = "#start"; return; }
     VIEWS.forEach(x => $("#view-" + x).classList.toggle("hidden", x !== v));
     document.querySelectorAll(".chrome").forEach(el => el.classList.toggle("hidden", v === "start" || (el.id === "demoBanner" && !DEMO_VIEWS.has(v))));
@@ -2755,15 +2801,16 @@ window.GLOSSARY = {
     if (v === "shortlist") renderShortlist();
     if (v === "my") renderMy();
     if (v === "me") renderMe();
+    if (v === "resources") window.TrialwiseResources?.render(subV.join("/"), qs);
     demoSwitchLabel(); setDemoMenu(false);
     if (DEMO_VIEWS.has(v)) window.TrialwiseDemo?.render(v, new URLSearchParams(qs || ""));
     hideTip();
-    if (lastView !== v) {
+    if (lastView !== vk) {
       $("#toast").classList.add("hidden");
       window.scrollTo(0, 0);
       if (v !== "start" && lastView !== null) { const h = $("#view-" + v + " h1"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } }
     }
-    lastView = v;
+    lastView = vk;
   }
   window.addEventListener("hashchange", route);
 
@@ -2820,6 +2867,414 @@ window.GLOSSARY = {
   syncAccount();
   if (session && (!location.hash || location.hash === "#")) history.replaceState(null, "", "#my");   // returning members land on My Trialwise
   updateCount(); route();
+})();
+</script>
+<script>
+// ===== Resources =====
+// Plain-English guides to common cancer types and types of treatment, plus the Medical words list.
+// Routes: #resources, #resources/cancer[/<slug>], #resources/treatment[/<slug>], #resources/words (#words redirects here).
+// Content is general information for discussion with a treating team, not medical advice. No statistics are quoted.
+// Outbound links go to Australian sources only (Cancer Council Australia, Cancer Australia, eviQ). Nothing is fetched at load.
+(() => {
+  "use strict";
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const CC = "https://www.cancer.org.au/cancer-information";
+  const CA = "https://www.canceraustralia.gov.au";
+  const SRC = {
+    ccTypes: [CC + "/types-of-cancer", "Cancer Council Australia: types of cancer"],
+    ccTreat: [CC + "/treatment", "Cancer Council Australia: cancer treatment"],
+    caTypes: [CA + "/cancer-types", "Cancer Australia: cancer types"],
+    eviq: ["https://www.eviq.org.au/patients-and-carers", "eviQ: information for patients and carers"],
+    trials: ["https://www.australiancancertrials.gov.au", "Australian Cancer Trials (Cancer Australia)"]
+  };
+  const cc = (path, label) => [CC + "/types-of-cancer/" + path, "Cancer Council Australia: " + label];
+  const ca = (path, label) => [CA + "/cancer-types/" + path, "Cancer Australia: " + label];
+  const ct = (path, label) => [CC + "/treatment/" + path, "Cancer Council Australia: " + label];
+
+  // ---------- types of treatment ----------
+  // what: what it is; how: how it's given; trial: what it might mean in a trial; ask: questions for your doctor.
+  const TREATMENTS = {
+    "surgery": { name: "Surgery", short: "An operation to remove cancer.",
+      what: ["Surgery is an operation. For cancer, it is often used to take out the tumour and some normal tissue around it. The surgeon may also remove nearby lymph nodes to check if the cancer has spread.",
+        "Surgery can also be used to take a sample (a biopsy), to find out how far the cancer has spread, or to ease symptoms such as a blockage."],
+      how: "You usually have a general anaesthetic, so you are asleep. Some operations use small cuts and a camera (keyhole surgery). Others need a bigger cut. You may stay in hospital for a few days or longer, depending on the operation.",
+      trial: "A trial might compare two ways of doing an operation, test a medicine given before or after surgery, or test whether some people can safely skip a part of surgery. Most cancer trials do not test the operation itself.",
+      ask: ["What will the operation remove, and why?", "How long will I be in hospital, and how long will recovery take?", "Will I need other treatment before or after surgery?", "Is there a trial that adds something to my surgery, and what would change for me?"],
+      sources: [ct("surgery", "surgery"), SRC.eviq], related: ["neoadjuvant", "adjuvant"] },
+    "radiotherapy": { name: "Radiotherapy", short: "Targeted radiation that kills cancer cells.",
+      what: ["Radiotherapy (also called radiation therapy) uses strong, focused x-rays or similar beams to damage cancer cells so they can't grow. It only affects the part of the body being treated.",
+        "It can be used to cure some cancers, to lower the chance of cancer coming back after surgery, or to ease symptoms like pain."],
+      how: "Most often it comes from a machine outside the body. You lie still on a table for a few minutes while the machine moves around you. It doesn't hurt and you are not radioactive afterwards. Treatment is often given on weekdays over several weeks. Sometimes a radioactive source is placed inside the body (brachytherapy), or a radioactive medicine is swallowed or injected.",
+      trial: "A trial might test a shorter course with bigger doses, a new way to aim the beams, or radiotherapy given together with a medicine such as chemotherapy or immunotherapy.",
+      ask: ["What is the goal of radiotherapy for me?", "How many sessions will I need, and where?", "What side effects should I watch for, and how long might they last?", "Would a trial change how many trips to hospital I need?"],
+      sources: [ct("radiation-therapy", "radiation therapy"), SRC.eviq], related: ["chemotherapy", "combination-therapy"] },
+    "chemotherapy": { name: "Chemotherapy", short: "Medicines that kill fast-growing cells.",
+      what: ["Chemotherapy (often called chemo) uses medicines that kill cells that divide quickly, like cancer cells. Some healthy cells also divide quickly, such as hair, blood and the lining of the mouth and gut, which is why chemo can cause side effects.",
+        "Chemo can be used to cure cancer, to shrink it before surgery, to lower the chance of it coming back, or to control it and ease symptoms."],
+      how: "Chemo is usually given through a drip into a vein (intravenous), or as tablets. It is often given in cycles: a treatment day, then a rest period so your body can recover. Many people have chemo as a day patient and go home the same day.",
+      trial: "A trial might compare a new medicine with standard chemo, add a new medicine to chemo, or test a different dose or schedule. You may hear 'chemotherapy backbone', which means everyone gets the usual chemo and some people get something extra.",
+      ask: ["Which medicines would I have, and how often?", "What side effects are common, and what should I report straight away?", "How will we know if it is working?", "Can I keep working or doing my usual activities?"],
+      sources: [ct("chemotherapy", "chemotherapy"), SRC.eviq], related: ["combination-therapy", "adjuvant", "neoadjuvant"] },
+    "immunotherapy": { name: "Immunotherapy", short: "Helps your immune system fight cancer.",
+      what: ["Your immune system protects you from infections. Cancer cells can find ways to hide from it. Immunotherapy is treatment that helps your immune system find and attack cancer cells.",
+        "The most common type in Australia today is a group of medicines called checkpoint inhibitors. Other types include CAR T-cell therapy and cancer vaccines, which are mostly used in trials."],
+      how: "Most immunotherapy medicines are given through a drip into a vein every few weeks. Some are given as an injection under the skin. Side effects are different from chemo: the immune system can sometimes attack healthy parts of the body, such as the skin, gut, lungs or hormone glands.",
+      trial: "Many trials test immunotherapy in new cancer types, at an earlier stage, or combined with other treatments. You may see medicine names ending in '-mab', which are antibodies.",
+      ask: ["Is immunotherapy an option for my type of cancer?", "Are there tests (biomarkers) that help predict if it might work for me?", "Which side effects need urgent attention, and who do I call?", "How long would I be on treatment?"],
+      sources: [ct("immunotherapy", "immunotherapy"), SRC.eviq], related: ["car-t-cell-therapy", "targeted-therapy", "combination-therapy"] },
+    "targeted-therapy": { name: "Targeted therapy", short: "Medicines aimed at a specific feature of the cancer.",
+      what: ["Targeted therapy uses medicines that attack a specific feature of cancer cells, often a gene change or a protein that helps the cancer grow. Because they aim at that feature, they only work if your cancer has it.",
+        "Your doctor may test a sample of your cancer (a biomarker or genomic test) to see if a targeted medicine might help. Examples of targets include HER2, EGFR and BRAF. Antibody-drug conjugates, which carry a cancer-killing medicine straight to the cancer cell, are also a kind of targeted therapy."],
+      how: "Many targeted medicines are tablets taken at home every day. Others are given through a drip. Side effects depend on the medicine and can include rashes, diarrhoea, tiredness or changes in blood pressure.",
+      trial: "Some trials only include people whose cancer has a certain gene change. Basket trials include people with different cancer types that share the same change. A trial might ask for a new biopsy or a blood test to check for the target.",
+      ask: ["Has my cancer been tested for gene changes or other markers?", "Is there a targeted medicine for my cancer's features?", "If it is a tablet, how do I take it safely at home?", "What happens if the cancer stops responding?"],
+      sources: [ct("targeted-therapy", "targeted therapy"), SRC.eviq], related: ["immunotherapy", "combination-therapy"] },
+    "hormone-therapy": { name: "Hormone therapy", short: "Blocks hormones some cancers need to grow.",
+      what: ["Some cancers need hormones to grow. For example, many breast cancers use oestrogen, and most prostate cancers use testosterone. Hormone therapy (also called endocrine therapy) lowers these hormones or blocks them from reaching the cancer.",
+        "This is different from hormone replacement therapy used for menopause."],
+      how: "It is often a daily tablet, or an injection every few weeks or months. It may be taken for several years. Side effects can include hot flushes, tiredness, mood changes, joint aches and bone thinning.",
+      trial: "A trial might add a new medicine to hormone therapy, test a new hormone medicine, or look at how long people need to take it.",
+      ask: ["Is my cancer hormone sensitive?", "How long would I take hormone therapy?", "What can help with side effects like hot flushes or joint pain?", "Will it affect my fertility or bone health?"],
+      sources: [ct("hormone-therapy", "hormone therapy"), SRC.eviq], related: ["adjuvant", "combination-therapy"] },
+    "stem-cell-transplant": { name: "Stem cell or bone marrow transplant", short: "Replaces damaged bone marrow with healthy cells.",
+      what: ["Stem cells in your bone marrow make your blood cells. A stem cell transplant (sometimes called a bone marrow transplant) lets doctors give very high doses of treatment, then replace the blood-making cells that the treatment destroys.",
+        "In an autologous transplant, your own stem cells are collected first and given back later. In an allogeneic transplant, the cells come from a donor, such as a brother, sister or an unrelated volunteer. Transplants are mostly used for blood cancers."],
+      how: "Stem cells are usually collected from the blood through a machine, a bit like giving blood. After high-dose treatment, the cells are given back through a drip. You stay in or near a specialist hospital for several weeks while your blood counts recover, and you need close follow-up for months.",
+      trial: "Trials might test different ways to prepare for a transplant, new medicines to prevent problems afterwards (such as graft-versus-host disease), or treatments that could be given instead of a transplant.",
+      ask: ["Is a transplant an option for me, and is it from my own cells or a donor?", "How long would I need to stay near the hospital?", "Who can be my carer during recovery?", "What are the main risks, and how are they managed?"],
+      sources: [SRC.ccTreat, SRC.eviq], related: ["car-t-cell-therapy", "chemotherapy"] },
+    "car-t-cell-therapy": { name: "CAR T-cell therapy", short: "Your own immune cells, changed in a lab to fight cancer.",
+      what: ["CAR T-cell therapy is a type of immunotherapy. Some of your T cells (a type of white blood cell) are collected and changed in a laboratory so they can recognise your cancer. They are then put back into your body to find and attack cancer cells.",
+        "In Australia it is mostly used for some blood cancers, such as certain lymphomas, leukaemias and myeloma, when other treatments have not worked. It is being studied in other cancers in trials."],
+      how: "Your blood is collected through a machine. Making the cells takes a few weeks. You usually have a short course of chemo first, then the CAR T cells are given through a drip, once. You need to stay close to a specialist treatment centre for several weeks so the team can watch for side effects, which can be serious.",
+      trial: "Trials might test CAR T cells in new cancer types, earlier in treatment, or new kinds of engineered cells. Only some hospitals can give CAR T-cell therapy, so travel may be needed.",
+      ask: ["Is CAR T-cell therapy, or a CAR T trial, an option for my cancer?", "Where is the nearest treatment centre, and is there help with travel and accommodation?", "What side effects need urgent care?", "How long would I need to stay near the hospital?"],
+      sources: [ct("immunotherapy", "immunotherapy"), SRC.eviq], related: ["immunotherapy", "stem-cell-transplant"] },
+    "monotherapy": { name: "Monotherapy", short: "One treatment given on its own.",
+      what: ["Monotherapy means using a single treatment on its own, rather than with other treatments. For example, one immunotherapy medicine by itself."],
+      how: "It is given the same way as that treatment normally is: as a drip, injection or tablet.",
+      trial: "Early trials often test a new medicine as monotherapy first, to learn about its safety and dose. Later trials may compare monotherapy with a combination.",
+      ask: ["Is this treatment being tested on its own or with other medicines?", "Why is one treatment being used rather than a combination?", "What would happen if it doesn't work?"],
+      sources: [SRC.ccTreat, SRC.trials], related: ["combination-therapy", "standard-of-care"] },
+    "combination-therapy": { name: "Combination therapy", short: "Two or more treatments given together.",
+      what: ["Combination therapy means using two or more treatments together, such as two medicines, or chemotherapy with radiotherapy (chemoradiation). Treatments that work in different ways can sometimes work better together."],
+      how: "The treatments may be given on the same day or in a set order. Combinations can bring more side effects, so your team watches you closely.",
+      trial: "Many trials test whether adding a new medicine to the usual treatment helps more than the usual treatment alone. Usually everyone gets the standard treatment, and some people also get the new one.",
+      ask: ["What does each part of the combination do?", "Are the side effects likely to be greater than with one treatment?", "If I have a side effect, can one part be stopped?"],
+      sources: [SRC.ccTreat, SRC.trials], related: ["monotherapy", "standard-of-care"] },
+    "adjuvant": { name: "Adjuvant therapy", short: "Treatment after the main treatment, to lower the chance of cancer coming back.",
+      what: ["Adjuvant therapy is extra treatment given after the main treatment, usually surgery. Even when all visible cancer has been removed, a few cancer cells may be left behind. Adjuvant treatment aims to lower the chance of the cancer coming back."],
+      how: "It can be chemotherapy, radiotherapy, hormone therapy, targeted therapy or immunotherapy, depending on the cancer. It usually starts a few weeks after surgery.",
+      trial: "A trial might test whether a new medicine after surgery lowers the chance of the cancer coming back, or whether some people can safely have less treatment.",
+      ask: ["What is the benefit of adjuvant treatment for me?", "What are the side effects, and how long does it last?", "What happens if I choose not to have it?"],
+      sources: [SRC.ccTreat, SRC.eviq], related: ["neoadjuvant", "surgery"] },
+    "neoadjuvant": { name: "Neoadjuvant therapy", short: "Treatment before the main treatment, to shrink the cancer first.",
+      what: ["Neoadjuvant therapy is treatment given before the main treatment, usually surgery. It aims to shrink the cancer so the operation is easier or smaller. It can also show how the cancer responds to a medicine."],
+      how: "It can be chemotherapy, radiotherapy, hormone therapy, targeted therapy or immunotherapy. Surgery usually follows a few weeks after it ends.",
+      trial: "Trials might test new medicines before surgery, and then look at the removed tissue to see how well they worked. Some trials give treatment both before and after surgery (perioperative).",
+      ask: ["Why is treatment before surgery recommended for me?", "How will we know if it is working?", "Could it delay my operation?"],
+      sources: [SRC.ccTreat, SRC.eviq], related: ["adjuvant", "surgery"] },
+    "maintenance-therapy": { name: "Maintenance therapy", short: "Ongoing treatment to keep cancer under control.",
+      what: ["Maintenance therapy is treatment given after the first treatment has worked, to help keep the cancer from growing or coming back. It is usually gentler than the first treatment."],
+      how: "It is often a tablet or a drip every few weeks, and may continue for months or years. You have regular check-ups and scans while you are on it.",
+      trial: "A trial might test whether a maintenance medicine keeps cancer under control for longer, or how long people need to stay on it.",
+      ask: ["What is the aim of maintenance treatment for me?", "How long would I take it?", "What are the side effects over a long time?"],
+      sources: [SRC.ccTreat, SRC.eviq], related: ["targeted-therapy", "immunotherapy"] },
+    "placebo": { name: "Placebo", short: "A dummy treatment used for comparison in some trials.",
+      what: ["A placebo looks like the real treatment, such as a tablet or a drip, but has no active medicine. It helps researchers tell whether changes are caused by the new medicine or by something else."],
+      how: "In cancer trials, a placebo is usually given on top of standard treatment, not instead of it. That means people getting a placebo still get the usual treatment for their cancer. In some trials, nobody knows who gets the placebo until the end (double-blind).",
+      trial: "If a trial uses a placebo, the information sheet will say so. You can ask what chance you have of getting it, what treatment you'll get either way, and whether you can get the new medicine later.",
+      ask: ["Does this trial use a placebo?", "Will I still get standard treatment if I get the placebo?", "Can I find out which treatment I had once the trial ends?", "Could I get the new medicine later?"],
+      sources: [SRC.trials, SRC.ccTreat], related: ["standard-of-care", "combination-therapy"] },
+    "standard-of-care": { name: "Standard of care", short: "The usual, accepted treatment today.",
+      what: ["Standard of care is the treatment that experts agree is the best current choice for a type and stage of cancer, based on research. In Australia, eviQ publishes treatment information that many cancer teams use."],
+      how: "It depends on the cancer. It might be surgery, radiotherapy, medicines or a combination.",
+      trial: "Many trials compare a new treatment with the standard of care, or add something new to it. In a randomised trial, some people get the standard of care (the control group) and some get the new treatment. Joining a trial does not mean giving up good care.",
+      ask: ["What is the standard treatment for my cancer?", "How would a trial be different from standard treatment?", "If I don't join a trial, what would happen next?"],
+      sources: [SRC.eviq, SRC.trials], related: ["placebo", "combination-therapy"] },
+    "supportive-palliative-care": { name: "Supportive and palliative care", short: "Care that helps with symptoms, side effects and wellbeing.",
+      what: ["Supportive care helps you cope with cancer and its treatment. It includes managing pain, nausea, tiredness, eating, sleep, emotions and practical worries.",
+        "Palliative care focuses on comfort and quality of life. It is not only for the end of life: it can be given at any stage, alongside treatment aimed at the cancer."],
+      how: "It can come from your usual cancer team, a palliative care team, nurses, dietitians, physiotherapists, psychologists or social workers, in hospital, at a clinic or at home.",
+      trial: "Some trials study ways to ease symptoms or improve wellbeing, such as exercise, nutrition, counselling or medicines for side effects. These are often called supportive care studies.",
+      ask: ["Who can help me with symptoms or side effects?", "Can I see a palliative care team while still having treatment?", "What support is there for my family or carer?"],
+      sources: [ct("palliative-care", "palliative care"), SRC.ccTreat], related: ["standard-of-care"] }
+  };
+
+  // ---------- common cancer types (keys match the quiz) ----------
+  const CANCER_TYPES = {
+    breast: { name: "Breast cancer", what: "Breast cancer starts when cells in the breast grow out of control. It most often starts in the milk ducts or the milk-making glands (lobules). Women and men can both get it.",
+      subtypes: [["Hormone receptor-positive", "the cancer uses oestrogen or progesterone to grow, so hormone therapy can help"], ["HER2-positive", "the cancer has a lot of a protein called HER2, which some medicines target"], ["Triple-negative", "the cancer doesn't have hormone receptors or extra HER2"], ["Ductal carcinoma in situ (DCIS)", "abnormal cells inside the milk ducts that haven't spread into the breast tissue"]],
+      treat: "Treatment depends on the type and stage. It often includes surgery, and may include radiotherapy, chemotherapy, hormone therapy, targeted therapy or immunotherapy. Medicines may be given before or after surgery.",
+      treatments: ["surgery", "radiotherapy", "chemotherapy", "hormone-therapy", "targeted-therapy", "immunotherapy", "neoadjuvant", "adjuvant"],
+      sources: [cc("breast-cancer", "breast cancer"), ca("breast-cancer", "breast cancer"), SRC.eviq] },
+    lung: { name: "Lung cancer", what: "Lung cancer starts in the cells lining the airways or lungs. It is grouped by how the cells look under a microscope, and many lung cancers are now also tested for gene changes.",
+      subtypes: [["Non-small cell lung cancer (NSCLC)", "the most common group, including adenocarcinoma and squamous cell carcinoma"], ["Small cell lung cancer (SCLC)", "a less common type that tends to grow quickly"], ["Lung cancer with a gene change", "such as EGFR or ALK, which targeted medicines can act on"]],
+      treat: "Early lung cancer may be treated with surgery or radiotherapy. Many people have medicines such as chemotherapy, immunotherapy or targeted therapy, often in combination.",
+      treatments: ["surgery", "radiotherapy", "chemotherapy", "immunotherapy", "targeted-therapy", "combination-therapy"],
+      sources: [cc("lung-cancer", "lung cancer"), ca("lung-cancer", "lung cancer"), SRC.eviq] },
+    prostate: { name: "Prostate cancer", what: "Prostate cancer starts in the prostate, a small gland below the bladder in men and people born with a prostate. Some prostate cancers grow very slowly and may never cause problems; others grow faster.",
+      subtypes: [["Localised", "the cancer is only inside the prostate"], ["Locally advanced", "the cancer has grown just outside the prostate"], ["Metastatic hormone-sensitive", "the cancer has spread but still responds to hormone therapy"], ["Castration-resistant", "the cancer keeps growing even when testosterone is lowered"]],
+      treat: "Slow-growing cancer may be watched closely (active surveillance). Other options include surgery, radiotherapy and hormone therapy. Chemotherapy and targeted medicines are used for some advanced cancers.",
+      treatments: ["surgery", "radiotherapy", "hormone-therapy", "chemotherapy", "targeted-therapy"],
+      sources: [cc("prostate-cancer", "prostate cancer"), ca("prostate-cancer", "prostate cancer"), SRC.eviq] },
+    bowel: { name: "Bowel cancer", what: "Bowel cancer (also called colorectal cancer) starts in the large bowel: the colon or the rectum. It often starts from small growths called polyps.",
+      subtypes: [["Colon cancer", "starts in the long part of the large bowel"], ["Rectal cancer", "starts in the last part of the bowel, near the anus"], ["Cancers with particular features", "such as MSI-high (dMMR), KRAS or BRAF changes, which can affect which medicines are used"]],
+      treat: "Surgery is the main treatment for many people. Chemotherapy, radiotherapy (especially for rectal cancer), targeted therapy and immunotherapy may also be used, before or after surgery.",
+      treatments: ["surgery", "chemotherapy", "radiotherapy", "targeted-therapy", "immunotherapy", "neoadjuvant", "adjuvant"],
+      sources: [cc("bowel-cancer", "bowel cancer"), ca("bowel-cancer", "bowel cancer"), SRC.eviq] },
+    blood: { name: "Blood cancer", what: "Blood cancers affect the blood, bone marrow or lymph system. They start when blood cells grow abnormally and stop working as they should.",
+      subtypes: [["Leukaemia", "a cancer of the blood-forming cells in the bone marrow; it can be acute (fast) or chronic (slow)"], ["Lymphoma", "a cancer of the lymph system, including Hodgkin and non-Hodgkin lymphoma"], ["Myeloma", "a cancer of plasma cells in the bone marrow"], ["Myelodysplastic syndromes (MDS)", "conditions where the bone marrow doesn't make enough healthy blood cells"]],
+      treat: "Treatment varies a lot between types. It may include chemotherapy, targeted therapy, immunotherapy, radiotherapy, a stem cell transplant or CAR T-cell therapy. Some slow-growing types are watched closely at first.",
+      treatments: ["chemotherapy", "targeted-therapy", "immunotherapy", "stem-cell-transplant", "car-t-cell-therapy", "radiotherapy", "maintenance-therapy"],
+      sources: [cc("leukaemia", "leukaemia"), cc("lymphoma", "lymphoma"), SRC.eviq] },
+    pancreas: { name: "Pancreatic cancer", what: "Pancreatic cancer starts in the pancreas, an organ behind the stomach that helps digest food and control blood sugar.",
+      subtypes: [["Pancreatic adenocarcinoma", "the most common type, which starts in the cells lining the ducts"], ["Neuroendocrine tumours (NETs)", "a less common type that starts in hormone-making cells and is treated differently"]],
+      treat: "Some people can have surgery to remove the cancer. Chemotherapy is common, before or after surgery or on its own. Radiotherapy, targeted therapy and supportive care to manage symptoms may also be used.",
+      treatments: ["surgery", "chemotherapy", "radiotherapy", "targeted-therapy", "supportive-palliative-care"],
+      sources: [cc("pancreatic-cancer", "pancreatic cancer"), ca("pancreatic-cancer", "pancreatic cancer"), SRC.eviq] },
+    melanoma: { name: "Melanoma and skin cancer", what: "Skin cancer starts in the cells of the skin. Melanoma starts in the cells that give skin its colour. Other skin cancers start in other skin cells.",
+      subtypes: [["Melanoma", "starts in pigment cells; it can spread if not found early"], ["Basal cell carcinoma (BCC)", "the most common skin cancer; it rarely spreads"], ["Squamous cell carcinoma (SCC)", "can sometimes spread if not treated"], ["Merkel cell carcinoma", "a rare, faster-growing skin cancer"]],
+      treat: "Surgery to remove the cancer is the main treatment for most skin cancers. Immunotherapy and targeted therapy (for melanoma with a BRAF change) are used for melanoma that has spread or is likely to come back. Radiotherapy is used in some cases.",
+      treatments: ["surgery", "immunotherapy", "targeted-therapy", "radiotherapy", "adjuvant", "neoadjuvant"],
+      sources: [cc("melanoma", "melanoma"), cc("skin-cancer", "skin cancer"), SRC.eviq] },
+    ovary: { name: "Ovarian cancer", what: "Ovarian cancer starts in the ovaries, fallopian tubes or the lining of the tummy (peritoneum). These cancers behave in similar ways and are usually treated the same way.",
+      subtypes: [["High-grade serous", "the most common type"], ["Other epithelial types", "such as low-grade serous, clear cell, endometrioid and mucinous"], ["Germ cell and stromal tumours", "rare types that often affect younger people"]],
+      treat: "Treatment usually involves surgery and chemotherapy. Targeted medicines (such as PARP inhibitors) may be used as maintenance therapy, especially for cancers with a BRCA gene change.",
+      treatments: ["surgery", "chemotherapy", "targeted-therapy", "maintenance-therapy", "neoadjuvant"],
+      sources: [cc("ovarian-cancer", "ovarian cancer"), ca("ovarian-cancer", "ovarian cancer"), SRC.eviq] },
+    uterus: { name: "Uterine and cervical cancer", what: "Uterine (womb) cancer most often starts in the lining of the uterus, called the endometrium. Cervical cancer starts in the cervix, the lower part of the uterus that opens into the vagina.",
+      subtypes: [["Endometrial cancer", "the most common uterine cancer"], ["Uterine sarcoma", "a rare cancer of the muscle or tissue of the uterus"], ["Cervical cancer", "most are linked to long-term HPV infection"]],
+      treat: "Surgery is common for early cancers. Radiotherapy, often with chemotherapy (chemoradiation), is a main treatment for many cervical cancers. Hormone therapy, immunotherapy and targeted therapy are used for some.",
+      treatments: ["surgery", "radiotherapy", "chemotherapy", "combination-therapy", "hormone-therapy", "immunotherapy"],
+      sources: [cc("uterine-cancer", "uterine cancer"), cc("cervical-cancer", "cervical cancer"), SRC.eviq] },
+    brain: { name: "Brain tumour", what: "A brain tumour is a growth of abnormal cells in the brain. Some are cancer (malignant) and some are not (benign), but both can cause problems because of where they are.",
+      subtypes: [["Glioma", "starts in the brain's support cells; includes glioblastoma, astrocytoma and oligodendroglioma"], ["Meningioma", "starts in the brain's covering; often benign"], ["Secondary brain tumours", "cancer that has spread to the brain from somewhere else, which is treated differently"]],
+      treat: "Treatment often starts with surgery if it is safe. Radiotherapy and chemotherapy are commonly used. Medicines to control swelling and seizures, and supportive care, are also important.",
+      treatments: ["surgery", "radiotherapy", "chemotherapy", "targeted-therapy", "supportive-palliative-care"],
+      sources: [cc("brain-cancer", "brain cancer"), SRC.caTypes, SRC.eviq] },
+    kidney: { name: "Kidney cancer", what: "Kidney cancer starts in the kidneys, which filter waste from the blood. Most kidney cancers start in the small tubes inside the kidney.",
+      subtypes: [["Clear cell renal cell carcinoma", "the most common type"], ["Other renal cell carcinomas", "such as papillary and chromophobe"], ["Cancer of the renal pelvis", "starts where urine collects, and is treated more like bladder cancer"]],
+      treat: "Surgery to remove part or all of the kidney is common. Small tumours may be watched or treated with heat or cold. Immunotherapy and targeted therapy are used for cancer that has spread.",
+      treatments: ["surgery", "immunotherapy", "targeted-therapy", "combination-therapy", "radiotherapy"],
+      sources: [cc("kidney-cancer", "kidney cancer"), SRC.caTypes, SRC.eviq] },
+    bladder: { name: "Bladder cancer", what: "Bladder cancer starts in the lining of the bladder, the organ that stores urine. Most are urothelial carcinomas.",
+      subtypes: [["Non-muscle-invasive", "the cancer is only in the inner lining"], ["Muscle-invasive", "the cancer has grown into the bladder muscle"], ["Advanced or metastatic", "the cancer has spread outside the bladder"]],
+      treat: "Early cancers are often removed through a tube passed into the bladder, then treated with medicine put directly into the bladder. Other options include surgery to remove the bladder, chemotherapy, radiotherapy, immunotherapy and targeted therapy.",
+      treatments: ["surgery", "chemotherapy", "immunotherapy", "radiotherapy", "targeted-therapy", "neoadjuvant"],
+      sources: [cc("bladder-cancer", "bladder cancer"), SRC.caTypes, SRC.eviq] },
+    stomach: { name: "Stomach and oesophageal cancer", what: "These cancers start in the stomach or the oesophagus (food pipe), the tube that carries food from the throat to the stomach.",
+      subtypes: [["Stomach (gastric) cancer", "most are adenocarcinomas"], ["Oesophageal adenocarcinoma", "usually in the lower oesophagus"], ["Oesophageal squamous cell carcinoma", "usually in the upper and middle oesophagus"], ["HER2-positive", "some of these cancers have extra HER2, which some medicines target"]],
+      treat: "Treatment often combines chemotherapy, with or without radiotherapy, and surgery. Targeted therapy and immunotherapy are used for some cancers.",
+      treatments: ["surgery", "chemotherapy", "radiotherapy", "targeted-therapy", "immunotherapy", "neoadjuvant"],
+      sources: [cc("stomach-cancer", "stomach cancer"), cc("oesophageal-cancer", "oesophageal cancer"), SRC.eviq] },
+    liver: { name: "Liver and bile duct cancer", what: "Primary liver cancer starts in the liver. Bile duct cancer starts in the tubes that carry bile from the liver. Cancer that has spread to the liver from somewhere else is called secondary liver cancer and is treated differently.",
+      subtypes: [["Hepatocellular carcinoma (HCC)", "the most common primary liver cancer"], ["Cholangiocarcinoma", "bile duct cancer"], ["Gallbladder cancer", "a related, less common cancer"]],
+      treat: "Options include surgery, a liver transplant for some people, and treatments that destroy tumours inside the liver with heat or by blocking their blood supply. Immunotherapy, targeted therapy, chemotherapy and radiotherapy are also used.",
+      treatments: ["surgery", "immunotherapy", "targeted-therapy", "chemotherapy", "radiotherapy"],
+      sources: [cc("liver-cancer", "liver cancer"), SRC.caTypes, SRC.eviq] },
+    headneck: { name: "Head and neck cancer", what: "Head and neck cancers start in the mouth, throat, voice box (larynx), salivary glands, nose or sinuses. Most start in the thin, flat cells lining these areas (squamous cell carcinoma).",
+      subtypes: [["Mouth (oral cavity) cancer", "includes the tongue, gums and inside of the cheeks"], ["Throat (pharynx) cancer", "includes the oropharynx, nasopharynx and hypopharynx; some are linked to HPV"], ["Voice box (larynx) cancer", ""], ["Salivary gland cancer", "a less common type"]],
+      treat: "Treatment often includes surgery, radiotherapy, or radiotherapy with chemotherapy. Immunotherapy and targeted therapy are used for some cancers. Speech, swallowing and nutrition support are an important part of care.",
+      treatments: ["surgery", "radiotherapy", "chemotherapy", "combination-therapy", "immunotherapy", "supportive-palliative-care"],
+      sources: [cc("head-and-neck-cancers", "head and neck cancers"), SRC.caTypes, SRC.eviq] },
+    thyroid: { name: "Thyroid cancer", what: "Thyroid cancer starts in the thyroid, a butterfly-shaped gland at the front of the neck that makes hormones controlling how your body uses energy.",
+      subtypes: [["Papillary", "the most common type; usually slow-growing"], ["Follicular", "also usually slow-growing"], ["Medullary", "starts in different cells and can run in families"], ["Anaplastic", "a rare type that grows quickly"]],
+      treat: "Surgery is the main treatment. Some people also have radioactive iodine, a type of radiotherapy taken as a capsule or drink. After surgery, many people take thyroid hormone tablets. Targeted therapy is used for some advanced cancers.",
+      treatments: ["surgery", "radiotherapy", "targeted-therapy"],
+      sources: [cc("thyroid-cancer", "thyroid cancer"), SRC.caTypes, SRC.eviq] },
+    sarcoma: { name: "Sarcoma", what: "Sarcomas are rare cancers that start in the body's connective tissues, such as muscle, fat, nerves, blood vessels or bone. There are many different types.",
+      subtypes: [["Soft tissue sarcoma", "includes liposarcoma and leiomyosarcoma, among many others"], ["Bone sarcoma", "such as osteosarcoma and Ewing sarcoma, more common in younger people"], ["Gastrointestinal stromal tumour (GIST)", "starts in the wall of the digestive tract and is often treated with targeted therapy"]],
+      treat: "Surgery is the main treatment for many sarcomas, often with radiotherapy. Chemotherapy and targeted therapy are used for some types. Care at a specialist sarcoma centre is recommended.",
+      treatments: ["surgery", "radiotherapy", "chemotherapy", "targeted-therapy"],
+      sources: [cc("soft-tissue-sarcoma", "soft tissue sarcoma"), cc("bone-cancer", "bone cancer"), SRC.eviq] },
+    meso: { name: "Mesothelioma", what: "Mesothelioma is a cancer of the thin lining that covers the lungs (pleura) or the abdomen (peritoneum). It is usually linked to breathing in asbestos fibres, often many years earlier.",
+      subtypes: [["Pleural mesothelioma", "in the lining of the lungs; the most common type"], ["Peritoneal mesothelioma", "in the lining of the abdomen"], ["Cell types", "epithelioid, sarcomatoid or biphasic (a mix), which can affect treatment choices"]],
+      treat: "Treatment may include immunotherapy, chemotherapy, and for some people surgery or radiotherapy. Supportive care, such as draining fluid to help breathing, is an important part of care.",
+      treatments: ["immunotherapy", "chemotherapy", "combination-therapy", "surgery", "radiotherapy", "supportive-palliative-care"],
+      sources: [cc("mesothelioma", "mesothelioma"), SRC.caTypes, SRC.eviq] }
+  };
+
+  // ---------- linking words and trial interventions to treatment pages ----------
+  // Glossary terms (lower case) that have a treatment page.
+  const TERM_SLUG = {
+    "surgery": "surgery", "radiotherapy": "radiotherapy", "radiation therapy": "radiotherapy", "chemotherapy": "chemotherapy",
+    "immunotherapy": "immunotherapy", "targeted therapy": "targeted-therapy", "monoclonal antibody": "targeted-therapy",
+    "antibody-drug conjugate": "targeted-therapy", "hormone therapy": "hormone-therapy", "endocrine therapy": "hormone-therapy",
+    "stem cell transplant": "stem-cell-transplant", "bone marrow transplant": "stem-cell-transplant", "car-t": "car-t-cell-therapy",
+    "monotherapy": "monotherapy", "combination therapy": "combination-therapy", "adjuvant": "adjuvant", "neoadjuvant": "neoadjuvant",
+    "maintenance": "maintenance-therapy", "placebo": "placebo", "standard of care": "standard-of-care",
+    "supportive care": "supportive-palliative-care", "palliative care": "supportive-palliative-care"
+  };
+  // Registry intervention names that clearly describe a treatment type.
+  const NAME_SLUG = [
+    [/placebo|dummy/i, "placebo"],
+    [/standard of care|standard care|usual care|physician'?s choice|investigator'?s choice/i, "standard-of-care"],
+    [/car[\s-]?t\b|chimeric antigen receptor/i, "car-t-cell-therapy"],
+    [/stem cell|bone marrow transplant|\bhsct\b|autologous transplant|allogeneic/i, "stem-cell-transplant"],
+    [/radiotherapy|radiation|\bsbrt\b|\bsabr\b|brachytherapy|\bimrt\b|radiosurgery|proton|radioactive iodine/i, "radiotherapy"],
+    [/chemoradi/i, "combination-therapy"],
+    [/chemotherapy|\bchemo\b/i, "chemotherapy"],
+    [/immunotherapy|checkpoint inhibitor/i, "immunotherapy"],
+    [/hormone therapy|endocrine therapy|androgen deprivation|\badt\b/i, "hormone-therapy"],
+    [/targeted therapy/i, "targeted-therapy"],
+    [/surgery|surgical|resection|\w+ectomy\b|operation/i, "surgery"],
+    [/palliative|supportive care|best supportive|symptom management/i, "supportive-palliative-care"],
+    [/maintenance/i, "maintenance-therapy"]
+  ];
+  const TYPE_SLUG = { RADIATION: "radiotherapy" };
+  const TYPE_TEXT = {
+    DRUG: "The registry lists it as a medicine (drug).",
+    BIOLOGICAL: "The registry lists it as a biological medicine: one made from living cells, such as an antibody, vaccine or cell therapy.",
+    RADIATION: "The registry lists it as a type of radiation treatment.",
+    PROCEDURE: "The registry lists it as a procedure, such as an operation or a test.",
+    DEVICE: "The registry lists it as a medical device.",
+    BEHAVIORAL: "The registry lists it as a behaviour or lifestyle program, such as exercise, diet or counselling.",
+    DIETARY_SUPPLEMENT: "The registry lists it as a dietary supplement.",
+    GENETIC: "The registry lists it as a genetic treatment or test.",
+    DIAGNOSTIC_TEST: "The registry lists it as a diagnostic test.",
+    COMBINATION_PRODUCT: "The registry lists it as a combination product (for example, a medicine with a device)."
+  };
+  const slugify = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
+  const termHref = term => { const s = TERM_SLUG[String(term || "").toLowerCase()]; return s ? "#resources/treatment/" + s : ""; };
+  function interventionHref(i) {
+    const name = String(i?.name || "").trim(), type = String(i?.type || "").toUpperCase();
+    const known = (NAME_SLUG.find(([re]) => re.test(name)) || [])[1] || TYPE_SLUG[type];
+    if (known) return "#resources/treatment/" + known;
+    const q = new URLSearchParams({ name: name.slice(0, 120) }); if (TYPE_TEXT[type]) q.set("type", type);
+    return "#resources/treatment/" + (slugify(name) || "unnamed") + "?" + q.toString();
+  }
+  // "Being studied" line on trial cards: each treatment links to a page (a guide, or the fallback page).
+  function interventionsHTML(list) {
+    const seen = new Set(), out = [];
+    for (const i of list || []) { if (!i?.name || seen.has(i.name)) continue; seen.add(i.name); out.push(i); if (out.length === 3) break; }
+    return out.map(i => `<a class="tlink" href="${esc(interventionHref(i))}">${esc(i.name)}</a>`).join(", ");
+  }
+
+  // ---------- rendering ----------
+  const $ = s => document.querySelector(s);
+  const ORIGINAL_TITLE = document.title;
+  const crumbs = items => `<nav class="res-crumbs" aria-label="Breadcrumb"><ol>${items.map(([href, label], k) => k === items.length - 1
+    ? `<li><span aria-current="page">${esc(label)}</span></li>` : `<li><a href="${href}">${esc(label)}</a></li>`).join("")}</ol></nav>`;
+  const extLinks = list => `<ul class="res-sources">${list.map(([href, label]) => `<li><a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}<span class="sr-only"> (opens in a new tab)</span></a></li>`).join("")}</ul>`;
+  const doctorNote = `<div class="res-doctor" role="note"><h2>Talk to your doctor</h2><p>This page is general information, not medical advice. Every person's cancer is different. Your doctor and treating team can tell you what applies to you, and whether a clinical trial could be an option.</p></div>`;
+  const findHref = key => window.TrialwiseCore?.startHref({ cancer: key, state: "" }) || "#start";
+  const cardList = (items, kind) => `<ul class="res-grid">${items.map(([slug, o]) => `<li><a href="#resources/${kind}/${slug}"><b>${esc(o.name)}</b>${o.short ? `<span>${esc(o.short)}</span>` : ""}</a></li>`).join("")}</ul>`;
+  const treatLink = slug => TREATMENTS[slug] ? `<a href="#resources/treatment/${slug}">${esc(TREATMENTS[slug].name)}</a>` : "";
+
+  function pageIndex() {
+    return { title: "Resources", html: `
+      <h1>Resources</h1>
+      <p class="lede">Plain-English guides to help you understand your cancer, the treatments you might hear about, and the words used in trial listings. Use them to prepare questions for your doctor.</p>
+      <section class="res-sec" aria-labelledby="resCancerH"><h2 id="resCancerH">Cancer types</h2>
+        <p>What each cancer is, its common types, and how it is usually treated.</p>${cardList(Object.entries(CANCER_TYPES), "cancer")}</section>
+      <section class="res-sec" aria-labelledby="resTreatH"><h2 id="resTreatH">Types of treatment</h2>
+        <p>What each treatment is, how it is given, and what it might mean in a trial.</p>${cardList(Object.entries(TREATMENTS), "treatment")}</section>
+      <section class="res-sec" aria-labelledby="resWordsH"><h2 id="resWordsH">Medical words</h2>
+        <p>Words you'll see in trial listings, explained in everyday language.</p>
+        <ul class="res-grid"><li><a href="#resources/words"><b>Medical words, in plain English</b><span>From "adjuvant" to "unresectable"</span></a></li></ul></section>` };
+  }
+  function pageCancerIndex() {
+    return { title: "Cancer types", html: crumbs([["#resources", "Resources"], ["", "Cancer types"]]) + `
+      <h1>Cancer types</h1>
+      <p class="lede">Choose a cancer type to read what it is, its common types, and how it is usually treated.</p>${cardList(Object.entries(CANCER_TYPES), "cancer")}` };
+  }
+  function pageTreatIndex() {
+    return { title: "Types of treatment", html: crumbs([["#resources", "Resources"], ["", "Types of treatment"]]) + `
+      <h1>Types of treatment</h1>
+      <p class="lede">Plain-English explanations of cancer treatments and of words used to describe treatment in trials.</p>${cardList(Object.entries(TREATMENTS), "treatment")}` };
+  }
+  function pageCancer(slug) {
+    const c = CANCER_TYPES[slug];
+    if (!c) return null;
+    return { title: c.name, html: crumbs([["#resources", "Resources"], ["#resources/cancer", "Cancer types"], ["", c.name]]) + `
+      <h1>${esc(c.name)}</h1>
+      <p class="lede">${esc(c.what)}</p>
+      <h2>Common types</h2>
+      <ul class="res-list">${c.subtypes.map(([n, d]) => `<li><b>${esc(n)}</b>${d ? ": " + esc(d) : ""}</li>`).join("")}</ul>
+      <h2>How it is usually treated</h2>
+      <p>${esc(c.treat)}</p>
+      <p>Read more about these treatments:</p>
+      <ul class="res-chips">${c.treatments.map(t => `<li>${treatLink(t)}</li>`).join("")}</ul>
+      <div class="res-cta"><a class="btn primary" href="${esc(findHref(slug))}">Find trials for ${esc(c.name.toLowerCase())}</a></div>
+      <h2>More from Australian sources</h2>${extLinks(c.sources)}` };
+  }
+  function pageTreatment(slug) {
+    const t = TREATMENTS[slug];
+    if (!t) return null;
+    const used = Object.entries(CANCER_TYPES).filter(([, c]) => c.treatments.includes(slug));
+    return { title: t.name, html: crumbs([["#resources", "Resources"], ["#resources/treatment", "Types of treatment"], ["", t.name]]) + `
+      <h1>${esc(t.name)}</h1>
+      <p class="lede">${esc(t.short)}</p>
+      <h2>What it is</h2>${t.what.map(p => `<p>${esc(p)}</p>`).join("")}
+      <h2>How it is given</h2><p>${esc(t.how)}</p>
+      <h2>What it might mean in a trial</h2><p>${esc(t.trial)}</p>
+      <h2>Questions to ask your doctor</h2><ul class="res-list">${t.ask.map(q => `<li>${esc(q)}</li>`).join("")}</ul>
+      ${t.related?.length ? `<h2>Related</h2><ul class="res-chips">${t.related.map(r => `<li>${treatLink(r)}</li>`).join("")}</ul>` : ""}
+      ${used.length ? `<h2>Cancer types where it is often used</h2><ul class="res-chips">${used.map(([k, c]) => `<li><a href="#resources/cancer/${k}">${esc(c.name)}</a></li>`).join("")}</ul>` : ""}
+      <h2>More from Australian sources</h2>${extLinks(t.sources)}` };
+  }
+  // Any treatment without a guide still gets a page.
+  function pageTreatmentFallback(slug, qs) {
+    const q = new URLSearchParams(qs || "");
+    const fromSlug = String(slug || "").replace(/[^a-z0-9-]/gi, "").replace(/-+/g, " ").trim();
+    const name = (q.get("name") || "").trim().slice(0, 120) || (fromSlug ? fromSlug.replace(/^./, c => c.toUpperCase()) : "This treatment");
+    const typeText = TYPE_TEXT[(q.get("type") || "").toUpperCase()] || "";
+    return { title: name, html: crumbs([["#resources", "Resources"], ["#resources/treatment", "Types of treatment"], ["", name]]) + `
+      <h1>${esc(name)}</h1>
+      <p class="lede">We don't have a plain-English page for this yet.</p>
+      ${typeText ? `<p>${esc(typeText)}</p>` : ""}
+      <p>Trial listings often name a specific medicine, device or procedure. The study's information sheet, the study team and your doctor can explain what it is and how it is given.</p>
+      <h2>Where to look next</h2>
+      <ul class="res-list">
+        <li><a href="#resources/treatment">Types of treatment</a>: our plain-English guides to surgery, radiotherapy, chemotherapy, immunotherapy and more</li>
+        <li><a href="#resources/words">Medical words</a>: words used in trial listings, explained</li>
+      </ul>
+      ${extLinks([SRC.eviq, SRC.ccTreat])}` };
+  }
+  function pageWords() {
+    return { title: "Medical words", html: crumbs([["#resources", "Resources"], ["", "Medical words"]]) + `
+      <h1>Medical words, in plain English</h1>
+      <p class="lede">Words you'll see in trial listings. On trial pages, underlined words show these meanings when you tap them, and treatment words link to their guide. The original wording is always kept in each trial's full information.</p>`, words: true };
+  }
+
+  function render(sub, qs) {
+    const [kind, slug] = String(sub || "").split("/");
+    let page;
+    if (kind === "words") page = pageWords();
+    else if (kind === "cancer") page = slug ? pageCancer(slug) || pageCancerIndex() : pageCancerIndex();
+    else if (kind === "treatment") page = slug ? pageTreatment(slug) || pageTreatmentFallback(slug, qs) : pageTreatIndex();
+    else page = pageIndex();
+    $("#resRoot").innerHTML = page.html;
+    $("#resWords").hidden = !page.words;
+    $("#resEnd").innerHTML = doctorNote;
+    document.title = page.title + " · Trialwise";
+  }
+
+  // Medical words table: treatment words link to their guide.
+  function renderWords() {
+    const body = $("#wordsBody"); if (!body) return;
+    body.innerHTML = Object.keys(window.GLOSSARY).filter(k => !/^(tumor|leukemia|randomized|solid tumor)$/.test(k)).sort()
+      .map(k => { const label = esc(k.replace(/^./, c => c.toUpperCase())), href = termHref(k);
+        return `<tr><td>${href ? `<a href="${href}">${label}</a>` : label}</td><td>${esc(window.GLOSSARY[k])}</td></tr>`; }).join("");
+  }
+  // Anything rendered before this script loaded (e.g. a shortlist on first load) gets the same links.
+  function upgradeGloss(root = document) {
+    root.querySelectorAll("abbr.g").forEach(el => {
+      const href = termHref(el.textContent); if (!href) return;
+      const a = document.createElement("a"); a.className = "g"; a.href = href; a.dataset.def = el.dataset.def || ""; a.textContent = el.textContent;
+      el.replaceWith(a);
+    });
+  }
+
+  window.TrialwiseResources = Object.freeze({ render, termHref, interventionHref, interventionsHTML, TREATMENTS, CANCER_TYPES });
+  renderWords();
+  upgradeGloss();
+  window.addEventListener("hashchange", () => { if (document.body.dataset.view !== "resources") document.title = ORIGINAL_TITLE; });
+  if (document.body.dataset.view === "resources") {
+    const [path, qs] = (location.hash || "").slice(1).split("?");
+    render(path.split("/").slice(1).join("/"), qs);
+  }
 })();
 </script>
 <script>
