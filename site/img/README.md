@@ -7,3 +7,6 @@ The home page has three photo slots for healthcare workers. Add these files and 
 - `people-3.jpg`: small, top right (portrait or square, about 800×800)
 
 Use only photos you have the rights to: your own, or ones licensed for free commercial use, such as Unsplash, Pexels or CC0/CC BY on Wikimedia Commons. Add any required credit to the `#photoCredits` line on the About page in `index.html`. Keep each file under 300 KB.
+
+## Current photos
+`people-1.jpg` to `people-4.jpg` were supplied by the site owner, who confirmed they own them (14 Dec 2026).
