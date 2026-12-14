@@ -6,7 +6,8 @@ ANZCTR has no public API and blocks automated access, so we use its own
 https://www.anzctr.org.au/TrialSearch.aspx (Recruiting, Australia, Cancer),
 drops the .zip or .xml into data/raw/, and this script (run by CI) converts it.
 
-Usage: python3 scripts/anzctr_import.py data/raw/<export>.zip [--snapshot YYYY-MM-DD]
+Usage: python3 scripts/anzctr_import.py data/raw/<export>.zip [--snapshot=YYYY-MM-DD] [--out=path.json]
+Prints a coverage report (records parsed, kept, and dropped by reason) and stores it in the JSON.
 The parser matches tag names case-insensitively and tries several known names,
 so minor schema differences don't break it. Unknown structures fail loudly.
 """
@@ -67,13 +68,35 @@ def norm_state(s):
     return s.upper() if s.upper() in STATE_MAP.values() else STATE_MAP.get(s.lower(), "")
 
 
+# ANZCTR recruitment status wording -> the ClinicalTrials.gov enum the site uses.
+# Anything not listed stays UNKNOWN rather than being guessed.
+STATUS_MAP = {
+    "not yet recruiting": "NOT_YET_RECRUITING",
+    "recruiting": "RECRUITING",
+    "active, not recruiting": "ACTIVE_NOT_RECRUITING",
+    "enrolling by invitation": "ENROLLING_BY_INVITATION",
+    "suspended": "SUSPENDED",
+    "withdrawn": "WITHDRAWN",
+    "stopped early": "TERMINATED",
+    "terminated": "TERMINATED",
+    "completed": "COMPLETED",
+    "closed: follow-up complete": "COMPLETED",
+    "closed: follow-up continuing": "ACTIVE_NOT_RECRUITING",
+}
+
+
 def norm_status(s):
-    s = (s or "").lower()
-    if "not yet" in s: return "NOT_YET_RECRUITING"
-    if "recruiting" in s and "not" not in s and "no longer" not in s: return "RECRUITING"
-    if "suspend" in s: return "SUSPENDED"
-    if "complete" in s or "closed" in s or "stopped" in s or "withdrawn" in s: return "COMPLETED"
-    return s.upper().replace(" ", "_") or "UNKNOWN"
+    s = re.sub(r"\s+", " ", (s or "").strip().lower())
+    return STATUS_MAP.get(s, "UNKNOWN")
+
+
+def norm_actrn(x):
+    """ACTRN12699000001p -> ACTRN12699000001. The trailing p (prospective) is not part of the ID other registries cite."""
+    x = (x or "").strip()
+    m = re.fullmatch(r"(?i)(ACTRN)?(\d{8,14})p?", x)
+    if not m or (not m.group(1) and len(m.group(2)) != 14):
+        return x
+    return "ACTRN" + m.group(2)
 
 
 def norm_phase(s):
@@ -94,8 +117,7 @@ def age_str(val, unit):
 
 
 def parse_anzctr_trial(t):
-    actrn = text(t, "actrnumber", "actrn") or (t.get("requestNumber") or "")
-    actrn = actrn if actrn.upper().startswith("ACTRN") else ("ACTRN" + actrn if re.fullmatch(r"\d{14}", actrn) else actrn)
+    actrn = norm_actrn(text(t, "actrnumber", "actrn") or (t.get("requestNumber") or ""))
     hospitals = texts(t, "hospital")
     postcodes = texts(t, "postcode")
     states = [norm_state(x) for s in texts(t, "recruitmentstate") for x in re.split(r"[,;]", s)]
@@ -125,9 +147,12 @@ def parse_anzctr_trial(t):
     return {
         "source": "ANZCTR", "id": actrn,
         "secondaryIds": [x for x in texts(t, "secondaryid") if x],
+        # ANZCTR's public title is written for the public; the scientific title is kept as the official title.
         "title": text(t, "studytitle", "publictitle") or text(t, "scientifictitle"),
+        "officialTitle": text(t, "scientifictitle") or text(t, "studytitle", "publictitle"),
         "acronym": text(t, "trialacronym"),
         "status": norm_status(text(t, "recruitmentstatus")),
+        "statusText": text(t, "recruitmentstatus"),
         "updated": None,
         "started": text(t, "actualstartdate", "anticipatedstartdate"),
         "phases": norm_phase(text(t, "phase")),
@@ -145,12 +170,13 @@ def parse_anzctr_trial(t):
 
 
 def parse_ictrp_trial(t):
-    tid = text(t, "TrialID")
+    tid = norm_actrn(text(t, "TrialID"))
     countries = text(t, "Countries")
     return {
         "source": "ANZCTR", "id": tid, "secondaryIds": texts(t, "Secondary_IDs", "SecondaryID"),
         "title": text(t, "Public_title") or text(t, "Scientific_title"), "acronym": text(t, "Acronym"),
-        "status": norm_status(text(t, "Recruitment_Status")), "updated": text(t, "Last_Refreshed_on", "Last_updated") or None,
+        "officialTitle": text(t, "Scientific_title") or text(t, "Public_title"),
+        "status": norm_status(text(t, "Recruitment_Status")), "statusText": text(t, "Recruitment_Status"), "updated": text(t, "Last_Refreshed_on", "Last_updated") or None,
         "started": text(t, "Date_enrollement", "Date_enrolment"), "phases": norm_phase(text(t, "Phase")),
         "summary": text(t, "Public_title"), "conditions": texts(t, "Condition"), "conditionCategory": "",
         "interventions": [{"name": text(t, "Intervention")[:160], "type": "OTHER", "codes": []}] if text(t, "Intervention") else [],
@@ -191,27 +217,51 @@ def parse(paths):
     return trials
 
 
+# Kept: open or possibly-open statuses. Closed records are dropped; UNKNOWN is kept so it can be shown as "needs checking".
+KEEP_STATUS = ("RECRUITING", "NOT_YET_RECRUITING", "UNKNOWN")
+
+
+def select(trials):
+    """Filter parsed records. Returns (kept, coverage report)."""
+    keep, seen = [], set()
+    dropped = {"no_id": 0, "duplicate": 0, "not_cancer": 0, "not_open_status": 0, "no_australian_site": 0}
+    statuses = {}
+    for t in trials:
+        if not t["id"]:
+            dropped["no_id"] += 1; continue
+        if t["id"] in seen:
+            dropped["duplicate"] += 1; continue
+        if not CANCER_RE.search(" ".join([t["title"], t.get("officialTitle") or "", t["conditionCategory"], " ".join(t["conditions"])])):
+            dropped["not_cancer"] += 1; continue
+        if t["status"] not in KEEP_STATUS:
+            dropped["not_open_status"] += 1; continue
+        if not t["au"]:
+            dropped["no_australian_site"] += 1; continue
+        seen.add(t["id"])
+        t.pop("conditionCategory", None)
+        statuses[t["status"]] = statuses.get(t["status"], 0) + 1
+        keep.append(t)
+    sites = [s for t in keep for s in t["au"]]
+    report = {"parsed": len(trials), "kept": len(keep), "dropped": dropped, "keptByStatus": statuses,
+              "sites": len(sites), "sitesWithoutState": sum(1 for s in sites if not s["state"]),
+              "withScientificTitle": sum(1 for t in keep if t.get("officialTitle") and t["officialTitle"] != t["title"]),
+              "withSecondaryIds": sum(1 for t in keep if t["secondaryIds"])}
+    return keep, report
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     snap = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--snapshot=")), None)
+    out = pathlib.Path(next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--out=")), OUT))
     if not args:
         sys.exit(__doc__)
-    trials = parse(args)
-    keep, seen = [], set()
-    for t in trials:
-        if not t["id"] or t["id"] in seen:
-            continue
-        is_cancer = CANCER_RE.search(" ".join([t["title"], t["conditionCategory"], " ".join(t["conditions"])]))
-        if not is_cancer or t["status"] not in ("RECRUITING", "NOT_YET_RECRUITING") or not t["au"]:
-            continue
-        seen.add(t["id"])
-        t.pop("conditionCategory", None)
-        keep.append(t)
+    keep, report = select(parse(args))
     snapshot = snap or datetime.date.fromtimestamp(max(pathlib.Path(a).stat().st_mtime for a in args)).isoformat()
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({"source": "ANZCTR export", "snapshot": snapshot, "count": len(keep), "trials": keep},
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"source": "ANZCTR export", "snapshot": snapshot, "count": len(keep), "coverage": report, "trials": keep},
                               ensure_ascii=False, separators=(",", ":")))
-    print(f"Parsed {len(trials)} records; kept {len(keep)} recruiting cancer trials with Australian sites -> {OUT} (snapshot {snapshot})")
+    print(f"Parsed {report['parsed']} records; kept {report['kept']} cancer trials with Australian sites -> {out} (snapshot {snapshot})")
+    print("Coverage: " + json.dumps(report))
 
 
 if __name__ == "__main__":
