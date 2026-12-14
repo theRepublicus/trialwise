@@ -50,6 +50,9 @@ The rwa.xyz look is a light, dense, data-first table UI. Its brand ink `#1D2124`
 ## 5b. Home page design
 The home page follows the harrison.ai/au visual system: deep navy ink, a bright blue accent bar and arrow tiles, periwinkle square motifs, large tight headlines and uppercase nav. Tokens were judged by eye from screenshots, because the site blocks automated access. Only the style is reused: no logo, copy or photography. The tokens are in `site/home.css`.
 
+## 5c. Homepage design language (Dec 2026)
+The homepage follows the design language of hims.com.au: a #fafafa canvas with stacked white sheets (2rem radius, 8px gaps), a fluid type scale from 40 to 82px for display text at weight 400, one gradient word in the headline, black pill buttons, 16:9 photo tiles with an arrow chip, a coloured spotlight block with a bento grid, a 3:4 card rail, a closing split section with a checklist, and a black footer. An agent read these values from their CSS. Trialwise uses its own colours, copy and imagery. Tokens are in `site/theme.css`.
+
 ## 6. Next steps
 1. Add ANZCTR-only trials via the WHO ICTRP export or ANZCTR's XML export, in a nightly GitHub Action. De-duplicate on NCT and ACTRN IDs.
 2. Write LLM lay summaries offline, have an oncologist review them, and cache them per NCT ID. Do not generate them live in the browser (the Eva study above found accuracy varied too much without expert review).

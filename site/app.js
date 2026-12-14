@@ -421,12 +421,20 @@
   // ---------- routing ----------
   const VIEWS = ["home", "start", "results", "shortlist", "words", "about"];
   function route() {
-    let v = (location.hash || "#home").slice(1); if (!VIEWS.includes(v)) v = "home";
+    const [rawV, qs] = (location.hash || "#home").slice(1).split("?");
+    let v = rawV; if (!VIEWS.includes(v)) v = "home";
     if (v === "results" && !profile) { location.hash = "#start"; return; }
     VIEWS.forEach(x => $("#view-" + x).classList.toggle("hidden", x !== v));
     document.querySelectorAll(".chrome").forEach(el => el.classList.toggle("hidden", v === "start"));
     document.querySelectorAll("[data-nav]").forEach(a => a.toggleAttribute("aria-current", a.dataset.nav === v));
-    if (v === "start") { qi = 0; answers = Object.assign({}, profile || {}); renderQuiz(); }
+    document.body.dataset.view = v;
+    if (v === "start") {
+      answers = {}; const pre = Object.fromEntries(new URLSearchParams(qs || ""));
+      Object.assign(answers, pre);
+      // Skip straight past any question answered by the link (e.g. a cancer-type card).
+      qi = 0; const list = steps(); while (qi < list.length - 1 && answers[list[qi].key] && pre[list[qi].key]) qi++;
+      renderQuiz();
+    }
     if (v === "results") search(false);
     if (v === "shortlist") renderShortlist();
     hideTip(); window.scrollTo(0, 0);
@@ -451,6 +459,9 @@
 
   fetch(API + "?" + new URLSearchParams({ "query.cond": CANCERS.unsure[1], "query.locn": "Australia", "filter.overallStatus": "RECRUITING", countTotal: "true", pageSize: "1", fields: "NCTId" }))
     .then(r => r.json()).then(j => { if (j.totalCount) $("#statTrials").textContent = j.totalCount.toLocaleString("en-AU"); }).catch(() => {});
+
+  const RAIL = [["breast","#0b1a5e"],["lung","#26346f"],["prostate","#3a5ee0"],["bowel","#5b74d6"],["blood","#8a4b5e"],["pancreas","#4d6b8a"],["melanoma","#6b5a8e"],["ovary","#2f6f7a"],["unsure","#1d2124"]];
+  $("#cancerRail").innerHTML = RAIL.map(([k, c]) => `<a class="r-card" href="#start?${k === "melanoma" || k === "ovary" ? "cancer=other&cancerOther=" + k : "cancer=" + k}"><div class="r-img" style="background:linear-gradient(160deg, ${c}, ${c}cc 60%, #8ea2e6)"><span>${esc(k === "unsure" ? "I'm not sure" : CANCERS[k][0])}</span></div><h3>${esc(k === "unsure" ? "Not sure yet" : CANCERS[k][0])}</h3><p class="muted">${k === "unsure" ? "See all cancer trials near you" : "See recruiting trials"}</p></a>`).join("");
 
   updateCount(); route();
 })();

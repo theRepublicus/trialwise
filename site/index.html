@@ -7,62 +7,82 @@
 <meta name="description" content="Free, independent search of recruiting cancer clinical trials in Australia. Plain-English listings, a shortlist, and questions to take to your doctor.">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
 <!-- ============ Site chrome (hidden during the quiz) ============ -->
-<div class="announce chrome">Free and independent: no drug company or hospital pays to be listed. <a href="#about">How we stay neutral &rarr;</a></div>
 <header class="top chrome">
   <div class="top-inner">
     <a class="brand" href="#home">Trialwise</a>
-    <nav aria-label="Main">
-      <a class="navbtn" href="#shortlist" data-nav="shortlist">My shortlist <span class="count" id="shortCount">0</span></a>
-      <a class="navbtn" href="#words" data-nav="words">Medical words</a>
-      <a class="navbtn" href="#about" data-nav="about">About</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#words" data-nav="words">Medical words</a>
+      <a href="#about" data-nav="about">About</a>
     </nav>
-    <a class="cta-link" href="#start">Find a trial <span class="arrow" aria-hidden="true">&#8599;</span></a>
+    <div class="top-ctas">
+      <a class="pill outline" href="#shortlist" data-nav="shortlist">Shortlist <span class="count" id="shortCount">0</span></a>
+      <a class="pill dark" href="#start">Find a trial</a>
+    </div>
   </div>
 </header>
 
 <main>
   <!-- ============ Home ============ -->
   <section id="view-home" class="view">
-    <div class="hero">
-      <i class="px p1"></i><i class="px p2"></i><i class="px p3"></i><i class="px p4"></i><i class="px p5"></i>
-      <div class="hero-inner">
-        <h1>Find a cancer clinical trial in Australia, in plain English.</h1>
-        <a class="btn-arrow" href="#start">Get started <span class="arrow" aria-hidden="true">&#8599;</span></a>
-        <p class="hero-note">Four quick questions. No sign-up.</p>
+    <div class="sheet hero">
+      <div class="hero-text">
+        <h1 class="display">Cancer trials in Australia, <span class="grad">explained simply.</span></h1>
+        <div class="hero-side">
+          <p>Answer four quick questions and see recruiting trials near you, in plain English. Free, independent and private.</p>
+          <a class="pill dark lg" href="#start">Get started</a>
+        </div>
+      </div>
+      <div class="tiles">
+        <a class="tile" href="#start?treated=no" style="--img:url(img/people-1.jpg);--fallback:linear-gradient(135deg,#0b1a5e,#3a5ee0)"><span>I've just been diagnosed</span><i class="chip" aria-hidden="true">&#8599;</i></a>
+        <a class="tile" href="#start?treated=current" style="--img:url(img/people-2.jpg);--fallback:linear-gradient(135deg,#3a5ee0,#8ea2e6)"><span>I'm having treatment</span><i class="chip" aria-hidden="true">&#8599;</i></a>
+        <a class="tile" href="#start?spread=back" style="--img:url(img/people-3.jpg);--fallback:linear-gradient(135deg,#26346f,#6f86d9)"><span>My cancer has come back</span><i class="chip" aria-hidden="true">&#8599;</i></a>
       </div>
     </div>
 
-    <dl class="stats">
-      <div><dt id="statTrials">&mdash;</dt><dd>cancer trials recruiting in Australia right now</dd></div>
-      <div><dt>4</dt><dd>simple questions. You don't need to know your stage.</dd></div>
-      <div><dt>$0</dt><dd>always free. No sponsor pays for a spot.</dd></div>
-    </dl>
-
-    <div class="mission">
-      <div class="photos" aria-hidden="true">
-        <div class="ph ph1"></div><div class="ph ph2"></div><div class="ph ph3"></div>
-      </div>
-      <div>
-        <h2 class="display">Clearer choices, sooner.</h2>
-        <p>Trial listings are written for researchers. We explain them in everyday words, so you can walk into your next appointment knowing what to ask.</p>
-        <p>Your answers stay on your device. We don't collect your name or email, and we never sell data.</p>
-        <a class="btn-solid" href="#start">Find trials for me <span class="arrow" aria-hidden="true">&#8599;</span></a>
+    <div class="sheet spotlight">
+      <h2 class="display light">Listings written for researchers.<br>Rewritten for you.</h2>
+      <div class="bento">
+        <article class="b-card tall">
+          <span class="label">Plain English</span>
+          <h3>Every trial, explained in everyday words.</h3>
+          <p>What's being tested, where it runs and who can join. Tap any underlined word to see what it means.</p>
+          <a class="pill white" href="#start">Find my trials</a>
+        </article>
+        <article class="b-card">
+          <span class="label">No false promises</span>
+          <h3>See why each trial appeared, without match scores.</h3>
+          <a class="pill glass" href="#start">See how it works</a>
+        </article>
+        <article class="b-card">
+          <span class="label">For your appointment</span>
+          <h3>Print one page of questions for your doctor.</h3>
+          <a class="pill glass" href="#start">Start now</a>
+        </article>
       </div>
     </div>
 
-    <div class="how">
-      <article><span class="num">01</span><h3>Answer four questions</h3><p>Your cancer type, what you've been told, your treatment so far and where you live. "I'm not sure" is always an option.</p><i class="corner" aria-hidden="true"></i></article>
-      <article><span class="num">02</span><h3>See trials in plain English</h3><p>What each trial is testing, where it runs, and why it showed up for you.</p><i class="corner" aria-hidden="true"></i></article>
-      <article><span class="num">03</span><h3>Take questions to your doctor</h3><p>Save trials and print one page for your oncologist.</p><i class="corner" aria-hidden="true"></i></article>
+    <div class="sheet rail-sheet">
+      <div class="rail-head"><h2 class="heading">Start with your cancer type</h2><p class="muted">Pick one to begin. You can say "I'm not sure" at any step.</p></div>
+      <div class="rail" id="cancerRail"></div>
     </div>
 
-    <div class="cta-band">
-      <h2 class="display">Ready? It takes about a minute.</h2>
-      <a class="btn-arrow light" href="#start">Get started <span class="arrow" aria-hidden="true">&#8599;</span></a>
+    <div class="sheet split">
+      <div class="split-photo" style="--img:url(img/people-2.jpg)"></div>
+      <div class="split-text">
+        <h2 class="heading">Free, independent and up to date.</h2>
+        <ul class="checks">
+          <li><b id="statTrials">861</b> cancer trials recruiting in Australia right now, checked live every time you search.</li>
+          <li>No drug company or hospital pays to be listed or ranked.</li>
+          <li>Your answers stay on your device. No sign-up, name or email.</li>
+          <li>Includes trials from the Australian registry (ANZCTR).</li>
+        </ul>
+        <a class="pill dark lg" href="#start">Get started</a>
+      </div>
     </div>
   </section>
 
@@ -124,7 +144,14 @@
   <div id="printSheet"></div>
 </main>
 
-<footer class="chrome"><div class="inner">Trialwise is free and independent. Not medical advice. <a href="#about">How it works</a></div></footer>
+<footer class="chrome">
+  <div class="foot">
+    <div><a class="brand light" href="#home">Trialwise</a><p>Free, independent cancer trial search for Australians. Not medical advice.</p></div>
+    <div><h4>Find trials</h4><a href="#start">Start the questions</a><a href="#shortlist">My shortlist</a></div>
+    <div><h4>Learn</h4><a href="#words">Medical words</a><a href="#about">How we stay neutral</a></div>
+    <div><h4>Sources</h4><a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a><a href="https://www.anzctr.org.au" target="_blank" rel="noopener">ANZCTR</a></div>
+  </div>
+</footer>
 
 <!-- ============ Onboarding quiz (full screen, separate flow) ============ -->
 <section id="view-start" class="quiz hidden" aria-label="Find trials for me">
