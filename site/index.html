@@ -385,9 +385,11 @@ details.full { margin-top: 12px; }
 .log { font-size: 14px; padding-left: 18px; color: var(--text-2); }
 fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; }
 @media (max-width: 900px) {
-  .top-inner { flex-wrap: wrap; row-gap: 4px; }
-  .nav-links { display: flex !important; order: 3; width: 100%; overflow-x: auto; gap: 18px; padding: 4px 0 2px; scrollbar-width: none; }
-  .nav-links a { min-height: 40px; }
+  .top-inner { flex-wrap: wrap; row-gap: 0; }
+  .nav-links { display: none !important; order: 3; width: 100%; flex-direction: column; gap: 0; padding: 6px 0 10px; border-top: 1px solid var(--line-soft); margin-top: 10px; }
+  body.menu-open .nav-links { display: flex !important; }
+  .nav-links a { min-height: 48px; font-size: 17px; border-bottom: 1px solid var(--line-soft); }
+  .nav-links a:last-child { border-bottom: 0; }
   .steps-sheet .steps3, .dgrid, .dgrid3, .dlayout { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
@@ -530,6 +532,54 @@ body[data-view="home"] .pill.dark { background: var(--tw-navy); color: #fff; }
 .q-opt.q-photo:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgb(0 0 0 / .14); }
 .q-opt.q-photo[aria-pressed="true"] { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--accent, #2b5bd7); }
 @media (max-width: 560px) { .q-photos { gap: 10px; } .q-opt.q-photo { border-radius: 16px; } .q-opt.q-photo span { left: 12px; bottom: 10px; } }
+
+/* Full-screen home hero (header is about 68px tall) */
+.tw-hero { position: relative; min-height: calc(100svh - 68px); box-sizing: border-box; padding-top: 32px; padding-bottom: 96px; align-content: center; }
+.tw-art { max-height: calc(100svh - 200px); }
+.tw-art svg { height: 100%; }
+.tw-scroll { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: inline-flex; flex-direction: column; align-items: center; gap: 6px;
+  min-height: 44px; padding: 4px 12px; background: none; border: 0; font: inherit; font-size: 13px; color: var(--tw-muted, #5b6474); cursor: pointer; }
+.tw-scroll i { width: 22px; height: 34px; border: 2px solid currentColor; border-radius: 12px; position: relative; }
+.tw-scroll i::after { content: ""; position: absolute; left: 50%; top: 6px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: currentColor; animation: twScroll 1.8s ease-in-out infinite; }
+.tw-scroll:hover { color: var(--tw-navy, #0b1a5e); }
+@keyframes twScroll { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(11px); opacity: 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tw-scroll i::after { animation: none; } }
+@media (max-width: 900px) {
+  .tw-hero { min-height: calc(100svh - 68px); padding-bottom: 88px; }
+  .tw-art { max-height: 38svh; }
+}
+@media (max-height: 620px) { .tw-scroll { display: none; } }
+
+.anz-top:empty { display: none; }
+.anz-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; }
+
+/* Account types (demo) */
+.acct-h { font-size: 18px; margin: 22px 0 10px; }
+.acct-types { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.acct-type { border: 1px solid var(--line-soft, #e5e7eb); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.acct-type.on { border-color: var(--accent, #2b5bd7); box-shadow: inset 0 0 0 1px var(--accent, #2b5bd7); }
+.acct-type h3 { margin: 0; font-size: 17px; } .acct-type p { margin: 0 0 8px; color: var(--text-2, #4b5563); font-size: 15px; flex: 1; }
+.acct-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; margin: 0 0 8px; }
+.nav-logout { background: none; border: 0; padding: 0; font: inherit; font-size: 15px; color: var(--text, #1d2124); cursor: pointer; white-space: nowrap; }
+.nav-logout:hover { text-decoration: underline; }
+@media (max-width: 560px) { .acct-types { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .nav-logout { min-height: 48px; text-align: left; font-size: 17px; } }
+
+/* Consolidated nav: menu button (shown under 900px) */
+.menu-btn { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line-soft, #e5e7eb); border-radius: 9999px; background: #fff; cursor: pointer; padding: 0; }
+.menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 18px; height: 2px; background: #111; border-radius: 2px; position: relative; transition: transform .2s, background .2s; }
+.menu-btn span::before, .menu-btn span::after { content: ""; position: absolute; left: 0; }
+.menu-btn span::before { top: -6px; } .menu-btn span::after { top: 6px; }
+body.menu-open .menu-btn span { background: transparent; }
+body.menu-open .menu-btn span::before { transform: translateY(6px) rotate(45deg); }
+body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) { .menu-btn span, .menu-btn span::before, .menu-btn span::after { transition: none; } }
+@media (max-width: 900px) { .menu-btn { display: inline-flex; } .top-inner { flex-wrap: wrap !important; } .top-ctas { margin-left: auto; } }
+.nav-find { display: none !important; }
+@media (max-width: 480px) {
+  #topCta { display: none; }
+  body.menu-open .nav-links .nav-find { display: flex !important; font-weight: 600; }
+}
 </style>
 </head>
 <body>
@@ -539,16 +589,17 @@ body[data-view="home"] .pill.dark { background: var(--tw-navy); color: #fff; }
 <header class="top chrome">
   <div class="top-inner">
     <a class="brand" href="#home">Trialwise</a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="#start" data-nav="results" id="navFind">Find trials</a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#start" class="nav-find" id="navFind">Find my trials</a>
       <a href="#words" data-nav="words">Medical words</a>
       <a href="#about" data-nav="about">About</a>
-      <a href="#dashboard" data-nav="dashboard">My Trialwise <span class="tag">Preview</span></a>
-      <a href="#support" data-nav="support">People I support <span class="tag">Preview</span></a>
+      <a href="#account" data-nav="dashboard" id="navAccount">Account <span class="tag">Preview</span></a>
+      <button class="nav-logout" id="navLogout" type="button" hidden>Log out</button>
     </nav>
     <div class="top-ctas">
       <a class="pill outline" href="#shortlist" data-nav="shortlist">Shortlist <span class="count" id="shortCount" aria-label="saved studies">0</span></a>
       <a class="pill dark" href="#start" id="topCta">Find my trials</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span aria-hidden="true"></span></button>
     </div>
   </div>
 </header>
@@ -570,9 +621,10 @@ body[data-view="home"] .pill.dark { background: var(--tw-navy); color: #fff; }
         <p class="tw-micro">Free to explore. No account needed to search. No obligation to join.</p>
       </div>
       <div class="tw-art">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 580 530" xmlns="http://www.w3.org/2000/svg"><rect width="580" height="530" fill="#dce7db"/><circle cx="305" cy="183" r="157" fill="#f5e6cd"/><path d="M0 413Q170 378 298 418T580 398V530H0Z" fill="#b4c9b8"/><path d="M70 530V418Q70 382 107 382H466Q505 382 505 421V530" fill="#9fae91"/><path d="M120 530V442H455V530" fill="#c7c4a6"/><path d="M49 387Q55 330 31 296M49 360Q89 319 93 288M48 366Q20 336 8 332" fill="none" stroke="#637f65" stroke-width="5" stroke-linecap="round"/><path d="M30 309Q-2 301 2 273Q28 277 30 309M75 321Q68 288 100 280Q103 304 75 321" fill="#839b7d"/><path d="M525 385V299M525 335Q486 314 486 289M525 346Q551 313 570 310" fill="none" stroke="#637f65" stroke-width="4"/><path d="M525 315Q496 277 526 252Q548 275 525 315M500 310Q469 311 473 282Q494 283 500 310M550 331Q552 301 580 300Q577 327 550 331" fill="#829b7d"/><!-- person left --><path d="M120 530L139 371Q145 316 182 296L250 281Q278 292 290 324L305 415L276 530Z" fill="#344a73"/><path d="M185 282L186 254L233 246L246 288Q222 315 185 282" fill="#c99b82"/><path d="M172 206Q161 172 187 145Q224 119 258 151Q284 172 267 225Q260 259 229 271Q199 274 182 244Z" fill="#d5a88c"/><path d="M172 225Q145 184 167 151Q188 114 235 130Q274 137 275 177Q253 162 222 168Q198 174 180 202L180 225Z" fill="#e6ddd0"/><path d="M173 181Q190 151 218 150M178 166Q203 134 234 141" stroke="#bfb3a6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M215 209Q221 206 227 209M248 208Q254 207 257 210M234 211L233 226L239 228M226 240Q238 245 247 238" stroke="#73584b" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M168 335Q154 371 176 417L264 446Q287 452 296 435L212 394L212 355" fill="#425984"/><path d="M263 430Q282 420 296 429L320 439Q330 449 315 454L285 448Z" fill="#d5a88c"/><!-- person right --><path d="M295 530L301 349Q307 303 342 287L409 279Q449 294 467 339L491 530Z" fill="#c69175"/><path d="M348 283L353 248L400 243L414 284Q391 311 348 283" fill="#ad765c"/><path d="M341 160Q369 132 406 149Q436 165 432 216Q428 246 404 263Q367 275 344 247Q331 227 333 204Z" fill="#b98266"/><path d="M331 214Q309 182 323 147Q345 112 390 121Q436 126 446 170L444 284Q424 294 408 268L419 209Q402 167 374 162Q353 183 339 204Z" fill="#493d39"/><path d="M335 180Q350 139 385 142M411 148Q435 171 430 215" fill="none" stroke="#66534a" stroke-width="3" stroke-linecap="round"/><path d="M354 211Q361 208 366 210M387 209Q393 207 397 209M376 212L373 227L379 229M366 240Q377 247 389 239" stroke="#623f35" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M429 333Q441 380 404 411L315 454Q293 460 284 445L359 396L382 350" fill="#d2a088"/><path d="M315 443Q295 430 281 433L261 442Q249 449 261 456L290 459Z" fill="#b98266"/><path d="M115 530L137 479Q191 472 239 499L270 530M302 530L330 484Q405 466 475 495L495 530" fill="#293a54"/><path d="M259 449Q275 454 290 451" fill="none" stroke="#805a48" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 580 530" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="580" height="530" fill="#dce7db"/><circle cx="305" cy="183" r="157" fill="#f5e6cd"/><path d="M0 413Q170 378 298 418T580 398V530H0Z" fill="#b4c9b8"/><path d="M70 530V418Q70 382 107 382H466Q505 382 505 421V530" fill="#9fae91"/><path d="M120 530V442H455V530" fill="#c7c4a6"/><path d="M49 387Q55 330 31 296M49 360Q89 319 93 288M48 366Q20 336 8 332" fill="none" stroke="#637f65" stroke-width="5" stroke-linecap="round"/><path d="M30 309Q-2 301 2 273Q28 277 30 309M75 321Q68 288 100 280Q103 304 75 321" fill="#839b7d"/><path d="M525 385V299M525 335Q486 314 486 289M525 346Q551 313 570 310" fill="none" stroke="#637f65" stroke-width="4"/><path d="M525 315Q496 277 526 252Q548 275 525 315M500 310Q469 311 473 282Q494 283 500 310M550 331Q552 301 580 300Q577 327 550 331" fill="#829b7d"/><!-- person left --><path d="M120 530L139 371Q145 316 182 296L250 281Q278 292 290 324L305 415L276 530Z" fill="#344a73"/><path d="M185 282L186 254L233 246L246 288Q222 315 185 282" fill="#c99b82"/><path d="M172 206Q161 172 187 145Q224 119 258 151Q284 172 267 225Q260 259 229 271Q199 274 182 244Z" fill="#d5a88c"/><path d="M172 225Q145 184 167 151Q188 114 235 130Q274 137 275 177Q253 162 222 168Q198 174 180 202L180 225Z" fill="#e6ddd0"/><path d="M173 181Q190 151 218 150M178 166Q203 134 234 141" stroke="#bfb3a6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M215 209Q221 206 227 209M248 208Q254 207 257 210M234 211L233 226L239 228M226 240Q238 245 247 238" stroke="#73584b" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M168 335Q154 371 176 417L264 446Q287 452 296 435L212 394L212 355" fill="#425984"/><path d="M263 430Q282 420 296 429L320 439Q330 449 315 454L285 448Z" fill="#d5a88c"/><!-- person right --><path d="M295 530L301 349Q307 303 342 287L409 279Q449 294 467 339L491 530Z" fill="#c69175"/><path d="M348 283L353 248L400 243L414 284Q391 311 348 283" fill="#ad765c"/><path d="M341 160Q369 132 406 149Q436 165 432 216Q428 246 404 263Q367 275 344 247Q331 227 333 204Z" fill="#b98266"/><path d="M331 214Q309 182 323 147Q345 112 390 121Q436 126 446 170L444 284Q424 294 408 268L419 209Q402 167 374 162Q353 183 339 204Z" fill="#493d39"/><path d="M335 180Q350 139 385 142M411 148Q435 171 430 215" fill="none" stroke="#66534a" stroke-width="3" stroke-linecap="round"/><path d="M354 211Q361 208 366 210M387 209Q393 207 397 209M376 212L373 227L379 229M366 240Q377 247 389 239" stroke="#623f35" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M429 333Q441 380 404 411L315 454Q293 460 284 445L359 396L382 350" fill="#d2a088"/><path d="M315 443Q295 430 281 433L261 442Q249 449 261 456L290 459Z" fill="#b98266"/><path d="M115 530L137 479Q191 472 239 499L270 530M302 530L330 484Q405 466 475 495L495 530" fill="#293a54"/><path d="M259 449Q275 454 290 451" fill="none" stroke="#805a48" stroke-width="2" stroke-linecap="round"/></svg>
         <span class="tw-art-note">Made for people, not just patients.</span>
       </div>
+      <button class="tw-scroll" type="button" data-scroll-next aria-label="Scroll down to learn more"><span>Scroll to learn more</span><i aria-hidden="true"></i></button>
     </div>
 
     <div class="tw-wrap">
@@ -762,6 +814,7 @@ body[data-view="home"] .pill.dark { background: var(--tw-navy); color: #fff; }
     </fieldset>
     <p class="legend" aria-label="Site status colours"><span><i class="sdot rec"></i>Recruiting</span><span><i class="sdot soon"></i>Not yet recruiting</span><span><i class="sdot not"></i>Not recruiting</span><span><i class="sdot closed"></i>Closed</span><span><i class="sdot unk"></i>Not stated or needs checking</span></p>
     <div id="srcNotice"></div>
+    <p class="small anz-top" id="anzTop"></p>
     <p class="status" id="status" aria-live="polite"></p>
     <div class="list" id="list"></div>
     <div id="resPromo"></div>
@@ -1517,8 +1570,12 @@ window.GLOSSARY = {
       : `ClinicalTrials.gov could not be reached.`;
     $("#anzNote").innerHTML = anz
       ? `Includes studies from <a href="https://www.anzctr.org.au/" target="_blank" rel="noopener">ANZCTR</a>, the Australian registry, from our copy dated <b>${fmtDate(anz.snapshot)}</b>. ANZCTR has no live feed or site-level status, so confirm these studies' status with the study team. Studies on both registries are shown once, with both records.`
-      : `Some Australian studies are only on the Australian registry, <a href="https://www.anzctr.org.au/" target="_blank" rel="noopener">ANZCTR</a>. Search there too.`;
+      : `Some Australian studies are only on the Australian registry, ANZCTR. We haven't loaded our copy yet. <a href="${anzSearchUrl()}" target="_blank" rel="noopener">Search ANZCTR for ${esc(anzTerm())}</a>.`;
+    $("#anzTop").innerHTML = anz ? "" : `<span class="tag">ANZCTR</span> Also check the Australian registry: <a href="${anzSearchUrl()}" target="_blank" rel="noopener">search ANZCTR for ${esc(anzTerm())} <span aria-hidden="true">&#8599;</span></a>`;
   }
+  // Link-out search on ANZCTR (no API) for the chosen cancer type.
+  const anzTerm = () => { const k = cancerKey(profile || {}); return k === "unsure" ? "cancer" : cancerLabel(profile).toLowerCase(); };
+  const anzSearchUrl = () => "https://www.anzctr.org.au/TrialSearch.aspx?isBasic=True&searchTxt=" + encodeURIComponent(anzTerm());
   function renderProfile() {
     const key = cancerKey(profile);
     $("#resTitle").textContent = key === "unsure" ? "Studies to explore" : `${cancerLabel(profile)}: studies to explore`;
@@ -1787,15 +1844,29 @@ window.GLOSSARY = {
   const VIEWS = ["home", "start", "results", "shortlist", "words", "about", "account", "dashboard", "profile", "updates", "preferences", "support", "research"];
   const DEMO_VIEWS = new Set(["account", "dashboard", "profile", "updates", "preferences", "support", "research"]);
   let lastView = null;
+  // Mobile menu: one button opens every nav link as a panel; Escape or any navigation closes it.
+  function setMenu(open) {
+    const b = $("#menuBtn"); if (!b) return;
+    b.setAttribute("aria-expanded", open); b.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    document.body.classList.toggle("menu-open", open);
+  }
+  // Home hero fills the first screen; the cue scrolls to the next section.
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-scroll-next]"); if (!b) return;
+    const next = b.closest(".tw-hero")?.nextElementSibling; if (!next) return;
+    next.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  });
+  $("#menuBtn")?.addEventListener("click", () => setMenu($("#menuBtn").getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setMenu(false); $("#menuBtn").focus(); } });
   function route() {
     const [rawV, qs] = (location.hash || "#home").slice(1).split("?");
     let v = rawV; if (!VIEWS.includes(v)) v = "home";
     if (v === "results" && !profile) { location.hash = "#start"; return; }
     VIEWS.forEach(x => $("#view-" + x).classList.toggle("hidden", x !== v));
     document.querySelectorAll(".chrome").forEach(el => el.classList.toggle("hidden", v === "start" || (el.id === "demoBanner" && !DEMO_VIEWS.has(v))));
-    document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === v || (v === "profile" || v === "updates" || v === "preferences" || v === "account") && a.dataset.nav === "dashboard") a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === v || (v === "profile" || v === "updates" || v === "preferences" || v === "account" || v === "support") && a.dataset.nav === "dashboard") a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     const findHref = profile ? "#results" : "#start";
-    $("#navFind").href = findHref; $("#topCta").href = findHref; $("#topCta").textContent = profile ? "My results" : "Find my trials";
+    $("#topCta").href = findHref; $("#navFind").href = findHref; $("#navFind").textContent = profile ? "My results" : "Find my trials"; setMenu(false); $("#topCta").textContent = profile ? "My results" : "Find my trials";
     document.body.dataset.view = v;
     if (v === "start") startQuiz(qs);
     if (v === "results") search(false);
@@ -1911,7 +1982,7 @@ window.GLOSSARY = {
   function fresh() {
     const t0 = now();
     const D = {
-      account: false, notice: "",
+      account: false, accountType: null, notice: "",
       profile: { cancer: "breast", state: "NSW", age: "", travel: "", appointment: "", answers: {}, skipped: {} },
       saved: new Set(["DEMO-01"]),
       prefs: { email: false, sms: false, sponsorUse: false, sponsorEmail: false, sponsorSms: false, frequency: "weekly", pause: false },
@@ -1987,7 +2058,13 @@ window.GLOSSARY = {
       `<div class="dgrid"><div class="card"><h2>What a future account could do</h2><ul><li>Keep your shortlist on any device</li><li>Send optional updates when new studies or sites open</li><li>Let you refine your profile over time, at your own pace</li></ul>
         <div class="field"><label for="dEmail">Email (disabled in this preview)</label><input id="dEmail" type="email" disabled placeholder="name@example.com"></div>
         <p class="small">No email, phone number or password is collected here. Real sign-in needs secure authentication, which isn't built yet.</p>
-        <div class="row">${btn(D.account ? "Open my demo dashboard" : "Continue as demo patient", "createAccount", "primary")}<a class="btn" href="${from === "shortlist" ? "#shortlist" : document.body.dataset.hasProfile === "1" ? "#results" : "#home"}">Continue without an account</a></div></div>
+        <h2 class="acct-h">Who is this account for?</h2>
+        <div class="acct-types">
+          <div class="acct-type${D.accountType === "patient" ? " on" : ""}"><h3>For me</h3><p>I have cancer and want to explore studies for myself.</p>${btn(D.account && D.accountType === "patient" ? "Open my demo dashboard" : "Continue as demo patient", "createAccount", "primary")}</div>
+          <div class="acct-type${D.accountType === "carer" ? " on" : ""}"><h3>For someone I support</h3><p>I'm a carer, partner, family member or friend helping someone with cancer.</p>${btn(D.account && D.accountType === "carer" ? "Open my demo carer workspace" : "Continue as demo carer", "createCarer", "primary")}</div>
+        </div>
+        ${D.account ? `<p class="small">Signed in as a demo ${D.accountType}. ${btn("Log out", "logout", "ghost sm")}</p>` : ""}
+        <div class="row"><a class="btn" href="${from === "shortlist" ? "#shortlist" : document.body.dataset.hasProfile === "1" ? "#results" : "#home"}">Continue without an account</a></div></div>
         <div class="card"><h2>Without an account you can still</h2><ul><li>Search and read every study</li><li>Save a shortlist in this browser</li><li>Print it for your doctor</li></ul><p class="small">Nothing is switched on unless you choose it. Updates are off by default.</p></div></div>`;
   };
   V.dashboard = () => {
@@ -1995,7 +2072,7 @@ window.GLOSSARY = {
     const changes = D.events.filter(e => e.type === "saved" || e.type === "site").length;
     const next = pq(D.profile.cancer).find(([id]) => !D.profile.answers[id] && !D.profile.skipped[id]);
     const alerts = D.prefs.pause ? "Paused" : (D.prefs.email || D.prefs.sms) ? "On" : "Off";
-    return head(D.account ? "Welcome back (demo patient)" : "My Trialwise", `Your trial journey in one place. ${D.account ? "Demo account: nothing is saved." : "You're browsing the preview without a demo account."}`) + note() +
+    return head(D.account ? `Welcome back (demo ${D.accountType})` : "My Trialwise", `Your trial journey in one place. ${D.account ? "Demo account: nothing is saved." : "You're browsing the preview without a demo account."}`) + note() +
       `<div class="metrics">${metric(unread, "New updates")}${metric(D.saved.size, "Saved studies (fictional)")}${metric(changes, "Site changes")}</div>
       <div class="dgrid">
         <div class="card dark-card"><h2>New research information</h2><p>${unread ? `${unread} update${unread === 1 ? "" : "s"} to review.` : "No new studies since your last visit. That's normal."} Last checked ${stamp(D.lastRefresh)}.</p><a class="btn" href="#updates">View my updates</a></div>
@@ -2084,7 +2161,7 @@ window.GLOSSARY = {
     const counts = STAGES.map(s => [s, Object.values(c?.track || {}).filter(v => v === s).length]);
     const tracked = Object.entries(c?.track || {}).filter(([, s]) => D.caseFilter === "all" || s === D.caseFilter);
     const potential = c ? STUDIES.filter(s => (c.cancer === "unsure" || s.cancer === c.cancer) && (c.state === "any" || s.sites.some(x => x.state === c.state)) && !c.track[s.id]) : [];
-    return head("People I support", "For carers, family and clinicians. Each person has their own profile, studies and progress. Fictional people only.") + note() +
+    return head(D.account && D.accountType === "carer" ? "Welcome back (demo carer)" : "People I support", "For carers, family and clinicians. Each person has their own profile, studies and progress. Fictional people only.") + note() +
       `<div class="dlayout"><aside class="card"><h2>People</h2><div class="stack">${D.cases.map(x => `<button class="btn person${x.id === D.active ? " active" : ""}" data-d="case:${x.id}" aria-pressed="${x.id === D.active}">${esc(x.alias)} · ${esc(CANCER[x.cancer])}<span class="small">${esc(x.role)}</span></button>`).join("")}
         ${btn("+ Add a person", "addCase", "primary")}</div>
         <p class="small">Real sharing between a patient and carer would need the patient's permission, access you can revoke, and an audit trail. Not built yet.</p></aside>
@@ -2144,7 +2221,9 @@ window.GLOSSARY = {
     const c = D.cases.find(x => x.id === D.active), camp = D.campaign;
     D.notice = "";
     switch (k) {
-      case "createAccount": D.account = true; location.hash = "#dashboard"; return;
+      case "createAccount": D.account = true; D.accountType = "patient"; location.hash = "#dashboard"; return;
+      case "createCarer": D.account = true; D.accountType = "carer"; location.hash = "#support"; return;
+      case "logout": logout(); return;
       case "togglePause": commitPrefs(Object.assign({}, D.prefs, { pause: !D.prefs.pause })); D.notice = D.prefs.pause ? "Updates paused. Nothing will be sent." : "Updates resumed (demo)."; break;
       case "answer": { const q = pq(D.profile.cancer).find(x => x[0] === v); D.profile.answers[v] = { value: q[3][+w], source: "self-reported", at: now() }; delete D.profile.skipped[v]; D.notice = "Answer saved in memory for this preview."; break; }
       case "skip": D.profile.skipped[v] = true; D.notice = "Question skipped. This won't hide any studies."; break;
@@ -2233,11 +2312,27 @@ window.GLOSSARY = {
     rerender();
   }
 
+  // Log out of the demo: forget everything in the preview (it was only ever in memory).
+  function logout() {
+    D = fresh(); syncNav();
+    toast("You're logged out of the demo account. Nothing was saved.");
+    location.hash = "#home";
+  }
+  function syncNav() {
+    const a = $("#navAccount"), out = $("#navLogout"); if (!a || !out) return;
+    a.innerHTML = D.account ? `${D.accountType === "carer" ? "My carer workspace" : "My Trialwise"} <span class="tag">Demo</span>` : `Account <span class="tag">Preview</span>`;
+    a.href = !D.account ? "#account" : D.accountType === "carer" ? "#support" : "#dashboard";
+    out.hidden = !D.account;
+  }
+  $("#navLogout")?.addEventListener("click", logout);
+  const acctBar = () => D.account ? `<p class="acct-bar small">Signed in as a demo ${D.accountType}. Nothing is saved. ${btn("Log out", "logout", "ghost sm")}</p>` : "";
+
   let currentView = null, currentQuery = new URLSearchParams();
   function render(v, q) {
     currentView = v; currentQuery = q || new URLSearchParams();
     document.body.dataset.hasProfile = (() => { try { return localStorage.getItem("tw.profile.v2") ? "1" : "0"; } catch { return "0"; } })();
-    $("#view-" + v).innerHTML = V[v](currentQuery);
+    $("#view-" + v).innerHTML = (v !== "account" && v !== "research" ? acctBar() : "") + V[v](currentQuery);
+    syncNav();
   }
   function rerender() {
     if (!currentView) return;
