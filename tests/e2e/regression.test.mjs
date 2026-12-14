@@ -240,7 +240,8 @@ test("T42 home: no diagnosis photo tiles, cancer rail, photo split or teaser; V2
   assert.equal((await p.textContent("#view-home h1")).trim(), "Explore clinical trials together.");
   assert.match(await p.textContent("#twMission"), /Clinical trials shouldn't be a conversation we leave until last\./);
   assert.equal(await p.textContent("#twMission em"), "leave until last.");
-  assert.match(await p.textContent(".tw-facts"), /No drug company or hospital pays to be listed or ranked/);
+  // Home evidence section replaced by a patient trial preview (owner, 14 Dec 2026); the neutrality statement lives on About.
+  assert.match(await p.textContent("#view-about"), /No drug company, hospital or recruiter pays to be listed or ranked/);
   assert.equal(await p.title(), "Trialwise: Explore clinical trials together");
   await clean(p);
 });
