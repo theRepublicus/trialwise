@@ -189,10 +189,11 @@ test("T39 empty, partial and failed searches say what wasn't checked, never 'no 
   assert.match(await q.textContent("#noLocal"), /We couldn't check which studies are recruiting in NSW/);
   assert.match(await q.textContent("#noLocal"), /couldn't reach ClinicalTrials\.gov/);
   assert.match(await q.textContent("#status"), /^ClinicalTrials\.gov couldn't be checked/);
-  // c) ANZCTR copy missing.
+  // c) No ANZCTR copy configured (optional since 14 Dec 2026): no warning, but the sources note still links ANZCTR.
   const reg2 = registry(); reg2.anzFail = true;
   const r = await openPage(browser, { reg: reg2 }); await results(r);
-  assert.match(await r.textContent("#srcNotice"), /aren't in these results\. That doesn't mean there are none\./);
+  assert.doesNotMatch(await r.textContent("#srcNotice"), /ANZCTR/);
+  assert.match(await r.textContent("#anzNote"), /Some Australian studies are only on the Australian registry, ANZCTR/);
   // d) Filters hide everything: says so, offers to clear.
   await r.fill("#fText", "zzzz-no-such-word"); await r.waitForSelector("#noMatch");
   assert.match(await r.textContent("#noMatch"), /No studies match your filters.*hidden by the filters you chose.*isn't a finding that there are no trials/s);
@@ -315,8 +316,9 @@ test("T43 account, patient, carer and sponsor previews: consistent labels, headi
   await p.waitForSelector('#qTitle:has-text("What have they been told about their cancer?")');
   // Demo sign-in labels stay "Preview".
   await go(p, "#account"); await p.click('[data-d="createCarer"]');
-  await p.waitForFunction(() => location.hash === "#support" && /People I support/.test(document.querySelector("#navAccount").textContent));
-  assert.match(await p.textContent("#navAccount"), /People I support\s*Preview/);
+  // The preview no longer takes over the main navigation (the real account owns it); its own bar says it's a demo.
+  await p.waitForFunction(() => location.hash === "#support" && /Signed in as a demo carer/.test(document.querySelector("#view-support").textContent));
+  assert.doesNotMatch(await p.textContent("#navAccount"), /People I support/);
   assert.equal((await p.textContent("#view-support h1")).trim(), "People I support");
   await clean(p);
 });
@@ -361,4 +363,82 @@ test("T45 print: carer printout wording, plain and registry titles, print CSS hi
   assert.equal(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   assert.ok(await m.isVisible("#list .grp-verify"));
   await clean(p); await clean(m);
+});
+
+// ---------- 12. Accounts: email code, no password; My Trialwise; alerts; demo accounts ----------
+async function codeSignIn(page, email, { name = "", carer = false, alerts = null } = {}) {
+  await page.waitForSelector("#authSheet[open] #authEmailIn");
+  await page.fill("#authEmailIn", email); await page.click("#authEmail button[type=submit]");
+  await page.waitForSelector("#authShown");
+  assert.equal(await page.locator("#authSheet input[type=password]").count(), 0, "no password field");
+  await page.fill("#authCodeIn", "000000"); await page.click("#authCode button[type=submit]");
+  assert.match(await page.textContent("#authErr"), /didn't match/);
+  await page.fill("#authCodeIn", await page.textContent("#authShown")); await page.click("#authCode button[type=submit]");
+  if (await page.locator("#authSetup").count()) {
+    if (carer) await page.check('input[name=atype][value=carer]');
+    if (name) await page.fill("#authName", name);
+    if (alerts !== null) await page.setChecked("#authAlerts", alerts);
+    await page.click("#authSetup button[type=submit]");
+  }
+  await page.waitForFunction(() => !document.querySelector("#authSheet[open]"));
+}
+
+test("T46 saving as a guest: email code sign-in finishes the save; returning visit lands on My Trialwise", async () => {
+  const p = await openPage(browser, { signedIn: false }); await results(p);
+  await p.click('[data-save="DEMO-T06"]');
+  await codeSignIn(p, "sam@example.com", { name: "Sam" });
+  assert.match(p.url(), /#results/);
+  assert.equal(await p.textContent("#shortCount"), "1");
+  assert.equal(await p.getAttribute('[data-save="DEMO-T06"]', "aria-pressed"), "true");
+  assert.equal(await p.getAttribute('[data-mark="DEMO-T06"]', "aria-pressed"), "true");
+  // Come back later: land on My Trialwise.
+  await p.goto(BASE + "index.html"); await p.waitForSelector("#view-my:not(.hidden) .my-metrics");
+  assert.equal((await p.textContent("#myTitle")).trim(), "Welcome back, Sam.");
+  assert.match(await p.textContent("#view-my .my-metrics"), /1\s*Saved trial/);
+  assert.match(await p.textContent("#view-my"), /Has anything changed since we last spoke\?/);
+  assert.match(await p.textContent("#view-my"), /1 saved trial to discuss with your oncologist/);
+  await p.click('[data-changed="none"]');
+  assert.match(await p.textContent("#toast"), /same answers/);
+  // Sign out: back to guest, no account in storage; signing in again with the same email skips setup.
+  await p.click("#navLogout");
+  assert.equal(await p.evaluate(() => localStorage.getItem("tw.session")), null);
+  assert.equal((await p.textContent("#navAccount")).trim(), "Sign in");
+  await p.click("#navAccount"); await codeSignIn(p, "sam@example.com");
+  assert.match(await p.textContent("#navAccount"), /My Trialwise/);
+  await clean(p);
+});
+
+test("T47 no local results: alert card sets up alerts through the same email code, never a password", async () => {
+  const p = await openPage(browser, { signedIn: false }); await results(p, { cancer: "bowel" });
+  const card = p.locator("#noLocal .alert-card");
+  assert.match(await card.textContent(), /New trials open regularly\..*Free\. Optional\. Unsubscribe at any time\./s);
+  await p.fill("#alertEmail", "pat@example.com"); await p.click("#noLocal >> text=Set up trial alerts");
+  assert.equal(await p.inputValue("#authEmailIn"), "pat@example.com");
+  await p.click("#authEmail button[type=submit]");
+  await p.fill("#authCodeIn", await p.textContent("#authShown")); await p.click("#authCode button[type=submit]");
+  assert.equal(await p.isChecked("#authAlerts"), true, "alerts pre-ticked when asked for");
+  await p.click("#authSetup button[type=submit]");
+  await p.waitForSelector("#noLocal .alert-card.on");
+  assert.match(await p.textContent("#noLocal"), /Trial alerts are on/);
+  assert.equal(JSON.parse(await p.evaluate(() => localStorage.getItem("tw.session"))).alerts, true);
+  await clean(p);
+});
+
+test("T48 demo accounts switcher: top-centre menu switches guest, patient, returning patient, carer and sponsor views", async () => {
+  const p = await openPage(browser, { signedIn: false });
+  const box = await p.locator("#demoBtn").boundingBox();
+  assert.ok(Math.abs(box.x + box.width / 2 - 640) < 40 && box.y < 30, "button sits at the top centre");
+  const pick = async id => { await p.click("#demoBtn"); await p.click(`#demoMenu [data-persona="${id}"]`); };
+  await pick("returning"); await p.waitForSelector("#view-my:not(.hidden) .my-new h2:not(:has-text('Checking'))");
+  assert.match(await p.textContent("#demoBtn"), /Sam · returning patient/);
+  assert.match(await p.textContent("#view-my"), /Breast cancer · NSW/);
+  assert.ok(+(await p.textContent("#shortCount")) > 0);
+  await pick("carer"); await p.waitForFunction(() => /Alex/.test(document.querySelector("#myTitle").textContent));
+  assert.match(await p.textContent("#view-my"), /for someone you support/);
+  assert.match(await p.textContent("#navAccount"), /My carer workspace/);
+  await pick("research"); await p.waitForFunction(() => location.hash === "#research");
+  await pick("guest"); await p.waitForFunction(() => location.hash === "#home");
+  assert.equal((await p.textContent("#navAccount")).trim(), "Sign in");
+  assert.equal(await p.evaluate(() => localStorage.getItem("tw.session")), null);
+  await clean(p);
 });

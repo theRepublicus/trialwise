@@ -561,7 +561,7 @@ body[data-view="home"] .pill.dark { background: var(--tw-navy); color: #fff; }
 @media (max-width: 560px) { .q-photos { gap: 10px; } .q-opt.q-photo { border-radius: 16px; } .q-opt.q-photo span { left: 12px; bottom: 10px; } }
 
 /* Full-screen home hero (header is about 68px tall) */
-.tw-hero { position: relative; min-height: calc(100svh - 68px); box-sizing: border-box; padding-top: 32px; padding-bottom: 96px; align-content: center; }
+.tw-hero { position: relative; min-height: calc(100svh - 121px); box-sizing: border-box; padding-top: 32px; padding-bottom: 96px; align-content: center; }
 .tw-art { max-height: calc(100svh - 200px); }
 .tw-art svg { height: 100%; }
 .tw-scroll { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: inline-flex; flex-direction: column; align-items: center; gap: 6px;
@@ -572,7 +572,7 @@ body[data-view="home"] .pill.dark { background: var(--tw-navy); color: #fff; }
 @keyframes twScroll { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(11px); opacity: 0; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tw-scroll i::after { animation: none; } }
 @media (max-width: 900px) {
-  .tw-hero { min-height: calc(100svh - 68px); padding-bottom: 88px; }
+  .tw-hero { min-height: calc(100svh - 121px); padding-bottom: 88px; }
   .tw-art { max-height: 38svh; }
 }
 @media (max-height: 620px) { .tw-scroll { display: none; } }
@@ -607,21 +607,172 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
   #topCta { display: none; }
   body.menu-open .nav-links .nav-find { display: flex !important; font-weight: 600; }
 }
+/* ---------- Result cards: simple, full width on large screens ---------- */
+.list { max-width: none; }
+#list .grp, #shortList.grid-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 20px; align-items: start; }
+#list .grp + .grp { margin-top: 28px; }
+#list .grp > :not(.tcard), #shortList.grid-list > :not(.tcard), #list > .empty, #list > .more-btn { grid-column: 1 / -1; }
+#list .group-h { margin: 0; }
+.tcard { padding: 0; border-top-width: 0; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+.tc-body { padding: 18px 22px 18px; display: flex; flex-direction: column; flex: 1; }
+.tc-media { position: relative; height: 150px; background: linear-gradient(135deg, #e3ebf3 0%, #cfdbe8 55%, #b9cadb 100%) center / cover no-repeat; transition: opacity .25s ease; border-bottom: 5px solid var(--st-unk); }
+.tcard.st-rec .tc-media { border-bottom-color: var(--st-rec); } .tcard.st-soon .tc-media { border-bottom-color: var(--st-soon); }
+.tcard.st-not .tc-media { border-bottom-color: var(--st-not); } .tcard.st-closed .tc-media { border-bottom-color: var(--st-closed); }
+.tc-media.swap { opacity: .35; }
+.tc-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,20,40,0) 35%, rgba(10,20,40,.62) 100%); }
+.tc-media:not(.has-photo)::after { background: linear-gradient(180deg, rgba(10,20,40,0) 30%, rgba(10,20,40,.38) 100%); }
+.tc-media-name { position: absolute; left: 16px; right: 16px; bottom: 12px; z-index: 1; color: #fff; font-weight: 600; font-size: 15px; line-height: 1.3; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.tc-credit { position: absolute; right: 8px; top: 8px; z-index: 1; font-size: 11px; color: #fff; background: rgba(0,0,0,.45); border-radius: 6px; padding: 2px 6px; text-decoration: none; max-width: 70%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tc-dots { position: absolute; left: 16px; top: 12px; z-index: 1; display: flex; gap: 5px; }
+.tc-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.55); }
+.tc-dots i.on { background: #fff; }
+@media (prefers-reduced-motion: reduce) { .tc-media { transition: none; } }
+.tc-top { justify-content: space-between; flex-wrap: nowrap; align-items: flex-start; }
+.tc-mark { flex: none; width: 44px; height: 44px; margin: -6px -10px 0 0; border: 0; background: none; border-radius: 10px; color: #c3cad6; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.tc-mark svg path { fill: none; } .tc-mark:hover { color: var(--ink-2); }
+.tc-mark[aria-pressed="true"] { color: var(--tw-navy, #1f2a5c); } .tc-mark[aria-pressed="true"] svg path { fill: currentColor; }
+.tcard .tc-title { font-size: 20px; margin: 10px 0 4px; line-height: 1.3; }
+.tcard .tc-kind { font-size: 14px; color: var(--muted); }
+.tc-loc { display: flex; align-items: center; gap: 6px; margin: 14px 0 0; font-weight: 600; color: var(--ink); font-size: 15px; }
+.tc-loc svg { flex: none; color: var(--ink-2); }
+.tc-site { min-width: 0; overflow-wrap: anywhere; }
+.tc-count { margin-left: auto; font-weight: 400; color: var(--muted); font-size: 14px; white-space: nowrap; padding-left: 8px; }
+.tcard .tc-where { margin: 2px 0 0 24px; font-weight: 400; color: var(--muted); font-size: 13px; }
+.tc-study { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-soft, #e6e9f4); }
+.tc-study h4, .tcard .tc-why h4 { font-size: 15px; margin: 0 0 4px; color: var(--ink); }
+.tcard .tc-purpose { margin: 0; }
+.tcard .tc-why { margin-top: 14px; }
+.tcard .tc-actions { margin-top: auto; padding-top: 16px; }
+.tcard .save-btn { width: 100%; min-height: 48px; font-weight: 600; }
+.save-btn.is-saved { background: #eef3ee; border-color: #cfe0cf; color: #1d5a32; }
+.tcard .tc-actions:has([data-remove]) { justify-content: space-between; }
+.tc-more { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; color: var(--ink-2); font-weight: 500; font-size: 15px; border-top: 1px solid var(--line-soft, #e6e9f4); margin-top: 12px; }
+.tc-more::-webkit-details-marker { display: none; }
+.tc-more::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform .2s; }
+details.full[open] .tc-more::after { transform: rotate(-135deg) translateY(-2px); }
+.tcard details.full { margin-top: 0; }
+.tcard .tc-note { margin-top: 10px; }
+.new-tag { align-self: flex-start; margin-top: 10px; background: #e8f0fe; color: #1c3f9a; }
+
+/* ---------- Demo-account switcher: slim strip, top centre ---------- */
+.demo-strip { background: #eef1f7; border-bottom: 1px solid #dde2f2; display: flex; justify-content: center; padding: 4px 12px; position: relative; z-index: 60; }
+.demo-switch { position: relative; display: flex; align-items: center; gap: 8px; }
+.ds-lead { font-size: 13px; color: #4b5567; }
+.demo-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 14px; border-radius: 999px; border: 1px solid #c3cbdc; background: #fff; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.demo-btn:hover { background: #f7f8fb; }
+.demo-btn .tag { margin: 0; }
+.ds-who { max-width: 52vw; overflow: hidden; text-overflow: ellipsis; }
+.ds-caret { font-size: 11px; color: var(--muted); }
+.demo-menu { position: absolute; left: 50%; transform: translateX(-50%); top: calc(100% + 6px); width: min(320px, calc(100vw - 24px)); background: #fff; border: 1px solid #dde2f2; border-radius: 14px; box-shadow: 0 12px 32px rgba(16,24,40,.16); padding: 6px; }
+.demo-menu button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; text-align: left; border: 0; background: none; border-radius: 10px; padding: 10px 12px 10px 34px; font: inherit; font-size: 14px; color: var(--ink); cursor: pointer; position: relative; min-height: 44px; }
+.demo-menu button span { color: var(--muted); font-size: 13px; }
+.demo-menu button:hover, .demo-menu button:focus-visible { background: #f2f4f9; }
+.demo-menu button[aria-checked="true"]::before { content: "\2713"; position: absolute; left: 12px; top: 10px; font-weight: 700; color: var(--tw-navy, #1f2a5c); }
+@media (max-width: 480px) { .ds-lead { display: none; } }
+@media print { .demo-strip { display: none; } }
+
+/* ---------- Sign-in sheet ---------- */
+dialog.sheet { border: 0; border-radius: 20px; padding: 0; width: min(440px, calc(100vw - 24px)); box-shadow: 0 24px 60px rgba(16,24,40,.25); color: var(--ink); }
+dialog.sheet::backdrop { background: rgba(14,22,40,.45); }
+.sheet-step { padding: 28px 26px 22px; display: flex; flex-direction: column; gap: 10px; position: relative; }
+.sheet-step h2 { margin: 0 34px 0 0; font-size: 24px; font-weight: 500; letter-spacing: -.02em; }
+.sheet-step p { margin: 0; }
+.sheet-step label { font-weight: 600; font-size: 14px; margin-top: 4px; }
+.sheet-step input[type=email], .sheet-step input[type=text] { width: 100%; font: inherit; font-size: 17px; padding: 10px 14px; border: 1px solid #c9d0de; border-radius: 12px; }
+#authCodeIn { letter-spacing: .4em; font-size: 22px; text-align: center; }
+.sheet-step fieldset { border: 0; padding: 0; margin: 4px 0 0; display: grid; gap: 8px; }
+.sheet-step legend { font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+.choice { display: flex !important; gap: 10px; align-items: flex-start; font-weight: 400 !important; border: 1px solid #dde2f2; border-radius: 12px; padding: 10px 12px; cursor: pointer; }
+.choice:has(input:checked) { border-color: var(--tw-navy, #1f2a5c); background: #f4f6fb; }
+.sheet-x { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border: 0; background: none; font-size: 28px; line-height: 1; color: var(--muted); cursor: pointer; border-radius: 10px; }
+.btn.wide { width: 100%; }
+.form-err { color: var(--bad, #a3241a); font-size: 14px; min-height: 0; }
+.form-err:empty { display: none; }
+
+/* ---------- No-results alerts card ---------- */
+.alert-card { margin: 20px auto 0; max-width: 420px; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; border-top: 1px solid var(--line-soft, #e6e9f4); padding-top: 20px; }
+.alert-card h3 { margin: 0; font-size: 20px; }
+.alert-card p { margin: 0; }
+.alert-card input[type=email] { width: 100%; font: inherit; font-size: 16px; padding: 10px 14px; border: 1px solid #c9d0de; border-radius: 12px; }
+.bell { width: 52px; height: 52px; border-radius: 50%; background: #eef1f7; color: var(--tw-navy, #1f2a5c); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+
+/* ---------- My Trialwise ---------- */
+#view-my, #view-me { max-width: 760px; margin: 0 auto; }
+#myTitle { font-size: clamp(30px, 4vw, 42px); font-weight: 500; letter-spacing: -.03em; margin-bottom: 4px; }
+.my-sub { color: var(--ink-2); margin: 0 0 20px; }
+.my-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.metric { display: flex; flex-direction: column; gap: 2px; padding: 16px; border: 1px solid #dde2f2; border-radius: 16px; background: #fff; text-decoration: none; color: var(--ink); }
+.metric b { font-size: 30px; font-weight: 600; line-height: 1.1; }
+.metric span { color: var(--muted); font-size: 14px; }
+.my-new { background: var(--tw-navy, #1f2a5c); color: #fff; border-radius: 20px; padding: 24px; margin-bottom: 16px; }
+.my-new h2 { color: #fff; margin: 4px 0 16px; font-size: 24px; font-weight: 500; }
+.my-new .eyebrow { color: rgba(255,255,255,.75); }
+.eyebrow { text-transform: uppercase; letter-spacing: .06em; font-size: 12px; font-weight: 600; color: var(--muted); margin: 0; }
+.btn.white { background: #fff; color: var(--tw-navy, #1f2a5c); border-color: #fff; }
+.my-card { margin-bottom: 16px; }
+.my-card h2 { font-size: 19px; margin: 4px 0 12px; font-weight: 600; }
+.my-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.mchip { min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1px solid #c9d0de; background: #fff; font: inherit; font-size: 15px; color: var(--ink); cursor: pointer; }
+.mchip:hover { background: #f2f4f9; }
+.my-alerts { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.my-alerts > div { flex: 1; min-width: 200px; }
+.my-alerts h2 { margin: 0 0 2px; }
+.my-note { margin-top: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Bottom tab bar (signed in, small screens) ---------- */
+.tabbar { display: none; }
+@media (max-width: 720px) {
+  body.signed-in .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #fff; border-top: 1px solid #dde2f2; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+  body.signed-in[data-view="start"] .tabbar { display: none; }
+  body.signed-in main { padding-bottom: 84px; }
+  .tabbar a { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 52px; justify-content: center; font-size: 12px; color: var(--muted); text-decoration: none; }
+  .tabbar a[aria-current="page"] { color: var(--tw-navy, #1f2a5c); font-weight: 600; }
+  .tabbar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+  .my-metrics { gap: 8px; } .metric { padding: 12px; } .metric b { font-size: 24px; }
+}
+
+/* ---------- Home hero: slow, soft moving colour field behind the copy ---------- */
+#view-home { overflow-x: clip; }
+.tw-hero { isolation: isolate; }
+.tw-hero-bg { position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; z-index: -1; overflow: hidden;
+  background: radial-gradient(120% 80% at 10% 0%, #f4f7f1 0%, transparent 60%), linear-gradient(180deg, #fbfaf6 0%, #f1f4ef 100%); }
+.tw-hero-bg::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(31,42,92,.10) 1px, transparent 1.2px); background-size: 22px 22px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.7), transparent 85%); -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.7), transparent 85%); }
+.tw-hero-bg i { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .9; will-change: transform; }
+.tw-hero-bg .b1 { width: 46vw; height: 46vw; left: -8vw; top: -14vw; background: #b5d1b0; animation: twDrift1 22s ease-in-out infinite alternate; }
+.tw-hero-bg .b2 { width: 38vw; height: 38vw; right: -6vw; top: 4vw; background: #aebde9; animation: twDrift2 26s ease-in-out infinite alternate; }
+.tw-hero-bg .b3 { width: 30vw; height: 30vw; left: 30vw; bottom: -12vw; background: #f2c9a0; opacity: .75; animation: twDrift3 30s ease-in-out infinite alternate; }
+.tw-hero-bg .b4 { width: 22vw; height: 22vw; left: 52vw; top: -6vw; background: #d9b9e2; opacity: .7; animation: twDrift1 34s ease-in-out infinite alternate-reverse; }
+@keyframes twDrift1 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(8vw, 5vw) scale(1.12); } 100% { transform: translate(3vw, 10vw) scale(.94); } }
+@keyframes twDrift2 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-10vw, 6vw) scale(.9); } 100% { transform: translate(-4vw, -3vw) scale(1.1); } }
+@keyframes twDrift3 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-6vw, -6vw) scale(1.15); } 100% { transform: translate(10vw, -2vw) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .tw-hero-bg i { animation: none; } }
+@media (max-width: 850px) { .tw-hero-bg i { filter: blur(50px); } .tw-hero-bg .b1 { width: 80vw; height: 80vw; } .tw-hero-bg .b2 { width: 70vw; height: 70vw; top: 40vh; } }
+.lifecycle { padding-left: 22px; } .lifecycle li { margin: 8px 0; }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<!-- Demo accounts: always available, top centre, outside the main navigation. -->
+<div class="demo-strip noprint">
+  <div class="demo-switch" id="demoSwitch">
+    <span class="ds-lead">Viewing as</span>
+    <button type="button" class="demo-btn" id="demoBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="demoMenu"><span class="tag">Demo</span> <span class="ds-who">Guest (signed out)</span> <span class="ds-caret" aria-hidden="true">&#9662;</span></button>
+    <div class="demo-menu" id="demoMenu" role="menu" aria-label="Demo accounts" hidden></div>
+  </div>
+</div>
 <!-- ============ Site chrome (hidden during the quiz) ============ -->
 <header class="top chrome">
   <div class="top-inner">
-    <a class="brand" href="#home">Trialwise</a>
+    <a class="brand" href="#home" id="brandLink">Trialwise</a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <a href="#start" class="nav-find" id="navFind">Find my trials</a>
       <a href="#words" data-nav="words">Medical words</a>
       <a href="#about" data-nav="about">About</a>
-      <a href="#account" data-nav="dashboard" id="navAccount">Account <span class="tag">Preview</span></a>
-      <button class="nav-logout" id="navLogout" type="button" hidden>Log out</button>
+      <a href="#me" data-nav="my" id="navAccount" data-signin>Sign in</a>
+      <button class="nav-logout" id="navLogout" type="button" hidden>Sign out</button>
     </nav>
     <div class="top-ctas">
       <a class="pill outline" href="#shortlist" data-nav="shortlist">Shortlist <span class="count" id="shortCount" aria-label="saved studies">0</span></a>
@@ -632,11 +783,18 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
 </header>
 <div class="demo-banner chrome hidden" id="demoBanner" role="note"><b>Preview</b> · Fictional people and studies only · Nothing here is saved, sent or shared, and no account is created. Please don't enter real information.</div>
 
+<nav class="tabbar" id="tabbar" aria-label="My Trialwise">
+  <a href="#my" data-nav="my"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+  <a href="#results" data-nav="results"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Find trials</a>
+  <a href="#shortlist" data-nav="shortlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>Shortlist</a>
+  <a href="#me" data-nav="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg>Profile</a>
+</nav>
 <main id="main" tabindex="-1">
   <!-- ============ Home ============ -->
   <section id="view-home" class="view">
     <!-- V2 homepage (Trialwise Together V2 brief, 14 Dec 2026). -->
     <div class="tw-wrap tw-hero">
+      <div class="tw-hero-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
       <div class="tw-hero-copy">
         <p class="tw-eyebrow">For you. For someone you love.</p>
         <h1>Explore clinical trials <em>together.</em></h1>
@@ -645,7 +803,6 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
           <a class="pill dark lg" href="#start?who=self" data-find>Find trials for myself <span aria-hidden="true">&#8599;</span></a>
           <a class="pill outline lg" href="#start?who=carer" data-find>I'm helping someone I love</a>
         </div>
-        <p class="tw-micro">Free to explore. No account needed to search. No obligation to join.</p>
       </div>
       <div class="tw-art">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 580 530" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="580" height="530" fill="#dce7db"/><circle cx="305" cy="183" r="157" fill="#f5e6cd"/><path d="M0 413Q170 378 298 418T580 398V530H0Z" fill="#b4c9b8"/><path d="M70 530V418Q70 382 107 382H466Q505 382 505 421V530" fill="#9fae91"/><path d="M120 530V442H455V530" fill="#c7c4a6"/><path d="M49 387Q55 330 31 296M49 360Q89 319 93 288M48 366Q20 336 8 332" fill="none" stroke="#637f65" stroke-width="5" stroke-linecap="round"/><path d="M30 309Q-2 301 2 273Q28 277 30 309M75 321Q68 288 100 280Q103 304 75 321" fill="#839b7d"/><path d="M525 385V299M525 335Q486 314 486 289M525 346Q551 313 570 310" fill="none" stroke="#637f65" stroke-width="4"/><path d="M525 315Q496 277 526 252Q548 275 525 315M500 310Q469 311 473 282Q494 283 500 310M550 331Q552 301 580 300Q577 327 550 331" fill="#829b7d"/><!-- person left --><path d="M120 530L139 371Q145 316 182 296L250 281Q278 292 290 324L305 415L276 530Z" fill="#344a73"/><path d="M185 282L186 254L233 246L246 288Q222 315 185 282" fill="#c99b82"/><path d="M172 206Q161 172 187 145Q224 119 258 151Q284 172 267 225Q260 259 229 271Q199 274 182 244Z" fill="#d5a88c"/><path d="M172 225Q145 184 167 151Q188 114 235 130Q274 137 275 177Q253 162 222 168Q198 174 180 202L180 225Z" fill="#e6ddd0"/><path d="M173 181Q190 151 218 150M178 166Q203 134 234 141" stroke="#bfb3a6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M215 209Q221 206 227 209M248 208Q254 207 257 210M234 211L233 226L239 228M226 240Q238 245 247 238" stroke="#73584b" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M168 335Q154 371 176 417L264 446Q287 452 296 435L212 394L212 355" fill="#425984"/><path d="M263 430Q282 420 296 429L320 439Q330 449 315 454L285 448Z" fill="#d5a88c"/><!-- person right --><path d="M295 530L301 349Q307 303 342 287L409 279Q449 294 467 339L491 530Z" fill="#c69175"/><path d="M348 283L353 248L400 243L414 284Q391 311 348 283" fill="#ad765c"/><path d="M341 160Q369 132 406 149Q436 165 432 216Q428 246 404 263Q367 275 344 247Q331 227 333 204Z" fill="#b98266"/><path d="M331 214Q309 182 323 147Q345 112 390 121Q436 126 446 170L444 284Q424 294 408 268L419 209Q402 167 374 162Q353 183 339 204Z" fill="#493d39"/><path d="M335 180Q350 139 385 142M411 148Q435 171 430 215" fill="none" stroke="#66534a" stroke-width="3" stroke-linecap="round"/><path d="M354 211Q361 208 366 210M387 209Q393 207 397 209M376 212L373 227L379 229M366 240Q377 247 389 239" stroke="#623f35" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M429 333Q441 380 404 411L315 454Q293 460 284 445L359 396L382 350" fill="#d2a088"/><path d="M315 443Q295 430 281 433L261 442Q249 449 261 456L290 459Z" fill="#b98266"/><path d="M115 530L137 479Q191 472 239 499L270 530M302 530L330 484Q405 466 475 495L495 530" fill="#293a54"/><path d="M259 449Q275 454 290 451" fill="none" stroke="#805a48" stroke-width="2" stroke-linecap="round"/></svg>
@@ -657,7 +814,7 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
     <div class="tw-wrap">
       <ul class="tw-trust" aria-label="About Trialwise">
         <li><span class="tw-mark" aria-hidden="true">&#10003;</span><span><b>Public trial registries</b><small>See original study information</small></span></li>
-        <li><span class="tw-mark" aria-hidden="true">&#10003;</span><span><b>Free for patients and carers</b><small>Search without an account, at your own pace</small></span></li>
+        <li><span class="tw-mark" aria-hidden="true">&#10003;</span><span><b>Free for patients and carers</b><small>Explore at your own pace</small></span></li>
         <li><span class="tw-mark" aria-hidden="true">&#10003;</span><span><b>Your decision, with your doctor</b><small>Discovery, not medical advice</small></span></li>
       </ul>
     </div>
@@ -773,7 +930,6 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
         <li>Searches <b>ClinicalTrials.gov</b> each time you search, plus a dated copy of the Australian registry (ANZCTR) when one is loaded.</li>
         <li>Shows each <b>Australian site's</b> recruitment status as the registry reports it, and says when it isn't stated.</li>
         <li>No drug company or hospital pays to be listed or ranked.</li>
-        <li><b>No account needed.</b> Your answers and shortlist stay in this browser until you clear them.</li>
       </ul>
       <p class="tw-micro">No affiliation with the linked registries or organisations is implied.</p>
     </section>
@@ -837,11 +993,21 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
     </div>
   </section>
 
+  <!-- ============ My Trialwise (signed in) ============ -->
+  <section id="view-my" class="view hidden">
+    <h1 id="myTitle" tabindex="-1">My Trialwise</h1>
+    <div id="myBody"></div>
+  </section>
+  <section id="view-me" class="view hidden">
+    <h1 tabindex="-1">My account</h1>
+    <div id="meBody"></div>
+  </section>
+
   <!-- ============ Shortlist ============ -->
   <section id="view-shortlist" class="view hidden">
     <h1 tabindex="-1">My shortlist</h1>
     <p class="lede">Choose up to 5 studies to take to your next appointment, then print them with questions for your doctor.</p>
-    <p class="small local-note">Saved in this browser only. This is not an account. On a shared computer, clear it when you're done. <button class="link-btn" data-clear-local>Clear my saved answers and shortlist</button></p>
+    <p class="small local-note">Saved with your account. In this preview, accounts are kept in this browser only, so on a shared computer sign out when you're done. <button class="link-btn" data-clear-local>Clear my saved answers and shortlist</button></p>
     <div class="row noprint" style="margin-bottom:12px">
       <button class="btn primary" id="printBtn">Print selected for my doctor</button>
       <button class="btn" id="recheckBtn">Re-check registry status</button>
@@ -868,7 +1034,17 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
       <p><b>How results are ordered.</b> Studies the registry reports as recruiting at a site in your chosen state come first. Next is a separate section for studies whose recruitment status isn't confirmed. Within each section the suggested order puts studies whose listed conditions name your cancer type first, then the most recently updated. You can change the order within sections and filter by study type, phase or keyword. Payment never affects any of this.</p>
       <p><b>What "recruiting" means here.</b> We show each Australian site's status as ClinicalTrials.gov reports it. If a site's status isn't stated, we say so rather than assume it's open. Our copy of the Australian registry (ANZCTR) doesn't include site-level status, so those studies are shown as "needs checking" with the date of our copy. A registry saying "recruiting" doesn't guarantee a place.</p>
       <p><b>No match scores.</b> We never show figures like "98% match". A study showing up does not mean you're eligible or that it's right for you. Only your doctor and the study team can tell you that.</p>
-      <p><b>Your privacy.</b> There are no real accounts (the account pages are previews) and no analytics or advertising trackers. Your search answers and shortlist are saved in this browser (localStorage) so they're there when you come back. That isn't secure medical storage: anyone using this browser can see them. Searches go from your device to ClinicalTrials.gov and include only the cancer type and "Australia". Hospital photos are only fetched from Wikipedia if you ask for them on a study.</p>
+      <p><b>Your privacy.</b> Searching needs no sign-up. Saving a shortlist and trial alerts use a free account: you sign in with a 6-digit code sent to your email, never a password. In this preview, email isn't connected yet, so the code is shown on screen and your account, answers and shortlist are kept in this browser (localStorage) only. There are no analytics or advertising trackers. Hospital photos are collected when the site is built, so your browser doesn't contact Wikipedia.</p>
+      <h2>How Trialwise helps, step by step</h2>
+      <ol class="lifecycle">
+        <li><b>Discover.</b> Four simple questions.</li>
+        <li><b>Understand.</b> Trial information in plain English.</li>
+        <li><b>Shortlist.</b> Save trials to discuss with your oncologist.</li>
+        <li><b>Open a free account.</b> Keep your shortlist and receive updates. No password: an email code.</li>
+        <li><b>Build a better profile.</b> Add medical details gradually, only with your permission. <span class="tag">Preview</span></li>
+        <li><b>Ongoing discovery.</b> We tell you when relevant studies or local sites open.</li>
+        <li><b>Connect.</b> You discuss options with your doctor and, where appropriate, choose to let a study team contact you. <span class="tag">Coming later</span></li>
+      </ol>
       <p><button class="btn" data-clear-local>Clear my saved answers and shortlist from this browser</button></p>
       <p class="small" id="clearAbout"></p>
       <p><b>Previews.</b> "Account", "My Trialwise", "People I support" and "For researchers" show how future features could work. They use fictional people and studies, keep everything in memory until you reload, and never send messages, create accounts or share information.</p>
@@ -903,7 +1079,7 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
 <section id="view-start" class="quiz hidden" aria-label="Find trials for me">
   <header class="quiz-top">
     <button class="quiz-back" id="qBack">&larr; Back</button>
-    <a class="brand" href="#home">Trialwise</a>
+    <a class="brand" href="#home" id="brandLink">Trialwise</a>
     <a class="quiz-exit" href="#home" id="qExit" aria-label="Cancel and go back">&times;</a>
   </header>
   <div class="quiz-body">
@@ -1488,34 +1664,45 @@ window.GLOSSARY = {
     return `<div class="contact soon"><b>Contact through your doctor.</b> ${!ci.fresh ? "This listing may be out of date." : "This listing doesn't name an Australian contact for a recruiting site."}</div>`;
   }
 
-  // ---------- hospital photos (opt-in only) ----------
-  // Only fetched when the visitor asks, because it sends the hospital name to Wikipedia.
-  const WIKI = "https://en.wikipedia.org/w/api.php";
-  const HOSP = /hospital|cancer|oncology|medical|health|clinic|centre|center|institute|infirmary|haematology|radiation|lifehouse/i;
-  const photoCache = load(LS.photos, {});
-  const photoKey = l => ((l.facility || "") + "|" + (l.city || "")).toLowerCase();
-  async function sitePhoto(l) {
-    if (!l.facility || GENERIC.test(l.facility)) return null;
-    const k = photoKey(l); if (k in photoCache) return photoCache[k];
-    const q = new URLSearchParams({ action: "query", format: "json", origin: "*", generator: "search", gsrnamespace: "0", gsrlimit: "4",
-      gsrsearch: `${l.facility} ${l.city || ""}`.trim(), prop: "pageimages|description", piprop: "thumbnail|name", pithumbsize: "640" });
-    try {
-      const j = await (await fetch(WIKI + "?" + q)).json();
-      const pages = Object.values(j.query?.pages || {}).sort((a, b) => a.index - b.index);
-      const words = (l.facility || "").toLowerCase().split(/\W+/).filter(w => w.length > 3 && !/hospital|centre|center|health|cancer|medical|institute|clinical|research|private|public/.test(w));
-      const hit = pages.find(pg => pg.thumbnail && HOSP.test(pg.title + " " + (pg.description || "")) && (!words.length || words.some(w => pg.title.toLowerCase().includes(w))));
-      const v = hit ? { src: hit.thumbnail.source, page: hit.title, file: hit.pageimage } : null;
-      photoCache[k] = v; save(LS.photos, photoCache); return v;
-    } catch { return null; }
+  // ---------- hospital photos and site shuffler ----------
+  // Photos are collected at build time (scripts/hospital_photos.py) and served from this site,
+  // so the visitor's browser never sends hospital names to a third party. No photo: a calm gradient.
+  let PHOTOS = null, photosJob = null;
+  const photoKey = l => String(l.facility || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+  function loadPhotos() {
+    return photosJob || (photosJob = fetch("data/hospital-photos.json").then(r => r.ok ? r.json() : {}).catch(() => ({}))
+      .then(j => { PHOTOS = j && j.photos || {}; document.querySelectorAll(".tc-media[data-id]").forEach(m => paintSite(m)); }));
   }
-  async function showPhotos(btn) {
-    const t = findStudy(btn.dataset.photos); if (!t) return;
-    const box = btn.nextElementSibling; btn.disabled = true; box.textContent = "Looking up photos…";
-    const sites = dedupSites(t.au).filter(l => !GENERIC.test(l.facility || "")).slice(0, 4);
-    const found = (await Promise.all(sites.map(async l => [l, await sitePhoto(l)]))).filter(x => x[1]);
-    box.innerHTML = found.length ? found.map(([l, ph]) => `<figure class="ph"><img src="${esc(safeUrl(ph.src))}" alt="${esc(ph.page)}" referrerpolicy="no-referrer" loading="lazy"><figcaption>${esc(l.facility)} · <a href="${esc("https://en.wikipedia.org/wiki/" + encodeURIComponent((ph.file ? "File:" + ph.file : ph.page).replace(/ /g, "_")))}" target="_blank" rel="noopener">Photo: Wikipedia (check licence)</a>. May not show the exact building or ward.</figcaption></figure>`).join("")
-      : "No matching photos found.";
+  const rotSites = new Map();   // study id -> sites to shuffle through
+  function shuffleSites(t, c) {
+    const pick = c.recHere.length ? c.recHere : c.group === "elsewhere" && c.recAway.length ? c.recAway : c.here.length ? c.here : c.sites;
+    return pick.slice(0, 12);
   }
+  const siteName = l => GENERIC.test(l.facility || "") || !l.facility ? "Site name not published" : l.facility;
+  const sitePlace = l => [l.city, l.state].filter(Boolean).join(", ") || "Australia";
+  function paintSite(m, step = 0) {
+    const sites = rotSites.get(m.dataset.id) || [];
+    if (!sites.length) return;
+    const i = ((+m.dataset.i || 0) + step) % sites.length; m.dataset.i = i;
+    const l = sites[i], ph = PHOTOS && !GENERIC.test(l.facility || "") ? PHOTOS[photoKey(l)] : null;
+    const card = m.closest(".tcard");
+    m.classList.toggle("has-photo", !!ph);
+    m.style.backgroundImage = ph ? `url("${String(ph.src).replace(/["\\()]/g, "")}")` : "";
+    m.querySelector(".tc-media-name").textContent = siteName(l);
+    const cr = m.querySelector(".tc-credit");
+    if (ph) { cr.hidden = false; cr.textContent = "Photo: " + (ph.credit || "Wikimedia Commons"); cr.href = safeUrl(ph.page || "https://commons.wikimedia.org/"); }
+    else cr.hidden = true;
+    const s = card?.querySelector(".tc-site"); if (s) s.textContent = sitePlace(l);
+    const n = card?.querySelector(".tc-dots"); if (n) [...n.children].forEach((d, k) => d.classList.toggle("on", k === i));
+  }
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  setInterval(() => {
+    if (reduceMotion.matches || document.hidden) return;
+    document.querySelectorAll(".view:not(.hidden) .tc-media[data-id]").forEach(m => {
+      if ((rotSites.get(m.dataset.id) || []).length < 2 || m.closest(".tcard").matches(":hover, :focus-within")) return;
+      m.classList.add("swap"); setTimeout(() => { paintSite(m, 1); m.classList.remove("swap"); }, 250);
+    });
+  }, 3800);
 
   // ---------- result card ----------
   const findStudy = id => (cur?.studies || []).find(t => t.id === id) || shortlist[id]?.t || null;
@@ -1539,6 +1726,13 @@ window.GLOSSARY = {
     if (ck.outcome === "snapshot") return `<p class="small">ANZCTR has no live feed: information is from our copy dated ${fmtDate(anz?.snapshot || x.t.provenance?.[0]?.snapshot)}. ${last}.</p>`;
     return `<p class="small">${last}.</p>`;
   }
+  const BOOKMARK = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  const PIN = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>`;
+  function countLine(c) {
+    if (c.recHere.length) return c.group === "local" ? plural(c.recHere.length, "recruiting site") : plural(c.recHere.length, "site") + " listed as recruiting";
+    if (c.group === "elsewhere") return plural(c.recAway.length, "recruiting site") + " interstate";
+    return plural(c.here.length || c.sites.length, c.here.length || c.any ? "site" : "Australian site");
+  }
   function trialHTML(t, opts = {}) {
     const p = opts.profile || profile || {};
     const c = classify(t, p.state);
@@ -1550,37 +1744,51 @@ window.GLOSSARY = {
     const quotes = ev.filter(e => e.quotes?.length);
     const fi = freshInfo(t);
     const idAttr = esc(t.id);
+    const sites = shuffleSites(t, c); rotSites.set(t.id, sites);
+    const first = sites[0];
+    const whyLi = e => `<li class="r-${e.kind}"><span class="ic" aria-hidden="true">${ICON[e.kind]}</span><span>${esc(e.text)}</span></li>`;
+    const top = ev.slice(0, 3), rest = ev.slice(3, 8);
+    const sentence = t.summary ? firstSentence(t.summary) : "";
     return `<article class="tcard st-${sk}" data-id="${idAttr}" aria-labelledby="h-${idAttr}">
-      <div class="tc-top"><span class="pill st-${sk}"><i class="sdot ${sk}" aria-hidden="true"></i>${esc(sl)}</span><span class="tc-id">${idAttr}${fi.length > 1 ? " · also " + esc(fi.slice(1).map(f => f.id).join(", ")) : ""}</span></div>
+      <div class="tc-media" data-id="${idAttr}" data-i="0" aria-hidden="true">
+        <span class="tc-media-name">${first ? esc(siteName(first)) : "No Australian site named"}</span>
+        <a class="tc-credit" hidden target="_blank" rel="noopener" tabindex="-1"></a>
+        ${sites.length > 1 ? `<span class="tc-dots">${sites.map((_, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</span>` : ""}
+      </div>
+      <div class="tc-body">
+      <div class="tc-top"><span class="pill st-${sk}"><i class="sdot ${sk}" aria-hidden="true"></i>${esc(sl)}</span>
+        ${x ? "" : `<button class="tc-mark" type="button" data-mark="${idAttr}" aria-pressed="${saved}" aria-label="${saved ? "On my shortlist" : "Add to my shortlist"}" title="${saved ? "On my shortlist" : "Add to my shortlist"}">${BOOKMARK}</button>`}</div>
+      ${!x && session && c.group === "local" && session.seen && !session.seen.includes(t.id) ? `<span class="tag new-tag">New since your last visit</span>` : ""}
       <h3 class="tc-title" id="h-${idAttr}">${gloss(plainTitle(t))}</h3>
-      ${isANZ(t) && (!t.officialTitle || t.officialTitle === t.title)
-        ? `<p class="tc-reg"><span class="small">Public title from the ANZCTR record</span>${t.acronym ? ` <span class="tc-acr">(${esc(t.acronym)})</span>` : ""}</p>`
-        : `<p class="tc-reg"><span class="small">${isANZ(t) ? "Scientific title" : "Registry title"}:</span> ${gloss(isANZ(t) ? t.officialTitle : (t.title || t.officialTitle || "Not stated"))}${t.acronym ? ` <span class="tc-acr">(${esc(t.acronym)})</span>` : ""}</p>`}
       <p class="tc-kind">${esc(studyKind(t))}</p>
-      <p class="tc-where">${esc(whereLine(c))}</p>
+      <p class="tc-loc">${PIN}<span class="tc-site">${first ? esc(sitePlace(first)) : "Ask the study team where it runs"}</span><span class="tc-count">${esc(countLine(c))}</span></p>
+      <p class="tc-where small">${esc(whereLine(c))}</p>
       ${x ? changesHTML(x) : ""}
-      ${plainSummary(t) ? `<p class="tc-plain">${gloss(plainSummary(t))}</p>` : ""}
-      ${t.summary ? `<p class="tc-purpose"><span class="small">From the registry:</span> ${gloss(firstSentence(t.summary))}</p>` : ""}
-      <div class="tc-why"><h4>Why this appeared</h4><ul class="why">${ev.slice(0, opts.compact ? 3 : 6).map(e => `<li class="r-${e.kind}"><span class="ic" aria-hidden="true">${ICON[e.kind]}</span><span>${esc(e.text)}</span></li>`).join("")}</ul></div>
-      ${x ? checkHTML(x) : `<p class="tc-fresh">${fi.map(freshText).join("<br>")}</p>`}
+      ${sentence ? `<div class="tc-study"><h4>What researchers are studying</h4><p class="tc-purpose"><span class="small">From the registry:</span> ${gloss(sentence)}</p></div>` : ""}
+      <div class="tc-why"><h4>Why this appeared for ${p.who === "carer" ? "them" : "you"}</h4><ul class="why">${top.map(whyLi).join("")}</ul></div>
+      ${x ? checkHTML(x) : ""}
       <div class="tc-actions noprint">
         ${x ? `<label class="switch sel"><input type="checkbox" data-select="${idAttr}" ${x.selected ? "checked" : ""}> <span>Include in my appointment printout</span></label><button class="btn" data-remove="${idAttr}">Remove</button>`
-            : `<button class="btn save-btn${saved ? "" : " primary"}" data-save="${idAttr}" aria-pressed="${saved}">${saved ? "Saved to shortlist ✓" : "Save to shortlist"}</button>`}
+            : `<button class="btn save-btn${saved ? " is-saved" : " primary"}" data-save="${idAttr}" aria-pressed="${saved}">${saved ? "&#10003; On my shortlist" : "+ Add to my shortlist"}</button>`}
       </div>
-      <details class="full"><summary class="btn-big">Study details, sites and original wording</summary>
+      <details class="full"><summary class="tc-more">View study details and hospitals</summary>
         <div class="full-body">
+          ${rest.length ? `<h4>More about why it appeared</h4><ul class="why">${rest.map(whyLi).join("")}</ul>` : ""}
+          ${plainSummary(t) ? `<p class="tc-plain">${gloss(plainSummary(t))}</p>` : ""}
+          ${isANZ(t) && (!t.officialTitle || t.officialTitle === t.title)
+            ? `<p class="tc-reg"><span class="small">Public title from the ANZCTR record</span>${t.acronym ? ` <span class="tc-acr">(${esc(t.acronym)})</span>` : ""}</p>`
+            : `<p class="tc-reg"><span class="small">${isANZ(t) ? "Scientific title" : "Registry title"}:</span> ${gloss(isANZ(t) ? t.officialTitle : (t.title || t.officialTitle || "Not stated"))}${t.acronym ? ` <span class="tc-acr">(${esc(t.acronym)})</span>` : ""}</p>`}
+          <h4>Australian hospitals</h4>${siteRows(t, c)}
+          ${c.conflict || c.reason === "global" ? `<p class="notice warn">A site is listed as recruiting but the overall study status is “${STATUS_LABEL[c.global]}”. Don't assume it's open: check with the study team.</p>` : ""}
           <h4>Registry records</h4>
           <ul class="prov">${fi.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.src)} ${esc(f.id)}</a> · ${freshText(f)}</li>`).join("")}</ul>
+          ${x ? "" : `<p class="tc-fresh">${fi.map(freshText).join("<br>")}</p>`}
           <p><b>Registry title:</b> ${gloss(t.title || t.officialTitle)}</p>
           <p><b>Official (scientific) title:</b> ${gloss(t.officialTitle || t.title)}</p>
           <p><b>Run by:</b> ${esc(t.sponsor || "not stated")}${SPONSOR[t.sponsorClass] ? ", " + SPONSOR[t.sponsorClass] : ""}</p>
           <p><b>Type of study:</b> ${esc(studyKind(t))}.${(t.phases || []).filter(x => PHASE[x]?.[1]).map(x => " " + esc(PHASE[x][0]) + ": " + esc(PHASE[x][1].toLowerCase()) + ".").join("")}${t.allocation === "RANDOMIZED" ? " Randomised: people are put into groups by chance." : ""}</p>
           ${tested ? `<p><b>Being studied:</b> ${esc(tested)}</p>` : ""}
-          <p><b>Overall study status:</b> ${STATUS_LABEL[c.global]} <span class="small">(registry value ${esc(c.global)})</span>. This is for the whole study, worldwide. Site status is listed below.</p>
-          <h4>Australian sites</h4>${siteRows(t, c)}
-          ${c.conflict || c.reason === "global" ? `<p class="notice warn">A site is listed as recruiting but the overall study status is “${STATUS_LABEL[c.global]}”. Don't assume it's open: check with the study team.</p>` : ""}
-          <button class="btn sm" data-photos="${idAttr}">Show hospital photos from Wikipedia</button><div class="photos small" aria-live="polite"></div>
-          <p class="small">Fetching photos sends the hospital names to Wikipedia. Photos may not show the exact site.</p>
+          <p><b>Overall study status:</b> ${STATUS_LABEL[c.global]} <span class="small">(registry value ${esc(c.global)})</span>. This is for the whole study, worldwide. Site status is listed above.</p>
           <h4>Who can join (as listed)</h4>
           <dl class="involve"><dt>Age</dt><dd>${esc(ageText(t))}</dd><dt>Sex</dt><dd>${esc(sexText(t))}</dd>
             ${t.enrol ? `<dt>Planned number of participants</dt><dd>${Number(t.enrol).toLocaleString("en-AU")} in total, across all sites and countries. This is a target, not the number of places available.</dd>` : ""}</dl>
@@ -1590,8 +1798,10 @@ window.GLOSSARY = {
           <h4>Description</h4><p>${gloss(t.summary || "Not provided.")}</p>
           <h4>Who can and can't join (original wording)</h4><div class="criteria">${gloss(t.criteria || "Not provided in our copy.")}</div>
           ${contactHTML(t)}
+          <p class="small">Hospital photos come from Wikimedia Commons and may not show the exact building or ward.</p>
         </div></details>
       <p class="tc-note">${p.who === "carer" ? "This doesn't confirm they're eligible, or that the study is right for them. Their doctor and the study team decide that." : "This doesn't confirm you're eligible, or that the study is right for you. Your doctor and the study team decide that."}</p>
+      </div>
     </article>`;
   }
 
@@ -1680,6 +1890,7 @@ window.GLOSSARY = {
     renderSourceNotices();
     renderPromo("#resPromo", "results");
     const mb = $("#moreBtn"); if (mb) mb.onclick = () => { shown += 20; applyFilters(); };
+    loadPhotos(); markSeen();
   }
   // Empty local results: say exactly what was and wasn't checked. Never "no trials".
   function noLocalHTML(groups, any, st, filteredOut) {
@@ -1687,29 +1898,30 @@ window.GLOSSARY = {
     const gaps = [];
     if (!cur.ctOk) gaps.push("We couldn't reach ClinicalTrials.gov, so these results only include our copy of the Australian registry.");
     if (cur.incomplete) gaps.push("The registry returned more studies than we could check, so some may be missing.");
-    if (!cur.anzOk) gaps.push("Studies listed only on the Australian registry (ANZCTR) aren't included. <a href=\"" + anzSearchUrl() + "\" target=\"_blank\" rel=\"noopener\">Search ANZCTR directly</a>.");
+    if (!cur.anzOk && anzError !== "missing") gaps.push("Studies listed only on the Australian registry (ANZCTR) aren't included. <a href=\"" + anzSearchUrl() + "\" target=\"_blank\" rel=\"noopener\">Search ANZCTR directly</a>.");
     if (filteredOut) gaps.push("Your filters are hiding studies with a recruiting site here. <button class=\"link-btn\" data-clear-filters>Clear sort and filters</button>");
     const head = !cur.ctOk ? `We couldn't check which studies are recruiting in ${place}.` : `No study in these results confirms a recruiting site in ${place}.`;
     return `<div class="empty card" id="noLocal" role="status"><h2>${esc(head)}</h2>
       <p><b>This is not a finding that there are no trials.</b> ${groups.verify.length ? `${plural(groups.verify.length, "study lists", "studies list")} Australian sites whose recruitment status isn't stated or needs checking. They're shown below, and some may be open.` : ""}</p>
       ${gaps.length ? `<ul class="gaps">${gaps.map(g => `<li>${g}</li>`).join("")}</ul>` : ""}
-      <p>Try other locations or opt in to updates. Your treating team may know of studies not listed online.</p>
+      <p>Try other locations or set up alerts below. Your treating team may know of studies not listed online.</p>
       <div class="row" style="justify-content:center">${!any && groups.elsewhere.length ? `<button class="btn primary" data-show-other>Show ${plural(groups.elsewhere.length, "study", "studies")} recruiting in other states</button>` : ""}
-      <a class="btn" href="#account?from=noresults">Get updates when studies open (preview)</a></div></div>`;
+      </div>${alertCardHTML()}</div>`;
   }
   function renderSourceNotices() {
     const n = [];
     if (!cur.ctOk) n.push(`<div class="notice err" role="alert"><b>We couldn't refresh ClinicalTrials.gov.</b> This is not a finding of no trials. ${cur.lastOkAt ? "Last successful check: " + fmtStamp(cur.lastOkAt) + "." : "No successful check yet in this visit."} ${cur.anzOk ? "Showing only studies from our ANZCTR copy." : ""} <button class="btn sm" data-retry>Try again</button></div>`);
     if (cur.incomplete) n.push(`<div class="notice warn">ClinicalTrials.gov returned more than ${(MAX_PAGES * PAGE_SIZE).toLocaleString("en-AU")} records for this search. Only the first ${(MAX_PAGES * PAGE_SIZE).toLocaleString("en-AU")} were checked, so some studies may be missing.</div>`);
-    if (!cur.anzOk) n.push(`<div class="notice warn">${anzError === "missing" ? "Our copy of the Australian registry (ANZCTR) isn't on this site yet" : "We couldn't load our copy of the Australian registry (ANZCTR)"}, so studies listed only on ANZCTR aren't in these results. That doesn't mean there are none. <a href="${anzSearchUrl()}" target="_blank" rel="noopener">Search ANZCTR for ${esc(anzTerm())}</a></div>`);
+    // ANZCTR is optional: no copy configured is normal and isn't flagged. Only a failed load is.
+    if (!cur.anzOk && anzError !== "missing") n.push(`<div class="notice warn">We couldn't load our copy of the Australian registry (ANZCTR), so studies listed only on ANZCTR aren't in these results. That doesn't mean there are none. <a href="${anzSearchUrl()}" target="_blank" rel="noopener">Search ANZCTR for ${esc(anzTerm())}</a></div>`);
     $("#srcNotice").innerHTML = n.join("");
     $("#ctNote").innerHTML = cur.ctOk
       ? `<a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a> ${cur.cached ? `results retrieved at ${fmtStamp(cur.at)} (a saved copy from earlier in this visit). <button class="link-btn" data-retry>Refresh now</button>` : `checked at ${fmtStamp(cur.at)}.`} Each study also shows when its registry record was last updated.`
       : `ClinicalTrials.gov could not be reached.`;
     $("#anzNote").innerHTML = anz
       ? `Includes studies from <a href="https://www.anzctr.org.au/" target="_blank" rel="noopener">ANZCTR</a>, the Australian registry, from our copy dated <b>${fmtDate(anz.snapshot)}</b>. ANZCTR has no live feed or site-level status, so confirm these studies' status with the study team. Studies on both registries are shown once, with both records.`
-      : `Some Australian studies are only on the Australian registry, ANZCTR. We haven't loaded our copy yet. <a href="${anzSearchUrl()}" target="_blank" rel="noopener">Search ANZCTR for ${esc(anzTerm())}</a>.`;
-    $("#anzTop").innerHTML = anz ? "" : `<span class="tag">ANZCTR</span> Also check the Australian registry: <a href="${anzSearchUrl()}" target="_blank" rel="noopener">search ANZCTR for ${esc(anzTerm())} <span aria-hidden="true">&#8599;</span></a>`;
+      : `Some Australian studies are only on the Australian registry, ANZCTR. <a href="${anzSearchUrl()}" target="_blank" rel="noopener">Search ANZCTR for ${esc(anzTerm())}</a>.`;
+    $("#anzTop").innerHTML = anz || anzError === "missing" ? "" : `<span class="tag">ANZCTR</span> Also check the Australian registry: <a href="${anzSearchUrl()}" target="_blank" rel="noopener">search ANZCTR for ${esc(anzTerm())} <span aria-hidden="true">&#8599;</span></a>`;
   }
   // Link-out search on ANZCTR (no API) for the chosen cancer type.
   const anzTerm = () => { const k = cancerKey(profile || {}); return k === "unsure" ? "cancer" : cancerLabel(profile).toLowerCase(); };
@@ -1784,7 +1996,10 @@ window.GLOSSARY = {
   }
   function refreshSaveButtons(id) {
     document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach(b => {
-      const on = !!shortlist[id]; b.setAttribute("aria-pressed", on); b.textContent = on ? "Saved to shortlist ✓" : "Save to shortlist"; b.classList.toggle("primary", !on);
+      const on = !!shortlist[id]; b.setAttribute("aria-pressed", on); b.innerHTML = on ? "&#10003; On my shortlist" : "+ Add to my shortlist"; b.classList.toggle("primary", !on); b.classList.toggle("is-saved", on);
+    });
+    document.querySelectorAll(`[data-mark="${CSS.escape(id)}"]`).forEach(b => {
+      const on = !!shortlist[id], l = on ? "On my shortlist" : "Add to my shortlist"; b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", l); b.title = l;
     });
   }
   function addSaved(t) {
@@ -1795,6 +2010,7 @@ window.GLOSSARY = {
       check: { lastOkAt: null, outcome: "saved" }, changes: [], selected };
   }
   function setSaved(id, on) {
+    if (on && !session) return openSignIn("save", () => setSaved(id, true));
     if (on) { addSaved(findStudy(id)); toast(`Added to your shortlist. Keep exploring. <a href="#shortlist">View shortlist</a>`); }
     else removeSaved(id);
     persist(); updateCount(); refreshSaveButtons(id);
@@ -1826,7 +2042,9 @@ window.GLOSSARY = {
     const nSel = items.filter(x => x.selected).length;
     $("#shortList").innerHTML = items.length
       ? `<div class="card qcard"><h2>${profile?.who === "carer" ? "Questions for their doctor" : "Questions for my doctor"}</h2><ol>${questionsFor(profile).map(q => `<li>${esc(q)}</li>`).join("")}</ol></div>` + items.map(x => trialHTML(x.t, { entry: x })).join("")
-      : `<div class="empty card"><h2>No studies saved yet</h2><p>Save studies while you browse. They'll appear here, ready to take to your doctor.</p><a class="btn primary" href="${profile ? "#results" : "#start"}">Find studies</a></div>`;
+      : session ? `<div class="empty card"><h2>No studies saved yet</h2><p>Save studies while you browse. They'll appear here, ready to take to your doctor.</p><a class="btn primary" href="${profile ? "#results" : "#start"}">Find studies</a></div>`
+      : `<div class="empty card"><h2>Keep a shortlist for your next appointment</h2><p>Create a free account to save studies, print them with questions for your doctor, and hear when new studies open. No password: we email you a 6-digit code.</p><div class="row" style="justify-content:center"><button class="btn primary" data-signin="signin">Sign in or create an account</button><a class="btn" href="${profile ? "#results" : "#start"}">Keep searching</a></div></div>`;
+    $("#shortList").classList.toggle("grid-list", items.length > 0);
     $("#printBtn").disabled = !nSel; $("#recheckBtn").disabled = !items.length;
     $("#shortStatus").textContent = items.length ? `${plural(items.length, "study", "studies")} saved · ${nSel} selected for printing (up to ${MAX_SELECT})` : "";
     renderPromo("#shortPromo", "shortlist");
@@ -1952,9 +2170,9 @@ window.GLOSSARY = {
   // ---------- account prompt (preview) ----------
   function renderPromo(sel, from) {
     const el = $(sel); if (!el) return;
-    el.innerHTML = promoDismissed ? "" : `<aside class="card promo" aria-label="Optional account preview"><h2>Keep your shortlist and receive updates.</h2>
-      <p>Optional; search remains free. <b>Demo only — no account is created.</b></p>
-      <div class="row"><a class="btn primary" href="#account?from=${from}">Try the preview</a><button class="btn ghost" data-promo-dismiss>No thanks</button></div></aside>`;
+    el.innerHTML = promoDismissed || session ? "" : `<aside class="card promo" aria-label="Optional free account"><h2>Save trials and hear when new ones open.</h2>
+      <p>A free account keeps your shortlist and sends optional trial alerts. No password: we email you a 6-digit code. Searching stays free without one.</p>
+      <div class="row"><button class="btn primary" data-signin="signin">Create a free account</button><button class="btn ghost" data-promo-dismiss>No thanks</button></div></aside>`;
   }
 
   // ---------- quiz ----------
@@ -2024,7 +2242,300 @@ window.GLOSSARY = {
   }
 
   // ---------- routing ----------
-  const VIEWS = ["home", "start", "results", "shortlist", "words", "about", "account", "dashboard", "profile", "updates", "preferences", "support", "research"];
+  // ---------- accounts: email code sign-in, no passwords ----------
+  // Saving a shortlist and trial alerts need an account. Sign-in is a one-time code sent by email.
+  // AUTH.provider "demo": no email service is connected yet, so the code is shown on screen and the
+  // account lives in this browser only. "supabase": real email codes via Supabase Auth (set url + anon key).
+  const AUTH = { provider: "demo", supabaseUrl: "", supabaseAnonKey: "" };
+  LS.session = "tw.session";
+  let session = load(LS.session, null);
+  if (session && (typeof session !== "object" || !session.email)) session = null;
+  const saveSession = () => session ? save(LS.session, session) : (() => { try { localStorage.removeItem(LS.session); } catch {} })();
+  const auth = {
+    pending: null,
+    async sendCode(email) {
+      if (AUTH.provider === "supabase") {
+        const r = await fetch(AUTH.supabaseUrl + "/auth/v1/otp", { method: "POST", headers: { apikey: AUTH.supabaseAnonKey, "Content-Type": "application/json" }, body: JSON.stringify({ email, create_user: true }) });
+        if (!r.ok) throw new Error("We couldn't send a code. Check the email address and try again.");
+        return { shown: null };
+      }
+      const code = String(Math.floor(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000)));
+      this.pending = { email, code, at: Date.now() };
+      return { shown: code };
+    },
+    async verify(email, code) {
+      if (AUTH.provider === "supabase") {
+        const r = await fetch(AUTH.supabaseUrl + "/auth/v1/verify", { method: "POST", headers: { apikey: AUTH.supabaseAnonKey, "Content-Type": "application/json" }, body: JSON.stringify({ type: "email", email, token: code }) });
+        if (!r.ok) throw new Error("That code didn't work. Check it, or send a new one.");
+        const j = await r.json(); return { token: j.access_token, refresh: j.refresh_token };
+      }
+      const p = this.pending;
+      if (!p || p.email !== email || Date.now() - p.at > 10 * 60e3) throw new Error("That code has expired. Send a new one.");
+      if (p.code !== code) throw new Error("That code didn't match. Check it and try again.");
+      this.pending = null; return {};
+    }
+  };
+  const acctCarer = () => (session?.type || profile?.who) === "carer";
+  const localIds = () => (cur?.studies || []).filter(t => classify(t, profile?.state).group === "local").map(t => t.id);
+  function markSeen() {
+    if (!session || !cur || document.body.dataset.view !== "results") return;
+    const ids = localIds(); const seen = new Set(session.seen || []);
+    if (ids.every(id => seen.has(id))) return;
+    ids.forEach(id => seen.add(id)); session.seen = [...seen]; saveSession();
+  }
+
+  // Sign-in sheet. Built only when opened, so pages never carry an unused email field.
+  let afterSignIn = null;
+  function openSignIn(reason = "save", then = null, email = "") {
+    afterSignIn = then;
+    let d = $("#authSheet");
+    if (!d) { d = document.createElement("dialog"); d.id = "authSheet"; d.className = "sheet"; d.setAttribute("aria-labelledby", "authTitle"); document.body.appendChild(d);
+      d.addEventListener("close", () => { if (!session) afterSignIn = null; });
+      d.addEventListener("click", e => { if (e.target === d) d.close(); }); }
+    const head = { save: ["Save this study to your shortlist", "Create a free account to keep a shortlist to discuss with your oncologist. No password: we'll email you a 6-digit code."],
+      alerts: ["Set up trial alerts", "We'll let you know when new studies appear that may be relevant. No password: we'll email you a 6-digit code to confirm it's you."],
+      signin: ["Sign in or create an account", "No password. We'll email you a 6-digit code."] }[reason] || [];
+    d.dataset.reason = reason;
+    d.innerHTML = `<form class="sheet-step" id="authEmail" novalidate>
+        <button type="button" class="sheet-x" data-auth-close aria-label="Close">&times;</button>
+        <h2 id="authTitle">${esc(head[0])}</h2><p>${esc(head[1])}</p>
+        <label for="authEmailIn">Email address</label>
+        <input type="email" id="authEmailIn" autocomplete="email" required value="${esc(email)}" placeholder="you@example.com">
+        <p class="form-err" id="authErr" role="alert"></p>
+        <button class="btn primary wide" type="submit">Email me a code</button>
+        <button class="btn ghost wide" type="button" data-auth-close>Not now</button>
+        <p class="small">Free. We only use your email to sign you in${reason === "alerts" ? " and send the alerts you ask for" : ""}. ${AUTH.provider === "demo" ? "<b>Preview:</b> email isn't connected yet, so your code will appear on screen and your account stays in this browser." : ""}</p>
+      </form>`;
+    if (!d.open) d.showModal();
+    $("#authEmailIn").focus();
+    $("#authEmail").onsubmit = async ev => {
+      ev.preventDefault();
+      const em = $("#authEmailIn").value.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { $("#authErr").textContent = "Enter an email address like name@example.com."; return $("#authEmailIn").focus(); }
+      try { const r = await auth.sendCode(em); codeStep(d, em, r.shown, reason); }
+      catch (err) { $("#authErr").textContent = err.message; }
+    };
+  }
+  function codeStep(d, email, shown, reason) {
+    d.innerHTML = `<form class="sheet-step" id="authCode" novalidate>
+        <button type="button" class="sheet-x" data-auth-close aria-label="Close">&times;</button>
+        <h2 id="authTitle">Check your email</h2>
+        <p>Enter the 6-digit code we sent to <b>${esc(email)}</b>.</p>
+        ${shown ? `<p class="notice"><b>Preview code: <span id="authShown">${esc(shown)}</span></b><br><span class="small">Email isn't connected yet, so the code is shown here instead.</span></p>` : ""}
+        <label for="authCodeIn">6-digit code</label>
+        <input type="text" id="authCodeIn" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+        <p class="form-err" id="authErr" role="alert"></p>
+        <button class="btn primary wide" type="submit">Continue</button>
+        <button class="btn ghost wide" type="button" data-auth-restart>Use a different email</button>
+      </form>`;
+    $("#authCodeIn").focus();
+    $("#authCode").onsubmit = async ev => {
+      ev.preventDefault();
+      try {
+        const tok = await auth.verify(email, $("#authCodeIn").value.replace(/\D/g, ""));
+        const known = load(LS.session + ".known", {})[email];
+        if (known) return finishSignIn(d, Object.assign({}, known, tok, { email }), reason);
+        setupStep(d, email, tok, reason);
+      } catch (err) { $("#authErr").textContent = err.message; $("#authCodeIn").select(); }
+    };
+  }
+  function setupStep(d, email, tok, reason) {
+    const carer = (profile?.who || answers.who) === "carer";
+    d.innerHTML = `<form class="sheet-step" id="authSetup">
+        <h2 id="authTitle">Your account is ready</h2><p>Two quick questions. You can change these at any time.</p>
+        <fieldset><legend>Who is this account for?</legend>
+          <label class="choice"><input type="radio" name="atype" value="patient" ${carer ? "" : "checked"}> <span><b>For me</b><br><span class="small">I have cancer and want to explore studies.</span></span></label>
+          <label class="choice"><input type="radio" name="atype" value="carer" ${carer ? "checked" : ""}> <span><b>For someone I support</b><br><span class="small">I'm a carer, partner, family member or friend.</span></span></label>
+        </fieldset>
+        <label for="authName">First name <span class="small">(optional, so we can greet you)</span></label>
+        <input type="text" id="authName" autocomplete="given-name" maxlength="40">
+        <label class="switch"><input type="checkbox" id="authAlerts" ${reason === "alerts" ? "checked" : ""}> <span>Email me when new studies or local sites open that may be relevant</span></label>
+        <p class="small">Free. Optional. Unsubscribe at any time.</p>
+        <button class="btn primary wide" type="submit">Finish</button>
+      </form>`;
+    $("#authName").focus();
+    $("#authSetup").onsubmit = ev => {
+      ev.preventDefault();
+      finishSignIn(d, Object.assign({ email, type: d.querySelector("input[name=atype]:checked").value, name: $("#authName").value.trim().slice(0, 40),
+        alerts: $("#authAlerts").checked, createdAt: new Date().toISOString() }, tok), reason);
+    };
+  }
+  function finishSignIn(d, s, reason) {
+    const now = new Date().toISOString();
+    session = Object.assign({ seen: [], alerts: false }, s, { prevVisit: s.lastVisit || now, lastVisit: now, demo: AUTH.provider === "demo" });
+    if (reason === "alerts") session.alerts = true;
+    if (!session.seen.length) session.seen = localIds();
+    const known = load(LS.session + ".known", {}); known[session.email] = { type: session.type, name: session.name, alerts: session.alerts, createdAt: session.createdAt, seen: session.seen }; save(LS.session + ".known", known);
+    saveSession(); d.close(); syncAccount();
+    const then = afterSignIn; afterSignIn = null;
+    if (then) then();
+    else { toast(`You're signed in${session.name ? ", " + esc(session.name) : ""}. ${session.alerts ? "Trial alerts are on." : ""}`); if (reason === "alerts") applyFilters(); else location.hash = "#my"; }
+  }
+  function signOut(msg = "You're signed out. Your shortlist is kept in this browser until you sign in again.") {
+    if (session) { const known = load(LS.session + ".known", {}); if (known[session.email]) { known[session.email].seen = session.seen; known[session.email].alerts = session.alerts; save(LS.session + ".known", known); } }
+    session = null; saveSession(); syncAccount(); toast(msg); location.hash = "#home";
+  }
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-auth-close]")) return $("#authSheet")?.close();
+    if (e.target.closest("[data-auth-restart]")) { const d = $("#authSheet"); return openSignIn(d.dataset.reason, afterSignIn); }
+    const si = e.target.closest("[data-signin]"); if (si) { e.preventDefault(); return openSignIn(si.dataset.signin || "signin"); }
+    if (e.target.closest("[data-signout]")) return signOut();
+    const ch = e.target.closest("[data-changed]"); if (ch) return changed(ch.dataset.changed);
+    if (e.target.closest("[data-alerts-toggle]")) { session.alerts = !session.alerts; saveSession(); toast(session.alerts ? "Trial alerts are on. We'll email you when new studies may be relevant." : "Trial alerts are off."); return renderMy(); }
+    if (e.target.closest("[data-forget]")) {
+      if (!confirm("Delete your account details, shortlist and answers from this browser?")) return;
+      const known = load(LS.session + ".known", {}); delete known[session.email]; save(LS.session + ".known", known);
+      [LS.profile, LS.short].forEach(k => { try { localStorage.removeItem(k); } catch {} }); profile = null; shortlist = {}; updateCount();
+      return signOut("Your account details were deleted from this browser.");
+    }
+  });
+  // Alerts form on the no-results card.
+  document.addEventListener("submit", e => {
+    const f = e.target.closest("[data-alert-form]"); if (!f) return;
+    e.preventDefault();
+    if (session) { session.alerts = true; saveSession(); toast("Trial alerts are on. We'll email you when new studies may be relevant."); return applyFilters(); }
+    openSignIn("alerts", null, f.querySelector("input[type=email]")?.value.trim() || "");
+  });
+  function alertCardHTML() {
+    if (session?.alerts) return `<div class="alert-card on"><span class="bell" aria-hidden="true">${BELL}</span><h3>Trial alerts are on</h3><p>We'll email ${esc(session.email)} when new studies or local sites open that may be relevant.</p><a class="btn sm" href="#me">Manage alerts</a></div>`;
+    return `<form class="alert-card" data-alert-form novalidate><span class="bell" aria-hidden="true">${BELL}</span>
+      <h3>New trials open regularly.</h3>
+      <p>We can let you know when new studies appear that may be relevant to ${acctCarer() ? "them" : "you"}.</p>
+      ${session ? "" : `<label class="sr-only" for="alertEmail">Email address</label><input type="email" id="alertEmail" autocomplete="email" placeholder="Email address">`}
+      <button class="btn primary wide" type="submit">Set up trial alerts</button>
+      <p class="small">Free. Optional. Unsubscribe at any time.</p></form>`;
+  }
+  const BELL = `<svg viewBox="0 0 24 24" width="26" height="26"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
+
+  // ---------- My Trialwise (signed-in home) ----------
+  function changed(kind) {
+    if (kind === "treatment") { toast("Update your answers and we'll search again."); location.hash = "#start?edit=1"; return; }
+    if (kind === "tests") { toast("Thanks. Adding test results is in preview: nothing you enter there is saved."); location.hash = "#profile"; return; }
+    session.checkedAt = new Date().toISOString(); saveSession();
+    toast("Thanks. We'll keep looking with the same answers."); renderMy();
+  }
+  let myJob = null;
+  function renderMy() {
+    const box = $("#myBody"); if (!box) return;
+    if (!session) { box.innerHTML = `<div class="card my-signin"><h2>Save trials and get updates</h2><p>Create a free account to keep a shortlist, pick up where you left off, and hear when new studies open. No password: we email you a code.</p><button class="btn primary" data-signin="signin">Sign in or create an account</button></div>`; $("#myTitle").textContent = "My Trialwise"; return; }
+    const p = profile, carer = acctCarer();
+    $("#myTitle").textContent = `Welcome back${session.name ? ", " + session.name : ""}.`;
+    const fresh = p && cur && cur.key === cancerQuery(p);
+    if (p && !fresh && !myJob) myJob = search(false).finally(() => { myJob = null; if (document.body.dataset.view === "my") renderMy(); });
+    const seen = new Set(session.seen || []);
+    const newIds = fresh ? localIds().filter(id => !seen.has(id)) : [];
+    const saved = Object.values(shortlist), changes = saved.filter(x => x.changes?.length).length;
+    const tr = { no: "Not started treatment", current: "Currently receiving treatment", past: "Treated in the past" }[p?.treated];
+    const n = v => fresh || v !== "new" ? null : "…";
+    box.innerHTML = `
+      <p class="my-sub">${p ? esc([cancerLabel(p), p.state === "any" ? "Anywhere in Australia" : p.state, tr].filter(Boolean).join(" · ")) : "No search yet"}${carer ? " · for someone you support" : ""}</p>
+      <div class="my-metrics" role="list">
+        <a role="listitem" class="metric" href="#results?new=1"><b>${n("new") ?? newIds.length}</b><span>New ${newIds.length === 1 ? "study" : "studies"}</span></a>
+        <a role="listitem" class="metric" href="#shortlist"><b>${saved.length}</b><span>Saved ${saved.length === 1 ? "trial" : "trials"}</span></a>
+        <a role="listitem" class="metric" href="#shortlist"><b>${changes}</b><span>Status ${changes === 1 ? "change" : "changes"}</span></a>
+      </div>
+      ${p ? `<div class="my-new">
+        <p class="eyebrow">New since your last visit</p>
+        <h2>${fresh ? (newIds.length ? `${plural(newIds.length, "study", "studies")} to explore` : "Nothing new yet. We'll keep looking.") : "Checking the registries…"}</h2>
+        <a class="btn white" href="#results${newIds.length ? "?new=1" : ""}">${newIds.length ? "Explore new studies" : "See all my results"}</a></div>`
+        : `<div class="my-new"><h2>Start with four simple questions</h2><a class="btn white" href="#start">Find trials</a></div>`}
+      <div class="card my-card"><h2>Has anything changed since we last spoke?</h2>
+        <div class="my-chips"><button class="mchip" data-changed="treatment">New treatment</button><button class="mchip" data-changed="tests">New test results</button><button class="mchip" data-changed="none">No changes</button></div>
+        ${session.checkedAt ? `<p class="small">Last confirmed ${fmtStamp(session.checkedAt)}.</p>` : ""}</div>
+      <div class="card my-card"><p class="eyebrow">Your next appointment</p><h2>${saved.length ? `${plural(saved.length, "saved trial")} to discuss with ${carer ? "their" : "your"} oncologist` : "Save trials to discuss with " + (carer ? "their" : "your") + " oncologist"}</h2>
+        <a class="btn primary" href="${saved.length ? "#shortlist" : "#results"}">${saved.length ? "Prepare my shortlist" : "Find trials to save"}</a></div>
+      <div class="card my-card my-alerts"><span class="bell" aria-hidden="true">${BELL}</span><div><h2>Trial alerts are ${session.alerts ? "on" : "off"}</h2>
+        <p class="small">${session.alerts ? `We'll email ${esc(session.email)} when new studies or local sites open that may be relevant.` : "Turn on alerts to hear when new studies or local sites open."}</p></div>
+        <button class="btn sm" data-alerts-toggle>${session.alerts ? "Turn off" : "Turn on alerts"}</button></div>
+      ${session.demo ? `<p class="small my-note"><b>Preview:</b> email sign-in isn't connected yet, so this account and its shortlist are kept in this browser only.</p>` : ""}`;
+  }
+  function renderMe() {
+    const box = $("#meBody"); if (!box) return;
+    if (!session) { box.innerHTML = `<div class="card"><p>You're not signed in.</p><button class="btn primary" data-signin="signin">Sign in or create an account</button></div>`; return; }
+    box.innerHTML = `<div class="card"><dl class="involve">
+        <dt>Email</dt><dd>${esc(session.email)}</dd>
+        <dt>Account for</dt><dd>${session.type === "carer" ? "Someone I support" : "Me"}</dd>
+        ${session.name ? `<dt>First name</dt><dd>${esc(session.name)}</dd>` : ""}
+        <dt>My search</dt><dd>${profile ? esc(profileSummary(profile)) : "No search yet"} · <a href="#start?edit=1">Edit answers</a></dd>
+        <dt>Trial alerts</dt><dd>${session.alerts ? "On" : "Off"} · <button class="link-btn" data-alerts-toggle>${session.alerts ? "Turn off" : "Turn on"}</button></dd></dl>
+      <p class="small">Building a fuller profile, with your permission, is in preview: <a href="#profile">see how it would work</a>.</p>
+      <div class="row"><button class="btn" data-signout>Sign out</button><button class="btn ghost" data-forget>Delete my details from this browser</button></div></div>`;
+  }
+  function syncAccount() {
+    const a = $("#navAccount"), out = $("#navLogout");
+    a.innerHTML = session ? (acctCarer() ? "My carer workspace" : "My Trialwise") : "Sign in";
+    a.href = session ? "#my" : "#me";
+    a.toggleAttribute("data-signin", !session);
+    out.hidden = !session;
+    document.body.classList.toggle("signed-in", !!session);
+    $("#brandLink").href = session ? "#my" : "#home";
+    demoSwitchLabel();
+  }
+  $("#navLogout").addEventListener("click", () => signOut());
+
+  // ---------- demo accounts: switch between account views from the top of any page ----------
+  const PERSONAS = [
+    { id: "guest", label: "Guest (signed out)", desc: "Search without an account" },
+    { id: "new", label: "Sam · new patient", desc: "Just signed up, nothing saved yet" },
+    { id: "returning", label: "Sam · returning patient", desc: "Breast cancer, NSW, saved trials" },
+    { id: "carer", label: "Alex · carer", desc: "Supporting their mum (lung cancer, VIC)" },
+    { id: "research", label: "Sponsor preview", desc: "Research team portal, fictional data" }
+  ];
+  function demoSwitchLabel() {
+    const b = $("#demoBtn"); if (!b) return;
+    const pid = session?.demoPersona || (document.body.dataset.view === "research" ? "research" : session ? "own" : "guest");
+    const p = PERSONAS.find(x => x.id === pid);
+    b.querySelector(".ds-who").textContent = p ? p.label : "Your account";
+    document.querySelectorAll("#demoMenu [data-persona]").forEach(o => o.setAttribute("aria-checked", String(o.dataset.persona === pid)));
+  }
+  function setDemoMenu(open) { $("#demoBtn").setAttribute("aria-expanded", String(open)); $("#demoMenu").hidden = !open; if (open) $("#demoMenu [aria-checked=true], #demoMenu [data-persona]")?.focus(); }
+  async function usePersona(id) {
+    setDemoMenu(false);
+    if (id === "research") { location.hash = "#research"; return demoSwitchLabel(); }
+    const backup = load("tw.prepersona", null);
+    if (id === "guest") {
+      if (session?.demoPersona && backup) {   // put back whatever was here before the demo
+        profile = validProfile(backup.profile); profile ? save(LS.profile, profile) : localStorage.removeItem(LS.profile);
+        shortlist = migrateShortlist(backup.shortlist || {}); persist(); updateCount(); localStorage.removeItem("tw.prepersona");
+        cur = null;
+      }
+      if (session) signOut("Switched to guest. You can search without an account."); else location.hash = "#home";
+      return;
+    }
+    if (!session?.demoPersona && !backup) save("tw.prepersona", { profile, shortlist: load(LS.short, {}) , session });
+    const now = Date.now(), day = 864e5;
+    const base = { new: { name: "Sam", type: "patient", prof: { who: "me", cancer: "breast", spread: "unsure", treated: "current", state: "NSW" } },
+      returning: { name: "Sam", type: "patient", prof: { who: "me", cancer: "breast", spread: "unsure", treated: "current", state: "NSW" } },
+      carer: { name: "Alex", type: "carer", prof: { who: "carer", cancer: "lung", spread: "unsure", treated: "current", state: "VIC" } } }[id];
+    profile = validProfile(base.prof); save(LS.profile, profile);
+    shortlist = {}; persist(); updateCount();
+    session = { email: id === "carer" ? "alex@example.com" : "sam@example.com", name: base.name, type: base.type, alerts: id !== "new", demo: true, demoPersona: id,
+      createdAt: new Date(now - (id === "new" ? 0 : 40 * day)).toISOString(), prevVisit: new Date(now - 12 * day).toISOString(), lastVisit: new Date(now).toISOString(), seen: [] };
+    saveSession(); syncAccount();
+    await search(false);
+    const ids = localIds();
+    if (id === "new") session.seen = ids;
+    else {
+      // Pretend the last visit was before the newest few listings, and save a few studies to talk about.
+      session.seen = ids.slice(Math.min(3, Math.max(0, ids.length - 1)));
+      (cur?.studies || []).filter(t => ids.includes(t.id)).slice(0, 5).forEach(t => addSaved(t));
+      persist(); updateCount();
+    }
+    saveSession();
+    toast(`Demo account: ${esc(PERSONAS.find(x => x.id === id).label)}. Studies are real registry listings; the person is fictional.`);
+    location.hash = "#my"; if (document.body.dataset.view === "my") renderMy();
+  }
+  $("#demoBtn").addEventListener("click", () => setDemoMenu($("#demoMenu").hidden));
+  $("#demoMenu").addEventListener("click", e => { const o = e.target.closest("[data-persona]"); if (o) usePersona(o.dataset.persona); });
+  $("#demoMenu").addEventListener("keydown", e => {
+    const items = [...$("#demoMenu").querySelectorAll("[data-persona]")], i = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus(); }
+    if (e.key === "Escape") { setDemoMenu(false); $("#demoBtn").focus(); }
+  });
+  document.addEventListener("click", e => { if (!e.target.closest("#demoSwitch") && !$("#demoMenu").hidden) setDemoMenu(false); });
+  $("#demoMenu").innerHTML = PERSONAS.map(p => `<button type="button" role="menuitemradio" aria-checked="false" data-persona="${p.id}"><b>${esc(p.label)}</b><span>${esc(p.desc)}</span></button>`).join("");
+
+  const VIEWS = ["home", "start", "results", "shortlist", "words", "about", "my", "me", "account", "dashboard", "profile", "updates", "preferences", "support", "research"];
   const DEMO_VIEWS = new Set(["account", "dashboard", "profile", "updates", "preferences", "support", "research"]);
   let lastView = null;
   // Mobile menu: one button opens every nav link as a panel; Escape or any navigation closes it.
@@ -2047,13 +2558,16 @@ window.GLOSSARY = {
     if (v === "results" && !profile) { location.hash = "#start"; return; }
     VIEWS.forEach(x => $("#view-" + x).classList.toggle("hidden", x !== v));
     document.querySelectorAll(".chrome").forEach(el => el.classList.toggle("hidden", v === "start" || (el.id === "demoBanner" && !DEMO_VIEWS.has(v))));
-    document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === v || (v === "profile" || v === "updates" || v === "preferences" || v === "account" || v === "support") && a.dataset.nav === "dashboard") a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === v || (v === "my" || v === "me") && a.dataset.nav === "my" || (v === "profile" || v === "updates" || v === "preferences" || v === "account" || v === "support") && a.dataset.nav === "dashboard") a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     const findHref = profile ? "#results" : "#start";
     $("#topCta").href = findHref; $("#navFind").href = findHref; $("#navFind").textContent = profile ? "My results" : "Find my trials"; setMenu(false); $("#topCta").textContent = profile ? "My results" : "Find my trials";
     document.body.dataset.view = v;
     if (v === "start") startQuiz(qs);
     if (v === "results") search(false);
     if (v === "shortlist") renderShortlist();
+    if (v === "my") renderMy();
+    if (v === "me") renderMe();
+    demoSwitchLabel(); setDemoMenu(false);
     if (DEMO_VIEWS.has(v)) window.TrialwiseDemo?.render(v, new URLSearchParams(qs || ""));
     hideTip();
     if (lastView !== v) {
@@ -2077,7 +2591,7 @@ window.GLOSSARY = {
     if (e.target.closest("[data-show-other]")) { $("#otherStates").checked = true; applyFilters(); return $("#list .tcard")?.querySelector("h3")?.scrollIntoView({ block: "center" }); }
     if (e.target.closest("[data-promo-dismiss]")) { promoDismissed = true; document.querySelectorAll(".promo").forEach(p => p.remove()); return; }
     if (e.target.closest("[data-clear-local]")) return clearLocal();
-    const ph = e.target.closest("[data-photos]"); if (ph) return showPhotos(ph);
+    const mk = e.target.closest("[data-mark]"); if (mk) return setSaved(mk.dataset.mark, !shortlist[mk.dataset.mark]);
   });
   document.addEventListener("change", e => {
     const sel = e.target.closest("[data-select]"); if (sel) toggleSelect(sel.dataset.select, sel.checked, sel);
@@ -2116,6 +2630,8 @@ window.GLOSSARY = {
   window.TrialwiseApp = { route, printRaw: html => { $("#printSheet").innerHTML = html; window.print(); }, toast, esc };
 
   shortlist = migrateShortlist(load(LS.short, {}));
+  syncAccount();
+  if (session && (!location.hash || location.hash === "#")) history.replaceState(null, "", "#my");   // returning members land on My Trialwise
   updateCount(); route();
 })();
 </script>
@@ -2523,13 +3039,13 @@ window.GLOSSARY = {
     toast("You're logged out of the demo account. Nothing was saved.");
     location.hash = "#home";
   }
+  // The preview workspaces no longer change the main navigation: the real account owns it.
   function syncNav() {
-    const a = $("#navAccount"), out = $("#navLogout"); if (!a || !out) return;
+    const a = null, out = null; if (!a || !out) return;
     a.innerHTML = D.account ? `${D.accountType === "carer" ? "People I support" : "My Trialwise"} <span class="tag">Preview</span>` : `Account <span class="tag">Preview</span>`;
     a.href = !D.account ? "#account" : D.accountType === "carer" ? "#support" : "#dashboard";
     out.hidden = !D.account;
   }
-  $("#navLogout")?.addEventListener("click", logout);
   const acctBar = () => D.account ? `<p class="acct-bar small">Signed in as a demo ${D.accountType}. Nothing is saved. ${btn("Log out", "logout", "ghost sm")}</p>` : "";
 
   let currentView = null, currentQuery = new URLSearchParams();

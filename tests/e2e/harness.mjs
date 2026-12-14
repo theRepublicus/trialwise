@@ -48,7 +48,7 @@ export async function launch() {
   return chromium.launch({ channel: "chrome", headless: true });
 }
 
-export async function openPage(browser, { reg = registry(), viewport = { width: 1280, height: 900 }, reducedMotion = "no-preference", hash = "#home", storage = null } = {}) {
+export async function openPage(browser, { reg = registry(), viewport = { width: 1280, height: 900 }, reducedMotion = "no-preference", hash = "#home", storage = null, signedIn = true } = {}) {
   const context = await browser.newContext({ viewport, reducedMotion });
   context.setDefaultTimeout(Number(process.env.TW_TIMEOUT || 30000));
   const page = await context.newPage();
@@ -79,6 +79,14 @@ export async function openPage(browser, { reg = registry(), viewport = { width: 
     }
     reg.external.push(url.toString());
     return route.abort();
+  });
+  // Saving needs an account, so tests start signed in (a fictional preview account) unless signedIn: false.
+  // Seeded before the storage recorder below, so it never counts as a write by the page.
+  if (signedIn) await context.addInitScript(() => {
+    if (!localStorage.getItem("tw.session") && !sessionStorage.getItem("tw.test.seeded")) {
+      sessionStorage.setItem("tw.test.seeded", "1");
+      localStorage.setItem("tw.session", JSON.stringify({ email: "test.patient@example.com", type: "patient", name: "", alerts: false, demo: true, seen: [], createdAt: "2026-12-01T00:00:00.000Z" }));
+    }
   });
   // Record storage writes and print calls; never open a real print dialog.
   await context.addInitScript(() => {

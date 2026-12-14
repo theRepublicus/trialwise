@@ -36,6 +36,10 @@ jobs:
           else
             echo "No ANZCTR export in data/raw; site will show ClinicalTrials.gov results only."
           fi
+      - name: Hospital photos (free-licence, served from this site so browsers never contact Wikipedia)
+        continue-on-error: true      # cards fall back to a gradient if this fails
+        timeout-minutes: 12
+        run: python3 scripts/hospital_photos.py --limit 250
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

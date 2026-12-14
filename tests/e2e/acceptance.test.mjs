@@ -159,7 +159,7 @@ test("T12 registry down with no data: error, not 'no trials'; retry; no hardcode
 
 // ---------- P1 ----------
 test("T13 guest search with skipped questions: no account or email gate", async () => {
-  const p = await openPage(browser);
+  const p = await openPage(browser, { signedIn: false });
   assert.equal(await p.locator("text=Create an account").count(), 0);
   await results(p, { spread: "unsure", treated: "unsure" });
   assert.ok((await ids(p)).length > 0);
@@ -265,14 +265,25 @@ test("T19 print: only selected studies, sources, local status, dates, questions,
 });
 
 // ---------- P2 previews ----------
-test("T20 declining the account prompt keeps search, save and print; nothing opted in", async () => {
-  const p = await openPage(browser); await results(p);
+test("T20 guests search freely; saving asks for an account, declining saves nothing; nothing opted in", async () => {
+  // Product decision 14 Dec 2026: saving a shortlist needs a free account (email code, no password). Search stays open.
+  const p = await openPage(browser, { signedIn: false }); await results(p);
   await p.click("#resPromo [data-promo-dismiss]");
   assert.equal(await p.locator(".promo").count(), 0);
-  await p.click('[data-save="DEMO-T06"]'); await go(p, "#shortlist"); await p.click("#printBtn");
-  assert.equal(await p.evaluate(() => window.__printed), 1);
+  await p.click('[data-save="DEMO-T06"]');
+  await p.waitForSelector("#authSheet[open]");
+  assert.match(await p.textContent("#authSheet"), /No password/);
+  await p.click("#authSheet >> text=Not now");
+  assert.equal(await p.locator("#authSheet[open]").count(), 0);
+  assert.equal(await p.textContent("#shortCount"), "0");
+  assert.equal(await p.getAttribute('[data-save="DEMO-T06"]', "aria-pressed"), "false");
+  assert.ok((await ids(p)).length > 0, "results still shown");
+  assert.equal(await p.evaluate(() => localStorage.getItem("tw.session")), null);
+  await go(p, "#shortlist");
+  assert.match(await p.textContent("#shortList"), /Create a free account to save studies/);
   await go(p, "#preferences");
   assert.equal(await p.locator("#view-preferences input[type=checkbox]:checked").count(), 0);
+  await clean(p);
 });
 
 test("T21 demo account: explicit demo label, no contact data collected or stored", async () => {
