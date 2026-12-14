@@ -6,25 +6,60 @@
 <title>Trialwise: find cancer clinical trials in Australia, in plain English</title>
 <meta name="description" content="Free, independent search of recruiting cancer clinical trials in Australia. Plain-English summaries, a shortlist, and a printable sheet for your oncologist.">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
+<div class="announce">Free and independent: no drug company or hospital pays to be listed. <a href="#" data-go="about">How we stay neutral &rarr;</a></div>
 <header class="top">
   <div class="top-inner">
-    <a class="brand" href="#" data-go="home">Trial<span>wise</span></a>
+    <a class="brand" href="#" data-go="home">Trialwise</a>
     <nav aria-label="Main">
       <button class="navbtn" data-go="results">Trials</button>
       <button class="navbtn" data-go="shortlist">My shortlist <span class="count" id="shortCount">0</span></button>
       <button class="navbtn" data-go="glossary">Word list</button>
       <button class="navbtn" data-go="about">About</button>
     </nav>
+    <a class="cta-link" href="#start" data-scroll="start">Find a trial <span class="arrow" aria-hidden="true">&#8599;</span></a>
   </div>
 </header>
 
 <main>
   <!-- Start / profile -->
   <section id="view-home">
-    <h1>Find a cancer clinical trial in Australia</h1>
-    <p class="lede">Three short questions. No sign-up, no name, no email. Your answers stay on this device.</p>
+    <div class="hero">
+      <i class="px p1"></i><i class="px p2"></i><i class="px p3"></i><i class="px p4"></i><i class="px p5"></i>
+      <div class="hero-inner">
+        <h1>Find a cancer clinical trial in Australia, in plain English.</h1>
+        <a class="btn-arrow" href="#start" data-scroll="start">Get started <span class="arrow" aria-hidden="true">&#8599;</span></a>
+      </div>
+    </div>
+
+    <div class="trust">
+      <p class="trust-lead">Live from the world's largest trial registry, checked every time you search.</p>
+      <dl class="stats">
+        <div><dt id="statTrials">&mdash;</dt><dd>cancer trials recruiting in Australia right now</dd></div>
+        <div><dt>3</dt><dd>questions to start, with no sign-up</dd></div>
+        <div><dt>$0</dt><dd>always free. No sponsor pays for a spot.</dd></div>
+      </dl>
+    </div>
+
+    <div class="mission">
+      <div class="tiles" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i></div>
+      <div>
+        <h2 class="display">Clearer choices, sooner.</h2>
+        <p>Trial listings are written for researchers. Trialwise explains them in everyday words, so you can walk into your next appointment knowing what to ask.</p>
+        <p>Your answers stay on your device. We don't collect your name or email, and we never sell data.</p>
+      </div>
+    </div>
+
+    <h2 class="display section-title">Three steps from diagnosis to a conversation with your oncologist.</h2>
+    <div class="how">
+      <article><span class="num">01</span><h3>Answer three questions</h3><p>Cancer type, where you live and, if you like, your age. You don't need to know your stage or test results.</p><i class="corner" aria-hidden="true"></i></article>
+      <article><span class="num">02</span><h3>Read it in plain English</h3><p>Each trial shows what's being tested, the nearest Australian sites, and when the listing was last updated. Medical words are explained when you tap them.</p><i class="corner" aria-hidden="true"></i></article>
+      <article><span class="num">03</span><h3>Print for your oncologist</h3><p>Save the trials that interest you, then print one sheet with trial IDs, sites, contacts and questions to ask.</p><i class="corner" aria-hidden="true"></i></article>
+    </div>
+
+    <h2 class="display section-title" id="start">Start here</h2>
     <div class="card" id="onboard">
       <div class="steps" aria-hidden="true"><i></i><i></i><i></i></div>
       <div id="step1">

@@ -417,6 +417,13 @@
   $("#glossList").innerHTML = Object.keys(window.GLOSSARY).filter(k => !/^(tumor|leukemia|randomized|solid tumor)$/.test(k)).sort()
     .map(k => `<dt>${esc(k)}</dt><dd>${esc(window.GLOSSARY[k])}</dd>`).join("");
 
+  // Live count for the home page stat
+  fetch(API + "?" + new URLSearchParams({ "query.cond": "cancer OR neoplasm OR tumor OR lymphoma OR leukemia OR myeloma OR melanoma OR carcinoma OR sarcoma",
+    "query.locn": "Australia", "filter.overallStatus": "RECRUITING", countTotal: "true", pageSize: "1", fields: "NCTId" }))
+    .then(r => r.json()).then(j => { if (j.totalCount) $("#statTrials").textContent = j.totalCount.toLocaleString("en-AU"); }).catch(() => {});
+  document.addEventListener("click", e => { const a = e.target.closest("[data-scroll]"); if (!a) return; e.preventDefault();
+    if (current !== "home") go("home"); document.getElementById(a.dataset.scroll).scrollIntoView({ behavior: "smooth" }); });
+
   updateCount();
   const start = (location.hash || "").slice(1);
   go(["results", "shortlist", "glossary", "about"].includes(start) ? start : profile ? "results" : "home");

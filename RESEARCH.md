@@ -47,6 +47,9 @@ _14 Dec 2026. Live API figures were measured that day. Sources are linked. Where
 ## 5. Colours
 The rwa.xyz look is a light, dense, data-first table UI. Its brand ink `#1D2124` comes from [Brandfetch](https://brandfetch.com/rwa.xyz). We couldn't fetch rwa.xyz itself from the build environment, so the other tokens are approximations. They are all in `:root` in `styles.css` and can be swapped in one place.
 
+## 5b. Home page design
+The home page follows the harrison.ai/au visual system: deep navy ink, a bright blue accent bar and arrow tiles, periwinkle square motifs, large tight headlines and uppercase nav. Tokens were judged by eye from screenshots, because the site blocks automated access. Only the style is reused: no logo, copy or photography. The tokens are in `site/home.css`.
+
 ## 6. Next steps
 1. Add ANZCTR-only trials via the WHO ICTRP export or ANZCTR's XML export, in a nightly GitHub Action. De-duplicate on NCT and ACTRN IDs.
 2. Write LLM lay summaries offline, have an oncologist review them, and cache them per NCT ID. Do not generate them live in the browser (the Eva study above found accuracy varied too much without expert review).
