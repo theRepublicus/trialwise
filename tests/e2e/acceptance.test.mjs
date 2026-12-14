@@ -471,9 +471,11 @@ test("T32 untrusted registry text and URL parameters are escaped", async () => {
 
 test("T33 legacy routes, base path, glossary, registry links and old shortlists still work", async () => {
   const p = await openPage(browser);
-  for (const r of ["home", "start", "words", "about", "shortlist"]) {
+  for (const r of ["home", "start", "about", "shortlist"]) {
     await go(p, "#" + r); assert.ok(await p.isVisible("#view-" + r), r);
   }
+  // Medical words moved under Resources; the old #words link still lands there.
+  await go(p, "#words"); assert.ok(await p.isVisible("#view-resources #wordsBody"), "words");
   await go(p, "#start?cancer=other&cancerOther=melanoma");
   assert.match(await p.textContent("#qTitle"), /What have you been told/);
   await go(p, "#nonsense"); assert.ok(await p.isVisible("#view-home"));
