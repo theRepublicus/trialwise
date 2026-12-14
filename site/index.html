@@ -757,11 +757,11 @@ dialog.sheet::backdrop { background: rgba(14,22,40,.45); }
 .my-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 32px; }
 .my-side { position: sticky; top: 92px; align-self: start; }
 .my-side .eyebrow { margin: 0 12px 10px; }
-#mySide { display: flex; flex-direction: column; gap: 4px; }
-#mySide a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 12px; border-radius: 12px; color: var(--tw-navy, #1f2a5c); text-decoration: none; }
-#mySide a:hover { background: #eef1ec; }
-#mySide a[aria-current="page"] { background: #e5eee7; font-weight: 600; }
-#mySide .num, .tabbar .num { margin-left: auto; font-size: 12px; background: var(--tw-navy, #1f2a5c); color: #fff; border-radius: 99px; padding: 1px 7px; font-weight: 600; }
+.my-side-links { display: flex; flex-direction: column; gap: 4px; }
+.my-side-links a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 12px; border-radius: 12px; color: var(--tw-navy, #1f2a5c); text-decoration: none; }
+.my-side-links a:hover { background: #eef1ec; }
+.my-side-links a[aria-current="page"] { background: #e5eee7; font-weight: 600; }
+.my-side-links .num, .tabbar .num { margin-left: auto; font-size: 12px; background: var(--tw-navy, #1f2a5c); color: #fff; border-radius: 99px; padding: 1px 7px; font-weight: 600; }
 .my-sidehelp { margin: 24px 12px; color: var(--muted); }
 .my-main { min-width: 0; }
 .my-main .eyebrow { color: #427568; }
@@ -859,6 +859,17 @@ a.g { color: inherit; text-decoration: underline dotted var(--accent); text-deco
 a.g:hover, #resWords table.words td a:hover { text-decoration-style: solid; }
 a.tlink { color: var(--accent); }
 @media (max-width: 640px) { .res-crumbs li:last-child { display: none; } }
+
+/* ---------- Simplified header: text links + one account link + one button ---------- */
+.nav-acct { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; }
+.nav-acct[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+.nav-acct .count { font-size: 12px; background: var(--tw-navy, #1f2a5c); color: #fff; border-radius: 99px; padding: 1px 7px; }
+body:not(.signed-in) .nav-acct .count, .nav-acct .count[data-n="0"] { display: none; }
+.my-signout { margin: 6px 12px 0; color: var(--muted); }
+.my-side[hidden] { display: none; }
+#view-shortlist { max-width: 1320px; }
+#view-shortlist .my-layout:has(.my-side[hidden]) { display: block; }
+.my-layout:has(.my-side[hidden]) { display: block; }
 </style>
 </head>
 <body>
@@ -880,12 +891,9 @@ a.tlink { color: var(--accent); }
       <a href="#start" class="nav-find" id="navFind">Find my trials</a>
       <a href="#resources" data-nav="resources">Resources</a>
       <a href="#about" data-nav="about">About</a>
-      <a href="#me" data-nav="my" id="navAccount" data-signin>Sign in</a>
-      <button class="nav-logout" id="navLogout" type="button" hidden>Sign out</button>
     </nav>
     <div class="top-ctas">
-      <a class="pill outline bell-btn" href="#my?p=discover" id="bellBtn" hidden aria-label="Updates"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><b class="count">0</b></a>
-      <a class="pill outline" href="#shortlist" data-nav="shortlist">Shortlist <span class="count" id="shortCount" aria-label="saved studies">0</span></a>
+      <a class="nav-acct" href="#me" data-nav="my" id="navAccount" data-signin><span class="acct-label">Sign in</span> <span class="count" id="shortCount" aria-label="saved studies">0</span></a>
       <a class="pill dark" href="#start" id="topCta">Find my trials</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span aria-hidden="true"></span></button>
     </div>
@@ -1101,7 +1109,7 @@ a.tlink { color: var(--accent); }
   <!-- ============ My Trialwise (signed in) ============ -->
   <section id="view-my" class="view hidden">
     <div class="my-layout">
-      <nav class="my-side" aria-label="My Trialwise"><p class="eyebrow">My Trialwise</p><div id="mySide"></div>
+      <nav class="my-side" aria-label="My Trialwise"><p class="eyebrow">My Trialwise</p><div id="mySide" class="my-side-links"></div><button class="link-btn my-signout" data-signout>Sign out</button>
         <p class="small my-sidehelp">Your choices, at your pace. Trial discovery is not medical advice.<br><a href="https://www.cancer.org.au/support-and-services" target="_blank" rel="noopener">Find cancer support <span aria-hidden="true">&#8599;</span></a></p></nav>
       <div class="my-main"><p class="eyebrow" id="myEyebrow">My Trialwise</p><h1 id="myTitle" tabindex="-1">My Trialwise</h1><div id="myBody"></div></div>
     </div>
@@ -1113,8 +1121,11 @@ a.tlink { color: var(--accent); }
 
   <!-- ============ Shortlist ============ -->
   <section id="view-shortlist" class="view hidden">
-    <h1 tabindex="-1">My shortlist</h1>
-    <p class="lede">Choose up to 5 studies to take to your next appointment, then print them with questions for your doctor.</p>
+    <div class="my-layout">
+      <nav class="my-side" aria-label="My Trialwise"><p class="eyebrow">My Trialwise</p><div class="my-side-links"></div><button class="link-btn my-signout" data-signout>Sign out</button></nav>
+      <div class="my-main">
+    <p class="eyebrow">My Trialwise</p><h1 tabindex="-1" id="shortTitle">My trials</h1>
+    <p class="lede">Track your progress with each study. Studies marked "Ready to discuss" go on your appointment printout (up to 5), with questions for your doctor.</p>
     <p class="small local-note">Saved with your account. In this preview, accounts are kept in this browser only, so on a shared computer sign out when you're done. <button class="link-btn" data-clear-local>Clear my saved answers and shortlist</button></p>
     <div class="row noprint" style="margin-bottom:12px">
       <button class="btn primary" id="printBtn">Print selected for my doctor</button>
@@ -1124,6 +1135,8 @@ a.tlink { color: var(--accent); }
     <p class="status" id="shortStatus" aria-live="polite"></p>
     <div class="list" id="shortList"></div>
     <div id="shortPromo"></div>
+        </div>
+    </div>
   </section>
 
   <!-- ============ Resources: cancer types, treatments, medical words (rendered by the Resources script) ============ -->
@@ -1179,7 +1192,7 @@ a.tlink { color: var(--accent); }
 <footer class="chrome">
   <div class="foot">
     <div><a class="brand light" href="#home">Trialwise</a><p>Free, independent cancer trial search for Australians. For discussion with your treating team. Not medical advice.</p></div>
-    <div><h4>Find trials</h4><a href="#start" data-find>Find my trials</a><a href="#shortlist">My shortlist</a><a href="#resources">Cancer and treatment guides</a><a href="#resources/words">Medical words</a><a href="#about">How we stay neutral</a></div>
+    <div><h4>Find trials</h4><a href="#start" data-find>Find my trials</a><a href="#my">My Trialwise</a><a href="#resources">Cancer and treatment guides</a><a href="#resources/words">Medical words</a><a href="#about">How we stay neutral</a></div>
     <div><h4>Previews</h4><a href="#account">Account</a><a href="#dashboard">My Trialwise</a><a href="#support">People I support</a><a href="#research">For researchers</a></div>
     <div><h4>Sources</h4><a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a><a href="https://www.anzctr.org.au" target="_blank" rel="noopener">ANZCTR</a></div>
   </div>
@@ -1710,21 +1723,102 @@ window.GLOSSARY = {
   const PROPER = /^(Hodgkin|Merkel|Ewing|Kaposi|Wilms|Waldenstr\S*|Burkitt|Non-Hodgkin)$/i;
   const sentenceCase = s => String(s || "").trim().split(/\s+/).map(w => /\d/.test(w) || /^[A-Z0-9\-/()]{2,}$/.test(w) || PROPER.test(w.replace(/[^\w-]/g, "")) ? w : w.toLowerCase()).join(" ");
   const cut = (s, n) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s; };
+  // Plain-English titles, built only from the study's own fields. Drug code names (e.g. "BMS-986340")
+  // mean nothing to patients, so they become "a new medicine"; medical condition names are mapped to
+  // everyday cancer names. The registry and scientific titles stay under "View study details".
+  const COND_PLAIN = [
+    [/breast/, "breast cancer"], [/\b(lung|nsclc|sclc|bronch)/, "lung cancer"], [/prostat/, "prostate cancer"],
+    [/colorectal|\bcolon|rect(al|um)|bowel|anal\b/, "bowel cancer"], [/gastric|gastro-?o?esophageal junction|stomach/, "stomach cancer"],
+    [/o?esophag/, "oesophageal cancer"], [/cervi(x|cal)/, "cervical cancer"], [/ovar|fallopian|peritoneal/, "ovarian cancer"],
+    [/endometri|uter(ine|us)|womb/, "uterine (womb) cancer"], [/pancrea/, "pancreatic cancer"], [/melanoma/, "melanoma"],
+    [/skin|cutaneous|merkel/, "skin cancer"], [/leuk(a)?emia/, "leukaemia"], [/lymphoma/, "lymphoma"], [/myeloma/, "myeloma"],
+    [/hepato|liver|biliary|bile duct|cholangio/, "liver or bile duct cancer"], [/kidney|renal/, "kidney cancer"], [/bladder|urothel/, "bladder cancer"],
+    [/head and neck|oral|oropharyn|laryn|nasophar|tongue|salivary/, "head and neck cancer"], [/gliom|glioblast|brain|astrocyt/, "brain cancer"],
+    [/thyroid/, "thyroid cancer"], [/sarcoma/, "sarcoma"], [/mesothel/, "mesothelioma"], [/neuroendocrine/, "neuroendocrine tumours"],
+    [/solid tumou?r/, "several types of cancer"], [/advanced cancer|neoplasm|malignan|carcinoma|cancer/, "cancer"]
+  ];
+  const JARGON = /carcinoma|neoplasm|junction|malignan|\/|,|;|\bnos\b|unresectable|recurrent|refractory|relapsed|metastatic|locally advanced|stage|grade|\(|\)/i;
+  function plainCondition(c) {
+    const low = String(c || "").toLowerCase();
+    const hit = COND_PLAIN.find(([re]) => re.test(low));
+    if (!hit) return null;
+    // Short, everyday names are kept as written ("HER2-positive breast cancer", "Hodgkin lymphoma").
+    if (low.length <= 40 && !JARGON.test(low) && low.includes(hit[1].split(" ")[0])) return sentenceCase(c);
+    return hit[1];
+  }
+  const CODE_NAME = /\b[A-Z]{1,6}[- ]?\d{2,}|\b[A-Z]+\d+[A-Z]*\b|\d{3,}/;
+  // Common medicines grouped into the plain treatment type patients hear from their doctors.
+  const DRUG_CLASS = [
+    [/platin|taxel|rubicin|fluorouracil|\b5-?fu\b|capecitabine|gemcitabine|pemetrexed|irinotecan|cyclophosphamide|etoposide|vinorelbine|temozolomide|eribulin|methotrexate|cytarabine|chemotherapy|folfox|folfiri|bendamustine/i, "chemotherapy"],
+    [/pembrolizumab|nivolumab|atezolizumab|durvalumab|ipilimumab|cemiplimab|tislelizumab|avelumab|tremelimumab|dostarlimab|relatlimab|immunotherapy/i, "immunotherapy"],
+    [/enzalutamide|abiraterone|letrozole|anastrozole|exemestane|tamoxifen|fulvestrant|goserelin|leuprorelin|leuprolide|darolutamide|apalutamide|degarelix|hormone therapy|androgen deprivation/i, "hormone therapy"],
+    [/(nib|lib|rafenib)$|targeted therapy/i, "targeted therapy"]
+  ];
+  function drugClass(i) {
+    const n = String(i.name || "").trim(), ty = String(i.type || "");
+    if (/RADIATION/i.test(ty) || /radiat|radiother|brachyther|stereotactic/i.test(n)) return "radiotherapy";
+    if (/PROCEDURE/i.test(ty) && /surg|ectomy|resection/i.test(n)) return "surgery";
+    const hit = DRUG_CLASS.find(([re]) => re.test(n));
+    if (hit) return hit[1];
+    if (CODE_NAME.test(n)) return "a new medicine";
+    return /^[A-Z]?[a-z-]+( [a-z-]+)*$/.test(n) ? n.toLowerCase() : cut(n, 40);
+  }
+  const NUM = ["", "one", "two", "three", "four"];
+  const isMed = i => /DRUG|BIOLOG|GENETIC|COMBINATION_PRODUCT/i.test(i.type || "") || CODE_NAME.test(i.name || "") || DRUG_CLASS.some(([re]) => re.test(i.name || ""));
+  // Returns { what, n } where n is the number of medicines (for "combining two medicines").
+  function plainTreatment(ivs) {
+    const list = (ivs || []).filter(i => i.name && !/placebo/i.test(i.name));
+    const meds = [...new Set(list.filter(i => isMed(i) && !/radiother|radiat|surg/i.test(drugClass(i))).map(i => i.name.toLowerCase()))];
+    const other = [...new Set(list.filter(i => !isMed(i) || /radiother|surg/.test(drugClass(i))).map(drugClass))];
+    let what = "";
+    if (meds.length === 1) what = drugClass(list.find(i => i.name.toLowerCase() === meds[0]));
+    else if (meds.length > 1) what = `${NUM[meds.length] || "several"} medicines`;
+    if (other.length) what = what ? `${what} with ${other.slice(0, 1).join("")}${other.length > 1 ? " and other treatments" : ""}` : other.slice(0, 2).join(" and ") + (other.length > 2 ? " and other treatments" : "");
+    return { what, n: meds.length };
+  }
+  function plainConditions(conds) {
+    const raw = [...new Set((conds || []).filter(Boolean))];
+    let plain = [...new Set(raw.map(plainCondition).filter(Boolean))];
+    if (plain.length > 1) plain = plain.filter(x => x !== "cancer");
+    if (!plain.length) return raw.length ? cut(sentenceCase(raw[0]), 60) : "";
+    // "cervical, stomach or oesophageal cancer" reads better than three separate names.
+    const adj = plain.every(x => / cancer$/.test(x) && !/ /.test(x.replace(/ cancer$/, ""))) ? plain.map(x => x.replace(/ cancer$/, "")) : null;
+    let out;
+    if (adj && adj.length <= 3) out = adj.length === 1 ? plain[0] : `${adj.slice(0, -1).join(", ")} or ${adj[adj.length - 1]} cancer`;
+    else if (plain.length <= 2) out = plain.join(" or ");
+    else out = `${plain[0]}, ${plain[1]} and other cancers`;
+    const all = raw.join(" ").toLowerCase();
+    if (/metasta|stage iv|\bstage 4|(?<!solid tumou?rs? )advanced(?! solid)|spread/.test(all) && !/several types/.test(out)) out += " that has spread";
+    else if (/recurren|relapse|came back|come back/.test(all)) out += " that has come back";
+    return out;
+  }
+  function plainParts(t) {
+    const type = String(t.studyType || "").toUpperCase(), purpose = String(t.purpose || "").toUpperCase();
+    return { type, purpose, ...plainTreatment(t.interventions), cond: plainConditions(t.conditions) };
+  }
   function plainTitle(t) {
     if (isANZ(t)) return t.title || t.officialTitle || "Untitled study";      // ANZCTR's public title is written for the public
-    const type = String(t.studyType || "").toUpperCase(), purpose = String(t.purpose || "").toUpperCase();
-    const names = [...new Set((t.interventions || []).map(i => i.name).filter(n => n && !/placebo/i.test(n)))];
-    const what = names.length ? names.slice(0, 2).map(n => cut(n, 60)).join(" and ") + (names.length > 2 ? " and other treatments" : "") : "";
-    const conds = [...new Set((t.conditions || []).filter(Boolean).map(sentenceCase))];
-    const cond = conds.length ? cut(conds.slice(0, 2).join(" and "), 90) + (conds.length > 2 ? " and related conditions" : "") : "";
-    const forWho = cond ? ` for people with ${cond}` : "";
+    const { type, purpose, what, cond } = plainParts(t);
+    const forC = cond ? ` for ${cond}` : "", withC = cond ? ` for people with ${cond}` : "";
     if (type === "OBSERVATIONAL") return cond ? `Observational study of people with ${cond}` : "Observational study (no treatment is assigned)";
-    if (type === "EXPANDED_ACCESS") return `Expanded access to ${what || "an unapproved treatment"}${forWho}`;
+    if (type === "EXPANDED_ACCESS") return `Expanded access to ${what || "an unapproved treatment"}${withC}`;
     const kind = { DIAGNOSTIC: "Diagnostic study", SUPPORTIVE_CARE: "Supportive care study", SCREENING: "Screening study", PREVENTION: "Prevention study",
       HEALTH_SERVICES_RESEARCH: "Health services study" }[purpose];
-    if (kind) return what ? `${kind} of ${what}${forWho}` : `${kind}${forWho}`;
-    if (what) return `Studying ${what}${forWho}`;
+    if (kind) return what ? `${kind} of ${what}${withC}` : `${kind}${withC}`;
+    if (what) return `Testing ${what}${forC}`;
     return t.title || t.officialTitle || "Untitled study";
+  }
+  // One plain sentence about what researchers are looking at. A neutral research question, never a claim of benefit.
+  function plainAim(t) {
+    if (isANZ(t)) return "";
+    const { type, purpose, what, n, cond } = plainParts(t);
+    if (!cond) return "";
+    if (type === "OBSERVATIONAL") return `Researchers are collecting information over time from people with ${cond}. No treatment is given as part of the study.`;
+    if (purpose === "SUPPORTIVE_CARE") return `Researchers are studying ways to support people with ${cond}${what ? `, using ${what}` : ""}.`;
+    if (purpose === "DIAGNOSTIC" || purpose === "SCREENING") return `Researchers are studying ${what || "new ways"} to find or monitor ${cond}.`;
+    if (purpose === "PREVENTION") return `Researchers are studying ${what || "ways"} to lower the chance of ${cond}.`;
+    if (!what) return "";
+    return n > 1 ? `Researchers are studying whether combining ${what} can help control ${cond}.` : `Researchers are studying whether ${what} can help control ${cond}.`;
   }
   function plainSummary(t) {
     const out = [];
@@ -1880,7 +1974,7 @@ window.GLOSSARY = {
       <h3 class="tc-title" id="h-${idAttr}">${gloss(plainTitle(t))}</h3>
       <p class="tc-loc">${PIN}<span class="tc-site">${here[0] ? esc(here[0].city || here[0].state || "Australia") : "Location not stated"}</span><span class="tc-count">· ${plural(nSites, "site")}</span></p>
       <p class="tc-kind">${esc(studyKind(t))}</p>
-      ${sentence ? `<p class="tc-purpose">${gloss(sentence)}</p>` : ""}
+      ${plainAim(t) || sentence ? `<p class="tc-purpose">${gloss(plainAim(t) || sentence)}</p>` : ""}
       ${x ? changesHTML(x) : ""}
       <div class="tc-why"><h4>Why this appeared</h4><ul class="why">${top.map(whyLi).join("")}</ul></div>
       ${x ? checkHTML(x) + `<div class="tc-actions noprint"><label class="tc-stage"><span class="small">My progress</span>${stageSelect(x)}</label><label class="switch sel"><input type="checkbox" data-select="${idAttr}" ${x.selected ? "checked" : ""}> <span>Include in my appointment printout</span></label><button class="btn" data-remove="${idAttr}">Remove</button></div>` : ""}
@@ -1890,6 +1984,7 @@ window.GLOSSARY = {
           <p class="tc-note">${p.who === "carer" ? "This doesn't confirm they're eligible, or that the study is right for them. Their doctor and the study team decide that." : "This doesn't confirm you're eligible, or that the study is right for you. Your doctor and the study team decide that."}</p>
           ${rest.length ? `<h4>More about why it appeared</h4><ul class="why">${rest.map(whyLi).join("")}</ul>` : ""}
           ${plainSummary(t) ? `<p class="tc-plain">${gloss(plainSummary(t))}</p>` : ""}
+          ${sentence && plainAim(t) ? `<p class="tc-registry-aim"><span class="small">From the registry:</span> ${gloss(sentence)}</p>` : ""}
           ${isANZ(t) && (!t.officialTitle || t.officialTitle === t.title)
             ? `<p class="tc-reg"><span class="small">Public title from the ANZCTR record</span>${t.acronym ? ` <span class="tc-acr">(${esc(t.acronym)})</span>` : ""}</p>`
             : `<p class="tc-reg"><span class="small">${isANZ(t) ? "Scientific title" : "Registry title"}:</span> ${gloss(isANZ(t) ? t.officialTitle : (t.title || t.officialTitle || "Not stated"))}${t.acronym ? ` <span class="tc-acr">(${esc(t.acronym)})</span>` : ""}</p>`}
@@ -2102,7 +2197,7 @@ window.GLOSSARY = {
     return out;
   }
   const persist = () => save(LS.short, shortlist);
-  const updateCount = () => { $("#shortCount").textContent = Object.keys(shortlist).length; };
+  const updateCount = () => { const n = Object.keys(shortlist).length; $("#shortCount").textContent = n; $("#shortCount").dataset.n = n; };
   let toastTimer = null;
   function toast(html, ms = 6000) {
     const el = $("#toast"); el.innerHTML = html; el.classList.remove("hidden");
@@ -2122,7 +2217,7 @@ window.GLOSSARY = {
   }
   function setSaved(id, on) {
     if (on && !session) return openSignIn("save", () => setSaved(id, true));
-    if (on) { addSaved(findStudy(id)); toast(`Added to your shortlist. Keep exploring. <a href="#shortlist">View shortlist</a>`); }
+    if (on) { addSaved(findStudy(id)); toast(`Added to your shortlist. Keep exploring. <a href="#shortlist">View my trials</a>`); }
     else removeSaved(id);
     persist(); updateCount(); refreshSaveButtons(id);
     if (document.body.dataset.view === "my") renderMy();
@@ -2157,6 +2252,7 @@ window.GLOSSARY = {
       : session ? `<div class="empty card"><h2>No studies saved yet</h2><p>Save studies while you browse. They'll appear here, ready to take to your doctor.</p><a class="btn primary" href="${profile ? "#results" : "#start"}">Find studies</a></div>`
       : `<div class="empty card"><h2>Keep a shortlist for your next appointment</h2><p>Create a free account to save studies, print them with questions for your doctor, and hear when new studies open. No password: we email you a 6-digit code.</p><div class="row" style="justify-content:center"><button class="btn primary" data-signin="signin">Sign in or create an account</button><a class="btn" href="${profile ? "#results" : "#start"}">Keep searching</a></div></div>`;
     $("#shortList").classList.toggle("grid-list", items.length > 0);
+    fillSide("trials", session ? unreadCount() : 0);
     loadPhotos(); if (PHOTOS) document.querySelectorAll("#shortList .tc-media").forEach(m => paintSite(m));
     $("#printBtn").disabled = !nSel; $("#recheckBtn").disabled = !items.length;
     $("#shortStatus").textContent = items.length ? `${plural(items.length, "study", "studies")} saved · ${nSel} selected for printing (up to ${MAX_SELECT})` : "";
@@ -2574,7 +2670,7 @@ window.GLOSSARY = {
       <h3>${gloss(plainTitle(e.t))}</h3><span class="my-status st-${sk}">${esc(sl.replace(/^Registry reports recruiting/, "Recruiting"))}</span>
       <p class="muted">${esc(where ? [where.city, where.state].filter(Boolean).join(", ") : "Location not stated")} · ${esc(studyKind(e.t))}</p>
       ${e.kind === "change" ? `<ul class="small">${e.x.changes.map(ch => `<li>${esc(ch.what)}: ${esc(STATUS_LABEL[ch.from] || ch.from)} → <b>${esc(STATUS_LABEL[ch.to] || ch.to)}</b></li>`).join("")}</ul>` : ""}
-      <div class="row">${saved ? `<a class="btn sm" href="#my?p=trials">In my trials</a>` : `<button class="btn sm primary" data-save="${esc(e.t.id)}">Save to my trials</button>`}<a class="btn sm ghost" href="#results">See in results</a></div></article>`;
+      <div class="row">${saved ? `<a class="btn sm" href="#shortlist">In my trials</a>` : `<button class="btn sm primary" data-save="${esc(e.t.id)}">Save to my trials</button>`}<a class="btn sm ghost" href="#results">See in results</a></div></article>`;
   };
   const trialRow = x => {
     const c = classify(x.t, profile?.state || x.profile?.state), [sk, sl] = localLabel(c);
@@ -2593,7 +2689,9 @@ window.GLOSSARY = {
   }
   const resCard = r => `<article class="my-res"><p class="eyebrow">${esc(r.cat)}</p><h3>${esc(r.title)}</h3><p class="muted">${esc(r.desc)}</p><a href="${esc(r.href)}"${r.ext ? ' target="_blank" rel="noopener"' : ""}>${esc(r.src)}${r.ext ? ' <span aria-hidden="true">&#8599;</span>' : " &rarr;"}</a></article>`;
   let resIdx = 0;
-  const myNavHTML = (page, n = 0) => MY_PAGES.map(([k, t, d]) => `<a href="#my${k === "overview" ? "" : "?p=" + k}" ${k === page ? 'aria-current="page"' : ""}>${myIcon(d)}<span>${t}</span>${k === "discover" && n ? `<b class="num">${n}</b>` : ""}</a>`).join("");
+  const myHref = k => k === "trials" ? "#shortlist" : "#my" + (k === "overview" ? "" : "?p=" + k);
+  const myNavHTML = (page, n = 0) => MY_PAGES.map(([k, t, d]) => `<a href="${myHref(k)}" ${k === page ? 'aria-current="page"' : ""}>${myIcon(d)}<span>${t}</span>${k === "discover" && n ? `<b class="num">${n}</b>` : ""}</a>`).join("");
+  function fillSide(page, n) { document.querySelectorAll(".my-side-links").forEach(el => { el.innerHTML = myNavHTML(page, n); }); if (session) $("#tabbar").innerHTML = myNavHTML(page, n); document.querySelectorAll(".my-side").forEach(el => el.hidden = !session); }
 
   function changed(kind) {
     if (kind === "treatment") { toast("Update your answers and we'll search again."); location.hash = "#start?edit=1"; return; }
@@ -2606,9 +2704,10 @@ window.GLOSSARY = {
   function renderMy() {
     const box = $("#myBody"); if (!box) return;
     const q = new URLSearchParams((location.hash.split("?")[1]) || "");
+    if (q.get("p") === "trials") { location.replace("#shortlist"); return; }
     const page = MY_PAGES.some(x => x[0] === q.get("p")) ? q.get("p") : "overview";
     if (!session) {
-      $("#myTitle").textContent = "My Trialwise"; $("#mySide").innerHTML = "";
+      $("#myTitle").textContent = "My Trialwise"; fillSide("overview", 0);
       box.innerHTML = `<div class="card my-signin"><h2>Save trials and get updates</h2><p>Create a free account to keep a shortlist, track your progress with each study, and hear when new studies open. No password: we email you a code.</p><button class="btn primary" data-signin="signin">Sign in or create an account</button></div>`;
       return;
     }
@@ -2619,7 +2718,7 @@ window.GLOSSARY = {
     const saved = Object.values(shortlist), changes = saved.filter(x => x.changes?.length).length;
     const ready = saved.filter(x => stageOf(x) === "Ready to discuss");
     const tr = { no: "Not started treatment", current: "Currently receiving treatment", past: "Treated in the past" }[p?.treated];
-    $("#mySide").innerHTML = myNavHTML(page, unread.length); $("#tabbar").innerHTML = myNavHTML(page, unread.length);
+    fillSide(page, unread.length);
     const titles = { overview: `Welcome back${session.name ? ", " + session.name : ""}.`, discover: "New study updates", trials: carer ? "Studies we're considering" : "Studies I'm considering", foryou: "Useful information, at your pace.", settings: "Settings" };
     $("#myTitle").textContent = titles[page];
     $("#myEyebrow").textContent = page === "overview" ? "My Trialwise" : MY_PAGES.find(x => x[0] === page)[1];
@@ -2629,7 +2728,7 @@ window.GLOSSARY = {
       <p class="my-sub">${esc(search1)}${carer ? " · for someone you support" : ""}</p>
       <div class="my-metrics" role="list">
         <a role="listitem" class="metric" href="#my?p=discover"><b>${fresh || !p ? newIds.length : "…"}</b><span>New ${newIds.length === 1 ? "study" : "studies"}</span></a>
-        <a role="listitem" class="metric" href="#my?p=trials"><b>${saved.length}</b><span>Saved ${saved.length === 1 ? "trial" : "trials"}</span></a>
+        <a role="listitem" class="metric" href="#shortlist"><b>${saved.length}</b><span>Saved ${saved.length === 1 ? "trial" : "trials"}</span></a>
         <a role="listitem" class="metric" href="#my?p=discover"><b>${changes}</b><span>Status ${changes === 1 ? "change" : "changes"}</span></a>
       </div>
       <div class="my-grid"><div class="my-stack">
@@ -2638,7 +2737,7 @@ window.GLOSSARY = {
           <p>${fresh ? `Based on ${they} search for ${esc(cancerLabel(p).toLowerCase())} in ${esc(p.state === "any" ? "Australia" : p.state)}. Medical requirements still need checking.` : ""}</p>
           <a class="btn white" href="#my?p=discover">${unread.length ? "View study updates" : "See past updates"} &rarr;</a> <a class="btn ghost-light" href="#my?p=settings">Manage alerts</a></section>`
           : `<section class="my-new"><h2>Start with four simple questions</h2><a class="btn white" href="#start">Find trials</a></section>`}
-        <section class="card my-card"><div class="my-sec-head"><div><h2>My trials</h2><p class="muted">${plural(saved.length, "saved study", "saved studies")} · ${ready.length} ready to discuss</p></div><a class="btn sm" href="#my?p=trials">View all</a></div>
+        <section class="card my-card"><div class="my-sec-head"><div><h2>My trials</h2><p class="muted">${plural(saved.length, "saved study", "saved studies")} · ${ready.length} ready to discuss</p></div><a class="btn sm" href="#shortlist">View all</a></div>
           ${saved.length ? saved.slice(0, 3).map(trialRow).join("") : `<p class="muted">No saved studies yet. Use the bookmark on any study to save it here.</p>`}
           <p class="my-next">${saved.length ? `<b>Your next appointment:</b> ${plural(saved.length, "saved trial")} to discuss with ${they} oncologist.` : ""}</p>
           <a class="btn primary" href="${saved.length ? "#shortlist" : "#results"}">${saved.length ? "Prepare my shortlist" : "Find trials to save"}</a></section>
@@ -2692,17 +2791,15 @@ window.GLOSSARY = {
   });
   function renderMe() { location.replace("#my?p=settings"); }
   function syncAccount() {
-    const a = $("#navAccount"), out = $("#navLogout");
-    a.innerHTML = session ? (acctCarer() ? "My carer workspace" : "My Trialwise") : "Sign in";
+    const a = $("#navAccount");
+    a.querySelector(".acct-label").textContent = session ? (acctCarer() ? "My carer workspace" : "My Trialwise") : "Sign in";
     a.href = session ? "#my" : "#me"; syncBell();
-    if (session && document.body.dataset.view !== "my") $("#tabbar").innerHTML = myNavHTML(document.body.dataset.view === "shortlist" ? "trials" : "");
+    if (document.body.dataset.view !== "my") fillSide(document.body.dataset.view === "shortlist" ? "trials" : "", session ? unreadCount() : 0);
     a.toggleAttribute("data-signin", !session);
-    out.hidden = !session;
     document.body.classList.toggle("signed-in", !!session);
     $("#brandLink").href = session ? "#my" : "#home";
     demoSwitchLabel();
   }
-  $("#navLogout").addEventListener("click", () => signOut());
 
   // ---------- demo accounts: switch between account views from the top of any page ----------
   const PERSONAS = [
@@ -2792,7 +2889,7 @@ window.GLOSSARY = {
     if (v === "results" && !profile) { location.hash = "#start"; return; }
     VIEWS.forEach(x => $("#view-" + x).classList.toggle("hidden", x !== v));
     document.querySelectorAll(".chrome").forEach(el => el.classList.toggle("hidden", v === "start" || (el.id === "demoBanner" && !DEMO_VIEWS.has(v))));
-    document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === v || (v === "my" || v === "me") && a.dataset.nav === "my" || (v === "profile" || v === "updates" || v === "preferences" || v === "account" || v === "support") && a.dataset.nav === "dashboard") a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === v || (v === "my" || v === "me" || v === "shortlist") && a.dataset.nav === "my" || (v === "profile" || v === "updates" || v === "preferences" || v === "account" || v === "support") && a.dataset.nav === "dashboard") a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     const findHref = profile ? "#results" : "#start";
     $("#topCta").href = findHref; $("#navFind").href = findHref; $("#navFind").textContent = profile ? "My results" : "Find my trials"; setMenu(false); $("#topCta").textContent = profile ? "My results" : "Find my trials";
     document.body.dataset.view = v;
@@ -2858,7 +2955,7 @@ window.GLOSSARY = {
     if (ALLOWED.state.has(state)) q.set("state", state);
     return "#start?" + q.toString();
   };
-  window.TrialwiseCore = Object.freeze({ normStatus, classify, localLabel, whereLine, plainTitle, plainSummary, anzMatchesFor: (p, list) => { const keep = anz; anz = { trials: list }; try { return anzMatches(p); } finally { anz = keep; } }, startHref, mergeSources,
+  window.TrialwiseCore = Object.freeze({ normStatus, classify, localLabel, whereLine, plainTitle, plainAim, plainSummary, anzMatchesFor: (p, list) => { const keep = anz; anz = { trials: list }; try { return anzMatches(p); } finally { anz = keep; } }, startHref, mergeSources,
     evidence, conditionEvidence, topicEvidence,
     studyKind, ageText, sexText, diffSites, snapshotSites, esc, STATUS_LABEL, CANCERS, STATES, stateName, fmtStamp, fmtDate, toast });
   window.TrialwiseApp = { route, printRaw: html => { $("#printSheet").innerHTML = html; window.print(); }, toast, esc };

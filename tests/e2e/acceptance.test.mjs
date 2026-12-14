@@ -11,7 +11,7 @@ after(async () => { await browser?.close(); });
 
 const ids = page => page.$$eval("#list .tcard", els => els.map(e => e.dataset.id));
 const card = (page, id) => page.locator(`.view:not(.hidden) .tcard[data-id="${id}"]`).first();
-const results = async (page, opts) => { await search(page, opts); await page.waitForSelector("#status:not(:empty), #list .empty"); };
+const results = async (page, opts) => { await search(page, opts); await page.waitForFunction(() => { const s = document.querySelector("#status")?.textContent || ""; return (s && !/^Checking/.test(s)) || document.querySelector("#list .empty"); }); };
 const go = async (page, hash) => { await page.evaluate(h => { location.hash = h; }, hash); await page.waitForTimeout(60); };
 const clean = async page => { assert.deepEqual(page.errors, [], "no JS errors"); assert.deepEqual(page.reg.external, [], "no requests outside the site and registry"); };
 
@@ -459,7 +459,7 @@ test("T32 untrusted registry text and URL parameters are escaped", async () => {
   await p.check("#incVerify");
   const c = card(p, "DEMO-X01");
   assert.match(await c.locator(".tc-reg").textContent(), /<img src=x onerror/);
-  assert.match(await c.locator(".tc-title").textContent(), /<svg onload/);
+  assert.match(await c.textContent(), /<svg onload/);   // condition text is shown as text in "Why this appeared"
   await c.locator("summary").click(); await c.hover(); await p.waitForTimeout(200);
   assert.equal(await p.evaluate(() => window.__xss), undefined);
   assert.equal(await p.locator("#list img[src=x], #list script, #list svg[onload]").count(), 0);

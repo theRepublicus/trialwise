@@ -15,7 +15,7 @@ after(async () => { await browser?.close(); });
 const ids = page => page.$$eval("#list .tcard", els => els.map(e => e.dataset.id));
 const inGroup = (page, g) => page.$$eval(`#list .grp-${g} .tcard`, els => els.map(e => e.dataset.id));
 const card = (page, id) => page.locator(`.view:not(.hidden) .tcard[data-id="${id}"]`).first();
-const results = async (page, opts) => { await search(page, opts); await page.waitForSelector("#status:not(:empty), #list .empty"); };
+const results = async (page, opts) => { await search(page, opts); await page.waitForFunction(() => { const s = document.querySelector("#status")?.textContent || ""; return (s && !/^Checking/.test(s)) || document.querySelector("#list .empty"); }); };
 const go = async (page, hash) => { await page.evaluate(h => { location.hash = h; }, hash); await page.waitForTimeout(60); };
 const clean = async page => { assert.deepEqual(page.errors, [], "no JS errors"); assert.deepEqual(page.reg.external, [], "no requests outside the site and registry"); };
 const loc = (facility, city, state, status) => ({ facility, city, state, country: "Australia", ...(status ? { status } : {}), contacts: [] });
@@ -84,18 +84,19 @@ test("T36 plain-English titles come only from the study's own fields; registry a
       sum: C.plainSummary({ studyType: "INTERVENTIONAL", phases: ["PHASE2"], allocation: "RANDOMIZED", interventions: [{ name: "Placebo" }] })
     };
   });
-  assert.equal(r.treat, "Studying DEMO-mab for people with HER2-positive breast cancer");
+  assert.equal(r.treat, "Testing DEMO-mab for HER2-positive breast cancer");
   assert.equal(r.obs, "Observational study of people with non-small cell lung cancer");
-  assert.equal(r.supp, "Supportive care study of Exercise for people with Hodgkin lymphoma");
+  assert.equal(r.supp, "Supportive care study of exercise for people with Hodgkin lymphoma");
   assert.equal(r.none, "Registry brief title");
   assert.equal(r.anz, "Public title");
   assert.match(r.sum, /Phase 2: a study looking at how well a treatment works and its safety\. People are put into groups by chance\. Some people may receive a placebo\./);
   for (const t of Object.values(r)) assert.doesNotMatch(t, /better|effective|breakthrough|cure|best|promising/i);
   await results(p);
   const c = card(p, "DEMO-T06");
-  assert.match(await c.locator(".tc-title").textContent(), /^Studying DEMO-drug A for people with breast cancer$/);
+  assert.match(await c.locator(".tc-title").textContent(), /^Testing DEMO-drug A for breast cancer$/);
   assert.match(await c.locator(".tc-reg").textContent(), /Registry title: DEMO T06 early breast cancer surgery study/);
-  assert.match(await c.locator(".tc-purpose").textContent(), /^A fictional study/);   // first sentence of the registry summary; full text under details
+  assert.match(await c.locator(".tc-purpose").textContent(), /^Researchers are studying whether DEMO-drug A/);   // plain-language aim; registry wording under details
+  assert.match(await c.locator(".tc-registry-aim").textContent(), /From the registry: A fictional study/);
   await c.locator("details.full summary").click();
   assert.match(await c.locator(".full-body").textContent(), /Official \(scientific\) title:/);
   const anz = card(p, "ACTRN12699000011");
@@ -349,7 +350,7 @@ test("T45 print: carer printout wording, plain and registry titles, print CSS hi
   assert.match(sheet, /Clinical trials we'd like to discuss/);
   assert.match(sheet, /About the person I support \(as I reported it\): Breast cancer/);
   assert.match(sheet, /Do they meet the requirements/);
-  assert.match(sheet, /Studying DEMO-drug A for people with breast cancer/);
+  assert.match(sheet, /Testing DEMO-drug A for breast cancer/);
   assert.match(sheet, /Registry title\s*DEMO T06 early breast cancer surgery study/);
   await p.emulateMedia({ media: "print" });
   assert.equal(await p.$eval("header.top", e => getComputedStyle(e).display), "none");
@@ -399,9 +400,9 @@ test("T46 saving as a guest: email code sign-in finishes the save; returning vis
   await p.click('[data-changed="none"]');
   assert.match(await p.textContent("#toast"), /same answers/);
   // Sign out: back to guest, no account in storage; signing in again with the same email skips setup.
-  await p.click("#navLogout");
+  await p.click("#view-my .my-signout");
   assert.equal(await p.evaluate(() => localStorage.getItem("tw.session")), null);
-  assert.equal((await p.textContent("#navAccount")).trim(), "Sign in");
+  assert.equal((await p.textContent("#navAccount .acct-label")).trim(), "Sign in");
   await p.click("#navAccount"); await codeSignIn(p, "sam@example.com");
   assert.match(await p.textContent("#navAccount"), /My Trialwise/);
   await clean(p);
@@ -437,7 +438,7 @@ test("T48 demo accounts switcher: top-centre menu switches guest, patient, retur
   assert.match(await p.textContent("#navAccount"), /My carer workspace/);
   await pick("research"); await p.waitForFunction(() => location.hash === "#research");
   await pick("guest"); await p.waitForFunction(() => location.hash === "#home");
-  assert.equal((await p.textContent("#navAccount")).trim(), "Sign in");
+  assert.equal((await p.textContent("#navAccount .acct-label")).trim(), "Sign in");
   assert.equal(await p.evaluate(() => localStorage.getItem("tw.session")), null);
   await clean(p);
 });
@@ -474,7 +475,8 @@ test("T49 resources: nav link, cancer and treatment pages, treatment links on tr
   for (const h of ["What it is", "How it is given", "What it might mean in a trial", "Questions to ask your doctor", "Talk to your doctor"]) assert.equal(await p.locator(`#view-resources h2:text-is("${h}")`).count(), 1, h);
   // Treatment words on a trial card lead to their page.
   await results(p);
-  await card(p, "DEMO-R01").locator('.tc-purpose a.g:text-is("immunotherapy")').click(); await at("#resources/treatment/immunotherapy");
+  await card(p, "DEMO-R01").locator("summary").click();
+  await card(p, "DEMO-R01").locator('.tc-registry-aim a.g:text-is("immunotherapy")').click(); await at("#resources/treatment/immunotherapy");
   assert.deepEqual(await h1s(), ["Immunotherapy"]);
   // Interventions: a known treatment type goes to its guide, anything else to a fallback page.
   await go(p, "#results"); await card(p, "DEMO-R01").locator("summary").click();
@@ -526,15 +528,15 @@ test("T50 My Trialwise: progress stages drive the printout; Discover shows real 
   await p.click("#demoBtn"); await p.click('#demoMenu [data-persona="returning"]');
   await p.waitForSelector("#view-my:not(.hidden) .my-new h2:not(:has-text('Checking'))");
   for (const t of ["Overview", "Discover", "My trials", "For you", "Settings"]) assert.equal(await p.locator("#mySide a", { hasText: t }).count(), 1, t);
-  const bell = +(await p.textContent("#bellBtn .count"));
+  const bell = +(await p.textContent("#mySide .num"));
   assert.ok(bell > 0, "bell shows new updates");
   await go(p, "#my?p=discover");
   assert.equal(await p.locator("#view-my .my-event").count(), bell);
   assert.match(await p.textContent("#view-my .my-event"), /New study listed/);
   await p.click("[data-mark-read]");
-  assert.equal(await p.textContent("#bellBtn .count"), "0");
-  await go(p, "#my?p=trials");
-  const sel = p.locator("#view-my select[data-stage]").first(); const id = await sel.getAttribute("data-stage");
+  assert.equal(await p.locator("#mySide .num").count(), 0);
+  await go(p, "#my?p=trials"); await p.waitForFunction(() => location.hash === "#shortlist");
+  const sel = p.locator("#shortList select[data-stage]").first(); const id = await sel.getAttribute("data-stage");
   assert.equal(await sel.inputValue(), "To review");
   await sel.selectOption("Ready to discuss");
   assert.match(await p.textContent("#toast"), /your own notes, not a clinical assessment/);
