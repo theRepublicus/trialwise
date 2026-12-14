@@ -1,0 +1,13 @@
+{
+  "name": "trialwise-acceptance-tests",
+  "private": true,
+  "type": "module",
+  "description": "Acceptance tests for site/index.html. Uses fixture registry data; no live network.",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 ./*.test.mjs",
+    "screenshots": "node screenshots.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

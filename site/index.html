@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trialwise: find cancer clinical trials in Australia, in plain English</title>
-<meta name="description" content="Free, independent search of recruiting cancer clinical trials in Australia. Plain-English listings, a shortlist, and questions to take to your doctor.">
+<meta name="description" content="Free, independent search of cancer clinical trials with Australian sites. Plain-English listings, site-level recruitment status, a shortlist, and questions to take to your doctor.">
 <!-- Single-file demo: all styles and scripts live in this file. Images in img/, ANZCTR snapshot in data/. -->
 <style>
 /* ===== Styles ===== */
@@ -262,102 +262,186 @@ footer.chrome { background: #000; color: rgba(255,255,255,.5); border: 0; border
 .tcard.st-closed { border-top-color: var(--st-closed); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 4px 0 10px; font-size: 14px; color: var(--muted, #556); }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
-.site-rot { position: relative; margin: 14px -22px 0; aspect-ratio: 16 / 7; min-height: 190px; overflow: hidden; background: #26346f; color: #fff; outline-offset: -3px; }
-.sr-media, .sr-fb, .sr-media img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.sr-fb { background: var(--g, linear-gradient(135deg,#26346f,#6f86d9)); transition: background .6s; }
-.sr-fb::after { content: ""; position: absolute; inset: 0; opacity: .14; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 24 24'%3E%3Cpath d='M3 21V8l9-5 9 5v13h-6v-6H9v6z M11 8h2v2h2v2h-2v2h-2v-2H9v-2h2z' fill='%23fff'/%3E%3C/svg%3E") right 24px center / 140px no-repeat; }
-.sr-media img { object-fit: cover; opacity: 0; transition: opacity .7s ease; }
-.sr-media img.in { opacity: 1; }
-.sr-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 0) 30%, rgb(0 0 0 / .72)); }
-.sr-state { position: absolute; top: 14px; right: 16px; z-index: 1; font-size: 13px; font-weight: 600; letter-spacing: .06em; background: rgb(0 0 0 / .35); backdrop-filter: blur(6px); padding: 4px 10px; border-radius: 9999px; }
-.sr-info { position: absolute; left: 22px; right: 130px; bottom: 18px; z-index: 1; display: flex; flex-direction: column; gap: 2px; }
-.sr-name { font-size: clamp(18px, 2.2vw, 22px); font-weight: 600; line-height: 1.2; text-shadow: 0 1px 8px rgb(0 0 0 / .4); }
-.sr-place { font-size: 15px; opacity: .92; }
-.sr-badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; margin-bottom: 6px; font-size: 13px; font-weight: 600; padding: 5px 11px 5px 9px; border-radius: 9999px; background: #fff; color: #1d2124; }
-.sr-badge .sdot { background: var(--st-unk); }
-.sr-badge.rec { color: #0b6a38; }
-.sr-badge.rec .sdot { background: var(--st-rec); }
-.sr-badge.soon { color: #8a5a00; }
-.sr-badge.soon .sdot { background: var(--st-soon); }
-.sr-badge.not { color: #4b5567; }
-.sr-badge.not .sdot { background: var(--st-not); }
-.sr-badge.closed { color: #a3241a; }
-.sr-badge.closed .sdot { background: var(--st-closed); }
-.sr-ctrl { position: absolute; right: 14px; bottom: 16px; z-index: 1; display: flex; align-items: center; gap: 6px; font-size: 13px; }
-.sr-btn { width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .9); color: #000; font-size: 22px; line-height: 1; cursor: pointer; }
-.sr-btn:hover { background: #fff; }
-.sr-count { min-width: 74px; text-align: center; text-shadow: 0 1px 6px rgb(0 0 0 / .5); }
-.sr-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgb(255 255 255 / .2); z-index: 1; }
-.sr-prog i { display: block; height: 100%; width: 100%; background: #fff; transform-origin: left; animation: srprog 4s linear; }
-.site-rot.paused .sr-prog i, .site-rot.still .sr-prog i { animation-play-state: paused; }
-.site-rot.still .sr-prog { display: none; }
-@keyframes srprog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.sr-credit { position: absolute; top: 14px; left: 16px; z-index: 1; font-size: 11px; color: #fff; opacity: .8; background: rgb(0 0 0 / .35); padding: 3px 8px; border-radius: 9999px; text-decoration: none; }
-.sr-credit:hover { opacity: 1; text-decoration: underline; }
-.site-rot.empty .sr-info { right: 22px; }
-.site-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 10px 0 6px; font-size: 14px; color: var(--muted, #556); }
-.site-sum span { display: inline-flex; align-items: center; gap: 6px; color: var(--ink, #1d2124); }
-.site-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; }
-.site-pick { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; background: none; border: 0; border-radius: 10px; padding: 8px 10px; font: inherit; color: inherit; cursor: pointer; }
-.site-pick:hover, .site-pick.on { background: #f2f4f8; }
-.site-pick span { flex: 1; min-width: 0; }
-.site-pick span b { font-weight: 600; }
-.site-pick em { font-style: normal; font-size: 13px; font-weight: 600; white-space: nowrap; }
 .s-rec { color: #0b6a38; }
 .s-soon { color: #8a5a00; }
 .s-not { color: #4b5567; }
 .s-closed { color: #a3241a; }
 .s-unk { color: #6b7280; }
-.more-sites summary { cursor: pointer; padding: 8px 10px; font-weight: 600; color: var(--accent, #2b5bd7); }
 .more-btn { display: block; margin: 8px auto 0; }
 .q-groups { display: grid; gap: 26px; }
 .q-group { border: 0; margin: 0; padding: 0; min-width: 0; }
 .q-group legend { font-size: 19px; font-weight: 600; color: var(--ink, #1d2124); margin-bottom: 12px; padding: 0; }
 .q-opts.states { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .q-opts.states .q-opt { min-height: 52px; padding: 12px 8px; }
-.acct-form { display: grid; gap: 10px; }
-.acct-form label { font-weight: 600; }
-.acct-form input { font-size: 18px; padding: 14px 16px; border: 1px solid #d5dbef; border-radius: 16px; }
-.acct-points { margin: 6px 0; padding-left: 1.2em; display: grid; gap: 4px; }
 .link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent, #2b5bd7); text-decoration: underline; cursor: pointer; justify-self: start; }
-.quiz.acct .q-next { margin-top: 18px; }
+/* ===== Trust fixes, shortlist and previews (uses the existing tokens above) ===== */
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 200; background: #fff; color: var(--ink); padding: 10px 16px; border-radius: 9999px; }
+.skip:focus { left: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+main:focus { outline: none; }
+.btn, .pill, .q-opt, .quiz-back, .link-btn, select, input[type=text], input[type=date], input[type=email], textarea { min-height: 44px; }
+.btn, .pill { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+.btn.sm { min-height: 44px; }
+.btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.link-btn { min-height: 0; }
+.tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .02em; background: var(--accent-soft); color: var(--ink); border-radius: 9999px; padding: 2px 8px; vertical-align: middle; }
+.nav-links a { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.demo-banner { background: var(--accent-soft); color: var(--ink); font-size: 14px; text-align: center; padding: 8px 16px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.notice { border-radius: 16px; padding: 12px 16px; margin: 0 0 12px; background: var(--surface); color: var(--text); }
+.notice.err { background: var(--bad-soft); color: #7f1d1d; }
+.notice.warn { background: var(--warn-soft); color: #713f12; }
+.notice.ok { background: var(--good-soft); color: #14532d; }
+.notice ul { margin: 6px 0 0; padding-left: 20px; }
+.notice.ref { background: var(--accent-soft); margin-top: 12px; }
+.warn-text { color: #92400e; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 120; background: var(--ink); color: #fff; padding: 8px 10px 8px 20px; border-radius: 9999px; display: flex; gap: 12px; align-items: center; max-width: calc(100vw - 24px); box-shadow: 0 8px 24px rgba(11,26,94,.25); }
+.toast a, .toast button { color: #fff; background: none; border: 0; text-decoration: underline; font: inherit; min-height: 44px; padding: 0 10px; }
+/* home */
+.steps-sheet .steps3 { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.steps3 li { background: var(--cream); border-radius: var(--r-card); padding: 24px; }
+.steps3 .n { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 600; margin-bottom: 12px; }
+.steps3 h3 { color: #000; font-weight: 500; font-size: 22px; margin: 0 0 6px; }
+.steps3 p { margin: 0; color: var(--text-2); }
+.updates-sheet { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.hero-side .row { gap: 10px; }
+/* results */
+.res-tools { border: 0; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.res-tools legend { padding: 0; margin-bottom: 4px; }
+.switch { min-height: 44px; }
+.switch input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.group-h { font-size: 20px; font-weight: 500; color: #000; margin: 20px 0 0; }
+.tc-id { margin-left: auto; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.tc-acr { color: var(--text-2); font-weight: 500; }
+.tc-title { overflow-wrap: anywhere; }
+.tc-where { margin: 6px 0 0; color: var(--ink); font-weight: 500; font-size: 15px; }
+.tc-purpose { margin: 10px 0 0; color: var(--text); }
+.tc-why { margin-top: 12px; }
+.tc-why h4 { color: var(--ink); font-size: 15px; margin: 0 0 4px; }
+.tc-fresh { margin: 10px 0 0; }
+.tc-actions { margin-top: 14px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.why li span:last-child { min-width: 0; }
+.r-listed .ic { color: var(--good); border: 1.5px solid var(--good); }
+.r-possible .ic, .r-check .ic, .r-unknown .ic { color: var(--ink-2); border: 1.5px solid #9aa5cf; }
+.r-conflict .ic { color: var(--warn); border: 1.5px solid var(--warn); }
+.pill.st-unk { background: #eef0f4; color: #3f4859; }
+.tcard .pill, .demo-view .pill { white-space: normal; text-align: left; }
+.tcard.st-unk { border-top-color: var(--st-unk); }
+details.full { margin-top: 12px; }
+.full-body h4 { margin-top: 18px; }
+.prov { padding-left: 18px; margin: 4px 0; font-size: 14px; }
+.site-table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 6px 0; }
+.site-table th { text-align: left; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--line-2); padding: 6px 8px 6px 0; }
+.site-table td { border-bottom: 1px solid var(--line); padding: 8px 8px 8px 0; vertical-align: top; overflow-wrap: anywhere; }
+.site-table .sdot { vertical-align: middle; }
+.ev { padding-left: 18px; }
+.ev li { margin: 6px 0; }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin: 8px 0; }
+.photos figure { margin: 0; }
+.photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.empty h2 { color: #000; font-weight: 500; font-size: 22px; }
+.promo { margin-top: 16px; max-width: 760px; background: var(--accent-soft); border: 0; }
+.promo h2 { font-size: 20px; font-weight: 500; color: #000; }
+.local-note { max-width: 760px; }
+.sel { min-height: 44px; }
+/* previews */
+.demo-view { max-width: 1120px; margin: 0 auto; }
+.d-head { margin-bottom: 16px; }
+.d-head h1 { color: #000; font-weight: 400; letter-spacing: -0.025em; margin-top: 8px; }
+.demo-view h2 { color: #000; font-weight: 500; font-size: 20px; }
+.demo-view .card { margin-bottom: 16px; }
+.dgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.dgrid > .card { margin-bottom: 0; }
+.dgrid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.dlayout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 16px; align-items: start; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.metric { display: flex; flex-direction: column; gap: 2px; }
+.metric b { font-size: 32px; font-weight: 500; color: var(--accent); line-height: 1.1; }
+.metric span { font-size: 14px; color: var(--text-2); }
+.dark-card { background: var(--ink); color: #fff; }
+.dark-card h2 { color: #fff !important; }
+.dark-card .btn { background: #fff; color: #000; }
+.field label { display: block; font-weight: 600; color: var(--ink); margin: 12px 0 4px; }
+.field select, .field input, .field textarea { width: 100%; min-width: 0; font: inherit; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 12px; background: #fff; color: var(--ink); }
+.field input:disabled { background: var(--surface); }
+.check { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; min-height: 44px; }
+.check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
+.check label { cursor: pointer; }
+.check .small { display: block; }
+.stack { display: grid; gap: 8px; margin-bottom: 12px; }
+.person { justify-content: flex-start; flex-direction: column; align-items: flex-start; border-radius: 16px; text-align: left; height: auto; padding: 10px 14px; }
+.person.active { background: var(--accent-soft); border-color: var(--accent); }
+.filter { margin-bottom: 12px; }
+.d-study h3 { margin: 10px 0 4px; color: #000; font-weight: 500; }
+.d-ev h3 { margin: 10px 0 4px; color: #000; font-weight: 500; }
+.d-ev.read { opacity: .8; }
+.d-ev.sponsored { border: 2px solid #f0c36d; }
+.d-opts { border: 0; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
+.d-opts .btn { justify-content: flex-start; border-radius: 16px; text-align: left; }
+.fun { margin: 10px 0; }
+.fun .row { justify-content: space-between; font-size: 15px; }
+.bar { height: 10px; background: var(--accent-soft); border-radius: 9999px; overflow: hidden; margin-top: 4px; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+.log { font-size: 14px; padding-left: 18px; color: var(--text-2); }
+fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; }
 @media (max-width: 900px) {
-  .site-rot { aspect-ratio: auto; height: 220px; }
-  .sr-info { right: 22px; bottom: 58px; }
-  .sr-ctrl { left: 22px; right: auto; bottom: 14px; }
-  .q-opts.states { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .top-inner { flex-wrap: wrap; row-gap: 4px; }
+  .nav-links { display: flex !important; order: 3; width: 100%; overflow-x: auto; gap: 18px; padding: 4px 0 2px; scrollbar-width: none; }
+  .nav-links a { min-height: 40px; }
+  .steps-sheet .steps3, .dgrid, .dgrid3, .dlayout { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  .top .nav-links { display: none; }
+  .metrics { gap: 8px; }
+  .metric b { font-size: 26px; }
+  .res-head { flex-direction: column; }
+  .site-table thead { display: none; }
+  .site-table tr { display: block; border-bottom: 1px solid var(--line); padding: 6px 0; }
+  .site-table td { display: block; border: 0; padding: 2px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  .toast, .demo-banner, .skip { display: none !important; }
+  #printSheet h2 { font-size: 13pt; margin: 10px 0 4px; }
+  .p-foot { font-size: 9pt; color: #555; }
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <!-- ============ Site chrome (hidden during the quiz) ============ -->
 <header class="top chrome">
   <div class="top-inner">
     <a class="brand" href="#home">Trialwise</a>
     <nav class="nav-links" aria-label="Main">
+      <a href="#start" data-nav="results" id="navFind">Find trials</a>
       <a href="#words" data-nav="words">Medical words</a>
       <a href="#about" data-nav="about">About</a>
+      <a href="#dashboard" data-nav="dashboard">My Trialwise <span class="tag">Preview</span></a>
+      <a href="#support" data-nav="support">People I support <span class="tag">Preview</span></a>
     </nav>
     <div class="top-ctas">
-      <a class="pill outline" href="#shortlist" data-nav="shortlist">Shortlist <span class="count" id="shortCount">0</span></a>
-      <a class="pill dark" href="#start" data-cta="top">Create an account</a>
+      <a class="pill outline" href="#shortlist" data-nav="shortlist">Shortlist <span class="count" id="shortCount" aria-label="saved studies">0</span></a>
+      <a class="pill dark" href="#start" id="topCta">Find my trials</a>
     </div>
   </div>
 </header>
+<div class="demo-banner chrome hidden" id="demoBanner" role="note"><b>Preview</b> · Fictional people and studies only · Nothing here is saved, sent or shared, and no account is created. Please don't enter real information.</div>
 
-<main>
+<main id="main" tabindex="-1">
   <!-- ============ Home ============ -->
   <section id="view-home" class="view">
     <div class="sheet hero">
       <div class="hero-text">
         <h1 class="display">Cancer trials in Australia, <span class="grad">explained simply.</span></h1>
         <div class="hero-side">
-          <p>Answer three quick questions and see recruiting trials near you, in plain English. Free, independent and private.</p>
-          <a class="pill dark lg" href="#start" data-cta="hero">Create an account</a>
+          <p>Find studies to discuss with your oncologist. Free to search; no account needed.</p>
+          <div class="row">
+            <a class="pill dark lg" href="#start" data-find>Find my trials</a>
+            <a class="pill outline lg" href="#support">People I support</a>
+          </div>
         </div>
       </div>
       <div class="tiles">
@@ -367,24 +451,33 @@ footer.chrome { background: #000; color: rgba(255,255,255,.5); border: 0; border
       </div>
     </div>
 
+    <div class="sheet steps-sheet">
+      <h2 class="heading">Three steps to a better conversation</h2>
+      <ol class="steps3">
+        <li><span class="n">1</span><h3>Search</h3><p>Answer a few questions. See studies with Australian sites, in plain English.</p></li>
+        <li><span class="n">2</span><h3>Shortlist</h3><p>Save the studies you want to ask about. Saving keeps you on the page.</p></li>
+        <li><span class="n">3</span><h3>Discuss</h3><p>Print a one-page summary for your oncologist. They and the study team decide who can join.</p></li>
+      </ol>
+    </div>
+
     <div class="sheet spotlight">
       <h2 class="display light">Listings written for researchers.<br>Rewritten for you.</h2>
       <div class="bento">
         <article class="b-card tall">
           <span class="label">Plain English</span>
-          <h3>Every trial, explained in everyday words.</h3>
-          <p>What's being tested, where it runs and who can join. Tap any underlined word to see what it means.</p>
-          <a class="pill white" href="#start" data-cta="b1">Create an account</a>
+          <h3>Every study, explained in everyday words.</h3>
+          <p>What's being studied, where it's recruiting and what to ask about. Tap any underlined word to see what it means. The original wording is always kept.</p>
+          <a class="pill white" href="#start" data-find>Find my trials</a>
         </article>
         <article class="b-card">
           <span class="label">No false promises</span>
-          <h3>See why each trial appeared, without match scores.</h3>
-          <a class="pill glass" href="#start" data-cta="b2">Create an account</a>
+          <h3>See why each study appeared, without match scores.</h3>
+          <a class="pill glass" href="#about">How results work</a>
         </article>
         <article class="b-card">
           <span class="label">For your appointment</span>
-          <h3>Print one page of questions for your doctor.</h3>
-          <a class="pill glass" href="#start" data-cta="b3">Create an account</a>
+          <h3>Print one page of studies and questions for your doctor.</h3>
+          <a class="pill glass" href="#shortlist">Open my shortlist</a>
         </article>
       </div>
     </div>
@@ -397,15 +490,24 @@ footer.chrome { background: #000; color: rgba(255,255,255,.5); border: 0; border
     <div class="sheet split">
       <div class="split-photo" style="--img:url(img/people-4.jpg)"></div>
       <div class="split-text">
-        <h2 class="heading">Free, independent and up to date.</h2>
+        <h2 class="heading">Free, independent and clear about what we know.</h2>
         <ul class="checks">
-          <li><b id="statTrials">861</b> cancer trials recruiting in Australia right now, checked live every time you search.</li>
+          <li>Searches <b>ClinicalTrials.gov</b> each time you search, plus a dated copy of the Australian registry (ANZCTR).</li>
+          <li>Shows each <b>Australian site's</b> recruitment status as the registry reports it, and says when it isn't stated.</li>
           <li>No drug company or hospital pays to be listed or ranked.</li>
-          <li>Free account in under a minute. No email or password: it stays on your device.</li>
-          <li>Includes trials from the Australian registry (ANZCTR).</li>
+          <li><b>No account needed.</b> Your answers and shortlist stay in this browser until you clear them.</li>
         </ul>
-        <a class="pill dark lg" href="#start" data-cta="split">Create an account</a>
+        <a class="pill dark lg" href="#start" data-find>Find my trials</a>
       </div>
+    </div>
+
+    <div class="sheet updates-sheet">
+      <div>
+        <span class="tag">Preview</span>
+        <h2 class="heading" style="margin-top:10px">Want to hear when new studies open?</h2>
+        <p class="muted">Explore how optional updates, a profile you can refine over time and a carer workspace could work. Fictional examples only.</p>
+      </div>
+      <a class="pill outline lg" href="#dashboard">Explore My Trialwise</a>
     </div>
   </section>
 
@@ -413,66 +515,93 @@ footer.chrome { background: #000; color: rgba(255,255,255,.5); border: 0; border
   <section id="view-results" class="view hidden">
     <div class="res-head">
       <div>
-        <h1 id="resTitle">Trials for you</h1>
+        <h1 id="resTitle" tabindex="-1">Studies to explore</h1>
+        <p class="res-sub">Based on your search, not confirmed eligibility.</p>
         <p class="res-sub" id="profChip"></p>
       </div>
-      <a class="btn sm" href="#start">Change answers</a>
+      <div class="row">
+        <a class="btn sm" href="#start?edit=1">Edit answers</a>
+        <a class="btn sm ghost" href="#start?new=1">New search</a>
+      </div>
     </div>
-    <div class="res-tools">
-      <label class="switch"><input type="checkbox" id="otherStates"> <span>Show trials in other states too</span></label>
-      <label class="switch"><input type="checkbox" id="incSoon"> <span>Include trials opening soon</span></label>
-    </div>
-    <p class="legend" aria-label="Site status colours"><span><i class="sdot rec"></i>Recruiting</span><span><i class="sdot soon"></i>Opening soon</span><span><i class="sdot not"></i>Not recruiting</span><span><i class="sdot closed"></i>Closed</span><span><i class="sdot unk"></i>Status not stated</span></p>
+    <fieldset class="res-tools">
+      <legend class="small">Also show</legend>
+      <label class="switch"><input type="checkbox" id="incSoon"> <span>Opening soon in <span class="stName"></span> (<span id="nSoon">0</span>)</span></label>
+      <label class="switch"><input type="checkbox" id="incVerify"> <span>Site status not stated or needs checking (<span id="nVerify">0</span>)</span></label>
+      <label class="switch" id="otherWrap"><input type="checkbox" id="otherStates"> <span>Recruiting in other states (<span id="nOther">0</span>)</span></label>
+      <label class="switch"><input type="checkbox" id="incNot"> <span>Not recruiting in <span class="stName"></span> (<span id="nNot">0</span>)</span></label>
+    </fieldset>
+    <p class="legend" aria-label="Site status colours"><span><i class="sdot rec"></i>Recruiting</span><span><i class="sdot soon"></i>Not yet recruiting</span><span><i class="sdot not"></i>Not recruiting</span><span><i class="sdot closed"></i>Closed</span><span><i class="sdot unk"></i>Not stated or needs checking</span></p>
+    <div id="srcNotice"></div>
     <p class="status" id="status" aria-live="polite"></p>
     <div class="list" id="list"></div>
+    <div id="resPromo"></div>
     <div class="sources card">
-      <h3>Where these trials come from</h3>
+      <h3>Where these studies come from</h3>
       <p class="small" id="anzNote"></p>
-      <p class="small">Every search reads <a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a> live. Ask your oncologist about trials not listed online.</p>
+      <p class="small" id="ctNote"></p>
+      <p class="small">A study appearing here is not a recommendation and doesn't mean you can join. Your treating team may know of studies not listed online.</p>
     </div>
   </section>
 
   <!-- ============ Shortlist ============ -->
   <section id="view-shortlist" class="view hidden">
-    <h1>My shortlist</h1>
-    <p class="lede">Questions to take to your doctor, plus the trials you saved. Print this page for your next appointment.</p>
-    <div class="row noprint" style="margin-bottom:16px">
-      <button class="btn primary" id="printBtn">Print for my doctor</button>
-      <button class="btn" id="recheckBtn">Re-check status</button>
-      <button class="btn ghost" id="clearBtn">Clear</button>
+    <h1 tabindex="-1">My shortlist</h1>
+    <p class="lede">Choose up to 5 studies to take to your next appointment, then print them with questions for your doctor.</p>
+    <p class="small local-note">Saved in this browser only. This is not an account. On a shared computer, clear it when you're done. <button class="link-btn" data-clear-local>Clear my saved answers and shortlist</button></p>
+    <div class="row noprint" style="margin-bottom:12px">
+      <button class="btn primary" id="printBtn">Print selected for my doctor</button>
+      <button class="btn" id="recheckBtn">Re-check registry status</button>
     </div>
+    <label class="switch noprint" style="margin-bottom:12px"><input type="checkbox" id="printProfile"> <span>Include my search answers (cancer type, situation, state) on the printout</span></label>
     <p class="status" id="shortStatus" aria-live="polite"></p>
     <div class="list" id="shortList"></div>
+    <div id="shortPromo"></div>
   </section>
 
   <!-- ============ Medical words ============ -->
   <section id="view-words" class="view hidden">
-    <h1>Medical words, in plain English</h1>
+    <h1 tabindex="-1">Medical words, in plain English</h1>
     <p class="lede">Words you'll see in trial listings. On trial pages, underlined words show these meanings when you tap them. The original wording is always kept in each trial's full information.</p>
     <table class="words"><thead><tr><th>Medical language</th><th>Patient language</th></tr></thead><tbody id="wordsBody"></tbody></table>
   </section>
 
   <!-- ============ About ============ -->
   <section id="view-about" class="view hidden">
-    <h1>About Trialwise</h1>
+    <h1 tabindex="-1">About Trialwise</h1>
     <div class="prose">
-      <p><b>Free and independent.</b> No drug company, hospital or recruiter pays to be listed or ranked. We don't sell leads or data.</p>
-      <p><b>Up-to-date.</b> Every search reads ClinicalTrials.gov live. Trials that are only on the Australian registry (ANZCTR) come from a regularly refreshed copy, and are labelled with the date it was checked.</p>
-      <p><b>No match scores.</b> We never show figures like "98% match". A trial showing up does not mean you're eligible or that it's right for you. Only your doctor and the trial team can tell you that.</p>
-      <p><b>Private.</b> Your account, answers and shortlist stay in this browser. Searches go straight from your device to ClinicalTrials.gov and include only the cancer type. Hospital photos are looked up on Wikipedia by site name only.</p>
-      <p class="small" id="acctAbout"></p>
-      <p><b>Messaging trial teams: coming soon.</b> Registry contact details are often a company's global line rather than the Australian site team. Where a listing names an Australian contact, we show it in the trial's full information.</p>
+      <p><b>Free and independent.</b> All clinical trial listings are free to access. No drug company, hospital or recruiter pays to be listed or ranked. Identifiable health information is not sold.</p>
+      <p><b>Funding disclosure.</b> In future, research organisations may fund clearly identified recruitment communications. These would be labelled as sponsored, need your separate permission, and would never change the order of search results. This is not switched on: the sponsor and update features on this site are previews with fictional data.</p>
+      <p><b>How results are ordered.</b> Studies the registry reports as recruiting at a site in your chosen state come first, then studies whose listed conditions name your cancer type, then the most recently updated. Payment never affects this.</p>
+      <p><b>What "recruiting" means here.</b> We show each Australian site's status as ClinicalTrials.gov reports it. If a site's status isn't stated, we say so rather than assume it's open. Our copy of the Australian registry (ANZCTR) doesn't include site-level status, so those studies are shown as "needs checking" with the date of our copy. A registry saying "recruiting" doesn't guarantee a place.</p>
+      <p><b>No match scores.</b> We never show figures like "98% match". A study showing up does not mean you're eligible or that it's right for you. Only your doctor and the study team can tell you that.</p>
+      <p><b>Your privacy.</b> There are no accounts and no analytics or advertising trackers. Your search answers and shortlist are saved in this browser (localStorage) so they're there when you come back. That isn't secure medical storage: anyone using this browser can see them. Searches go from your device to ClinicalTrials.gov and include only the cancer type and "Australia". Hospital photos are only fetched from Wikipedia if you ask for them on a study.</p>
+      <p><button class="btn" data-clear-local>Clear my saved answers and shortlist from this browser</button></p>
+      <p class="small" id="clearAbout"></p>
+      <p><b>Previews.</b> "My Trialwise", "People I support" and "For researchers" show how future features could work. They use fictional people and studies, keep everything in memory until you reload, and never send messages, create accounts or share information.</p>
+      <p><b>Messaging trial teams: coming soon.</b> Registry contact details are often a company's global line rather than the Australian site team. Where a listing names an Australian contact for a recruiting site, we show it in the study's details.</p>
     </div>
   </section>
+
+  <!-- ============ Previews (fictional, in-memory only) ============ -->
+  <section id="view-account" class="view hidden demo-view"></section>
+  <section id="view-dashboard" class="view hidden demo-view"></section>
+  <section id="view-profile" class="view hidden demo-view"></section>
+  <section id="view-updates" class="view hidden demo-view"></section>
+  <section id="view-preferences" class="view hidden demo-view"></section>
+  <section id="view-support" class="view hidden demo-view"></section>
+  <section id="view-research" class="view hidden demo-view"></section>
 
   <div id="printSheet"></div>
 </main>
 
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
 <footer class="chrome">
   <div class="foot">
-    <div><a class="brand light" href="#home">Trialwise</a><p>Free, independent cancer trial search for Australians. Not medical advice.</p></div>
-    <div><h4>Find trials</h4><a href="#start" data-cta="foot">Create an account</a><a href="#shortlist">My shortlist</a></div>
-    <div><h4>Learn</h4><a href="#words">Medical words</a><a href="#about">How we stay neutral</a></div>
+    <div><a class="brand light" href="#home">Trialwise</a><p>Free, independent cancer trial search for Australians. For discussion with your treating team. Not medical advice.</p></div>
+    <div><h4>Find trials</h4><a href="#start" data-find>Find my trials</a><a href="#shortlist">My shortlist</a><a href="#words">Medical words</a><a href="#about">How we stay neutral</a></div>
+    <div><h4>Previews</h4><a href="#dashboard">My Trialwise</a><a href="#support">People I support</a><a href="#research">For researchers</a></div>
     <div><h4>Sources</h4><a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a><a href="https://www.anzctr.org.au" target="_blank" rel="noopener">ANZCTR</a></div>
   </div>
 </footer>
@@ -480,21 +609,20 @@ footer.chrome { background: #000; color: rgba(255,255,255,.5); border: 0; border
 <!-- ============ Onboarding quiz (full screen, separate flow) ============ -->
 <section id="view-start" class="quiz hidden" aria-label="Find trials for me">
   <header class="quiz-top">
-    <button class="quiz-back" id="qBack" aria-label="Back">&larr; Back</button>
+    <button class="quiz-back" id="qBack">&larr; Back</button>
     <a class="brand" href="#home">Trialwise</a>
-    <a class="quiz-exit" href="#home" aria-label="Exit">&times;</a>
+    <a class="quiz-exit" href="#home" id="qExit" aria-label="Cancel and go back">&times;</a>
   </header>
   <div class="quiz-body">
     <p class="q-step" id="qStep"></p>
-    <div class="q-bar"><i id="qBar"></i></div>
-    <h1 class="q-title" id="qTitle"></h1>
+    <div class="q-bar" aria-hidden="true"><i id="qBar"></i></div>
+    <h1 class="q-title" id="qTitle" tabindex="-1"></h1>
     <p class="q-sub" id="qSub"></p>
     <div id="qOptions"></div>
     <p class="q-help" id="qHelp"></p>
     <button class="q-next hidden" id="qNext">Next</button>
   </div>
 </section>
-
 <script>
 /* ===== Medical words (plain-English glossary) ===== */
 // Plain-English glossary. Written for patients, reviewed against Cancer Council
@@ -587,12 +715,15 @@ window.GLOSSARY = {
 <script>
 /* ===== App ===== */
 /* Trialwise: patient-facing cancer trial finder for Australia.
-   Data: ClinicalTrials.gov API v2 (live, CORS-enabled) + an ANZCTR export snapshot (data/anzctr.json). */
+   Data: ClinicalTrials.gov API v2 (live, CORS-enabled) + an ANZCTR export snapshot (data/anzctr.json).
+   Rules (see brief/Trialwise_Implementation_Pack): results are options to discuss, never an eligibility
+   decision; site status is never inferred from overall status; unknown stays unknown. */
 (() => {
   "use strict";
   const API = "https://clinicaltrials.gov/api/v2/studies";
   const FIELDS = [
     "NCTId","SecondaryId","BriefTitle","OfficialTitle","Acronym","OverallStatus","LastUpdatePostDate","StartDate","Phase",
+    "StudyType","DesignPrimaryPurpose",
     "BriefSummary","Condition","InterventionName","InterventionType","EligibilityCriteria",
     "MinimumAge","MaximumAge","Sex","LeadSponsorName","LeadSponsorClass",
     "CentralContactName","CentralContactPhone","CentralContactEMail",
@@ -601,6 +732,9 @@ window.GLOSSARY = {
     "DesignAllocation","EnrollmentCount"
   ].join(",");
   const STALE_MONTHS = 12;
+  const CACHE_TTL = 15 * 60 * 1000;   // reuse a search for 15 minutes, labelled as a saved copy
+  const MAX_PAGES = 4, PAGE_SIZE = 500;
+  const MAX_SELECT = 5;               // studies per appointment printout
 
   // ---------- quiz content ----------
   const CANCERS = {
@@ -624,6 +758,15 @@ window.GLOSSARY = {
     meso: ["Mesothelioma", "mesothelioma"],
     unsure: ["Any cancer", "cancer OR neoplasm OR tumor OR carcinoma OR lymphoma OR leukemia OR myeloma OR melanoma OR sarcoma"]
   };
+  // Structured-condition patterns: a study only "lists" a cancer type if one of its registry conditions matches.
+  const COND_RE = {
+    breast: /breast/i, lung: /lung|nsclc|sclc/i, prostate: /prostat/i, bowel: /colorectal|colon|rect(al|um)|bowel/i,
+    blood: /leuk|lymphom|myelom|myelodysplas|hodgkin/i, pancreas: /pancrea/i, melanoma: /melanoma|skin|cutaneous|merkel/i,
+    ovary: /ovar|fallopian|peritone/i, uterus: /endometri|uter|cervi/i, brain: /gliom|glioblastom|brain|astrocytom/i,
+    kidney: /renal|kidney/i, bladder: /bladder|urothel/i, stomach: /gastr|stomach|oesophag|esophag/i,
+    liver: /hepatocell|liver|cholangio|biliar/i, headneck: /head and neck|oropharyn|nasopharyn|laryn|oral cavity|hypopharyn/i,
+    thyroid: /thyroid/i, sarcoma: /sarcoma/i, meso: /mesothelioma/i
+  };
   const STATES = [["NSW","New South Wales"],["VIC","Victoria"],["QLD","Queensland"],["WA","Western Australia"],
     ["SA","South Australia"],["TAS","Tasmania"],["ACT","Australian Capital Territory"],["NT","Northern Territory"]];
   const QUIZ = [
@@ -633,9 +776,9 @@ window.GLOSSARY = {
     { key: "cancerOther", label: "Cancer details", title: "Which one is closest?", help: "Pick the nearest match. Your doctor can confirm later.", grid: true, onlyIf: a => a.cancer === "other",
       options: [["melanoma","Melanoma or skin"],["ovary","Ovary"],["uterus","Uterus or cervix"],["brain","Brain"],["kidney","Kidney"],["bladder","Bladder"],
         ["stomach","Stomach or oesophagus"],["liver","Liver or bile duct"],["headneck","Head and neck"],["thyroid","Thyroid"],["sarcoma","Sarcoma"],["meso","Mesothelioma"],["unsure","Something else"]] },
-    { key: "spread", label: "Your situation", title: "What have you been told about your cancer?", help: "You don't need to know your cancer stage.",
+    { key: "spread", label: "Your situation", title: "What have you been told about your cancer?", help: "Optional. You don't need to know your cancer stage. Trialwise doesn't use this to decide which studies you can join.",
       options: [["local","It has not spread"],["nearby","It has spread to nearby areas"],["distant","It has spread to other parts of my body"],["back","It has come back after treatment"],["unsure","I'm not sure"]] },
-    { key: "treated", label: "Treatment and location", title: "Your treatment and location", help: "We'll show trials with a site in your state first. Travel help is sometimes available.",
+    { key: "treated", label: "Treatment and location", title: "Your treatment and location", help: "We show studies with a recruiting site in your state first. Travel help is sometimes available.",
       groups: [
         { key: "treated", title: "Have you started cancer treatment?",
           options: [["no","No, I've recently been diagnosed"],["current","Yes, I'm receiving treatment"],["past","I've had treatment in the past"],["unsure","I'm not sure"]] },
@@ -643,33 +786,61 @@ window.GLOSSARY = {
           options: STATES.map(([c]) => [c, c]).concat([["any","Anywhere"]]) }
       ] }
   ];
+  // Allowed values for each quiz key (used to validate URL parameters and stored answers).
+  const ALLOWED = {};
+  QUIZ.forEach(q => (q.groups || [q]).forEach(g => { ALLOWED[g.key] = new Set(g.options.map(o => o[0])); }));
 
   const PHASE = {
     EARLY_PHASE1: ["Early phase 1", "A very first study in a small number of people"],
-    PHASE1: ["Phase 1", "An early study mainly testing safety and dose"],
+    PHASE1: ["Phase 1", "An early study mainly looking at safety and dose"],
     PHASE2: ["Phase 2", "A study looking at how well a treatment works and its safety"],
-    PHASE3: ["Phase 3", "A larger study often comparing a treatment with existing options"],
+    PHASE3: ["Phase 3", "A larger study, often comparing a treatment with existing options"],
     PHASE4: ["Phase 4", "A study of an approved treatment in more people over time"],
-    NA: ["", "A study that isn't testing a new medicine"]
+    NA: ["", ""]
   };
+  const PURPOSE = { TREATMENT: "Treatment study", SUPPORTIVE_CARE: "Supportive care study", DIAGNOSTIC: "Diagnostic study",
+    SCREENING: "Screening study", PREVENTION: "Prevention study", HEALTH_SERVICES_RESEARCH: "Health services study",
+    BASIC_SCIENCE: "Basic science study", DEVICE_FEASIBILITY: "Device feasibility study", OTHER: "Study (other purpose)" };
   const SPONSOR = { INDUSTRY: "a company", OTHER: "a hospital, university or research group", NETWORK: "a research network",
     NIH: "a government agency", FED: "a government agency", OTHER_GOV: "a government agency", INDIV: "an individual researcher" };
   const ANZ_SPONSOR = { "university": "OTHER", "hospital": "OTHER", "other collaborative groups": "NETWORK", "commercial sector/industry": "INDUSTRY",
     "government body": "OTHER_GOV", "charities/societies/foundations": "OTHER", "individual": "INDIV" };
 
+  // ---------- status: exact enums only ----------
+  const STATUS_ENUM = ["RECRUITING","NOT_YET_RECRUITING","ACTIVE_NOT_RECRUITING","ENROLLING_BY_INVITATION","COMPLETED","WITHDRAWN","TERMINATED","SUSPENDED"];
+  const CLOSED = new Set(["COMPLETED","WITHDRAWN","TERMINATED","SUSPENDED"]);
+  const normStatus = s => { const u = String(s ?? "").trim().toUpperCase(); return STATUS_ENUM.includes(u) ? u : "UNKNOWN"; };
+  const STATUS_KEY = { RECRUITING: "rec", NOT_YET_RECRUITING: "soon", ACTIVE_NOT_RECRUITING: "not", ENROLLING_BY_INVITATION: "not",
+    COMPLETED: "closed", WITHDRAWN: "closed", TERMINATED: "closed", SUSPENDED: "closed", UNKNOWN: "unk" };
+  const STATUS_LABEL = { RECRUITING: "Recruiting", NOT_YET_RECRUITING: "Not yet recruiting", ACTIVE_NOT_RECRUITING: "Active, not recruiting",
+    ENROLLING_BY_INVITATION: "By invitation only", COMPLETED: "Completed", WITHDRAWN: "Withdrawn", TERMINATED: "Terminated",
+    SUSPENDED: "Suspended", UNKNOWN: "Status not stated" };
+
   // ---------- state ----------
   const LS = { profile: "tw.profile.v2", short: "tw.shortlist", account: "tw.account", photos: "tw.sitephotos.v1" };
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-  let profile = load(LS.profile, null);
-  let shortlist = load(LS.short, {});
-  let account = load(LS.account, null);
-  let results = [], fetchedAt = null, lastKey = "";
-  let answers = Object.assign({}, profile || {});
-  let qi = 0;
+  // The old on-device "account" (a first name only) is retired: it was not real authentication.
+  try { localStorage.removeItem(LS.account); } catch {}
+  let profile = validProfile(load(LS.profile, null));
+  let shortlist = {};       // loaded after the helpers below are defined
+  let answers = {}, qi = 0, editing = false;
+  let cur = null;          // current search view: { key, studies, at, ctOk, ... }
+  const cache = new Map(); // search key -> result set with timestamps
+  let searchGen = 0, searchCtrl = null;
+  let shown = 20, promoDismissed = false, lastRemoved = null;
 
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = u => /^https:\/\//i.test(String(u || "")) ? String(u) : "#";
+
+  function validProfile(p) {
+    if (!p || typeof p !== "object") return null;
+    const out = {};
+    for (const k of Object.keys(ALLOWED)) if (ALLOWED[k].has(p[k])) out[k] = p[k];
+    if (/^\d{4}$/.test(p.postcode || "")) out.postcode = p.postcode;
+    return out.cancer && out.state ? out : null;
+  }
 
   // ---------- glossary ----------
   const gKeys = Object.keys(window.GLOSSARY).sort((a, b) => b.length - a.length);
@@ -692,6 +863,7 @@ window.GLOSSARY = {
   document.addEventListener("mouseout", e => { if (e.target.matches?.("abbr.g")) hideTip(); });
   document.addEventListener("focusin", e => { if (e.target.matches?.("abbr.g")) showTip(e.target); });
   document.addEventListener("focusout", hideTip);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hideTip(); });
 
   // ---------- helpers ----------
   function postcodeToState(pc) {
@@ -708,525 +880,1151 @@ window.GLOSSARY = {
   }
   const stateName = c => (STATES.find(s => s[0] === c) || [])[1] || "";
   const stateCode = name => { const n = (name || "").toLowerCase().trim(); const s = STATES.find(([c, f]) => f.toLowerCase() === n || c.toLowerCase() === n); return s ? s[0] : ""; };
-  const monthsSince = iso => { if (!iso) return 999; const d = new Date(iso + (iso.length === 7 ? "-01" : "")); return Math.max(0, Math.round((Date.now() - d) / (30.44 * 864e5))); };
-  const fmtDate = iso => iso ? new Date(iso + (iso.length === 7 ? "-01" : "")).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" }) : "unknown";
+  const toDate = iso => iso ? new Date(String(iso) + (String(iso).length === 7 ? "-01" : "")) : null;
+  const monthsSince = iso => { const d = toDate(iso); if (!d || isNaN(d)) return 999; return Math.max(0, Math.round((Date.now() - d) / (30.44 * 864e5))); };
+  const fmtDate = iso => { const d = toDate(iso); return d && !isNaN(d) ? d.toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" }) : "unknown"; };
+  const fmtTime = d => new Date(d).toLocaleTimeString("en-AU", { hour: "numeric", minute: "2-digit" });
+  const fmtStamp = d => `${fmtTime(d)}, ${new Date(d).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}`;
   const firstSentence = t => { const s = (t || "").replace(/\s+/g, " ").trim().match(/[^.!?]+[.!?]+(\s|$)/); return s ? s[0].trim() : (t || "").slice(0, 240); };
-  const cancerKey = p => p.cancer === "other" ? (p.cancerOther || "unsure") : (p.cancer || "unsure");
+  const cancerKey = p => !p ? "unsure" : p.cancer === "other" ? (p.cancerOther || "unsure") : (p.cancer || "unsure");
   const cancerLabel = p => CANCERS[cancerKey(p)][0];
   const cancerQuery = p => CANCERS[cancerKey(p)][1];
   const isANZ = t => t.source === "ANZCTR";
-  const trialUrl = t => isANZ(t) ? `https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=${encodeURIComponent(t.id.replace(/^ACTRN/i, ""))}` : `https://clinicaltrials.gov/study/${t.id}`;
+  const anzUrl = id => `https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=${encodeURIComponent(String(id).replace(/^ACTRN/i, ""))}`;
+  const ctUrl = id => `https://clinicaltrials.gov/study/${encodeURIComponent(id)}`;
+  const trialUrl = t => isANZ(t) ? anzUrl(t.id) : ctUrl(t.id);
+  const clean = x => (x || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + "s")}`;
 
-  function norm(st) {
+  function norm(st, retrievedAt) {
     const p = st.protocolSection || {};
     const id = p.identificationModule || {}, s = p.statusModule || {}, d = p.descriptionModule || {};
     const des = p.designModule || {}, el = p.eligibilityModule || {}, sp = p.sponsorCollaboratorsModule || {};
     const cl = p.contactsLocationsModule || {}, ai = p.armsInterventionsModule || {};
     return {
       source: "CTGOV", id: id.nctId, secondaryIds: (id.secondaryIdInfos || []).map(x => x.id),
-      title: id.briefTitle, officialTitle: id.officialTitle, acronym: id.acronym, status: s.overallStatus,
+      title: id.briefTitle, officialTitle: id.officialTitle, acronym: id.acronym, status: normStatus(s.overallStatus),
       updated: s.lastUpdatePostDateStruct?.date, phases: des.phases || [], allocation: des.designInfo?.allocation,
+      studyType: des.studyType, purpose: des.designInfo?.primaryPurpose,
       enrol: des.enrollmentInfo?.count, summary: d.briefSummary || "", conditions: p.conditionsModule?.conditions || [],
       interventions: (ai.interventions || []).map(i => ({ name: i.name, type: i.type })),
       criteria: el.eligibilityCriteria || "", minAge: el.minimumAge, maxAge: el.maximumAge, sex: el.sex,
       sponsor: sp.leadSponsor?.name, sponsorClass: sp.leadSponsor?.class,
       central: (cl.centralContacts || []).filter(c => c.email || c.phone),
       au: (cl.locations || []).filter(l => l.country === "Australia").map(l => ({
-        facility: l.facility, city: l.city, state: stateCode(l.state) || l.state || "", status: l.status,
-        contacts: (l.contacts || []).filter(c => c.email || c.phone) }))
+        facility: l.facility, city: l.city, state: stateCode(l.state) || l.state || "", status: normStatus(l.status), statusSource: l.status ? "CTGOV" : null,
+        contacts: (l.contacts || []).filter(c => c.email || c.phone) })),
+      provenance: [{ source: "CTGOV", id: id.nctId, updated: s.lastUpdatePostDateStruct?.date, retrievedAt }]
     };
   }
-  async function fetchStudies(params) {
-    const out = []; let token = null, pages = 0;
+  async function fetchStudies(params, signal) {
+    const retrievedAt = new Date().toISOString();
+    const out = new Map(); let token = null, pages = 0;
     do {
-      const q = new URLSearchParams(Object.assign({ fields: FIELDS, pageSize: "500", format: "json" }, params));
+      const q = new URLSearchParams(Object.assign({ fields: FIELDS, pageSize: String(PAGE_SIZE), format: "json" }, params));
       if (token) q.set("pageToken", token);
-      const r = await fetch(API + "?" + q.toString());
+      const r = await fetch(API + "?" + q.toString(), { signal });
       if (!r.ok) throw new Error("ClinicalTrials.gov returned " + r.status);
-      const j = await r.json(); out.push(...(j.studies || []).map(norm)); token = j.nextPageToken; pages++;
-    } while (token && pages < 4);
-    return out;
+      const j = await r.json();
+      (j.studies || []).map(s => norm(s, retrievedAt)).forEach(t => { if (t.id && !out.has(t.id)) out.set(t.id, t); });
+      token = j.nextPageToken; pages++;
+    } while (token && pages < MAX_PAGES);
+    return { studies: [...out.values()], incomplete: !!token, retrievedAt };
   }
 
   // ---------- ANZCTR snapshot ----------
-  let anz = null, anzLoaded = false;
-  async function loadAnz() {
-    if (anzLoaded) return anz; anzLoaded = true;
-    try { const r = await fetch("data/anzctr.json", { cache: "no-cache" }); if (r.ok) anz = await r.json(); } catch {}
-    if (anz) anz.trials = (anz.trials || []).map(t => Object.assign({}, t, {
-      central: [], sponsorClass: ANZ_SPONSOR[(t.sponsorType || "").toLowerCase()] || "OTHER",
-      interventions: (t.interventions || []).map(i => ({ name: i.name, type: /drug|biolog/i.test((i.codes || []).join(" ")) ? "DRUG" : /lifestyle|behaviour/i.test((i.codes || []).join(" ")) ? "BEHAVIORAL" : "OTHER" }))
-    }));
-    return anz;
+  let anz = null, anzPromise = null, anzError = false;
+  function loadAnz() {
+    if (anzPromise) return anzPromise;
+    anzPromise = (async () => {
+      try {
+        const r = await fetch("data/anzctr.json", { cache: "no-cache" });
+        if (!r.ok) { anzError = r.status !== 404 ? "unavailable" : "missing"; anzPromise = null; return null; }
+        const j = await r.json(); anzError = false;
+        anz = Object.assign({}, j, { trials: (j.trials || []).map(t => Object.assign({}, t, {
+          status: normStatus(t.status), central: [], sponsorClass: ANZ_SPONSOR[(t.sponsorType || "").toLowerCase()] || "OTHER",
+          // ANZCTR exports have no site-level status: every site stays UNKNOWN.
+          au: (t.au || []).map(l => Object.assign({}, l, { status: "UNKNOWN", statusSource: null, contacts: [] })),
+          interventions: (t.interventions || []).map(i => ({ name: i.name, type: /drug|biolog/i.test((i.codes || []).join(" ")) ? "DRUG" : /lifestyle|behaviour/i.test((i.codes || []).join(" ")) ? "BEHAVIORAL" : "OTHER" })),
+          provenance: [{ source: "ANZCTR", id: t.id, snapshot: j.snapshot }]
+        })) });
+        return anz;
+      } catch { anzError = "unavailable"; anzPromise = null; return null; }
+    })();
+    return anzPromise;
   }
-  const freshMonths = t => isANZ(t) ? monthsSince(anz?.snapshot) : monthsSince(t.updated);
   function anzMatches(p) {
     if (!anz) return [];
     const terms = cancerQuery(p).split(/\s+OR\s+/i).map(x => x.trim().toLowerCase()).filter(Boolean);
     return anz.trials.filter(t => { const hay = [t.title, t.summary, ...(t.conditions || [])].join(" ").toLowerCase(); return terms.some(x => hay.includes(x)); });
   }
+  // Merge ClinicalTrials.gov and ANZCTR records that share a registry ID: one study, both provenances.
+  function mergeSources(ct, anzList) {
+    const byId = new Map();
+    ct.forEach(t => [t.id, ...(t.secondaryIds || [])].forEach(x => { if (x) byId.set(clean(x), t); }));
+    const extra = [];
+    anzList.forEach(a => {
+      const hit = [a.id, ...(a.secondaryIds || [])].map(clean).map(k => byId.get(k)).find(Boolean);
+      if (hit) { if (!hit.provenance.some(p => p.source === "ANZCTR")) hit.provenance = hit.provenance.concat(a.provenance); }
+      else extra.push(a);
+    });
+    return ct.concat(extra);
+  }
 
-  // ---------- plain-English layer ----------
-  const BASKET = /solid tumou?r|neoplasm|multiple cancer|advanced cancer|various cancer/i;
-  function plainTitle(t) {
-    const types = new Set(t.interventions.map(i => i.type));
-    const late = t.phases.includes("PHASE3"); const early = t.phases.some(p => /PHASE1|EARLY/.test(p));
-    let what = "a new treatment", verb = "Testing";
-    if (types.has("DRUG") || types.has("BIOLOGICAL")) { if (late) { verb = "Comparing"; what = "a treatment with current options"; } else if (early) what = "a new medicine in an early study"; }
-    else if (types.has("RADIATION")) what = "a radiation therapy approach";
-    else if (types.has("PROCEDURE")) what = "a surgery or procedure";
-    else if (types.has("BEHAVIORAL")) what = "a support or lifestyle program";
-    else if (types.has("DEVICE")) what = "a medical device";
-    else if (types.has("DIAGNOSTIC_TEST")) what = "a new test or scan";
-    const forWhom = BASKET.test(t.title + " " + t.conditions.join(" ")) ? "several cancer types" : cancerKey(profile || {}) === "unsure" ? "cancer" : cancerLabel(profile).toLowerCase();
-    return `${verb} ${what} for ${forWhom}`;
-  }
-  function studyKind(t) {
-    const ph = t.phases.map(p => (PHASE[p] || [p])[0]).filter(Boolean).join(" / ");
-    const kind = t.phases.includes("NA") || !t.phases.length ? "Non-medicine study" : t.allocation === "RANDOMIZED" ? "Compares treatments by chance (randomised)" : "Experimental treatment study";
-    return [ph, kind].filter(Boolean).join(" · ");
-  }
-  // Site status colour code: green recruiting, amber opening soon, grey not recruiting, red closed.
-  function siteStatus(l, t) {
-    const s = l.status || (isANZ(t) ? t.status : "") || "";
-    if (s === "RECRUITING") return ["rec", "Recruiting"];
-    if (s === "NOT_YET_RECRUITING") return ["soon", "Opening soon"];
-    if (/COMPLETED|WITHDRAWN|TERMINATED|SUSPENDED/.test(s)) return ["closed", "Closed"];
-    if (/ACTIVE_NOT_RECRUITING|ENROLLING_BY_INVITATION/.test(s)) return ["not", s === "ENROLLING_BY_INVITATION" ? "By invitation only" : "Not recruiting"];
-    return ["unk", "Status not stated"];
-  }
-  const RANK = { rec: 0, soon: 1, unk: 2, not: 3, closed: 4 };
+  // ---------- classification (pure) ----------
+  const BASKET = /solid tumou?r|neoplasm|multiple cancer|advanced cancer|various cancer|any cancer|basket/i;
   const GENERIC = /^(research site|local institution|investigational site|study site|site\b|clinical site|\s*$)/i;
-  function sitesFor(t) {
-    const st = profile?.state;
+  const siteKey = l => [l.facility, l.city, l.state].map(x => (x || "").toLowerCase().trim()).join("|");
+  function dedupSites(au) {
     const seen = new Set();
-    return t.au.filter(l => { const k = (l.facility + l.city + l.state).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; })
-      .map(l => ({ ...l, ss: siteStatus(l, t) }))
-      .sort((a, b) => RANK[a.ss[0]] - RANK[b.ss[0]] || (b.state === st) - (a.state === st) || (a.state || "").localeCompare(b.state || ""));
+    return (au || []).filter(l => { const k = siteKey(l); if (seen.has(k)) return false; seen.add(k); return true; })
+      .map(l => Object.assign({}, l, { status: normStatus(l.status) }));
   }
-  const siteName = l => GENERIC.test(l.facility || "") ? "Site name not published" : l.facility;
-  const sitePlace = l => [l.city, l.state].filter(Boolean).join(", ") || "Australia";
-  // Reasons come from the listing's wording only. Never a score or percentage.
-  function reasons(t) {
-    const p = profile || {}; const out = []; const text = [t.title, t.officialTitle, t.summary, t.criteria, ...t.conditions].join(" ");
-    const states = [...new Set(t.au.map(l => l.state).filter(Boolean))];
-    if (cancerKey(p) === "unsure") out.push(["q", "You weren't sure of the cancer type. Your doctor can check this one"]);
-    else if (BASKET.test(t.title + " " + t.conditions.join(" "))) out.push(["ok", "Open to several cancer types, which may include yours"]);
-    else out.push(["ok", "Matches your selected cancer type"]);
-    if (!p.state || p.state === "any") out.push(["ok", `Runs in ${states.length || 1} Australian state${states.length > 1 ? "s" : ""}`]);
-    else if (t.au.some(l => l.state === p.state)) out.push(["ok", "Within your preferred location"]);
-    else out.push(["no", `Not in ${p.state} yet. Nearest sites: ${states.join(", ") || "not named"}`]);
-    const spreadTrial = /metasta|advanced|stage iv|unresectable/i.test(text);
-    const earlyTrial = /early[- ]stage|adjuvant|resectable|locali[sz]ed|non-metastatic/i.test(text);
-    if (p.spread === "distant" || p.spread === "back") out.push(spreadTrial ? ["ok", "Includes people whose cancer has spread or come back"] : ["q", "Your cancer stage needs checking"]);
-    else if (p.spread === "local" || p.spread === "nearby") out.push(earlyTrial && !/metasta/i.test(t.title) ? ["ok", "Includes people whose cancer hasn't spread far"] : spreadTrial ? ["q", "This trial seems to be for cancer that has spread. Check with your doctor"] : ["q", "Your cancer stage needs checking"]);
-    else out.push(["q", "Your cancer stage needs checking"]);
-    const prior = /previously treated|refractory|relapsed|progress(ed|ion) (on|after)|second[- ]line|prior (therapy|treatment)/i.test(text);
-    const naive = /treatment[- ]na[iï]ve|untreated|newly diagnosed|first[- ]line|no prior/i.test(text);
-    if ((p.treated === "current" || p.treated === "past") && prior) out.push(["ok", "Includes people who've had treatment before"]);
-    else if (p.treated === "no" && naive) out.push(["ok", "Includes people who haven't started treatment"]);
-    out.push(["q", "Previous treatment and test results need checking"]);
+  // Group a study for one preferred state. Site status comes only from the site; overall status is separate.
+  function classify(t, state) {
+    const g = normStatus(t.status);
+    const any = !state || state === "any";
+    const sites = dedupSites(t.au);
+    const here = any ? sites : sites.filter(l => l.state === state);
+    const away = any ? [] : sites.filter(l => l.state !== state);
+    const recHere = here.filter(l => l.status === "RECRUITING");
+    const recAway = away.filter(l => l.status === "RECRUITING");
+    let group, conflict = false;
+    if (recHere.length && g === "RECRUITING") group = "local";
+    else if (recHere.length) { group = "verify"; conflict = true; }
+    else if (here.some(l => l.status === "NOT_YET_RECRUITING") && (g === "RECRUITING" || g === "NOT_YET_RECRUITING")) group = "soon";
+    else if (here.some(l => l.status === "UNKNOWN") && !CLOSED.has(g) && g !== "ACTIVE_NOT_RECRUITING") group = "verify";
+    else if (g === "RECRUITING" && recAway.length) group = "elsewhere";
+    else group = "not";
+    return { group, conflict, global: g, any, state, sites, here, away, recHere, recAway };
+  }
+  function localLabel(c) {
+    const where = c.any ? "Australia" : c.state;
+    if (c.group === "local") return ["rec", `Registry reports recruiting in ${where}`];
+    if (c.group === "soon") return ["soon", `Not yet recruiting in ${where}`];
+    if (c.group === "verify") return ["unk", c.conflict ? "Needs checking: registry information conflicts" : "Site status not stated"];
+    return ["not", `No confirmed recruiting site in ${where}`];
+  }
+  function whereLine(c) {
+    const count = arr => `${plural(arr.length, "site")}`;
+    const otherStates = [...new Set(c.recAway.map(l => l.state).filter(Boolean))];
+    const parts = [];
+    if (c.any) {
+      const states = [...new Set(c.recHere.map(l => l.state).filter(Boolean))];
+      parts.push(c.recHere.length ? `Recruiting at ${count(c.recHere)}${states.length ? " in " + states.join(", ") : ""}` : `${plural(c.sites.length, "Australian site")} listed, none confirmed recruiting`);
+    } else {
+      if (c.recHere.length) parts.push(`Recruiting at ${count(c.recHere)} in ${c.state}`);
+      else if (c.here.length) parts.push(`${plural(c.here.length, "site")} in ${c.state}: ${[...new Set(c.here.map(l => STATUS_LABEL[l.status].toLowerCase()))].join(", ")}`);
+      else parts.push(`No site listed in ${c.state}`);
+      if (otherStates.length) parts.push(`recruiting in ${otherStates.join(", ")}`);
+    }
+    if (c.conflict) parts.push(`overall study status: ${STATUS_LABEL[c.global].toLowerCase()}`);
+    return parts.join(" · ");
+  }
+
+  // ---------- evidence (pure): never a positive clinical claim from free text ----------
+  function splitCriteria(text) {
+    const s = String(text || "");
+    const ex = s.search(/exclusion criteria\s*:?/i);
+    if (ex < 0) return { inc: s, exc: "", structured: /inclusion criteria/i.test(s) };
+    return { inc: s.slice(0, ex), exc: s.slice(ex), structured: true };
+  }
+  const linesWith = (block, re) => block.split(/\n+/).map(x => x.replace(/^[\s*•\-–\d.)]+/, "").trim())
+    .filter(x => x && !/^(in|ex)clusion criteria/i.test(x) && re.test(x)).slice(0, 2);
+  const TOPICS = {
+    spread: { label: "how far the cancer has spread (stage)", re: /metasta|advanced|stage\s*(iv|4|iii|3)|unresectable|spread|locali[sz]ed|early[- ]stage/i },
+    recurrence: { label: "cancer that has come back", re: /recurr|relaps|came back|returned/i },
+    treatment: { label: "previous treatment", re: /previous(ly)? treat|prior (therapy|treatment|chemo|systemic|line)|treatment[- ]na[iï]ve|untreated|first[- ]line|second[- ]line|refractory|progress(ed|ion) (on|after)|received .{0,30}(chemo|therapy)/i }
+  };
+  function topicEvidence(t, topic) {
+    const { inc, exc } = splitCriteria(t.criteria);
+    const re = TOPICS[topic].re, label = TOPICS[topic].label;
+    const e = linesWith(exc, re), i = linesWith(inc, re);
+    if (e.length) return { kind: "conflict", text: `The exclusion criteria mention ${label}. Ask your doctor whether this applies to you.`, quotes: e.map(q => ["Exclusion", q]).concat(i.map(q => ["Inclusion", q])) };
+    if (i.length) return { kind: "check", text: `The requirements mention ${label}. Your doctor can check whether they apply to you.`, quotes: i.map(q => ["Inclusion", q]) };
+    return { kind: "unknown", text: `Trialwise hasn't checked ${label}. Ask your doctor.`, quotes: [] };
+  }
+  function conditionEvidence(t, key) {
+    const conds = (t.conditions || []).filter(Boolean);
+    if (key === "unsure") return { kind: "unknown", text: "You chose “I'm not sure”, so the cancer type wasn't checked." };
+    const hit = conds.find(c => COND_RE[key]?.test(c));
+    if (hit) return { kind: "listed", text: `Lists “${hit}” as a condition`, rank: 0 };
+    if (conds.some(c => BASKET.test(c)) || BASKET.test(t.title || "")) return { kind: "possible", text: "Open to several cancer types. It may include yours; this isn't confirmed.", rank: 1 };
+    return { kind: "unknown", text: `Appeared in the registry search for ${CANCERS[key][0].toLowerCase()}, but its listed conditions don't name it${conds.length ? ": " + conds.slice(0, 3).join(", ") : ""}.`, rank: 2 };
+  }
+  function evidence(t, p, c) {
+    p = p || {};
+    const out = [];
+    const cond = conditionEvidence(t, cancerKey(p));
+    out.push(cond);
+    const loc = { local: ["listed", `Registry reports recruiting at ${plural(c.recHere.length, "site")} in ${c.any ? "Australia" : c.state}`],
+      soon: ["unknown", `A site in ${c.state} is listed as not yet recruiting`],
+      verify: ["unknown", c.conflict ? `A site is listed as recruiting, but the study's overall status is “${STATUS_LABEL[c.global]}”. Check with the study team.` : `Site status isn't stated for ${c.any ? "the Australian sites" : c.state + " sites"}${isANZ(t) || t.provenance.some(x => x.source === "ANZCTR") ? " (our ANZCTR copy has no site status)" : ""}`],
+      elsewhere: ["unknown", `No confirmed recruiting site in ${c.state}. Registry reports recruiting in ${[...new Set(c.recAway.map(l => l.state))].join(", ")}`],
+      not: ["unknown", `No confirmed recruiting site in ${c.any ? "Australia" : c.state}`] }[c.group];
+    out.push({ kind: loc[0], text: loc[1] });
+    const topics = [];
+    if (p.spread === "local" || p.spread === "nearby" || p.spread === "distant") topics.push("spread");
+    if (p.spread === "back") topics.push("recurrence");
+    if (p.treated === "no" || p.treated === "current" || p.treated === "past") topics.push("treatment");
+    topics.forEach(k => out.push(Object.assign({ topic: k }, topicEvidence(t, k))));
+    out.push({ kind: "unknown", text: "Other medical requirements and test results need checking with your doctor." });
     return out;
   }
-  const ICON = { ok: "&#10003;", q: "?", no: "&#8722;" };
+  const ICON = { listed: "&#10003;", possible: "?", check: "?", unknown: "?", conflict: "!" };
+
+  function studyKind(t) {
+    const type = String(t.studyType || "").toUpperCase(), purpose = String(t.purpose || "").toUpperCase();
+    const parts = [];
+    if (type === "OBSERVATIONAL") parts.push("Observational study (no treatment is assigned)");
+    else if (type === "EXPANDED_ACCESS") parts.push("Expanded access program");
+    else if (PURPOSE[purpose]) parts.push(PURPOSE[purpose]);
+    else parts.push(type === "INTERVENTIONAL" ? "Interventional study" : "Study type not stated in our copy");
+    const ph = (t.phases || []).filter(x => x !== "NA").map(x => (PHASE[x] || [x])[0]).join(" / ");
+    if (ph) parts.push(ph);
+    if (t.allocation === "RANDOMIZED") parts.push("randomised");
+    return parts.join(" · ");
+  }
+  function ageText(t) {
+    const a = x => String(x || "").replace(/\s*Years?/i, "").trim();
+    if (!t.minAge && !t.maxAge) return "Age range not stated in the listing";
+    if (t.minAge && !t.maxAge) return `${a(t.minAge)} years and over (no upper limit stated)`;
+    if (!t.minAge) return `Up to ${a(t.maxAge)} years (no lower limit stated)`;
+    return `${a(t.minAge)} to ${a(t.maxAge)} years`;
+  }
+  function sexText(t) {
+    const s = String(t.sex || "").trim();
+    if (!s) return "Not stated in the listing";
+    if (/^(all|both)/i.test(s)) return "All";
+    return s.toLowerCase().replace(/s$/, "").replace(/^./, c => c.toUpperCase()) + " only";
+  }
+  function freshInfo(t) {
+    const out = [];
+    t.provenance.forEach(pv => {
+      if (pv.source === "CTGOV") out.push({ src: "ClinicalTrials.gov", id: pv.id, url: ctUrl(pv.id), updated: pv.updated, retrievedAt: pv.retrievedAt, stale: monthsSince(pv.updated) > STALE_MONTHS });
+      else out.push({ src: "ANZCTR", id: pv.id, url: anzUrl(pv.id), snapshot: pv.snapshot, stale: monthsSince(pv.snapshot) > 1 });
+    });
+    return out;
+  }
+  function freshText(f) {
+    return f.src === "ANZCTR"
+      ? `ANZCTR record ${esc(f.id)} · from our copy dated ${fmtDate(f.snapshot)}${f.stale ? ' · <span class="warn-text">copy over a month old</span>' : ""}`
+      : `ClinicalTrials.gov record ${esc(f.id)} · record updated ${fmtDate(f.updated)}${f.stale ? ' · <span class="warn-text">not updated for over 12 months</span>' : ""} · retrieved ${f.retrievedAt ? fmtStamp(f.retrievedAt) : "unknown"}`;
+  }
 
   // ---------- contacts ----------
   function contactInfo(t) {
     if (isANZ(t)) {
       const fresh = monthsSince(anz?.snapshot) <= 2; const cs = (t.contacts || []).filter(c => !c.country || /australia/i.test(c.country));
-      return { ok: fresh && cs.length > 0 && /RECRUITING/.test(t.status), sites: cs.length ? [{ facility: t.sponsor || "Trial team", city: "", contacts: cs }] : [], fresh };
+      return { ok: fresh && cs.length > 0 && t.status === "RECRUITING", sites: cs.length ? [{ facility: t.sponsor || "Trial team", city: "", contacts: cs }] : [], fresh };
     }
     const fresh = monthsSince(t.updated) <= STALE_MONTHS;
-    const sites = t.au.filter(l => l.contacts.length && /RECRUITING/.test(l.status || ""));
+    const sites = dedupSites(t.au).filter(l => l.contacts?.length && l.status === "RECRUITING");
     const mine = profile?.state ? sites.filter(l => l.state === profile.state) : [];
-    return { ok: fresh && sites.length > 0, sites: (mine.length ? mine : sites).slice(0, 3), fresh };
+    return { ok: fresh && t.status === "RECRUITING" && sites.length > 0, sites: (mine.length ? mine : sites).slice(0, 3), fresh };
   }
   function contactHTML(t) {
     const ci = contactInfo(t);
-    if (ci.ok) return `<div class="contact"><b>Australian contact listed.</b> Talk to your doctor first. They can refer you directly.
+    if (ci.ok) return `<div class="contact"><b>Australian contact listed for a recruiting site.</b> Talk to your doctor first. They can refer you directly.
       <ul>${ci.sites.map(s => s.contacts.slice(0, 2).map(c => `<li>${esc(s.facility)}${s.city ? ", " + esc(s.city) : ""}: ${esc(c.name || "Trial team")}${c.phone ? " · " + esc(c.phone) : ""}${c.email ? " · " + esc(c.email) : ""}</li>`).join("")).join("")}</ul>
-      <span class="small">Messaging trial teams through Trialwise: coming soon.</span></div>`;
-    return `<div class="contact soon"><b>Contact through your doctor.</b> ${!ci.fresh ? "This listing may be out of date." : "This listing doesn't name an Australian contact."} Messaging trial teams through Trialwise: coming soon.</div>`;
+      <span class="small">Contact details come from the registry and haven't been verified by Trialwise.</span></div>`;
+    return `<div class="contact soon"><b>Contact through your doctor.</b> ${!ci.fresh ? "This listing may be out of date." : "This listing doesn't name an Australian contact for a recruiting site."}</div>`;
   }
 
-  // ---------- hospital cover photos ----------
-  // Looked up from Wikipedia in the visitor's browser (CORS via origin=*), cached on the device.
-  // Only pages that read as a hospital/cancer centre are used; otherwise a plain gradient is shown.
+  // ---------- hospital photos (opt-in only) ----------
+  // Only fetched when the visitor asks, because it sends the hospital name to Wikipedia.
   const WIKI = "https://en.wikipedia.org/w/api.php";
   const HOSP = /hospital|cancer|oncology|medical|health|clinic|centre|center|institute|infirmary|haematology|radiation|lifehouse/i;
   const photoCache = load(LS.photos, {});
-  const photoJobs = {}; let wikiActive = 0; const wikiQueue = [];
   const photoKey = l => ((l.facility || "") + "|" + (l.city || "")).toLowerCase();
-  function wikiRun() {
-    while (wikiActive < 2 && wikiQueue.length) {
-      const [l, done] = wikiQueue.shift(); wikiActive++;
-      const q = new URLSearchParams({ action: "query", format: "json", origin: "*", generator: "search", gsrnamespace: "0", gsrlimit: "4",
-        gsrsearch: `${l.facility} ${l.city || ""}`.trim(), prop: "pageimages|description", piprop: "thumbnail|name", pithumbsize: "960" });
-      fetch(WIKI + "?" + q).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
-        const pages = Object.values(j.query?.pages || {}).sort((a, b) => a.index - b.index);
-        const words = (l.facility || "").toLowerCase().split(/\W+/).filter(w => w.length > 3 && !/hospital|centre|center|health|cancer|medical|institute|clinical|research|private|public/.test(w));
-        const hit = pages.find(pg => pg.thumbnail && HOSP.test(pg.title + " " + (pg.description || "")) &&
-          (!words.length || words.some(w => pg.title.toLowerCase().includes(w))));
-        const v = hit ? { src: hit.thumbnail.source, page: hit.title, file: hit.pageimage } : null;
-        photoCache[photoKey(l)] = v; save(LS.photos, photoCache); done(v);
-      }).catch(() => done(null)) // network/rate-limit errors are not cached, so a later visit can retry
-        .finally(() => { wikiActive--; wikiRun(); });
-    }
+  async function sitePhoto(l) {
+    if (!l.facility || GENERIC.test(l.facility)) return null;
+    const k = photoKey(l); if (k in photoCache) return photoCache[k];
+    const q = new URLSearchParams({ action: "query", format: "json", origin: "*", generator: "search", gsrnamespace: "0", gsrlimit: "4",
+      gsrsearch: `${l.facility} ${l.city || ""}`.trim(), prop: "pageimages|description", piprop: "thumbnail|name", pithumbsize: "640" });
+    try {
+      const j = await (await fetch(WIKI + "?" + q)).json();
+      const pages = Object.values(j.query?.pages || {}).sort((a, b) => a.index - b.index);
+      const words = (l.facility || "").toLowerCase().split(/\W+/).filter(w => w.length > 3 && !/hospital|centre|center|health|cancer|medical|institute|clinical|research|private|public/.test(w));
+      const hit = pages.find(pg => pg.thumbnail && HOSP.test(pg.title + " " + (pg.description || "")) && (!words.length || words.some(w => pg.title.toLowerCase().includes(w))));
+      const v = hit ? { src: hit.thumbnail.source, page: hit.title, file: hit.pageimage } : null;
+      photoCache[k] = v; save(LS.photos, photoCache); return v;
+    } catch { return null; }
   }
-  function sitePhoto(l) {
-    if (!l.facility || GENERIC.test(l.facility)) return Promise.resolve(null);
-    const k = photoKey(l);
-    if (k in photoCache) return Promise.resolve(photoCache[k]);
-    return photoJobs[k] || (photoJobs[k] = new Promise(done => { wikiQueue.push([l, done]); wikiRun(); }));
+  async function showPhotos(btn) {
+    const t = findStudy(btn.dataset.photos); if (!t) return;
+    const box = btn.nextElementSibling; btn.disabled = true; box.textContent = "Looking up photos…";
+    const sites = dedupSites(t.au).filter(l => !GENERIC.test(l.facility || "")).slice(0, 4);
+    const found = (await Promise.all(sites.map(async l => [l, await sitePhoto(l)]))).filter(x => x[1]);
+    box.innerHTML = found.length ? found.map(([l, ph]) => `<figure class="ph"><img src="${esc(safeUrl(ph.src))}" alt="${esc(ph.page)}" referrerpolicy="no-referrer" loading="lazy"><figcaption>${esc(l.facility)} · <a href="${esc("https://en.wikipedia.org/wiki/" + encodeURIComponent((ph.file ? "File:" + ph.file : ph.page).replace(/ /g, "_")))}" target="_blank" rel="noopener">Photo: Wikipedia (check licence)</a>. May not show the exact building or ward.</figcaption></figure>`).join("")
+      : "No matching photos found.";
   }
-
-  // ---------- rotating site panel ----------
-  const siteMap = new Map(); // trial id -> sorted site list
-  const STATE_HUE = { NSW: "#0b1a5e,#3a5ee0", VIC: "#26346f,#6f86d9", QLD: "#4a1d3f,#a0506f", WA: "#5a3a00,#c7892b", SA: "#2f4a1e,#6f9a4a",
-    TAS: "#1d3a3a,#4c8a8a", ACT: "#33285e,#7b6bd0", NT: "#5e2a14,#c46a3c" };
-  function rotHTML(t) {
-    const sites = sitesFor(t); siteMap.set(t.id, sites);
-    if (!sites.length) return `<div class="site-rot empty"><div class="sr-media"><div class="sr-fb" style="--g:linear-gradient(135deg,#26346f,#6f86d9)"></div></div>
-      <div class="sr-info"><span class="sr-name">Australian site not named</span><span class="sr-place">Ask the trial team where it runs</span></div></div>`;
-    const counts = {}; sites.forEach(l => counts[l.ss[0]] = (counts[l.ss[0]] || 0) + 1);
-    const states = [...new Set(sites.map(l => l.state).filter(Boolean))];
-    return `<div class="site-rot" data-rot="${esc(t.id)}" data-i="0" tabindex="0" aria-label="Trial sites. ${sites.length} in Australia.">
-      <div class="sr-media"><div class="sr-fb"></div><img alt="" referrerpolicy="no-referrer" decoding="async"><span class="sr-state"></span></div>
-      <div class="sr-info" aria-live="polite">
-        <span class="sr-badge"><i class="sdot"></i><span class="sr-status"></span></span>
-        <span class="sr-name"></span><span class="sr-place"></span>
-      </div>
-      ${sites.length > 1 ? `<div class="sr-ctrl"><button class="sr-btn" data-rot-step="-1" aria-label="Previous site">&#8249;</button><span class="sr-count"></span><button class="sr-btn" data-rot-step="1" aria-label="Next site">&#8250;</button></div>
-      <div class="sr-prog"><i></i></div>` : ""}
-      <a class="sr-credit" target="_blank" rel="noopener" hidden></a>
-    </div>
-    <div class="site-sum">${sites.length} Australian site${sites.length > 1 ? "s" : ""}${states.length ? " in " + states.join(", ") : ""}:
-      ${["rec", "soon", "not", "closed", "unk"].filter(k => counts[k]).map(k => `<span class="sum-${k}"><i class="sdot ${k}"></i>${counts[k]} ${{ rec: "recruiting", soon: "opening soon", not: "not recruiting", closed: "closed", unk: "status not stated" }[k]}</span>`).join("")}</div>`;
-  }
-  function siteListHTML(t) {
-    const sites = siteMap.get(t.id) || sitesFor(t); if (!sites.length) return "";
-    const li = (l, i) => `<li><button class="site-pick" data-rot-go="${esc(t.id)}" data-n="${i}"><i class="sdot ${l.ss[0]}" title="${l.ss[1]}"></i><span><b>${esc(siteName(l))}</b> ${esc(sitePlace(l))}</span><em class="s-${l.ss[0]}">${l.ss[1]}</em></button></li>`;
-    return `<ul class="site-list">${sites.slice(0, 4).map(li).join("")}</ul>` +
-      (sites.length > 4 ? `<details class="more-sites"><summary>Show all ${sites.length} sites</summary><ul class="site-list">${sites.slice(4).map((l, i) => li(l, i + 4)).join("")}</ul></details>` : "");
-  }
-  function showSite(el, i, noPhoto) {
-    const sites = siteMap.get(el.dataset.rot); if (!sites || !sites.length) return;
-    i = (i + sites.length) % sites.length; el.dataset.i = i; const l = sites[i];
-    el.querySelector(".sr-name").textContent = siteName(l);
-    el.querySelector(".sr-place").textContent = sitePlace(l);
-    el.querySelector(".sr-status").textContent = l.ss[1];
-    el.querySelector(".sr-badge").className = "sr-badge " + l.ss[0];
-    el.querySelector(".sr-state").textContent = l.state || "AU";
-    const cnt = el.querySelector(".sr-count"); if (cnt) cnt.textContent = `Site ${i + 1} of ${sites.length}`;
-    const prog = el.querySelector(".sr-prog i"); if (prog) { prog.style.animation = "none"; void prog.offsetWidth; prog.style.animation = ""; }
-    el.closest(".tcard")?.querySelectorAll(".site-pick").forEach(b => b.classList.toggle("on", +b.dataset.n === i));
-    el.querySelector(".sr-fb").style.setProperty("--g", `linear-gradient(135deg,${STATE_HUE[l.state] || "#26346f,#6f86d9"})`);
-    const img = el.querySelector("img"), cr = el.querySelector(".sr-credit");
-    img.classList.remove("in"); cr.hidden = true;
-    if (noPhoto) return; el.dataset.ph = "1";
-    sitePhoto(l).then(ph => {
-      if (+el.dataset.i !== i || !ph) return;
-      const pre = new Image(); pre.referrerPolicy = "no-referrer";
-      pre.onload = () => { if (+el.dataset.i !== i) return; img.src = ph.src; img.classList.add("in");
-        cr.href = "https://en.wikipedia.org/wiki/" + encodeURIComponent((ph.file ? "File:" + ph.file : ph.page).replace(/ /g, "_"));
-        cr.textContent = "Photo: Wikipedia"; cr.title = `${ph.page}. Image licence on Wikipedia`; cr.hidden = false; };
-      pre.src = ph.src;
-    });
-    const nx = sites[(i + 1) % sites.length]; if (nx !== l) sitePhoto(nx); // warm the next photo
-  }
-  const REDUCED = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  const visibleRots = new Set();
-  const rotObs = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return visibleRots.delete(e.target); visibleRots.add(e.target); if (!e.target.dataset.ph) showSite(e.target, +e.target.dataset.i); }), { threshold: 0.4 }) : null;
-  function initRotators(root) {
-    root.querySelectorAll(".site-rot[data-rot]").forEach(el => {
-      showSite(el, 0, !!rotObs); rotObs?.observe(el);
-      if (REDUCED) el.classList.add("still");
-      const pause = on => () => el.classList.toggle("paused", on);
-      el.addEventListener("mouseenter", pause(true)); el.addEventListener("mouseleave", pause(false));
-      el.addEventListener("focusin", pause(true)); el.addEventListener("focusout", pause(false));
-    });
-  }
-  setInterval(() => {
-    if (REDUCED || document.hidden) return;
-    visibleRots.forEach(el => { if (!el.isConnected) return visibleRots.delete(el);
-      if (!el.classList.contains("paused") && (siteMap.get(el.dataset.rot) || []).length > 1) showSite(el, +el.dataset.i + 1); });
-  }, 4000);
 
   // ---------- result card ----------
-  function freshLine(t) {
-    if (isANZ(t)) return `Australian registry · checked ${fmtDate(anz?.snapshot)}`;
-    const m = monthsSince(t.updated);
-    return m > STALE_MONTHS ? `<span class="warn-text">Not updated for ${m} months: may be out of date</span>` : `Updated ${m <= 1 ? "this month" : m + " months ago"}`;
+  const findStudy = id => (cur?.studies || []).find(t => t.id === id) || shortlist[id]?.t || null;
+  function siteRows(t, c) {
+    const sorted = c.sites.slice().sort((a, b) => (b.state === c.state) - (a.state === c.state) || ["rec", "soon", "unk", "not", "closed"].indexOf(STATUS_KEY[a.status]) - ["rec", "soon", "unk", "not", "closed"].indexOf(STATUS_KEY[b.status]) || (a.state || "").localeCompare(b.state || ""));
+    if (!sorted.length) return `<p>No Australian site is named in the listing. Ask the study team where it runs.</p>`;
+    const src = l => l.statusSource === "CTGOV" ? "ClinicalTrials.gov" : isANZ(t) || !l.statusSource ? "not stated" : l.statusSource;
+    return `<table class="site-table"><thead><tr><th scope="col">Site</th><th scope="col">Place</th><th scope="col">Site status (registry wording)</th></tr></thead><tbody>${sorted.map(l => {
+      const k = STATUS_KEY[l.status];
+      return `<tr><td>${esc(GENERIC.test(l.facility || "") ? "Site name not published" : l.facility)}</td><td>${esc([l.city, l.state].filter(Boolean).join(", ") || "Australia")}</td><td><span class="s-${k}"><i class="sdot ${k}" aria-hidden="true"></i> ${STATUS_LABEL[l.status]}</span>${l.status !== "UNKNOWN" ? ` <span class="small">(${esc(l.status)}, ${esc(src(l))})</span>` : ""}</td></tr>`; }).join("")}</tbody></table>`;
   }
-  const bookmark = on => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+  function changesHTML(x) {
+    if (!x?.changes?.length) return "";
+    return `<div class="notice warn" role="note"><b>Changed since you saved it</b> (found ${fmtStamp(x.check.lastOkAt)}):<ul>${x.changes.map(ch => `<li>${esc(ch.what)}: ${esc(STATUS_LABEL[ch.from] || ch.from)} → <b>${esc(STATUS_LABEL[ch.to] || ch.to)}</b></li>`).join("")}</ul></div>`;
+  }
+  function checkHTML(x) {
+    const ck = x.check || {};
+    const last = ck.lastOkAt ? `Last successful check: ${fmtStamp(ck.lastOkAt)}` : `Not re-checked since you saved it on ${fmtStamp(x.savedAt)}`;
+    if (ck.outcome === "failed") return `<p class="small warn-text" role="note">Re-check failed at ${fmtStamp(ck.lastAttemptAt)}. ${last}. Showing the information from then.</p>`;
+    if (ck.outcome === "missing") return `<p class="small warn-text" role="note">The registry didn't return this study when re-checked at ${fmtStamp(ck.lastAttemptAt)}. ${last}. Check the registry record.</p>`;
+    if (ck.outcome === "snapshot") return `<p class="small">ANZCTR has no live feed: information is from our copy dated ${fmtDate(anz?.snapshot || x.t.provenance?.[0]?.snapshot)}. ${last}.</p>`;
+    return `<p class="small">${last}.</p>`;
+  }
   function trialHTML(t, opts = {}) {
+    const p = opts.profile || profile || {};
+    const c = classify(t, p.state);
+    const [sk, sl] = localLabel(c);
     const saved = !!shortlist[t.id];
-    const sk = t.status === "RECRUITING" ? "rec" : t.status === "NOT_YET_RECRUITING" ? "soon" : /COMPLETED|WITHDRAWN|TERMINATED|SUSPENDED/.test(t.status || "") ? "closed" : "not";
-    const status = `<span class="pill st-${sk}"><i class="sdot ${sk}"></i>${sk === "rec" ? "Recruiting" : sk === "soon" ? "Opening soon" : esc((t.status || "Unknown").replace(/_/g, " ").toLowerCase().replace(/^./, c => c.toUpperCase()))}</span>`;
-    const changed = opts.changed ? `<span class="pill bad">Status changed since you saved it</span>` : "";
-    const ages = (t.minAge || t.maxAge) ? `${t.minAge || "any age"} to ${t.maxAge || "no upper limit"}`.replace(/ Years/g, "") : "Any age";
+    const ev = evidence(t, p, c);
     const tested = [...new Set(t.interventions.map(i => i.name).filter(Boolean))].slice(0, 3).join(", ");
-    const lastPhase = PHASE[t.phases[t.phases.length - 1]];
-    return `<article class="tcard st-${sk}" data-id="${t.id}">
-      <div class="tc-top">${status}${changed}<span class="tc-fresh">${freshLine(t)}</span>
-        <button class="bm" data-save="${t.id}" aria-pressed="${saved}" aria-label="Save to shortlist" title="Save to shortlist">${bookmark(saved)}</button></div>
-      ${rotHTML(t)}
-      <h3 class="tc-title">${esc(plainTitle(t))}</h3>
+    const x = opts.entry;
+    const quotes = ev.filter(e => e.quotes?.length);
+    const fi = freshInfo(t);
+    const idAttr = esc(t.id);
+    return `<article class="tcard st-${sk}" data-id="${idAttr}" aria-labelledby="h-${idAttr}">
+      <div class="tc-top"><span class="pill st-${sk}"><i class="sdot ${sk}" aria-hidden="true"></i>${esc(sl)}</span><span class="tc-id">${idAttr}${fi.length > 1 ? " · also " + esc(fi.slice(1).map(f => f.id).join(", ")) : ""}</span></div>
+      <h3 class="tc-title" id="h-${idAttr}">${gloss(t.title || t.officialTitle || "Untitled study")}${t.acronym ? ` <span class="tc-acr">(${esc(t.acronym)})</span>` : ""}</h3>
       <p class="tc-kind">${esc(studyKind(t))}</p>
-      <div class="tc-sec"><h4>Where it runs</h4>${siteListHTML(t)}</div>
-      <div class="tc-sec"><h4>What is this trial about?</h4><p>${gloss(firstSentence(t.summary) || t.title)}</p>${tested ? `<p class="small">Testing: ${esc(tested)}</p>` : ""}</div>
-      <div class="tc-sec"><h4>Why this trial appeared</h4><ul class="why">${reasons(t).map(([k, txt]) => `<li class="r-${k}"><span class="ic" aria-hidden="true">${ICON[k]}</span>${esc(txt)}</li>`).join("")}</ul></div>
-      <div class="tc-sec"><h4>What would taking part involve?</h4>
-        <dl class="involve"><dt>Hospital visits</dt><dd>Not yet confirmed</dd><dt>Travel assistance</dt><dd>Ask the study team</dd><dt>Study length</dt><dd>Not yet confirmed</dd>${t.enrol ? `<dt>People taking part</dt><dd>About ${Number(t.enrol).toLocaleString("en-AU")}</dd>` : ""}<dt>Who can join</dt><dd>${esc(ages)}${t.sex && !/^(all|both)/i.test(t.sex) ? ", " + esc(t.sex.toLowerCase().replace(/s$/, "")) + " only" : ""}</dd></dl></div>
-      <button class="btn-big primary" data-prepare="${t.id}">Prepare questions for my doctor</button>
-      <details class="full"><summary class="btn-big">View full trial information</summary>
+      <p class="tc-where">${esc(whereLine(c))}</p>
+      ${x ? changesHTML(x) : ""}
+      <p class="tc-purpose">${gloss(firstSentence(t.summary) || "")}</p>
+      <div class="tc-why"><h4>Why this appeared</h4><ul class="why">${ev.slice(0, opts.compact ? 3 : 6).map(e => `<li class="r-${e.kind}"><span class="ic" aria-hidden="true">${ICON[e.kind]}</span><span>${esc(e.text)}</span></li>`).join("")}</ul></div>
+      ${x ? checkHTML(x) : `<p class="tc-fresh">${fi.map(freshText).join("<br>")}</p>`}
+      <div class="tc-actions noprint">
+        ${x ? `<label class="switch sel"><input type="checkbox" data-select="${idAttr}" ${x.selected ? "checked" : ""}> <span>Include in my appointment printout</span></label><button class="btn" data-remove="${idAttr}">Remove</button>`
+            : `<button class="btn save-btn${saved ? "" : " primary"}" data-save="${idAttr}" aria-pressed="${saved}">${saved ? "Saved to shortlist ✓" : "Save to shortlist"}</button>`}
+      </div>
+      <details class="full"><summary class="btn-big">Study details, sites and original wording</summary>
         <div class="full-body">
+          <h4>Registry records</h4>
+          <ul class="prov">${fi.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.src)} ${esc(f.id)}</a> · ${freshText(f)}</li>`).join("")}</ul>
           <p><b>Official title:</b> ${gloss(t.officialTitle || t.title)}</p>
-          <p><b>Trial ID:</b> <a href="${trialUrl(t)}" target="_blank" rel="noopener">${t.id}</a>${isANZ(t) ? " (Australian registry, ANZCTR)" : " (ClinicalTrials.gov)"} · Run by ${esc(t.sponsor || "not stated")}${SPONSOR[t.sponsorClass] ? ", " + SPONSOR[t.sponsorClass] : ""}</p>
-          ${lastPhase && lastPhase[1] ? `<p><b>Phase:</b> ${esc(lastPhase[1])}.</p>` : ""}
-          <h4>Description</h4><p>${gloss(t.summary)}</p>
-          <h4>Who can and can't join (original wording)</h4><div class="criteria">${gloss(t.criteria)}</div>
+          <p><b>Run by:</b> ${esc(t.sponsor || "not stated")}${SPONSOR[t.sponsorClass] ? ", " + SPONSOR[t.sponsorClass] : ""}</p>
+          <p><b>Type of study:</b> ${esc(studyKind(t))}.${(t.phases || []).filter(x => PHASE[x]?.[1]).map(x => " " + esc(PHASE[x][0]) + ": " + esc(PHASE[x][1].toLowerCase()) + ".").join("")}${t.allocation === "RANDOMIZED" ? " Randomised: people are put into groups by chance." : ""}</p>
+          ${tested ? `<p><b>Being studied:</b> ${esc(tested)}</p>` : ""}
+          <p><b>Overall study status:</b> ${STATUS_LABEL[c.global]} <span class="small">(registry value ${esc(c.global)})</span>. This is for the whole study, worldwide. Site status is listed below.</p>
+          <h4>Australian sites</h4>${siteRows(t, c)}
+          ${c.conflict ? `<p class="notice warn">A site is listed as recruiting but the overall study status is “${STATUS_LABEL[c.global]}”. Don't assume it's open: check with the study team.</p>` : ""}
+          <button class="btn sm" data-photos="${idAttr}">Show hospital photos from Wikipedia</button><div class="photos small" aria-live="polite"></div>
+          <p class="small">Fetching photos sends the hospital names to Wikipedia. Photos may not show the exact site.</p>
+          <h4>Who can join (as listed)</h4>
+          <dl class="involve"><dt>Age</dt><dd>${esc(ageText(t))}</dd><dt>Sex</dt><dd>${esc(sexText(t))}</dd>
+            ${t.enrol ? `<dt>Planned number of participants</dt><dd>${Number(t.enrol).toLocaleString("en-AU")} in total, across all sites and countries. This is a target, not the number of places available.</dd>` : ""}</dl>
+          <h4>What taking part involves</h4>
+          <p>Visits, study length, travel help and costs aren't published in the registry listing. Ask the study team.</p>
+          ${quotes.length ? `<h4>Requirements to ask about</h4><ul class="ev">${quotes.map(e => e.quotes.map(([sec, q]) => `<li><span class="small">${sec} criteria:</span> “${gloss(q)}”</li>`).join("")).join("")}</ul>` : ""}
+          <h4>Description</h4><p>${gloss(t.summary || "Not provided.")}</p>
+          <h4>Who can and can't join (original wording)</h4><div class="criteria">${gloss(t.criteria || "Not provided in our copy.")}</div>
           ${contactHTML(t)}
         </div></details>
-      <p class="tc-note">A trial showing up here doesn't confirm you're eligible, or that the treatment is right for you.</p>
+      <p class="tc-note">This doesn't confirm you're eligible, or that the study is right for you. Your doctor and the study team decide that.</p>
     </article>`;
   }
 
   // ---------- results ----------
+  const GROUP_HEAD = { local: st => `Recruiting in ${st}`, soon: st => `Not yet recruiting in ${st}`,
+    verify: () => "Site status not stated or needs checking", elsewhere: () => "Recruiting in other states", not: st => `Not recruiting in ${st}` };
+  function orderStudies(studies, p) {
+    const key = cancerKey(p);
+    const fresh = t => { const d = toDate(t.updated || t.provenance?.[0]?.snapshot); return d && !isNaN(d) ? -d.getTime() : 0; };
+    // Organic order only: local recruiting group, documented condition, freshness, stable ID. No commercial input.
+    return studies.map(t => ({ t, c: classify(t, p.state), r: conditionEvidence(t, key).rank ?? 2 }))
+      .sort((a, b) => a.r - b.r || fresh(a.t) - fresh(b.t) || String(a.t.id).localeCompare(String(b.t.id)));
+  }
   function applyFilters() {
-    const p = profile || {}; const other = $("#otherStates").checked || !p.state || p.state === "any";
-    let hidden = 0;
-    const list = results.filter(t => {
-      if (!$("#incSoon").checked && t.status !== "RECRUITING") return false;
-      if (!other && !t.au.some(l => l.state === p.state)) { hidden++; return false; }
-      return true;
+    if (!cur) return;
+    const p = profile || {}; const any = !p.state || p.state === "any"; const st = any ? "Australia" : p.state;
+    const rows = orderStudies(cur.studies, p);
+    const groups = { local: [], soon: [], verify: [], elsewhere: [], not: [] };
+    rows.forEach(r => groups[r.c.group].push(r));
+    document.querySelectorAll(".stName").forEach(s => s.textContent = st);
+    $("#nSoon").textContent = groups.soon.length; $("#nVerify").textContent = groups.verify.length;
+    $("#nOther").textContent = groups.elsewhere.length; $("#nNot").textContent = groups.not.length;
+    $("#otherWrap").classList.toggle("hidden", any);
+    const on = { local: true, soon: $("#incSoon").checked, verify: $("#incVerify").checked, elsewhere: !any && $("#otherStates").checked, not: $("#incNot").checked };
+    const ordered = ["local", "soon", "verify", "elsewhere", "not"].filter(g => on[g]).flatMap(g => groups[g].map(r => Object.assign({ g }, r)));
+    let html = "", lastG = null;
+    ordered.slice(0, shown).forEach(r => {
+      if (r.g !== lastG) { html += `<h2 class="group-h">${esc(GROUP_HEAD[r.g](st))} <span class="small">(${groups[r.g].length})</span></h2>`; lastG = r.g; }
+      html += trialHTML(r.t);
     });
-    const fit = t => reasons(t).filter(r => r[0] === "ok").length;
-    const near = t => t.au.some(l => l.state === p.state) ? 1 : 0;
-    list.sort((a, b) => near(b) - near(a) || fit(b) - fit(a) || freshMonths(a) - freshMonths(b));
-    $("#list").innerHTML = list.length ? list.slice(0, shown).map(t => trialHTML(t)).join("") + (list.length > shown ? `<button class="btn-big more-btn" id="moreBtn">Show ${Math.min(20, list.length - shown)} more trials</button>` : "")
-      : `<div class="empty card"><h3>No trials found with these answers right now</h3><p>Try showing trials in other states. New trials open often, so check back, and ask your doctor about trials not listed online.</p></div>`;
-    const nAnz = list.filter(isANZ).length;
-    $("#status").textContent = `${list.length} trial${list.length === 1 ? "" : "s"}` +
-      (hidden ? ` · ${hidden} more in other states` : "") +
-      ` · checked live at ${fetchedAt?.toLocaleTimeString("en-AU", { hour: "numeric", minute: "2-digit" })}` +
-      (nAnz ? ` · ${nAnz} from the Australian registry` : "");
-    initRotators($("#list"));
+    if (ordered.length > shown) html += `<button class="btn-big more-btn" id="moreBtn">Show ${Math.min(20, ordered.length - shown)} more studies</button>`;
+    if (!groups.local.length) {
+      html = `<div class="empty card" id="noLocal"><h2>No recruiting sites found in ${any ? "Australia" : "your preferred area"} right now.</h2>
+        <p>Try other locations or opt in to updates. Your treating team may know of studies not listed here.</p>
+        <div class="row" style="justify-content:center">${!any && groups.elsewhere.length ? `<button class="btn primary" data-show-other>Show ${plural(groups.elsewhere.length, "study", "studies")} recruiting in other states</button>` : ""}
+        <a class="btn" href="#account?from=noresults">Get updates when studies open (preview)</a></div></div>` + html;
+    }
+    $("#list").innerHTML = html;
+    const sites = groups.local.reduce((n, r) => n + r.c.recHere.length, 0);
+    const anzCount = cur.studies.filter(t => t.provenance.some(x => x.source === "ANZCTR")).length;
+    $("#status").textContent = `${plural(groups.local.length, "study", "studies")} with a recruiting site in ${st} (${plural(sites, "site")})` +
+      (ordered.length > groups.local.length ? ` · ${ordered.length - groups.local.length} more shown below` : "") +
+      (anzCount ? ` · ${anzCount} from the Australian registry copy` : "");
+    renderSourceNotices();
+    renderPromo("#resPromo", "results");
     const mb = $("#moreBtn"); if (mb) mb.onclick = () => { shown += 20; applyFilters(); };
   }
-  let shown = 20;
-  function renderSourcesNote() {
+  function renderSourceNotices() {
+    const n = [];
+    if (!cur.ctOk) n.push(`<div class="notice err" role="alert"><b>We couldn't refresh ClinicalTrials.gov.</b> This is not a finding of no trials. ${cur.lastOkAt ? "Last successful check: " + fmtStamp(cur.lastOkAt) + "." : "No successful check yet in this visit."} ${cur.anzOk ? "Showing only studies from our ANZCTR copy." : ""} <button class="btn sm" data-retry>Try again</button></div>`);
+    if (cur.incomplete) n.push(`<div class="notice warn">ClinicalTrials.gov returned more than ${(MAX_PAGES * PAGE_SIZE).toLocaleString("en-AU")} records for this search. Only the first ${(MAX_PAGES * PAGE_SIZE).toLocaleString("en-AU")} were checked, so some studies may be missing.</div>`);
+    if (!cur.anzOk) n.push(`<div class="notice warn">${anzError === "missing" ? "Our copy of the Australian registry (ANZCTR) isn't available on this site, so studies listed only on ANZCTR are missing." : "We couldn't load our copy of the Australian registry (ANZCTR), so studies listed only there are missing."} <a href="https://www.anzctr.org.au/" target="_blank" rel="noopener">Search ANZCTR</a></div>`);
+    $("#srcNotice").innerHTML = n.join("");
+    $("#ctNote").innerHTML = cur.ctOk
+      ? `<a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a> ${cur.cached ? `results retrieved at ${fmtStamp(cur.at)} (a saved copy from earlier in this visit). <button class="link-btn" data-retry>Refresh now</button>` : `checked at ${fmtStamp(cur.at)}.`} Each study also shows when its registry record was last updated.`
+      : `ClinicalTrials.gov could not be reached.`;
     $("#anzNote").innerHTML = anz
-      ? `Includes trials from <a href="https://www.anzctr.org.au/" target="_blank" rel="noopener">ANZCTR</a>, the Australian registry, from our copy dated <b>${fmtDate(anz.snapshot)}</b>. ANZCTR has no live feed, so confirm these trials' status with the trial team. Trials on both registries are shown once.`
-      : `Some Australian trials are only on the Australian registry, <a href="https://www.anzctr.org.au/" target="_blank" rel="noopener">ANZCTR</a>. We haven't loaded a copy yet, so search there too.`;
+      ? `Includes studies from <a href="https://www.anzctr.org.au/" target="_blank" rel="noopener">ANZCTR</a>, the Australian registry, from our copy dated <b>${fmtDate(anz.snapshot)}</b>. ANZCTR has no live feed or site-level status, so confirm these studies' status with the study team. Studies on both registries are shown once, with both records.`
+      : `Some Australian studies are only on the Australian registry, <a href="https://www.anzctr.org.au/" target="_blank" rel="noopener">ANZCTR</a>. Search there too.`;
   }
   function renderProfile() {
     const key = cancerKey(profile);
-    $("#resTitle").textContent = key === "unsure" ? "Cancer trials in Australia" : `${cancerLabel(profile)} trials`;
-    const sp = { local: "Not spread", nearby: "Spread nearby", distant: "Spread to other parts", back: "Came back after treatment" }[profile.spread];
-    const tr = { no: "Not started treatment", current: "Receiving treatment", past: "Treated in the past" }[profile.treated];
-    $("#profChip").textContent = [cancerLabel(profile), sp, tr, profile.state === "any" ? "Anywhere in Australia" : stateName(profile.state)].filter(Boolean).join(" · ");
+    $("#resTitle").textContent = key === "unsure" ? "Studies to explore" : `${cancerLabel(profile)}: studies to explore`;
+    $("#profChip").textContent = "Your search: " + profileSummary(profile);
+  }
+  function profileSummary(p) {
+    const sp = { local: "Not spread", nearby: "Spread nearby", distant: "Spread to other parts", back: "Came back after treatment" }[p.spread];
+    const tr = { no: "Not started treatment", current: "Receiving treatment", past: "Treated in the past" }[p.treated];
+    return [cancerLabel(p), sp, tr, p.state === "any" ? "Anywhere in Australia" : stateName(p.state)].filter(Boolean).join(" · ");
   }
   async function search(force) {
     if (!profile) { location.hash = "#start"; return; }
     renderProfile();
-    $("#otherStates").checked = !profile.state || profile.state === "any";
-    const key = cancerKey(profile);
     shown = 20;
-    if (!force && key === lastKey && results.length) return applyFilters();
-    $("#list").innerHTML = ""; $("#status").textContent = "Checking for the latest trials…";
-    try {
-      results = await fetchStudies({ "query.cond": cancerQuery(profile), "query.locn": "Australia", "filter.overallStatus": "RECRUITING,NOT_YET_RECRUITING", sort: "LastUpdatePostDate:desc" });
-      results = results.filter(t => t.au.some(l => /RECRUITING/.test(l.status || "") || !l.status));
-      fetchedAt = new Date(); lastKey = key;
-      await loadAnz();
-      const clean = x => (x || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-      const ids = new Set(results.flatMap(t => [t.id, ...(t.secondaryIds || [])].map(clean)));
-      results = results.concat(anzMatches(profile).filter(t => ![t.id, ...(t.secondaryIds || [])].some(x => ids.has(clean(x)))));
-      renderSourcesNote(); applyFilters();
-    } catch (e) { $("#status").textContent = "We couldn't reach the trial registry just now (" + e.message + "). Please try again in a minute."; }
+    const key = cancerQuery(profile);
+    const hit = cache.get(key);
+    if (!force && hit && Date.now() - hit.at < CACHE_TTL && hit.ctOk) { cur = Object.assign({}, hit, { cached: hit.served++ > 0 }); return applyFilters(); }
+    const gen = ++searchGen; searchCtrl?.abort(); searchCtrl = new AbortController();
+    cur = null;
+    $("#list").innerHTML = ""; $("#srcNotice").innerHTML = ""; $("#resPromo").innerHTML = "";
+    $("#status").textContent = "Checking the registries…";
+    const [ct] = await Promise.allSettled([
+      fetchStudies({ "query.cond": key, "query.locn": "Australia", "filter.overallStatus": "RECRUITING,NOT_YET_RECRUITING", sort: "LastUpdatePostDate:desc" }, searchCtrl.signal),
+      loadAnz()
+    ]);
+    if (gen !== searchGen) return; // a newer search started: drop this response
+    const ctOk = ct.status === "fulfilled";
+    const prev = cache.get(key);
+    const ctStudies = ctOk ? ct.value.studies.filter(t => t.au.length) : [];
+    const studies = mergeSources(ctStudies, anzMatches(profile));
+    const at = ctOk ? new Date(ct.value.retrievedAt).getTime() : Date.now();
+    const res = { key, studies, at, ctOk, anzOk: !!anz, incomplete: ctOk && ct.value.incomplete, lastOkAt: ctOk ? at : prev?.lastOkAt || null, served: 1 };
+    if (ctOk) cache.set(key, res); else if (prev) prev.lastOkAt = res.lastOkAt;
+    if (!ctOk && !anz) {
+      cur = null;
+      $("#list").innerHTML = `<div class="empty card" role="alert"><h2>We couldn't refresh the registry.</h2><p>This is not a finding of no trials. ${res.lastOkAt ? "Last successful check: " + fmtStamp(res.lastOkAt) + "." : "There's been no successful check yet in this visit."}</p><button class="btn primary" data-retry>Try again</button></div>`;
+      $("#status").textContent = ""; $("#srcNotice").innerHTML = "";
+      return;
+    }
+    cur = Object.assign({}, res, { cached: false });
+    applyFilters();
   }
 
   // ---------- shortlist ----------
-  const updateCount = () => { $("#shortCount").textContent = Object.keys(shortlist).length; };
-  function setSaved(id, on) {
-    if (!on) delete shortlist[id];
-    else if (!shortlist[id]) { const t = results.find(r => r.id === id); if (t) shortlist[id] = { t, savedAt: new Date().toISOString(), savedStatus: t.status }; }
-    save(LS.short, shortlist); updateCount();
-    document.querySelectorAll(`[data-save="${id}"]`).forEach(b => { b.setAttribute("aria-pressed", !!shortlist[id]); b.innerHTML = bookmark(!!shortlist[id]); });
+  function snapshotSites(t) { const m = {}; dedupSites(t.au).forEach(l => { m[siteKey(l)] = l.status; }); return m; }
+  function migrateShortlist(s) {
+    const out = {};
+    Object.entries(s && typeof s === "object" ? s : {}).forEach(([id, x], i) => {
+      if (!x?.t) return;
+      const t = Object.assign({ interventions: [], phases: [], conditions: [], au: [] }, x.t);
+      t.status = normStatus(t.status);
+      t.au = (t.au || []).map(l => Object.assign({}, l, { status: normStatus(l.status), statusSource: l.statusSource ?? (l.status ? t.source : null) }));
+      if (!t.provenance) t.provenance = t.source === "ANZCTR" ? [{ source: "ANZCTR", id: t.id, snapshot: null }] : [{ source: "CTGOV", id: t.id, updated: t.updated, retrievedAt: x.savedAt }];
+      out[id] = { t, savedAt: x.savedAt || new Date().toISOString(), savedStatus: x.savedStatus || normStatus(t.status), savedGlobal: normStatus(x.savedGlobal || x.savedStatus || t.status),
+        savedSites: x.savedSites || snapshotSites(t), check: x.check || { lastOkAt: x.checkedAt || null, outcome: x.checkedAt ? "ok" : "saved" },
+        changes: x.changes || [], selected: x.selected ?? i < MAX_SELECT };
+    });
+    return out;
   }
-  const QUESTIONS = ["Do I meet the requirements to join any of these trials?", "How would each trial compare with my standard treatment options?",
-    "Would joining affect other treatments I could have later?", "What extra visits, tests or travel would be involved, and are costs covered?",
-    "Can you refer me, or contact the trial team for me?", "Are there trials not listed online that might suit me?"];
-  const questionsHTML = () => `<div class="card qcard"><h3>Questions for my doctor</h3><ol>${QUESTIONS.map(q => `<li>${q}</li>`).join("")}</ol></div>`;
+  const persist = () => save(LS.short, shortlist);
+  const updateCount = () => { $("#shortCount").textContent = Object.keys(shortlist).length; };
+  let toastTimer = null;
+  function toast(html, ms = 6000) {
+    const el = $("#toast"); el.innerHTML = html; el.classList.remove("hidden");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add("hidden"), ms);
+  }
+  function refreshSaveButtons(id) {
+    document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach(b => {
+      const on = !!shortlist[id]; b.setAttribute("aria-pressed", on); b.textContent = on ? "Saved to shortlist ✓" : "Save to shortlist"; b.classList.toggle("primary", !on);
+    });
+  }
+  function addSaved(t) {
+    if (!t || shortlist[t.id]) return;
+    const selected = Object.values(shortlist).filter(x => x.selected).length < MAX_SELECT;
+    // savedStatus is kept so a rollback to the previous version reads these entries correctly.
+    shortlist[t.id] = { t, savedAt: new Date().toISOString(), savedStatus: normStatus(t.status), savedGlobal: normStatus(t.status), savedSites: snapshotSites(t),
+      check: { lastOkAt: null, outcome: "saved" }, changes: [], selected };
+  }
+  function setSaved(id, on) {
+    if (on) { addSaved(findStudy(id)); toast(`Added to your shortlist. Keep exploring. <a href="#shortlist">View shortlist</a>`); }
+    else removeSaved(id);
+    persist(); updateCount(); refreshSaveButtons(id);
+  }
+  function removeSaved(id) {
+    if (!shortlist[id]) return;
+    lastRemoved = { id, entry: shortlist[id] }; delete shortlist[id];
+    persist(); updateCount(); refreshSaveButtons(id);
+    toast(`Removed from your shortlist. <button data-undo>Undo</button>`, 10000);
+    if (document.body.dataset.view === "shortlist") renderShortlist();
+  }
+  function undoRemove() {
+    if (!lastRemoved) return;
+    shortlist[lastRemoved.id] = lastRemoved.entry; const id = lastRemoved.id; lastRemoved = null;
+    persist(); updateCount(); refreshSaveButtons(id); $("#toast").classList.add("hidden");
+    if (document.body.dataset.view === "shortlist") renderShortlist();
+  }
+  const QUESTIONS = ["Do I meet the requirements to join any of these studies?", "How would each study compare with my standard treatment options?",
+    "What are the possible risks and burdens: extra visits, tests, travel and costs? Are any costs covered?",
+    "Would joining affect other treatments I could have later?", "Can you refer me, or contact the study team for me?",
+    "Are there studies not listed online that might suit me?"];
   function renderShortlist() {
     const items = Object.values(shortlist);
-    $("#shortList").innerHTML = items.length ? questionsHTML() + items.map(x => trialHTML(x.t, { changed: x.savedStatus !== x.t.status })).join("")
-      : `<div class="empty card"><h3>Nothing saved yet</h3><p>Tap the bookmark on any trial, or "Prepare questions for my doctor".</p><a class="btn primary" href="${profile ? "#results" : "#start"}">Find trials</a></div>`;
-    initRotators($("#shortList"));
-    const checked = items.map(x => x.checkedAt).filter(Boolean).sort().pop();
-    $("#shortStatus").textContent = items.length ? `${items.length} saved · status last checked ${checked ? new Date(checked).toLocaleString("en-AU") : "when saved"}` : "";
+    const nSel = items.filter(x => x.selected).length;
+    $("#shortList").innerHTML = items.length
+      ? `<div class="card qcard"><h2>Questions for my doctor</h2><ol>${QUESTIONS.map(q => `<li>${esc(q)}</li>`).join("")}</ol></div>` + items.map(x => trialHTML(x.t, { entry: x })).join("")
+      : `<div class="empty card"><h2>No studies saved yet</h2><p>Save studies while you browse. They'll appear here, ready to take to your doctor.</p><a class="btn primary" href="${profile ? "#results" : "#start"}">Find studies</a></div>`;
+    $("#printBtn").disabled = !nSel; $("#recheckBtn").disabled = !items.length;
+    $("#shortStatus").textContent = items.length ? `${plural(items.length, "study", "studies")} saved · ${nSel} selected for printing (up to ${MAX_SELECT})` : "";
+    renderPromo("#shortPromo", "shortlist");
+  }
+  function diffSites(before, after, t) {
+    const names = {}; dedupSites(t.au).forEach(l => { names[siteKey(l)] = [GENERIC.test(l.facility || "") ? "Unnamed site" : l.facility, [l.city, l.state].filter(Boolean).join(" ")].filter(Boolean).join(", "); });
+    const out = [];
+    new Set([...Object.keys(before || {}), ...Object.keys(after)]).forEach(k => {
+      const a = (before || {})[k] || "UNKNOWN", b = after[k] || "UNKNOWN";
+      if (a !== b) out.push({ what: names[k] || k.split("|").filter(Boolean).join(", ") || "A site", from: a, to: after[k] ? b : "removed from listing" });
+    });
+    return out;
   }
   async function recheck() {
     const ids = Object.keys(shortlist); if (!ids.length) return;
-    $("#shortStatus").textContent = "Re-checking status…";
-    try {
-      const nct = ids.filter(id => /^NCT/i.test(id));
-      let fresh = nct.length ? await fetchStudies({ "filter.ids": nct.join(",") }) : [];
-      await loadAnz(); if (anz) fresh = fresh.concat(anz.trials.filter(t => shortlist[t.id]));
-      const now = new Date().toISOString();
-      fresh.forEach(t => { if (shortlist[t.id]) { shortlist[t.id].t = t; shortlist[t.id].checkedAt = now; } });
-      save(LS.short, shortlist); renderShortlist();
-    } catch (e) { $("#shortStatus").textContent = "Couldn't re-check just now: " + e.message; }
+    $("#shortStatus").textContent = "Re-checking registry status…";
+    const now = new Date().toISOString();
+    const ctIds = ids.filter(id => !isANZ(shortlist[id].t));
+    let fresh = new Map(), failed = false;
+    if (ctIds.length) {
+      try { (await fetchStudies({ "filter.ids": ctIds.join(",") })).studies.forEach(t => fresh.set(t.id, t)); }
+      catch { failed = true; }
+    }
+    if (ids.some(id => isANZ(shortlist[id].t))) await loadAnz();
+    let ok = 0, bad = 0, missing = 0;
+    ids.forEach(id => {
+      const x = shortlist[id]; x.check = Object.assign({}, x.check, { lastAttemptAt: now });
+      if (isANZ(x.t)) { x.check.outcome = "snapshot"; return; }
+      if (failed) { x.check.outcome = "failed"; bad++; return; }
+      const t = fresh.get(id);
+      if (!t) { x.check.outcome = "missing"; missing++; return; }
+      // Keep the ANZCTR provenance we merged earlier.
+      t.provenance = t.provenance.concat((x.t.provenance || []).filter(p => p.source === "ANZCTR"));
+      const changes = diffSites(x.savedSites, snapshotSites(t), t);
+      if (normStatus(t.status) !== x.savedGlobal) changes.unshift({ what: "Overall study status", from: x.savedGlobal, to: normStatus(t.status) });
+      x.t = t; x.changes = changes; x.check.outcome = "ok"; x.check.lastOkAt = now; ok++;
+    });
+    persist(); renderShortlist();
+    $("#shortStatus").textContent = failed
+      ? `Couldn't reach ClinicalTrials.gov at ${fmtTime(now)}. Nothing was updated; each study shows its last successful check.`
+      : `Checked ${ok} of ${ctIds.length} ClinicalTrials.gov ${ctIds.length === 1 ? "study" : "studies"} at ${fmtTime(now)}.` + (missing ? ` ${missing} not returned by the registry.` : "") + (ids.length > ctIds.length ? " ANZCTR studies can't be re-checked live." : "");
   }
-  async function printSheet() {
-    await recheck();
-    const items = Object.values(shortlist);
-    if (profile) renderProfile();
+  function printSheet(entries, { title, intro, profileLine }) {
     const today = new Date().toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
-    $("#printSheet").innerHTML = `<h1>Clinical trials I'd like to discuss</h1>
-      <p>Prepared ${today} with Trialwise (free, independent). Status re-checked when printed.</p>
-      <p><b>About me:</b> ${esc($("#profChip").textContent || "Not given")}</p>
-      <h3>My questions</h3><ol class="p-questions">${QUESTIONS.map(q => `<li>${q}</li>`).join("")}</ol>
-      ${items.map((x, i) => { const t = x.t; const ci = contactInfo(t);
-        return `<div class="p-trial"><h3>${i + 1}. ${esc(t.officialTitle || t.title)}</h3><table>
-          <tr><td>Trial ID</td><td>${t.id} · ${isANZ(t) ? "anzctr.org.au" : "clinicaltrials.gov/study/" + t.id}</td></tr>
-          <tr><td>Status</td><td>${esc((t.status || "").replace(/_/g, " ").toLowerCase())}${x.savedStatus !== t.status ? " (changed since saved)" : ""} · ${isANZ(t) ? "registry copy " + fmtDate(anz?.snapshot) : "updated " + fmtDate(t.updated)}</td></tr>
+    $("#printSheet").innerHTML = `<h1>${esc(title)}</h1>
+      <p>Prepared ${today} with Trialwise (free, independent). ${esc(intro)}</p>
+      ${profileLine ? `<p><b>About me (self-reported):</b> ${esc(profileLine)}</p>` : ""}
+      <h2>My questions</h2><ol class="p-questions">${QUESTIONS.map(q => `<li>${esc(q)}</li>`).join("")}</ol>
+      ${entries.map((x, i) => { const t = x.t; const p = profile || {}; const c = classify(t, p.state); const ci = contactInfo(t);
+        const ev = evidence(t, p, c); const ck = x.check || {};
+        const local = c.sites.filter(l => c.any || l.state === p.state);
+        const others = c.sites.filter(l => !(c.any || l.state === p.state));
+        return `<div class="p-trial"><h3>${i + 1}. ${esc(t.title || t.officialTitle)}</h3><table>
+          <tr><td>Registry</td><td>${freshInfo(t).map(f => `${esc(f.src)} ${esc(f.id)} · ${esc(f.url)}`).join("<br>")}</td></tr>
           <tr><td>Type</td><td>${esc(studyKind(t))} · run by ${esc(t.sponsor || "not stated")}</td></tr>
-          <tr><td>Testing</td><td>${esc(t.interventions.slice(0, 5).map(i => i.name).join(", ") || "Not stated")}</td></tr>
-          <tr><td>Australian sites</td><td>${esc(sitesFor(t).slice(0, 8).map(l => `${[siteName(l), l.city, l.state].filter(Boolean).join(", ")} (${l.ss[1].toLowerCase()})`).join("; ") || "Not named")}</td></tr>
-          <tr><td>Contact</td><td>${ci.ok ? esc(ci.sites.map(s => s.contacts.slice(0, 1).map(c => `${s.facility}: ${c.name || ""} ${c.phone || ""} ${c.email || ""}`).join("")).join("; ")) : "No Australian contact listed. Referral through my doctor."}</td></tr>
+          <tr><td>Overall status</td><td>${STATUS_LABEL[c.global]}</td></tr>
+          <tr><td>Sites ${c.any ? "in Australia" : "in " + esc(p.state)}</td><td>${local.length ? esc(local.map(l => `${GENERIC.test(l.facility || "") ? "Unnamed site" : l.facility}, ${[l.city, l.state].filter(Boolean).join(" ")}: ${STATUS_LABEL[l.status].toLowerCase()}`).join("; ")) : "None listed"}</td></tr>
+          ${others.length ? `<tr><td>Other states</td><td>${esc([...new Set(others.map(l => l.state))].map(s => `${s} (${others.filter(l => l.state === s && l.status === "RECRUITING").length} recruiting)`).join(", "))}</td></tr>` : ""}
+          ${x.changes?.length ? `<tr><td>Changes</td><td>${esc(x.changes.map(ch => `${ch.what}: ${STATUS_LABEL[ch.from] || ch.from} → ${STATUS_LABEL[ch.to] || ch.to}`).join("; "))}</td></tr>` : ""}
+          <tr><td>Information date</td><td>${isANZ(t) ? `From our ANZCTR copy dated ${fmtDate(anz?.snapshot || t.provenance?.[0]?.snapshot)}; not checked live.` : ck.lastOkAt ? `Last successful registry check: ${fmtStamp(ck.lastOkAt)}.` : `Saved ${fmtStamp(x.savedAt)}; not re-checked since.`}${ck.outcome === "failed" ? ` <b>Re-check failed on ${fmtStamp(ck.lastAttemptAt)}: status may have changed.</b>` : ""}${ck.outcome === "missing" ? ` <b>Not returned by the registry on ${fmtStamp(ck.lastAttemptAt)}.</b>` : ""}</td></tr>
+          <tr><td>Why it appeared</td><td>${esc(ev.slice(0, 2).map(e => e.text).join(". "))}.</td></tr>
+          <tr><td>To ask about</td><td>${esc(ev.filter(e => e.quotes?.length).flatMap(e => e.quotes.map(([s, q]) => `${s}: “${q}”`)).join(" ") || "Medical requirements, previous treatment and test results.")}</td></tr>
+          <tr><td>Contact</td><td>${ci.ok ? esc(ci.sites.map(s => s.contacts.slice(0, 1).map(cc => `${s.facility}: ${cc.name || ""} ${cc.phone || ""} ${cc.email || ""}`).join("")).join("; ")) : "No Australian contact listed for a recruiting site. Referral through my doctor."}</td></tr>
         </table></div>`; }).join("")}
-      <p style="font-size:9pt;color:#555">A trial listing is not a recommendation and does not confirm eligibility.</p>`;
+      <p class="p-foot">A study listing is not a recommendation and does not confirm eligibility. Registry status can change; the study team confirms availability.</p>`;
     window.print();
+  }
+  function printShortlist() {
+    const entries = Object.values(shortlist).filter(x => x.selected);
+    if (!entries.length) return toast("Select at least one study to print.");
+    printSheet(entries, { title: "Clinical trials I'd like to discuss", intro: "Information comes from public registries. Dates show when it was last checked.",
+      profileLine: $("#printProfile").checked && profile ? profileSummary(profile) : "" });
+  }
+  function toggleSelect(id, on, box) {
+    const x = shortlist[id]; if (!x) return;
+    if (on && Object.values(shortlist).filter(y => y.selected).length >= MAX_SELECT) {
+      box.checked = false; return toast(`Choose up to ${MAX_SELECT} studies for one printout. Unselect one first.`);
+    }
+    x.selected = on; persist(); renderShortlist();
+    document.querySelector(`[data-select="${CSS.escape(id)}"]`)?.focus();
+  }
+  function clearLocal() {
+    if (!confirm("Clear your saved answers and shortlist from this browser?")) return;
+    [LS.profile, LS.short, LS.account, LS.photos].forEach(k => { try { localStorage.removeItem(k); } catch {} });
+    profile = null; shortlist = {}; cur = null; cache.clear(); updateCount();
+    toast("Your saved answers and shortlist were cleared from this browser.");
+    if (document.body.dataset.view === "shortlist") renderShortlist();
+    const c = $("#clearAbout"); if (c) c.textContent = "Cleared.";
+  }
+
+  // ---------- account prompt (preview) ----------
+  function renderPromo(sel, from) {
+    const el = $(sel); if (!el) return;
+    el.innerHTML = promoDismissed ? "" : `<aside class="card promo" aria-label="Optional account preview"><h2>Keep your shortlist and receive updates.</h2>
+      <p>Optional; search remains free. <b>Demo only — no account is created.</b></p>
+      <div class="row"><a class="btn primary" href="#account?from=${from}">Try the preview</a><button class="btn ghost" data-promo-dismiss>No thanks</button></div></aside>`;
   }
 
   // ---------- quiz ----------
   const steps = () => QUIZ.filter(q => !q.onlyIf || q.onlyIf(answers));
   const groupsOf = q => q.groups || [q];
   const stepDone = q => groupsOf(q).every(g => answers[g.key]);
-  let accountScreen = false;
   function optsHTML(g) {
-    return (g.postcode ? `<div class="q-pc"><label for="qPostcode">Postcode</label><input id="qPostcode" inputmode="numeric" maxlength="4" placeholder="e.g. 2010" value="${esc(answers.postcode || "")}"><span class="small">or choose a state</span></div>` : "") +
-      `<div class="q-opts${g.grid ? " grid" : ""}${g.key === "state" ? " states" : ""}">` +
+    return (g.postcode ? `<div class="q-pc"><label for="qPostcode">Postcode</label><input id="qPostcode" inputmode="numeric" maxlength="4" placeholder="e.g. 2010" value="${esc(answers.postcode || "")}" autocomplete="off"><span class="small">or choose a state</span></div>` : "") +
+      `<div class="q-opts${g.grid ? " grid" : ""}${g.key === "state" ? " states" : ""}" role="group" aria-label="${esc(g.title || g.key)}">` +
       g.options.map(([v, l]) => `<button class="q-opt${g.grid ? "" : " radio"}" data-k="${g.key}" data-v="${v}" aria-pressed="${answers[g.key] === v}"${g.key === "state" && v !== "any" ? ` title="${esc(stateName(v))}"` : ""}>${esc(l)}</button>`).join("") + `</div>`;
   }
   function renderQuiz() {
     const box = $("#qOptions");
-    if (accountScreen) return renderAccount();
-    $("#view-start").classList.remove("acct");
     const list = steps(); qi = Math.min(qi, list.length - 1); const q = list[qi];
     const main = list.filter(x => x.key !== "cancerOther"); const n = q.key === "cancerOther" ? 1 : main.indexOf(q) + 1;
-    $("#qStep").textContent = `Step ${n} of ${main.length} · ${q.label}`;
-    $("#qBar").style.width = (n / (main.length + 1) * 100) + "%";
+    $("#qStep").textContent = `${editing ? "Editing your answers · " : ""}Step ${n} of ${main.length} · ${q.label}`;
+    $("#qBar").style.width = (n / main.length * 100) + "%";
     $("#qTitle").textContent = q.title; $("#qSub").textContent = ""; $("#qHelp").textContent = q.help;
     box.className = q.groups ? "q-groups" : "";
     box.innerHTML = q.groups ? q.groups.map(g => `<fieldset class="q-group"><legend>${esc(g.title)}</legend>${optsHTML(g)}</fieldset>`).join("") : optsHTML(q);
     const last = qi === list.length - 1;
-    $("#qNext").textContent = last ? (account ? "Show my trials" : "Continue") : "Next";
-    $("#qNext").classList.toggle("hidden", !((last || q.groups) && stepDone(q)));
+    $("#qNext").textContent = last ? "Show my trials" : "Next";
+    $("#qNext").classList.toggle("hidden", !(stepDone(q) && (last || q.groups || editing)));
     $("#qBack").style.visibility = qi === 0 ? "hidden" : "visible";
+    const exit = $("#qExit"); exit.href = profile ? "#results" : "#home"; exit.setAttribute("aria-label", profile ? "Cancel and keep my previous answers" : "Cancel and go home");
     const pc = $("#qPostcode");
-    if (pc) pc.oninput = () => { answers.postcode = pc.value.trim(); const st = postcodeToState(answers.postcode); if (st) { answers.state = st;
+    if (pc) pc.oninput = () => { answers.postcode = pc.value.replace(/\D/g, "").slice(0, 4); const st = postcodeToState(answers.postcode); if (st) { answers.state = st;
       document.querySelectorAll('.q-opt[data-k="state"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.v === st)); $("#qNext").classList.toggle("hidden", !stepDone(q)); } };
-    $("#qTitle").focus?.();
-  }
-  function renderAccount() {
-    $("#view-start").classList.add("acct");
-    $("#qStep").textContent = "Last step · Your account"; $("#qBar").style.width = "100%";
-    $("#qTitle").textContent = "Create your free account";
-    $("#qSub").textContent = "Keep your answers and shortlist, and come back to new trials any time.";
-    $("#qOptions").className = "acct-form";
-    $("#qOptions").innerHTML = `<label for="acName">First name <span class="small">(optional)</span></label>
-      <input id="acName" autocomplete="given-name" maxlength="40" placeholder="e.g. Sam" value="${esc(account?.name || "")}">
-      <ul class="acct-points"><li>No email or password needed</li><li>Free, with no ads or drug company sponsors</li><li>Delete it any time from the About page</li></ul>
-      <p class="small">Your account is saved privately in this browser on this device. Signing in on other devices: coming soon.</p>
-      <button class="link-btn" id="acSkip">Continue without an account</button>`;
-    $("#qHelp").textContent = "";
-    $("#qNext").textContent = "Create account"; $("#qNext").classList.remove("hidden");
-    $("#qBack").style.visibility = "visible";
-    $("#acSkip").onclick = () => finishQuiz(false);
-    $("#acName").onkeydown = e => { if (e.key === "Enter") finishQuiz(true); };
+    $("#qTitle").focus({ preventScroll: true });
   }
   function choose(k, v) {
+    if (!ALLOWED[k]?.has(v)) return;
     const q = steps()[qi]; answers[k] = v;
     if (k === "cancer" && v !== "other") delete answers.cancerOther;
     if (k === "state") answers.postcode = postcodeToState(answers.postcode || "") === v ? answers.postcode : "";
     document.querySelectorAll(`.q-opt[data-k="${k}"]`).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
-    if (q.groups || qi === steps().length - 1) { $("#qNext").classList.toggle("hidden", !stepDone(q)); if (q.groups && stepDone(q) && k === "state") $("#qNext").focus(); return; }
+    if (q.groups || qi === steps().length - 1 || editing) { $("#qNext").classList.toggle("hidden", !stepDone(q)); if (q.groups && stepDone(q) && k === "state") $("#qNext").focus(); return; }
     setTimeout(() => { qi++; renderQuiz(); }, 160);
   }
   function next() {
-    if (accountScreen) return finishQuiz(true);
     if (qi < steps().length - 1) { qi++; return renderQuiz(); }
-    if (account) return finishQuiz(false);
-    accountScreen = true; renderQuiz();
+    const p = validProfile(answers); if (!p) return;
+    profile = p; save(LS.profile, profile); editing = false; location.hash = "#results";
   }
-  function finishQuiz(create) {
-    if (create) { account = { name: ($("#acName")?.value || "").trim().slice(0, 40), createdAt: account?.createdAt || new Date().toISOString() }; save(LS.account, account); }
-    profile = { ...answers }; save(LS.profile, profile); lastKey = ""; accountScreen = false; renderAccountUI(); location.hash = "#results";
-  }
-  function renderAccountUI() {
-    document.querySelectorAll("[data-cta]").forEach(a => {
-      if (account) { a.textContent = a.dataset.cta === "top" ? (account.name ? `Hi, ${account.name}` : "My trials") : "See my trials"; a.href = profile ? "#results" : "#start"; }
-      else { a.textContent = "Create an account"; a.href = "#start"; }
-    });
-    const box = $("#acctAbout"); if (box) box.innerHTML = account
-      ? `You created an account on this device on ${fmtDate(account.createdAt.slice(0, 10))}. <button class="link-btn" id="acDelete">Delete my account and saved trials</button>`
-      : "You don't have an account on this device.";
-    const del = $("#acDelete"); if (del) del.onclick = () => { if (confirm("Delete your account, answers and shortlist from this device?")) {
-      [LS.account, LS.profile, LS.short].forEach(k => localStorage.removeItem(k)); account = null; profile = null; shortlist = {}; updateCount(); renderAccountUI(); } };
+  function startQuiz(qs) {
+    const raw = new URLSearchParams(qs || "");
+    const pre = {};
+    raw.forEach((v, k) => { if (ALLOWED[k]?.has(v)) pre[k] = v; });  // ignore anything unexpected
+    if (/^\d{4}$/.test(raw.get("postcode") || "")) pre.postcode = raw.get("postcode");
+    editing = !!profile && raw.get("edit") === "1";
+    if (editing) answers = Object.assign({}, profile, pre);
+    else answers = pre;
+    qi = 0;
+    if (!editing) { const list = steps(); while (qi < list.length - 1 && groupsOf(list[qi]).every(g => pre[g.key])) qi++; }
+    renderQuiz();
   }
 
   // ---------- routing ----------
-  const VIEWS = ["home", "start", "results", "shortlist", "words", "about"];
+  const VIEWS = ["home", "start", "results", "shortlist", "words", "about", "account", "dashboard", "profile", "updates", "preferences", "support", "research"];
+  const DEMO_VIEWS = new Set(["account", "dashboard", "profile", "updates", "preferences", "support", "research"]);
+  let lastView = null;
   function route() {
     const [rawV, qs] = (location.hash || "#home").slice(1).split("?");
     let v = rawV; if (!VIEWS.includes(v)) v = "home";
     if (v === "results" && !profile) { location.hash = "#start"; return; }
     VIEWS.forEach(x => $("#view-" + x).classList.toggle("hidden", x !== v));
-    document.querySelectorAll(".chrome").forEach(el => el.classList.toggle("hidden", v === "start"));
-    document.querySelectorAll("[data-nav]").forEach(a => a.toggleAttribute("aria-current", a.dataset.nav === v));
+    document.querySelectorAll(".chrome").forEach(el => el.classList.toggle("hidden", v === "start" || (el.id === "demoBanner" && !DEMO_VIEWS.has(v))));
+    document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === v || (v === "profile" || v === "updates" || v === "preferences" || v === "account") && a.dataset.nav === "dashboard") a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    const findHref = profile ? "#results" : "#start";
+    $("#navFind").href = findHref; $("#topCta").href = findHref; $("#topCta").textContent = profile ? "My results" : "Find my trials";
     document.body.dataset.view = v;
-    if (v === "start") {
-      answers = {}; const pre = Object.fromEntries(new URLSearchParams(qs || ""));
-      Object.assign(answers, pre);
-      // Skip straight past any question answered by the link (e.g. a cancer-type card).
-      accountScreen = false;
-      qi = 0; const list = steps(); while (qi < list.length - 1 && groupsOf(list[qi]).every(g => pre[g.key])) qi++;
-      renderQuiz();
-    }
+    if (v === "start") startQuiz(qs);
     if (v === "results") search(false);
     if (v === "shortlist") renderShortlist();
-    hideTip(); window.scrollTo(0, 0);
+    if (DEMO_VIEWS.has(v)) window.TrialwiseDemo?.render(v, new URLSearchParams(qs || ""));
+    hideTip();
+    if (lastView !== v) {
+      $("#toast").classList.add("hidden");
+      window.scrollTo(0, 0);
+      if (v !== "start" && lastView !== null) { const h = $("#view-" + v + " h1"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } }
+    }
+    lastView = v;
   }
   window.addEventListener("hashchange", route);
 
   document.addEventListener("click", e => {
     const g = e.target.closest("abbr.g"); if (g) showTip(g); else hideTip();
     const o = e.target.closest(".q-opt"); if (o) return choose(o.dataset.k, o.dataset.v);
-    const rs = e.target.closest("[data-rot-step]"); if (rs) { const el = rs.closest(".site-rot"); return showSite(el, +el.dataset.i + +rs.dataset.rotStep); }
-    const rg = e.target.closest("[data-rot-go]"); if (rg) { const el = document.querySelector(`.tcard[data-id="${CSS.escape(rg.dataset.rotGo)}"] .site-rot`) || rg.closest(".tcard")?.querySelector(".site-rot"); if (el) { showSite(el, +rg.dataset.n); el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } return; }
     const s = e.target.closest("[data-save]"); if (s) return setSaved(s.dataset.save, !shortlist[s.dataset.save]);
-    const pr = e.target.closest("[data-prepare]"); if (pr) { setSaved(pr.dataset.prepare, true); location.hash = "#shortlist"; }
+    const rm = e.target.closest("[data-remove]"); if (rm) return removeSaved(rm.dataset.remove);
+    if (e.target.closest("[data-undo]")) return undoRemove();
+    if (e.target.closest("[data-retry]")) return search(true);
+    if (e.target.closest("[data-show-other]")) { $("#otherStates").checked = true; applyFilters(); return $("#list .tcard")?.querySelector("h3")?.scrollIntoView({ block: "center" }); }
+    if (e.target.closest("[data-promo-dismiss]")) { promoDismissed = true; document.querySelectorAll(".promo").forEach(p => p.remove()); return; }
+    if (e.target.closest("[data-clear-local]")) return clearLocal();
+    const ph = e.target.closest("[data-photos]"); if (ph) return showPhotos(ph);
+  });
+  document.addEventListener("change", e => {
+    const sel = e.target.closest("[data-select]"); if (sel) toggleSelect(sel.dataset.select, sel.checked, sel);
   });
   $("#qNext").onclick = next;
-  $("#qBack").onclick = () => { if (accountScreen) { accountScreen = false; return renderQuiz(); } if (qi > 0) { qi--; renderQuiz(); } };
-  ["#otherStates", "#incSoon"].forEach(s => $(s).addEventListener("change", applyFilters));
-  $("#printBtn").onclick = printSheet;
+  $("#qBack").onclick = () => { if (qi > 0) { qi--; renderQuiz(); } };
+  ["#otherStates", "#incSoon", "#incVerify", "#incNot"].forEach(s => $(s).addEventListener("change", () => { shown = 20; applyFilters(); }));
+  $("#printBtn").onclick = printShortlist;
   $("#recheckBtn").onclick = recheck;
-  $("#clearBtn").onclick = () => { if (confirm("Remove all saved trials?")) { shortlist = {}; save(LS.short, shortlist); updateCount(); renderShortlist(); } };
 
   $("#wordsBody").innerHTML = Object.keys(window.GLOSSARY).filter(k => !/^(tumor|leukemia|randomized|solid tumor)$/.test(k)).sort()
     .map(k => `<tr><td>${esc(k.replace(/^./, c => c.toUpperCase()))}</td><td>${esc(window.GLOSSARY[k])}</td></tr>`).join("");
 
-  fetch(API + "?" + new URLSearchParams({ "query.cond": CANCERS.unsure[1], "query.locn": "Australia", "filter.overallStatus": "RECRUITING", countTotal: "true", pageSize: "1", fields: "NCTId" }))
-    .then(r => r.json()).then(j => { if (j.totalCount) $("#statTrials").textContent = j.totalCount.toLocaleString("en-AU"); }).catch(() => {});
-
   const RAIL = [["breast","#0b1a5e"],["lung","#26346f"],["prostate","#3a5ee0"],["bowel","#5b74d6"],["blood","#8a4b5e"],["pancreas","#4d6b8a"],["melanoma","#6b5a8e"],["ovary","#2f6f7a"],["unsure","#1d2124"]];
-  $("#cancerRail").innerHTML = RAIL.map(([k, c]) => `<a class="r-card" href="#start?${k === "melanoma" || k === "ovary" ? "cancer=other&cancerOther=" + k : "cancer=" + k}"><div class="r-img" style="background:linear-gradient(160deg, ${c}, ${c}cc 60%, #8ea2e6)"><span>${esc(k === "unsure" ? "I'm not sure" : CANCERS[k][0])}</span></div><h3>${esc(k === "unsure" ? "Not sure yet" : CANCERS[k][0])}</h3><p class="muted">${k === "unsure" ? "See all cancer trials near you" : "See recruiting trials"}</p></a>`).join("");
+  $("#cancerRail").innerHTML = RAIL.map(([k, c]) => `<a class="r-card" href="#start?${k === "melanoma" || k === "ovary" ? "cancer=other&cancerOther=" + k : "cancer=" + k}"><div class="r-img" style="background:linear-gradient(160deg, ${c}, ${c}cc 60%, #8ea2e6)"><span>${esc(k === "unsure" ? "I'm not sure" : CANCERS[k][0])}</span></div><h3>${esc(k === "unsure" ? "Not sure yet" : CANCERS[k][0])}</h3><p class="muted">${k === "unsure" ? "See studies for any cancer" : "See studies to explore"}</p></a>`).join("");
 
-  updateCount(); renderAccountUI(); route();
+  // Pure functions, exposed read-only for the fixture tests and the preview module.
+  window.TrialwiseCore = Object.freeze({ normStatus, classify, localLabel, evidence, conditionEvidence, topicEvidence, mergeSources,
+    studyKind, ageText, sexText, diffSites, snapshotSites, esc, STATUS_LABEL, CANCERS, STATES, stateName, fmtStamp, fmtDate, toast });
+  window.TrialwiseApp = { route, printRaw: html => { $("#printSheet").innerHTML = html; window.print(); }, toast, esc };
+
+  shortlist = migrateShortlist(load(LS.short, {}));
+  updateCount(); route();
+})();
+</script>
+<script>
+/* ===== Previews: My Trialwise, People I support, For researchers =====
+   Fictional data, in memory only. Nothing here is stored (no localStorage, cookies or
+   network), sent, or shared. Reloading the page resets everything. Never mixed with live
+   registry results. Real accounts, messaging and sponsor recruitment are gated production
+   work: see docs/PRODUCTION_GATES.md. */
+(() => {
+  "use strict";
+  const App = window.TrialwiseApp, esc = App.esc, toast = App.toast;
+  const $ = s => document.querySelector(s);
+  const now = () => new Date().toISOString();
+  const stamp = iso => new Date(iso).toLocaleString("en-AU", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+  const SL = { RECRUITING: "Recruiting", NOT_YET_RECRUITING: "Not yet recruiting", UNKNOWN: "Status not stated" };
+  const CANCER = { breast: "Breast cancer", lung: "Lung cancer", bowel: "Bowel cancer", prostate: "Prostate cancer", melanoma: "Melanoma", pancreas: "Pancreatic cancer", other: "Another cancer", unsure: "Not sure" };
+  const STATES = ["NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT", "any"];
+  const stLabel = s => s === "any" ? "Anywhere" : s;
+
+  // Fictional studies for previews only. DEMO- IDs; not real trials or sites.
+  const STUDIES = [
+    { id: "DEMO-01", cancer: "breast", title: "Fictional study: two medicines together for breast cancer that has spread", kind: "Treatment study · Phase 2",
+      sites: [{ id: "S1", name: "Example Hospital North (fictional)", state: "NSW", status: "RECRUITING", verifiedAt: "2026-12-10" }] },
+    { id: "DEMO-02", cancer: "breast", title: "Fictional study comparing two radiotherapy schedules after breast surgery", kind: "Treatment study · Phase 3 · randomised",
+      sites: [{ id: "S2", name: "Example Cancer Centre West (fictional)", state: "NSW", status: "NOT_YET_RECRUITING", verifiedAt: "2026-12-08" }] },
+    { id: "DEMO-03", cancer: "breast", title: "Fictional exercise program during breast cancer treatment", kind: "Supportive care study",
+      sites: [{ id: "S3", name: "Example Hospital South (fictional)", state: "VIC", status: "RECRUITING", verifiedAt: "2026-12-01" }] },
+    { id: "DEMO-04", cancer: "lung", title: "Fictional early study of a new tablet for lung cancer", kind: "Treatment study · Phase 1",
+      sites: [{ id: "S4", name: "Example Hospital South (fictional)", state: "VIC", status: "RECRUITING", verifiedAt: "2026-12-05" }] },
+    { id: "DEMO-05", cancer: "lung", title: "Fictional study of a breathing support program for lung cancer", kind: "Supportive care study",
+      sites: [{ id: "S5", name: "Example Hospital North (fictional)", state: "NSW", status: "UNKNOWN", verifiedAt: null }] },
+    { id: "DEMO-06", cancer: "bowel", title: "Fictional study of a blood test to monitor bowel cancer", kind: "Diagnostic study",
+      sites: [{ id: "S6", name: "Example Hospital East (fictional)", state: "QLD", status: "RECRUITING", verifiedAt: "2026-11-28" }] },
+    { id: "DEMO-07", cancer: "prostate", title: "Fictional study of a new scan for prostate cancer", kind: "Diagnostic study · Phase 2",
+      sites: [{ id: "S7", name: "Example Hospital North (fictional)", state: "NSW", status: "RECRUITING", verifiedAt: "2026-12-11" }] }
+  ];
+  const study = id => STUDIES.find(s => s.id === id);
+
+  // Progressive questions (clinician review required before production). Answers are recorded as reported wording only.
+  const ANS = ["Told it was positive or detected", "Told it was negative or not detected", "Told something else", "Not tested, or I'm not sure", "Prefer not to say"];
+  const PQ = {
+    breast: [["her2", "HER2", "Some breast cancer studies ask about HER2. Results can be reported in different ways (for example “HER2-low”), so we only record what you were told.", ANS.concat(["Told it was HER2-low"])],
+      ["hr", "hormone receptors (ER or PR)", "Some studies are for cancers that do or don't respond to hormones.", ANS],
+      ["tn", "triple-negative breast cancer", "Some studies are only for triple-negative breast cancer.", ["My doctor said it's triple-negative", "My doctor said it isn't", "Not sure", "Prefer not to say"]]],
+    lung: [["cell", "small-cell or non-small-cell lung cancer", "Studies are usually for one type or the other.", ["Small-cell", "Non-small-cell", "Not sure", "Prefer not to say"]],
+      ["egfr", "an EGFR test result", "Some lung cancer studies ask about EGFR changes.", ANS], ["alk", "an ALK test result", "Some studies ask about ALK changes.", ANS],
+      ["kras", "a KRAS test result", "Some studies ask about KRAS changes.", ANS]],
+    bowel: [["kras", "a KRAS test result", "Some bowel cancer studies ask about KRAS.", ANS], ["braf", "a BRAF test result", "Some studies ask about BRAF.", ANS],
+      ["mmr", "mismatch repair (MMR) or MSI results", "Some studies ask about these test results.", ANS]],
+    prostate: [["hs", "whether your cancer still responds to hormone therapy", "Some prostate cancer studies ask about this.", ["Told it still responds", "Told it no longer responds", "Not sure", "Prefer not to say"]],
+      ["prior", "which treatments you've already had", "Some studies are for people who've had particular treatments.", ["Surgery or radiotherapy only", "Hormone therapy", "Chemotherapy", "Not sure", "Prefer not to say"]]],
+    melanoma: [["braf", "a BRAF test result", "Some melanoma studies ask about BRAF.", ANS], ["io", "whether you've had immunotherapy", "Some studies ask about previous immunotherapy.", ["Yes", "No", "Not sure", "Prefer not to say"]]],
+    pancreas: [["op", "whether surgery is possible", "Some studies are for cancers that can or can't be removed with surgery.", ["Told surgery is possible", "Told surgery isn't possible", "Not sure", "Prefer not to say"]],
+      ["prior", "which treatments you've already had", "Some studies ask about earlier treatment.", ["None yet", "Chemotherapy", "Surgery", "Not sure", "Prefer not to say"]]],
+    other: [["sub", "a more specific type (subtype)", "Some studies are for one subtype only.", ["My doctor told me the subtype", "Not sure", "Prefer not to say"]],
+      ["tx", "your treatment so far", "Some studies ask about earlier treatment.", ["None yet", "Currently on treatment", "Finished treatment", "Not sure", "Prefer not to say"]]]
+  };
+  const pq = c => PQ[c] || PQ.other;
+
+  const STAGES = ["To review", "Ready to discuss", "Discussed", "Contacted trial team", "Not pursuing"];
+  const BANNED = /guarantee|best treatment|\bqualify|perfect match|spots? available|cure|breakthrough|free treatment/i;
+  const K_MIN = 20;
+
+  function fresh() {
+    const t0 = now();
+    const D = {
+      account: false, notice: "",
+      profile: { cancer: "breast", state: "NSW", age: "", travel: "", appointment: "", answers: {}, skipped: {} },
+      saved: new Set(["DEMO-01"]),
+      prefs: { email: false, sms: false, sponsorUse: false, sponsorEmail: false, sponsorSms: false, frequency: "weekly", pause: false },
+      draft: null, consentLog: [], events: [], seen: new Set(), lastRefresh: t0, refreshes: 0, queue: [], dispatchLog: [],
+      cases: [
+        { id: "A", alias: "Person A", role: "Carer", cancer: "breast", state: "NSW", track: { "DEMO-01": "Ready to discuss" } },
+        { id: "B", alias: "Person B", role: "Clinician", cancer: "lung", state: "VIC", track: { "DEMO-04": "To review" } }
+      ],
+      active: "A", caseFilter: "all", nextCase: 3,
+      campaign: { status: "Draft", sponsor: "Example Research Pty Ltd (fictional)", studyId: "DEMO-01", siteId: "", audience: "Adults who say they have breast cancer that has spread, and who live in or will travel to NSW. Reviewed criteria only.",
+        copyRef: "", ethicsRef: "", expiry: "", copy: "A research study is looking at a new combination of medicines for breast cancer that has spread. A study team must assess whether it may suit you. Talk to your treating team.", checks: { ethics: false, site: false, copy: false }, history: [] },
+      invite: { dismissed: false, saved: false, referral: "closed", agree: false }
+    };
+    [["new:DEMO-03", "new", "New study listed", "A new fictional study about exercise during breast cancer treatment has been listed in VIC.", "DEMO-03"],
+     ["site:DEMO-02:S2:NOT_YET_RECRUITING", "site", "A NSW site is opening soon", "Example Cancer Centre West (fictional) is listed as not yet recruiting for DEMO-02.", "DEMO-02"],
+     ["saved:DEMO-01:S1:RECRUITING", "saved", "A study you saved was re-checked", "DEMO-01 is still listed as recruiting at Example Hospital North (fictional). Checked 10 Dec 2026.", "DEMO-01"]
+    ].forEach(([key, type, title, body, sid]) => addEvent(D, { key, type, title, body, study: sid, at: t0 }));
+    return D;
+  }
+  // One inbox event per change: the dedup key is the study/site/status, not the time of polling.
+  function addEvent(D, ev) {
+    if (D.seen.has(ev.key)) return false;
+    D.seen.add(ev.key); D.events.unshift(Object.assign({ read: false, dismissed: false }, ev)); return true;
+  }
+  let D = fresh();
+
+  // ---------- consent and dispatch rules (pure) ----------
+  function dispatchDecision(ev, p, channel, camp) {
+    const why = [];
+    if (p.pause) why.push("updates are paused");
+    if (ev.type === "sponsored") {
+      if (!p.sponsorUse) why.push("you haven't allowed your health profile to be used for sponsored invitations");
+      if (!p[channel === "email" ? "sponsorEmail" : "sponsorSms"]) why.push(`you haven't allowed sponsored invitations by ${channel === "email" ? "email" : "SMS"}`);
+      const blockers = campaignBlockers(camp);
+      if (camp.status !== "Approved (simulated)") why.push("the campaign isn't approved");
+      else if (blockers.length) why.push("the campaign no longer passes its checks");
+    } else if (!p[channel]) why.push(`you haven't turned on ${channel === "email" ? "email" : "SMS"} updates`);
+    if (ev.dismissed) why.push("you dismissed this update");
+    return { allowed: !why.length, reasons: why };
+  }
+  function campaignBlockers(c) {
+    const b = [], s = study(c.studyId), site = s?.sites.find(x => x.id === c.siteId);
+    if (!s) b.push("Choose a study.");
+    if (!site) b.push("Choose a verified Australian site.");
+    else if (site.status !== "RECRUITING" || !site.verifiedAt) b.push(`${site.name} isn't verified as recruiting (${SL[site.status]}${site.verifiedAt ? "" : ", not verified"}).`);
+    if (!c.ethicsRef.trim()) b.push("Add the ethics approval reference.");
+    if (!c.copyRef.trim()) b.push("Add the approved recruitment content reference.");
+    if (!c.expiry) b.push("Add the approval expiry date.");
+    else if (new Date(c.expiry) < new Date(new Date().toDateString())) b.push("The approval has expired.");
+    if (!c.copy.trim()) b.push("Add the recruitment wording.");
+    else { const m = c.copy.match(BANNED); if (m) b.push(`The recruitment wording uses “${m[0]}”, which isn't allowed.`); }
+    if (!c.checks.ethics || !c.checks.site || !c.checks.copy) b.push("Complete the internal review checklist.");
+    return b;
+  }
+  const suppress = n => n < K_MIN ? `Fewer than ${K_MIN}` : n.toLocaleString("en-AU");
+
+  // ---------- shared UI bits ----------
+  const head = (h, sub) => `<div class="d-head"><span class="tag">Preview</span><h1>${h}</h1><p class="lede">${sub}</p></div>`;
+  const note = () => D.notice ? `<p class="notice ok" role="status">${esc(D.notice)}</p>` : `<p class="sr-only" role="status"></p>`;
+  const sel = (label, field, opts, val, id) => `<div class="field"><label for="${id}">${label}</label><select id="${id}" data-f="${field}">${opts.map(([v, l]) => `<option value="${esc(v)}"${v === val ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></div>`;
+  const chk = (label, field, on, id, hint) => `<div class="check"><input type="checkbox" id="${id}" data-f="${field}"${on ? " checked" : ""}><label for="${id}">${label}${hint ? `<span class="small">${hint}</span>` : ""}</label></div>`;
+  const btn = (label, act, cls = "") => `<button class="btn ${cls}" data-d="${act}">${label}</button>`;
+  const metric = (n, l) => `<div class="card metric"><b>${n}</b><span>${l}</span></div>`;
+  const statusPill = s => `<span class="pill st-${{ RECRUITING: "rec", NOT_YET_RECRUITING: "soon" }[s] || "unk"}">${SL[s]}</span>`;
+  const studyCard = (s, actions = "") => `<article class="card d-study"><div class="row">${statusPill(s.sites[0].status)}<span class="tag">Fictional</span><span class="tc-id">${s.id}</span></div>
+    <h3>${esc(s.title)}</h3><p class="small">${esc(s.kind)} · ${esc(s.sites.map(x => x.name + ", " + x.state).join("; "))} · ${s.sites[0].verifiedAt ? "site checked " + esc(s.sites[0].verifiedAt) : "site status not verified"}</p>${actions}</article>`;
+
+  // ---------- views ----------
+  const V = {};
+  V.account = q => {
+    const from = q.get("from");
+    return head("Keep your shortlist and receive updates", "Optional; search remains free. Demo only — no account is created.") + note() +
+      `<div class="dgrid"><div class="card"><h2>What a future account could do</h2><ul><li>Keep your shortlist on any device</li><li>Send optional updates when new studies or sites open</li><li>Let you refine your profile over time, at your own pace</li></ul>
+        <div class="field"><label for="dEmail">Email (disabled in this preview)</label><input id="dEmail" type="email" disabled placeholder="name@example.com"></div>
+        <p class="small">No email, phone number or password is collected here. Real sign-in needs secure authentication, which isn't built yet.</p>
+        <div class="row">${btn(D.account ? "Open my demo dashboard" : "Continue as demo patient", "createAccount", "primary")}<a class="btn" href="${from === "shortlist" ? "#shortlist" : document.body.dataset.hasProfile === "1" ? "#results" : "#home"}">Continue without an account</a></div></div>
+        <div class="card"><h2>Without an account you can still</h2><ul><li>Search and read every study</li><li>Save a shortlist in this browser</li><li>Print it for your doctor</li></ul><p class="small">Nothing is switched on unless you choose it. Updates are off by default.</p></div></div>`;
+  };
+  V.dashboard = () => {
+    const unread = D.events.filter(e => !e.read && !e.dismissed && e.type !== "sponsored").length;
+    const changes = D.events.filter(e => e.type === "saved" || e.type === "site").length;
+    const next = pq(D.profile.cancer).find(([id]) => !D.profile.answers[id] && !D.profile.skipped[id]);
+    const alerts = D.prefs.pause ? "Paused" : (D.prefs.email || D.prefs.sms) ? "On" : "Off";
+    return head(D.account ? "Welcome back (demo patient)" : "My Trialwise", `Your trial journey in one place. ${D.account ? "Demo account: nothing is saved." : "You're browsing the preview without a demo account."}`) + note() +
+      `<div class="metrics">${metric(unread, "New updates")}${metric(D.saved.size, "Saved studies (fictional)")}${metric(changes, "Site changes")}</div>
+      <div class="dgrid">
+        <div class="card dark-card"><h2>New research information</h2><p>${unread ? `${unread} update${unread === 1 ? "" : "s"} to review.` : "No new studies since your last visit. That's normal."} Last checked ${stamp(D.lastRefresh)}.</p><a class="btn" href="#updates">View my updates</a></div>
+        <div class="card"><h2>Prepare for your appointment</h2><p>${D.profile.appointment ? "Appointment noted for " + esc(D.profile.appointment) + "." : "No appointment date added."} Choose studies to discuss with your oncologist.</p><a class="btn primary" href="#shortlist">Open my real shortlist</a><p class="small">Your real shortlist is separate from this preview.</p></div>
+        <div class="card"><h2>Has anything changed?</h2><p>${next ? `One optional question: has your doctor mentioned ${esc(next[1])}?` : "No questions waiting."} Update only what you know.</p><a class="btn" href="#profile">Update my profile</a></div>
+        <div class="card"><h2>Manage updates</h2><p>Updates: <b>${alerts}</b>. Choose email, SMS and research invitations separately.</p><div class="row"><a class="btn" href="#preferences">Update preferences</a>${btn(D.prefs.pause ? "Resume updates" : "Pause updates", "togglePause", "ghost")}</div></div>
+        <div class="card"><h2>Saved studies (fictional)</h2>${[...D.saved].map(id => `<p>${esc(study(id).title)} <span class="small">${id}</span></p>`).join("") || "<p>None saved.</p>"}</div>
+      </div>`;
+  };
+  V.profile = () => {
+    const P = D.profile, qs = pq(P.cancer);
+    const next = qs.find(([id]) => !P.answers[id] && !P.skipped[id]);
+    const answered = qs.filter(([id]) => P.answers[id]);
+    return head("My profile", "Only share what you know. Everything beyond cancer type and location is optional, and missing answers never hide studies.") + note() +
+      `<div class="dgrid"><div class="card"><h2>Search details</h2>
+        ${sel("Cancer type", "p.cancer", Object.entries(CANCER), P.cancer, "dpC")}
+        ${sel("Preferred location", "p.state", STATES.map(s => [s, stLabel(s)]), P.state, "dpS")}
+        ${sel("Age range (optional)", "p.age", [["", "Not answered"], ["18-39", "18–39"], ["40-59", "40–59"], ["60-74", "60–74"], ["75+", "75 or over"], ["no", "Prefer not to say"]], P.age, "dpA")}
+        ${sel("Travel (optional)", "p.travel", [["", "Not answered"], ["state", "Within my state"], ["interstate", "I could travel interstate"], ["unsure", "Not sure"]], P.travel, "dpT")}
+        <div class="field"><label for="dpD">Next appointment (optional)</label><input id="dpD" type="date" data-f="p.appointment" value="${esc(P.appointment)}"></div>
+        <p class="small">Saved in memory for this preview only.</p></div>
+      <div class="card">${next ? `<span class="tag">Optional question</span><h2 style="margin-top:10px">Has your doctor mentioned ${esc(next[1])}?</h2>
+          <p>${esc(next[2])} You can skip or say you're not sure.</p>
+          <fieldset class="d-opts"><legend class="sr-only">Your answer</legend>${next[3].map((o, i) => `<button class="btn" data-d="answer:${next[0]}:${i}">${esc(o)}</button>`).join("")}</fieldset>
+          <div class="row">${btn("Skip this question", "skip:" + next[0], "ghost")}</div>
+          <p class="small">Self-reported. Trialwise doesn't interpret test results or decide what they mean.</p>`
+        : `<h2>No more questions</h2><p>You've answered or skipped every optional question for ${esc(CANCER[P.cancer])}.</p>${Object.keys(P.skipped).length ? btn("Ask skipped questions again", "unskip") : ""}`}
+      </div></div>
+      <div class="card"><h2>Your answers</h2>${answered.length ? `<table class="site-table"><thead><tr><th scope="col">Question</th><th scope="col">What you told us</th><th scope="col">Source and date</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>${answered.map(([id, term]) => { const a = P.answers[id];
+          return `<tr><td>${esc(term)}</td><td>${esc(a.value)}</td><td>Self-reported · ${stamp(a.at)}</td><td>${btn("Edit", "edit:" + id, "sm")} ${btn("Delete", "del:" + id, "sm ghost")}</td></tr>`; }).join("")}</tbody></table>` : "<p>No optional answers yet.</p>"}</div>`;
+  };
+  V.updates = () => {
+    const evs = D.events.filter(e => !e.dismissed);
+    const p = D.prefs, inviteVisible = p.sponsorUse && !D.invite.dismissed;
+    const camp = D.campaign;
+    return head("My updates", `New information since your last visit. Last refreshed ${stamp(D.lastRefresh)}.`) + note() +
+      (p.pause ? `<p class="notice warn">Updates are paused. You'll still see changes here, but nothing would be sent. ${btn("Resume", "togglePause", "sm")}</p>` : "") +
+      `<div class="row" style="margin-bottom:12px">${btn("Simulate registry refresh", "refresh")}${btn("Mark all read", "readAll", "ghost")}</div>
+      <h2 class="group-h">Study and site updates</h2>
+      ${evs.filter(e => e.type !== "sponsored").map(e => `<article class="card d-ev${e.read ? " read" : ""}"><div class="row"><span class="tag">${{ new: "New study", site: "Site update", saved: "Saved study" }[e.type]}</span><span class="small">${e.read ? "Read" : "New"} · ${stamp(e.at)}</span></div>
+          <h3>${esc(e.title)}</h3><p>${esc(e.body)}</p><div class="row">${e.read ? "" : btn("Mark as read", "read:" + e.key, "sm")}${D.saved.has(e.study) ? `<span class="small">Saved</span>` : btn("Save study", "saveStudy:" + e.study, "sm")}${btn("Dismiss", "dismiss:" + e.key, "sm ghost")}</div></article>`).join("") || `<div class="card"><p>No changes since your last visit.</p></div>`}
+      <h2 class="group-h">Sponsored research invitations</h2>
+      ${inviteVisible ? `<article class="card d-ev sponsored"><span class="pill st-soon">Sponsored research invitation · Funded by ${esc(camp.sponsor)}</span>
+          <h3 style="margin-top:10px">${esc(study(camp.studyId).title)}</h3>
+          <p>${esc(camp.copy)}</p>
+          <p class="small">Search rankings are independent. A study team must assess eligibility. No sponsor has received your details. Campaign status: ${esc(camp.status)}${camp.status === "Approved (simulated)" ? "" : " — in production this invitation would not be shown until approved"}.</p>
+          <div class="row">${btn("View study", "viewInvite", "sm")}${btn(D.invite.saved ? "Saved ✓" : "Save", "saveInvite", "sm")}${btn("Not interested", "notInterested", "sm ghost")}<a class="btn sm ghost" href="#preferences">Manage preferences</a></div>
+          ${D.invite.referral === "closed" ? `<p>${btn("Share my details with the study team…", "openReferral", "sm")}</p>` : ""}
+          ${D.invite.referral === "open" ? `<div class="notice ref"><h4>Separate, optional permission</h4><p>Share <b>first name, contact details, cancer type and state</b> with <b>Example Hospital North study team (fictional)</b> for <b>${esc(camp.studyId)} only</b>, so they can contact you about whether it may suit you.</p>
+              ${chk("I agree to share these details for this study only", "inv.agree", D.invite.agree, "dInvAgree")}
+              <div class="row">${btn("Confirm (demo)", "confirmReferral", "primary sm")}${btn("Cancel", "closeReferral", "sm ghost")}</div></div>` : ""}
+          ${D.invite.referral === "done" ? `<p class="notice ok">Demo only: nothing was shared. In a real service, your details would go only to the named team, and you could withdraw.</p>` : ""}
+        </article>`
+        : `<div class="card"><p>${D.invite.dismissed ? "You dismissed the sponsored invitation." : "No sponsored invitations are shown because you haven't allowed Trialwise to use your health profile for them."} <a href="#preferences">Manage permissions</a></p></div>`}
+      <h2 class="group-h">What would be sent (simulation)</h2>
+      <div class="card"><p>Messages would only say “New research updates are available” and link here. They'd never mention your diagnosis.</p>
+        <div class="row">${btn("Queue simulated messages", "queue")}${btn("Run send-time check", "process", "ghost")}</div>
+        <p class="small">Queued: ${D.queue.length}. Messages sent by this preview: <b>0</b>.</p>
+        ${D.dispatchLog.length ? `<ul class="log">${D.dispatchLog.slice(0, 12).map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}</div>`;
+  };
+  V.preferences = () => {
+    const d = D.draft || (D.draft = Object.assign({}, D.prefs));
+    const half = (d.sponsorEmail || d.sponsorSms) && !d.sponsorUse;
+    return head("Your trial updates", "Choose separately what you'd like. Everything starts off, and search works the same whatever you choose.") + note() +
+      `<div class="dgrid"><div class="card"><h2>Study and site updates</h2>
+        ${chk("Email me about new studies and site changes", "d.email", d.email, "dPrE")}
+        ${chk("Send me SMS updates", "d.sms", d.sms, "dPrS")}
+        <p class="small">Contact details aren't collected in this preview. A real service would verify them first.</p>
+        <h2 style="margin-top:18px">Sponsored research invitations</h2>
+        <p class="small">These come from research organisations that fund clearly labelled invitations. They don't change search results. You need both the permission to use your profile <b>and</b> a channel.</p>
+        ${chk("Allow Trialwise to use my health profile to identify relevant sponsored research invitations", "d.sponsorUse", d.sponsorUse, "dPrU", "No sponsor receives my identity through this permission.")}
+        ${chk("Receive sponsored research invitations by email", "d.sponsorEmail", d.sponsorEmail, "dPrSE")}
+        ${chk("Receive sponsored research invitations by SMS", "d.sponsorSms", d.sponsorSms, "dPrSS")}
+        ${half ? `<p class="notice warn" role="note">You won't receive sponsored invitations: you've chosen a channel but haven't allowed your health profile to be used for them.</p>` : ""}
+      </div><div class="card"><h2>How often and control</h2>
+        ${sel("How often", "d.frequency", [["instant", "When new studies appear"], ["weekly", "Weekly summary"], ["monthly", "Monthly summary"]], d.frequency, "dPrF")}
+        ${chk("Pause all updates", "d.pause", d.pause, "dPrP")}
+        <div class="row">${btn("Save preferences (demo)", "savePrefs", "primary")}${btn("Turn off everything", "unsubscribe")}</div>
+        <p class="small">You can withdraw at any time without losing search. Nothing is sent from this preview.</p>
+        <h3>Your choices so far</h3>${D.consentLog.length ? `<ul class="log">${D.consentLog.slice(0, 10).map(c => `<li>${stamp(c.at)} · ${esc(c.purpose)} · ${esc(c.action)} · notice ${esc(c.notice)}</li>`).join("")}</ul>` : "<p class='small'>No choices recorded yet.</p>"}
+        <h3>Privacy</h3><p class="small">In a real service you could download or delete your data. Here, reloading the page deletes everything.</p>${btn("Delete all preview data now", "reset", "ghost")}
+      </div></div>`;
+  };
+  V.support = () => {
+    const c = D.cases.find(x => x.id === D.active);
+    const counts = STAGES.map(s => [s, Object.values(c?.track || {}).filter(v => v === s).length]);
+    const tracked = Object.entries(c?.track || {}).filter(([, s]) => D.caseFilter === "all" || s === D.caseFilter);
+    const potential = c ? STUDIES.filter(s => (c.cancer === "unsure" || s.cancer === c.cancer) && (c.state === "any" || s.sites.some(x => x.state === c.state)) && !c.track[s.id]) : [];
+    return head("People I support", "For carers, family and clinicians. Each person has their own profile, studies and progress. Fictional people only.") + note() +
+      `<div class="dlayout"><aside class="card"><h2>People</h2><div class="stack">${D.cases.map(x => `<button class="btn person${x.id === D.active ? " active" : ""}" data-d="case:${x.id}" aria-pressed="${x.id === D.active}">${esc(x.alias)} · ${esc(CANCER[x.cancer])}<span class="small">${esc(x.role)}</span></button>`).join("")}
+        ${btn("+ Add a person", "addCase", "primary")}</div>
+        <p class="small">Real sharing between a patient and carer would need the patient's permission, access you can revoke, and an audit trail. Not built yet.</p></aside>
+      <div>${c ? `<div class="card"><div class="row"><h2 style="margin:0">${esc(c.alias)}</h2><span class="tag">${esc(c.role)}</span></div>
+          <div class="dgrid3">${sel("Cancer type", "c.cancer", Object.entries(CANCER), c.cancer, "dcC")}${sel("Location", "c.state", STATES.map(s => [s, stLabel(s)]), c.state, "dcS")}${sel("My role", "c.role", [["Carer", "Carer"], ["Family or friend", "Family or friend"], ["Clinician", "Clinician"]], c.role, "dcR")}</div>
+          <div class="row">${btn("Print ready-to-discuss", "printCase")}${btn("Remove this person", "removeCase", "ghost")}</div></div>
+        <div class="metrics">${counts.slice(0, 3).map(([s, n]) => metric(n, s)).join("")}</div>
+        <h2 class="group-h">Tracked studies</h2>
+        <div class="row filter" role="group" aria-label="Filter by progress">${[["all", "All"]].concat(STAGES.map(s => [s, s])).map(([v, l]) => `<button class="btn sm${D.caseFilter === v ? " active" : ""}" aria-pressed="${D.caseFilter === v}" data-d="filter:${v}">${esc(l)} (${v === "all" ? Object.keys(c.track).length : counts.find(x => x[0] === v)[1]})</button>`).join("")}</div>
+        ${tracked.map(([id, st]) => studyCard(study(id), `<div class="row">${sel("Progress", "stage." + id, STAGES.map(s => [s, s]), st, "dst" + id)}${btn("Stop tracking", "untrack:" + id, "sm ghost")}</div>`)).join("") || `<div class="card"><p>No tracked studies${D.caseFilter === "all" ? " yet" : " with this progress"}.</p></div>`}
+        <h2 class="group-h">Studies to look at for ${esc(c.alias)}</h2>
+        ${potential.map(s => studyCard(s, btn("Add to review", "track:" + s.id, "primary sm"))).join("") || `<div class="card"><p>No more fictional studies match ${esc(c.alias)}'s details.</p></div>`}`
+      : `<div class="card"><h2>No people yet</h2><p>Add a person to start tracking studies for them.</p></div>`}</div></div>`;
+  };
+  V.research = () => {
+    const c = D.campaign, s = study(c.studyId), blockers = campaignBlockers(c);
+    const funnel = [["Profiles that allowed sponsored use", 420], ["Matched reviewed criteria", 136], ["Invitations shown (simulated)", 128], ["Viewed study information", 41], ["Chose “Not interested”", 23], ["Authorised a referral", 12]];
+    const editable = c.status === "Draft";
+    const dis = editable ? "" : " disabled";
+    return head("Trialwise for researchers", "Sponsor recruitment workspace. Aggregate, fictional data only. Production access would be separate and permission-controlled.") + note() +
+      `<div class="dgrid"><div class="card"><div class="row"><span class="pill st-${c.status.startsWith("Approved") ? "rec" : c.status === "Draft" ? "unk" : "soon"}">${esc(c.status)}</span><span class="tag">Simulation</span></div>
+        <h2 style="margin-top:10px">Study recruitment campaign</h2>
+        <p class="small">Sponsor: ${esc(c.sponsor)}</p>
+        <fieldset class="plain"${dis}><legend class="sr-only">Campaign details</legend>
+        ${sel("Study (registry ID)", "k.studyId", STUDIES.map(x => [x.id, x.id + " · " + x.title]), c.studyId, "dkS")}
+        ${sel("Australian site", "k.siteId", [["", "Choose a site"]].concat(s.sites.map(x => [x.id, `${x.name}, ${x.state} · ${SL[x.status]}${x.verifiedAt ? " · verified " + x.verifiedAt : " · not verified"}`])), c.siteId, "dkSite")}
+        <div class="field"><label for="dkA">Audience rules (reviewed criteria)</label><textarea id="dkA" data-f="k.audience" rows="3">${esc(c.audience)}</textarea></div>
+        <div class="field"><label for="dkCopy">Recruitment wording</label><textarea id="dkCopy" data-f="k.copy" rows="3">${esc(c.copy)}</textarea></div>
+        <div class="field"><label for="dkC">Approved content reference</label><input id="dkC" data-f="k.copyRef" value="${esc(c.copyRef)}" placeholder="e.g. DEMO-COPY-v1"></div>
+        <div class="field"><label for="dkE">Ethics approval reference</label><input id="dkE" data-f="k.ethicsRef" value="${esc(c.ethicsRef)}" placeholder="e.g. DEMO-HREC-0001"></div>
+        <div class="field"><label for="dkX">Approval expiry</label><input id="dkX" type="date" data-f="k.expiry" value="${esc(c.expiry)}"></div>
+        <h3>Internal review checklist (simulated)</h3>
+        ${chk("Ethics approval reference checked", "k.ethics", c.checks.ethics, "dkc1")}${chk("Australian site recruiting status verified", "k.site", c.checks.site, "dkc2")}${chk("Recruitment wording matches approved content", "k.copyc", c.checks.copy, "dkc3")}
+        </fieldset>
+        ${blockers.length ? `<div class="notice warn" role="note"><b>Not ready for review:</b><ul>${blockers.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div>` : `<p class="notice ok">All checks complete. Ready to request review.</p>`}
+        <div class="row">${c.status === "Draft" ? btn("Request review", "review", "primary") : ""}${c.status === "Review requested" ? btn("Approve (simulated reviewer)", "approve", "primary") + btn("Return to draft", "draft") : ""}${c.status === "Approved (simulated)" ? btn("Pause", "pause") + btn("End campaign", "end", "ghost") : ""}${c.status === "Paused" ? btn("Resume", "resume") + btn("End campaign", "end", "ghost") : ""}${c.status === "Ended" ? btn("Start a new draft", "newDraft") : ""}</div>
+        <p class="small">Simulated approval is not real ethics or legal approval. There is no send control: invitations only appear in the patient preview.</p>
+        ${c.history.length ? `<h3>History</h3><ul class="log">${c.history.map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
+      </div>
+      <div class="card"><h2>Illustrative campaign funnel</h2><p class="small">Aggregate counts only. Counts under ${K_MIN} are suppressed.</p>
+        ${funnel.map(([l, n]) => `<div class="fun"><div class="row"><span>${esc(l)}</span><b>${suppress(n)}</b></div><div class="bar" aria-hidden="true"><i style="width:${n < K_MIN ? 0 : Math.round(n / funnel[0][1] * 100)}%"></i></div></div>`).join("")}
+        <p class="small">Fictional counts, not forecasts. No individual records, patient lists, contact details or downloads are available to sponsors. Funding never changes organic search ranking.</p>
+      </div></div>
+      <div class="card"><h2>Patient invitation preview</h2><span class="pill st-soon">Sponsored research invitation · Funded by ${esc(c.sponsor)}</span>
+        <p style="margin-top:10px">${esc(c.copy)}</p><p class="small">Search rankings are independent. A study team must assess eligibility.</p><a class="btn" href="#updates">View patient inbox</a></div>`;
+  };
+
+  // ---------- actions ----------
+  const LOG = (purpose, action) => D.consentLog.unshift({ purpose, action, notice: "demo-v1", at: now() });
+  const PURPOSE = { email: "Study updates by email", sms: "Study updates by SMS", sponsorUse: "Use health profile for sponsored invitations", sponsorEmail: "Sponsored invitations by email", sponsorSms: "Sponsored invitations by SMS", pause: "Pause all updates", frequency: "Update frequency" };
+  function commitPrefs(next) {
+    Object.keys(PURPOSE).forEach(k => { if (next[k] !== D.prefs[k]) LOG(PURPOSE[k], k === "frequency" ? `set to ${next[k]}` : next[k] ? "turned on" : "turned off"); });
+    D.prefs = Object.assign({}, next); D.draft = null;
+  }
+  function act(a, el) {
+    const [k, v, w] = a.split(":");
+    const c = D.cases.find(x => x.id === D.active), camp = D.campaign;
+    D.notice = "";
+    switch (k) {
+      case "createAccount": D.account = true; location.hash = "#dashboard"; return;
+      case "togglePause": commitPrefs(Object.assign({}, D.prefs, { pause: !D.prefs.pause })); D.notice = D.prefs.pause ? "Updates paused. Nothing will be sent." : "Updates resumed (demo)."; break;
+      case "answer": { const q = pq(D.profile.cancer).find(x => x[0] === v); D.profile.answers[v] = { value: q[3][+w], source: "self-reported", at: now() }; delete D.profile.skipped[v]; D.notice = "Answer saved in memory for this preview."; break; }
+      case "skip": D.profile.skipped[v] = true; D.notice = "Question skipped. This won't hide any studies."; break;
+      case "unskip": D.profile.skipped = {}; break;
+      case "edit": delete D.profile.answers[v]; delete D.profile.skipped[v]; D.notice = "Answer the question again below."; break;
+      case "del": delete D.profile.answers[v]; D.profile.skipped[v] = true; D.notice = "Answer deleted."; break;
+      case "refresh": {
+        D.refreshes++; D.lastRefresh = now();
+        const added = addEvent(D, { key: "site:DEMO-05:S5:RECRUITING", type: "site", title: "A NSW site may now be recruiting", body: "Example Hospital North (fictional) is now listed as recruiting for DEMO-05. Check the current listing before discussing it.", study: "DEMO-05", at: now() });
+        D.notice = added ? "Simulated refresh found 1 change." : "Simulated refresh: no changes since the last check. No duplicate update created."; break;
+      }
+      case "readAll": D.events.forEach(e => e.read = true); D.notice = "All updates marked as read."; break;
+      case "read": D.events.find(e => e.key === a.slice(5)).read = true; D.notice = "Update marked as read."; break;
+      case "dismiss": D.events.find(e => e.key === a.slice(8)).dismissed = true; D.notice = "Update dismissed."; break;
+      case "saveStudy": D.saved.add(v); D.notice = "Saved to your preview list."; break;
+      case "viewInvite": D.notice = `Preview: ${study(camp.studyId).title}. In a real service this opens the full study listing.`; break;
+      case "saveInvite": D.invite.saved = true; D.saved.add(camp.studyId); D.notice = "Saved to your preview list. Nothing was shared."; break;
+      case "notInterested": D.invite.dismissed = true; D.notice = "Invitation dismissed. You won't see it again in this preview."; break;
+      case "openReferral": D.invite.referral = "open"; D.invite.agree = false; break;
+      case "closeReferral": D.invite.referral = "closed"; break;
+      case "confirmReferral": if (!D.invite.agree) { D.notice = "Tick the box to agree first, or choose Cancel."; break; } D.invite.referral = "done"; break;
+      case "queue": {
+        const evs = D.events.filter(e => !e.read && !e.dismissed && e.type !== "sponsored");
+        if (D.prefs.sponsorUse && !D.invite.dismissed) evs.push({ key: "invite", type: "sponsored" });
+        evs.forEach(e => ["email", "sms"].forEach(ch => { if (!D.queue.some(q => q.key === e.key && q.ch === ch)) D.queue.push({ key: e.key, ch, type: e.type }); }));
+        D.notice = `${D.queue.length} simulated messages queued. Permissions are checked again at send time.`; break;
+      }
+      case "process": {
+        if (!D.queue.length) { D.notice = "Nothing queued."; break; }
+        D.queue.forEach(q => { const ev = D.events.find(e => e.key === q.key) || { type: q.type, dismissed: D.invite.dismissed };
+          const r = dispatchDecision(ev, D.prefs, q.ch, camp);
+          D.dispatchLog.unshift(`${stamp(now())} · ${q.ch === "email" ? "Email" : "SMS"} · ${q.type === "sponsored" ? "sponsored invitation" : "study update"}: ${r.allowed ? "would be eligible to send. Not sent: this is a preview." : "suppressed because " + r.reasons.join("; ")}.`); });
+        D.queue = []; D.notice = "Send-time check finished. 0 messages sent."; break;
+      }
+      case "savePrefs": commitPrefs(D.draft || D.prefs); D.notice = "Preferences saved in memory. Nothing sent."; break;
+      case "unsubscribe": commitPrefs({ email: false, sms: false, sponsorUse: false, sponsorEmail: false, sponsorSms: false, frequency: D.prefs.frequency, pause: false }); D.notice = "All update permissions turned off."; break;
+      case "reset": D = fresh(); D.notice = "All preview data deleted."; break;
+      case "case": D.active = v; D.caseFilter = "all"; break;
+      case "addCase": { const id = "C" + D.nextCase; D.cases.push({ id, alias: "Person " + String.fromCharCode(64 + D.nextCase), role: "Carer", cancer: "unsure", state: "any", track: {} }); D.nextCase++; D.active = id; D.caseFilter = "all"; D.notice = "Person added. Fictional details only."; break; }
+      case "removeCase": D.cases = D.cases.filter(x => x.id !== D.active); D.active = D.cases[0]?.id || null; D.notice = "Person removed."; break;
+      case "filter": D.caseFilter = a.slice(7); break;
+      case "track": c.track[v] = "To review"; D.notice = "Added to review."; break;
+      case "untrack": delete c.track[v]; D.notice = "Stopped tracking."; break;
+      case "printCase": {
+        const ids = Object.keys(c.track).filter(id => c.track[id] === "Ready to discuss");
+        if (!ids.length) { D.notice = "Mark at least one study as “Ready to discuss” first."; break; }
+        App.printRaw(`<h1>Studies to discuss: ${esc(c.alias)}</h1><p><b>Fictional preview. Not for clinical use.</b> No registry check performed.</p>
+          ${ids.map(id => { const s = study(id); return `<div class="p-trial"><h3>${esc(s.title)}</h3><p>${esc(id)} · ${esc(s.kind)} · ${esc(s.sites.map(x => `${x.name}, ${x.state}: ${SL[x.status]}`).join("; "))}</p></div>`; }).join("")}
+          <h2>Questions</h2><ol><li>Could this study suit them?</li><li>How does it compare with standard treatment?</li><li>What are the risks, visits, travel and costs?</li><li>Could you contact the study team?</li></ol>`);
+        return;
+      }
+      case "review": if (campaignBlockers(camp).length) { D.notice = "Fix the items listed before requesting review."; break; } camp.status = "Review requested"; camp.history.unshift(`${stamp(now())} · Review requested (simulated)`); D.notice = "Review requested. No campaign was sent."; break;
+      case "approve": if (campaignBlockers(camp).length) { D.notice = "Can't approve: checks no longer pass."; camp.status = "Draft"; break; } camp.status = "Approved (simulated)"; camp.history.unshift(`${stamp(now())} · Approved by simulated reviewer`); D.notice = "Simulated approval only. Nothing was sent."; break;
+      case "draft": camp.status = "Draft"; camp.history.unshift(`${stamp(now())} · Returned to draft`); break;
+      case "pause": camp.status = "Paused"; camp.history.unshift(`${stamp(now())} · Paused`); break;
+      case "resume": if (campaignBlockers(camp).length) { D.notice = "Can't resume: checks no longer pass."; break; } camp.status = "Approved (simulated)"; camp.history.unshift(`${stamp(now())} · Resumed`); break;
+      case "end": camp.status = "Ended"; camp.history.unshift(`${stamp(now())} · Ended`); break;
+      case "newDraft": camp.status = "Draft"; camp.checks = { ethics: false, site: false, copy: false }; camp.history.unshift(`${stamp(now())} · New draft`); break;
+    }
+    rerender();
+  }
+  function field(f, el) {
+    const val = el.type === "checkbox" ? el.checked : el.value;
+    const [scope, key] = [f.slice(0, f.indexOf(".")), f.slice(f.indexOf(".") + 1)];
+    const c = D.cases.find(x => x.id === D.active), camp = D.campaign;
+    if (scope === "p") { D.profile[key] = val; if (key === "cancer") D.profile.skipped = {}; }
+    else if (scope === "d") { D.draft = Object.assign(D.draft || Object.assign({}, D.prefs), { [key]: val }); }
+    else if (scope === "c") c[key] = val;
+    else if (scope === "stage") c.track[key] = val;
+    else if (scope === "inv") D.invite.agree = val;
+    else if (scope === "k") {
+      if (key === "ethics" || key === "site") camp.checks[key] = val;
+      else if (key === "copyc") camp.checks.copy = val;
+      else {
+        camp[key] = val;
+        // Changing what was reviewed clears the matching review tick.
+        if (key === "studyId") { camp.siteId = ""; camp.checks.site = false; }
+        if (key === "siteId") camp.checks.site = false;
+        if (key === "copy" || key === "copyRef") camp.checks.copy = false;
+        if (key === "ethicsRef") camp.checks.ethics = false;
+      }
+      if (camp.status === "Approved (simulated)" && campaignBlockers(camp).length) { camp.status = "Paused"; camp.history.unshift(`${stamp(now())} · Paused automatically: checks no longer pass`); }
+    }
+    D.notice = "";
+    // Text fields re-render on change (blur), so typing isn't interrupted.
+    rerender();
+  }
+
+  let currentView = null, currentQuery = new URLSearchParams();
+  function render(v, q) {
+    currentView = v; currentQuery = q || new URLSearchParams();
+    document.body.dataset.hasProfile = (() => { try { return localStorage.getItem("tw.profile.v2") ? "1" : "0"; } catch { return "0"; } })();
+    $("#view-" + v).innerHTML = V[v](currentQuery);
+  }
+  function rerender() {
+    if (!currentView) return;
+    const a = document.activeElement;
+    const key = a?.dataset?.d ? `[data-d="${CSS.escape(a.dataset.d)}"]` : a?.dataset?.f ? `[data-f="${CSS.escape(a.dataset.f)}"]` : null;
+    render(currentView, currentQuery);
+    const back = key && document.querySelector(`#view-${currentView} ${key}`);
+    if (back) back.focus({ preventScroll: true });
+    else if (D.notice) document.querySelector(`#view-${currentView} [role=status]`)?.setAttribute("tabindex", "-1");
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-d]"); if (!b || !b.closest(".demo-view")) return;
+    act(b.dataset.d, b);
+  });
+  document.addEventListener("change", e => {
+    const f = e.target.closest("[data-f]"); if (!f || !f.closest(".demo-view")) return;
+    field(f.dataset.f, f);
+  });
+
+  window.TrialwiseDemo = { render, _rules: Object.freeze({ dispatchDecision, campaignBlockers, suppress }) };
+  App.route();
 })();
 </script>
 </body>

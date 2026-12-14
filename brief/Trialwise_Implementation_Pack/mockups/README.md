@@ -1,0 +1,4 @@
+# Interactive design reference
+Open `index.html` locally in a browser. No dependencies, backend or external requests. All studies, sponsor names and profile examples are fictional. Do not enter real information. The mockup illustrates desired hierarchy and flows; the original site's assets and glossary must be preserved by the implementation agent. Research navigation is exposed for review only; the production portal must be separated and permission controlled.
+
+Screens: homepage, four-question onboarding, results/filtering, shortlist, optional demo account, dashboard, progressive profile, updates, consent preferences, support and research. Screenshots are captured from the actual mockup. The proposed sponsor counts are illustrative. The simulated review never sends a campaign. Profile and consent state are in memory only. The reference is intentionally not a live registry client.

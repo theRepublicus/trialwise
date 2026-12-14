@@ -1,0 +1,18 @@
+cards:
+ACTRN12699000011 | Recruiting | Testing a new treatment for breast cancer | r-ok:✓Matches your selected cancer type / r-ok:✓Within your preferred location / r-q:?Your cancer stage needs checking / r-q:?Previous treatment and test results need checking
+DEMO-T01 | Recruiting | Testing a new treatment for breast cancer | r-ok:✓Matches your selected cancer type / r-ok:✓Within your preferred location / r-q:?Your cancer stage needs checking / r-q:?Previous treatment and test results need checking
+DEMO-T02 | Recruiting | Testing a new treatment for breast cancer | r-ok:✓Matches your selected cancer type / r-ok:✓Within your preferred location / r-q:?Your cancer stage needs checking / r-q:?Previous treatment and test results need checking
+DEMO-T04 | Recruiting | Testing a new treatment for breast cancer | r-ok:✓Matches your selected cancer type / r-ok:✓Within your preferred location / r-q:?Your cancer stage needs checking / r-q:?Previous treatment and test results need checking
+DEMO-T06 | Recruiting | Testing a new treatment for breast cancer | r-ok:✓Matches your selected cancer type / r-ok:✓Within your preferred location / r-q:?Your cancer stage needs checking / r-q:?Previous treatment and test results need checking
+DEMO-T07 | Recruiting | Testing a new medicine in an early study for several cancer types | r-ok:✓Open to several cancer types, which may include yours / r-ok:✓Within your preferred location / r-q:?Your cancer stage needs checking / r-q:?Previous treatment and test results need checking
+DEMO-T08 | Recruiting | Comparing a treatment with current options for breast cancer | r-ok:✓Matches your selected cancer type / r-ok:✓Within your preferred location / r-q:?Your cancer stage needs checking / r-q:?Previous treatment and test results need checking
+DEMO-T09 | Recruiting | Testing a new treatment for breast cancer | r-ok:✓Matches your selected cancer type / r-ok:✓Within your preferred location / r-q:?Your cancer stage needs checking / r-q:?Previous treatment and test results need checking
+DEMO-T10 | Recruiting | Testing a new treatment for breast cancer | r-ok:✓Matches your selected cancer type / r-ok:✓Within your preferred location / r-q:?Your cancer stage needs checking / r-q:?Previous treatment and test results need checking
+status: 9 trials · checked live at 9:07 pm · 1 from the Australian registry
+mobile overflow: false
+external: [
+  'https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=0&gsrlimit=4&gsrsearch=Example+Private+Hospital+Sydney&prop=pageimages%7Cdescription&piprop=thumbnail%7Cname&pithumbsize=960',
+  'https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=0&gsrlimit=4&gsrsearch=Example+Hospital+East+Sydney&prop=pageimages%7Cdescription&piprop=thumbnail%7Cname&pithumbsize=960',
+  'https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=0&gsrlimit=4&gsrsearch=Example+Hospital+South+Melbourne&prop=pageimages%7Cdescription&piprop=thumbnail%7Cname&pithumbsize=960',
+  'https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=0&gsrlimit=4&gsrsearch=Example+Hospital+North+Sydney&prop=pageimages%7Cdescription&piprop=thumbnail%7Cname&pithumbsize=960'
+] errors: []
