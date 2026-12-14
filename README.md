@@ -10,7 +10,7 @@ Free, independent cancer clinical trial finder for Australian patients, in plain
 - **Print for my oncologist:** a one-sheet handout with trial IDs, Australian sites, contacts and questions to ask.
 - **Contact rule:** see `RESEARCH.md` §4. In-app messaging is coming soon.
 
-Static site in `site/`. It is hosted on **Cloudflare Pages** (project `trialwise`). `.github/workflows/cloudflare.yml` deploys it on every push to `main` once the repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are set. `site/_headers` sets a strict CSP that only allows ClinicalTrials.gov, and sends no referrer.
+Static site in `site/`. `.github/workflows/pages.yml` deploys it to **GitHub Pages** on every push to `main`.
 
 Run locally: `python3 -m http.server -d site` and then open http://localhost:8000.
 
