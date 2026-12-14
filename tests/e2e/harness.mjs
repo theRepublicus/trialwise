@@ -19,6 +19,9 @@ export function registry() {
     xss: false,           // add the XSS fixture to breast searches
     delay: {},            // { lung: 800 } ms delay per cancer keyword
     overrides: {},        // id -> study object returned by filter.ids rechecks (null = omitted)
+    extra: [],            // extra studies added to breast searches (regression fixtures)
+    idsDelay: 0,          // ms delay for filter.ids (shortlist re-check) requests
+    endless: false,       // every search page says there are more pages (tests the page cap)
     calls: [],            // registry URLs requested
     external: [],         // any other non-site request (should stay empty)
   };
@@ -28,14 +31,14 @@ function ctResponse(reg, url) {
   const q = url.searchParams;
   if (q.get("countTotal")) return { totalCount: 861, studies: [] };
   const statuses = (q.get("filter.overallStatus") || "").split(",").filter(Boolean);
-  const all = [...BREAST, ...LUNG, ...XSS];
+  const all = [...BREAST, ...LUNG, ...XSS, ...reg.extra];
   let studies;
   if (q.get("filter.ids")) {
     const ids = q.get("filter.ids").split(",");
     studies = ids.map(id => (id in reg.overrides ? reg.overrides[id] : all.find(s => s.protocolSection.identificationModule.nctId === id))).filter(Boolean);
   } else {
     const cond = (q.get("query.cond") || "").toLowerCase();
-    studies = cond.includes("lung cancer") && !cond.includes("breast") ? LUNG : cond.includes("breast") ? [...BREAST, ...(reg.xss ? XSS : [])] : [];
+    studies = cond.includes("lung cancer") && !cond.includes("breast") ? LUNG : cond.includes("breast") ? [...BREAST, ...(reg.xss ? XSS : []), ...reg.extra] : [];
   }
   if (statuses.length) studies = studies.filter(s => statuses.includes(s.protocolSection.statusModule.overallStatus));
   return { studies };
@@ -68,8 +71,11 @@ export async function openPage(browser, { reg = registry(), viewport = { width: 
       const cond = (url.searchParams.get("query.cond") || "").toLowerCase();
       const key = Object.keys(reg.delay).find(k => cond.startsWith(k));
       if (key) await new Promise(r => setTimeout(r, reg.delay[key]));
+      if (url.searchParams.get("filter.ids") && reg.idsDelay) await new Promise(r => setTimeout(r, reg.idsDelay));
       if (reg.fail) return route.fulfill({ status: 503, body: "unavailable" });
-      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(ctResponse(reg, url)) });
+      const body = ctResponse(reg, url);
+      if (reg.endless && !url.searchParams.get("filter.ids")) body.nextPageToken = "more";
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
     }
     reg.external.push(url.toString());
     return route.abort();
