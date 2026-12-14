@@ -47,10 +47,13 @@
         ["stomach","Stomach or oesophagus"],["liver","Liver or bile duct"],["headneck","Head and neck"],["thyroid","Thyroid"],["sarcoma","Sarcoma"],["meso","Mesothelioma"],["unsure","Something else"]] },
     { key: "spread", label: "Your situation", title: "What have you been told about your cancer?", help: "You don't need to know your cancer stage.",
       options: [["local","It has not spread"],["nearby","It has spread to nearby areas"],["distant","It has spread to other parts of my body"],["back","It has come back after treatment"],["unsure","I'm not sure"]] },
-    { key: "treated", label: "Treatment history", title: "Have you started cancer treatment?", help: "",
-      options: [["no","No, I've recently been diagnosed"],["current","Yes, I'm receiving treatment"],["past","I've had treatment in the past"],["unsure","I'm not sure"]] },
-    { key: "state", label: "Location", title: "Where would you like to take part?", help: "We'll show trials with a site in your state first. Travel help is sometimes available.", grid: true, postcode: true,
-      options: STATES.map(([c, n]) => [c, n]).concat([["any","Anywhere in Australia"]]) }
+    { key: "treated", label: "Treatment and location", title: "Your treatment and location", help: "We'll show trials with a site in your state first. Travel help is sometimes available.",
+      groups: [
+        { key: "treated", title: "Have you started cancer treatment?",
+          options: [["no","No, I've recently been diagnosed"],["current","Yes, I'm receiving treatment"],["past","I've had treatment in the past"],["unsure","I'm not sure"]] },
+        { key: "state", title: "Where would you like to take part?", grid: true, postcode: true,
+          options: STATES.map(([c]) => [c, c]).concat([["any","Anywhere"]]) }
+      ] }
   ];
 
   const PHASE = {
@@ -67,11 +70,12 @@
     "government body": "OTHER_GOV", "charities/societies/foundations": "OTHER", "individual": "INDIV" };
 
   // ---------- state ----------
-  const LS = { profile: "tw.profile.v2", short: "tw.shortlist" };
+  const LS = { profile: "tw.profile.v2", short: "tw.shortlist", account: "tw.account", photos: "tw.sitephotos.v1" };
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   let profile = load(LS.profile, null);
   let shortlist = load(LS.short, {});
+  let account = load(LS.account, null);
   let results = [], fetchedAt = null, lastKey = "";
   let answers = Object.assign({}, profile || {});
   let qi = 0;
@@ -195,6 +199,26 @@
     return [ph, kind].filter(Boolean).join(" · ");
   }
   const liveSites = t => t.au.filter(l => !/COMPLETED|WITHDRAWN|TERMINATED/.test(l.status || ""));
+  // Site status colour code: green recruiting, amber opening soon, grey not recruiting, red closed.
+  function siteStatus(l, t) {
+    const s = l.status || (isANZ(t) ? t.status : "") || "";
+    if (s === "RECRUITING") return ["rec", "Recruiting"];
+    if (s === "NOT_YET_RECRUITING") return ["soon", "Opening soon"];
+    if (/COMPLETED|WITHDRAWN|TERMINATED|SUSPENDED/.test(s)) return ["closed", "Closed"];
+    if (/ACTIVE_NOT_RECRUITING|ENROLLING_BY_INVITATION/.test(s)) return ["not", s === "ENROLLING_BY_INVITATION" ? "By invitation only" : "Not recruiting"];
+    return ["unk", "Status not stated"];
+  }
+  const RANK = { rec: 0, soon: 1, unk: 2, not: 3, closed: 4 };
+  const GENERIC = /^(research site|local institution|investigational site|study site|site\b|clinical site|\s*$)/i;
+  function sitesFor(t) {
+    const st = profile?.state;
+    const seen = new Set();
+    return t.au.filter(l => { const k = (l.facility + l.city + l.state).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; })
+      .map(l => ({ ...l, ss: siteStatus(l, t) }))
+      .sort((a, b) => RANK[a.ss[0]] - RANK[b.ss[0]] || (b.state === st) - (a.state === st) || (a.state || "").localeCompare(b.state || ""));
+  }
+  const siteName = l => GENERIC.test(l.facility || "") ? "Site name not published" : l.facility;
+  const sitePlace = l => [l.city, l.state].filter(Boolean).join(", ") || "Australia";
   function nearestPlace(t) {
     const st = profile?.state; const live = liveSites(t);
     const mine = live.filter(l => l.state === st); const pick = (mine.length ? mine : live)[0];
@@ -245,6 +269,109 @@
     return `<div class="contact soon"><b>Contact through your doctor.</b> ${!ci.fresh ? "This listing may be out of date." : "This listing doesn't name an Australian contact."} Messaging trial teams through Trialwise: coming soon.</div>`;
   }
 
+  // ---------- hospital cover photos ----------
+  // Looked up from Wikipedia in the visitor's browser (CORS via origin=*), cached on the device.
+  // Only pages that read as a hospital/cancer centre are used; otherwise a plain gradient is shown.
+  const WIKI = "https://en.wikipedia.org/w/api.php";
+  const HOSP = /hospital|cancer|oncology|medical|health|clinic|centre|center|institute|infirmary|haematology|radiation|lifehouse/i;
+  const photoCache = load(LS.photos, {});
+  const photoJobs = {}; let wikiActive = 0; const wikiQueue = [];
+  const photoKey = l => ((l.facility || "") + "|" + (l.city || "")).toLowerCase();
+  function wikiRun() {
+    while (wikiActive < 2 && wikiQueue.length) {
+      const [l, done] = wikiQueue.shift(); wikiActive++;
+      const q = new URLSearchParams({ action: "query", format: "json", origin: "*", generator: "search", gsrnamespace: "0", gsrlimit: "4",
+        gsrsearch: `${l.facility} ${l.city || ""}`.trim(), prop: "pageimages|description", piprop: "thumbnail|name", pithumbsize: "960" });
+      fetch(WIKI + "?" + q).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
+        const pages = Object.values(j.query?.pages || {}).sort((a, b) => a.index - b.index);
+        const words = (l.facility || "").toLowerCase().split(/\W+/).filter(w => w.length > 3 && !/hospital|centre|center|health|cancer|medical|institute|clinical|research|private|public/.test(w));
+        const hit = pages.find(pg => pg.thumbnail && HOSP.test(pg.title + " " + (pg.description || "")) &&
+          (!words.length || words.some(w => pg.title.toLowerCase().includes(w))));
+        const v = hit ? { src: hit.thumbnail.source, page: hit.title, file: hit.pageimage } : null;
+        photoCache[photoKey(l)] = v; save(LS.photos, photoCache); done(v);
+      }).catch(() => done(null)) // network/rate-limit errors are not cached, so a later visit can retry
+        .finally(() => { wikiActive--; wikiRun(); });
+    }
+  }
+  function sitePhoto(l) {
+    if (!l.facility || GENERIC.test(l.facility)) return Promise.resolve(null);
+    const k = photoKey(l);
+    if (k in photoCache) return Promise.resolve(photoCache[k]);
+    return photoJobs[k] || (photoJobs[k] = new Promise(done => { wikiQueue.push([l, done]); wikiRun(); }));
+  }
+
+  // ---------- rotating site panel ----------
+  const siteMap = new Map(); // trial id -> sorted site list
+  const STATE_HUE = { NSW: "#0b1a5e,#3a5ee0", VIC: "#26346f,#6f86d9", QLD: "#4a1d3f,#a0506f", WA: "#5a3a00,#c7892b", SA: "#2f4a1e,#6f9a4a",
+    TAS: "#1d3a3a,#4c8a8a", ACT: "#33285e,#7b6bd0", NT: "#5e2a14,#c46a3c" };
+  function rotHTML(t) {
+    const sites = sitesFor(t); siteMap.set(t.id, sites);
+    if (!sites.length) return `<div class="site-rot empty"><div class="sr-media"><div class="sr-fb" style="--g:linear-gradient(135deg,#26346f,#6f86d9)"></div></div>
+      <div class="sr-info"><span class="sr-name">Australian site not named</span><span class="sr-place">Ask the trial team where it runs</span></div></div>`;
+    const counts = {}; sites.forEach(l => counts[l.ss[0]] = (counts[l.ss[0]] || 0) + 1);
+    const states = [...new Set(sites.map(l => l.state).filter(Boolean))];
+    return `<div class="site-rot" data-rot="${esc(t.id)}" data-i="0" tabindex="0" aria-label="Trial sites. ${sites.length} in Australia.">
+      <div class="sr-media"><div class="sr-fb"></div><img alt="" referrerpolicy="no-referrer" decoding="async"><span class="sr-state"></span></div>
+      <div class="sr-info" aria-live="polite">
+        <span class="sr-badge"><i class="sdot"></i><span class="sr-status"></span></span>
+        <span class="sr-name"></span><span class="sr-place"></span>
+      </div>
+      ${sites.length > 1 ? `<div class="sr-ctrl"><button class="sr-btn" data-rot-step="-1" aria-label="Previous site">&#8249;</button><span class="sr-count"></span><button class="sr-btn" data-rot-step="1" aria-label="Next site">&#8250;</button></div>
+      <div class="sr-prog"><i></i></div>` : ""}
+      <a class="sr-credit" target="_blank" rel="noopener" hidden></a>
+    </div>
+    <div class="site-sum">${sites.length} Australian site${sites.length > 1 ? "s" : ""}${states.length ? " in " + states.join(", ") : ""}:
+      ${["rec", "soon", "not", "closed", "unk"].filter(k => counts[k]).map(k => `<span class="sum-${k}"><i class="sdot ${k}"></i>${counts[k]} ${{ rec: "recruiting", soon: "opening soon", not: "not recruiting", closed: "closed", unk: "status not stated" }[k]}</span>`).join("")}</div>`;
+  }
+  function siteListHTML(t) {
+    const sites = siteMap.get(t.id) || sitesFor(t); if (!sites.length) return "";
+    const li = (l, i) => `<li><button class="site-pick" data-rot-go="${esc(t.id)}" data-n="${i}"><i class="sdot ${l.ss[0]}" title="${l.ss[1]}"></i><span><b>${esc(siteName(l))}</b> ${esc(sitePlace(l))}</span><em class="s-${l.ss[0]}">${l.ss[1]}</em></button></li>`;
+    return `<ul class="site-list">${sites.slice(0, 4).map(li).join("")}</ul>` +
+      (sites.length > 4 ? `<details class="more-sites"><summary>Show all ${sites.length} sites</summary><ul class="site-list">${sites.slice(4).map((l, i) => li(l, i + 4)).join("")}</ul></details>` : "");
+  }
+  function showSite(el, i, noPhoto) {
+    const sites = siteMap.get(el.dataset.rot); if (!sites || !sites.length) return;
+    i = (i + sites.length) % sites.length; el.dataset.i = i; const l = sites[i];
+    el.querySelector(".sr-name").textContent = siteName(l);
+    el.querySelector(".sr-place").textContent = sitePlace(l);
+    el.querySelector(".sr-status").textContent = l.ss[1];
+    el.querySelector(".sr-badge").className = "sr-badge " + l.ss[0];
+    el.querySelector(".sr-state").textContent = l.state || "AU";
+    const cnt = el.querySelector(".sr-count"); if (cnt) cnt.textContent = `Site ${i + 1} of ${sites.length}`;
+    const prog = el.querySelector(".sr-prog i"); if (prog) { prog.style.animation = "none"; void prog.offsetWidth; prog.style.animation = ""; }
+    el.closest(".tcard")?.querySelectorAll(".site-pick").forEach(b => b.classList.toggle("on", +b.dataset.n === i));
+    el.querySelector(".sr-fb").style.setProperty("--g", `linear-gradient(135deg,${STATE_HUE[l.state] || "#26346f,#6f86d9"})`);
+    const img = el.querySelector("img"), cr = el.querySelector(".sr-credit");
+    img.classList.remove("in"); cr.hidden = true;
+    if (noPhoto) return; el.dataset.ph = "1";
+    sitePhoto(l).then(ph => {
+      if (+el.dataset.i !== i || !ph) return;
+      const pre = new Image(); pre.referrerPolicy = "no-referrer";
+      pre.onload = () => { if (+el.dataset.i !== i) return; img.src = ph.src; img.classList.add("in");
+        cr.href = "https://en.wikipedia.org/wiki/" + encodeURIComponent((ph.file ? "File:" + ph.file : ph.page).replace(/ /g, "_"));
+        cr.textContent = "Photo: Wikipedia"; cr.title = `${ph.page}. Image licence on Wikipedia`; cr.hidden = false; };
+      pre.src = ph.src;
+    });
+    const nx = sites[(i + 1) % sites.length]; if (nx !== l) sitePhoto(nx); // warm the next photo
+  }
+  const REDUCED = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const visibleRots = new Set();
+  const rotObs = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return visibleRots.delete(e.target); visibleRots.add(e.target); if (!e.target.dataset.ph) showSite(e.target, +e.target.dataset.i); }), { threshold: 0.4 }) : null;
+  function initRotators(root) {
+    root.querySelectorAll(".site-rot[data-rot]").forEach(el => {
+      showSite(el, 0, !!rotObs); rotObs?.observe(el);
+      if (REDUCED) el.classList.add("still");
+      const pause = on => () => el.classList.toggle("paused", on);
+      el.addEventListener("mouseenter", pause(true)); el.addEventListener("mouseleave", pause(false));
+      el.addEventListener("focusin", pause(true)); el.addEventListener("focusout", pause(false));
+    });
+  }
+  setInterval(() => {
+    if (REDUCED || document.hidden) return;
+    visibleRots.forEach(el => { if (!el.isConnected) return visibleRots.delete(el);
+      if (!el.classList.contains("paused") && (siteMap.get(el.dataset.rot) || []).length > 1) showSite(el, +el.dataset.i + 1); });
+  }, 4000);
+
   // ---------- result card ----------
   function freshLine(t) {
     if (isANZ(t)) return `Australian registry · checked ${fmtDate(anz?.snapshot)}`;
@@ -254,17 +381,19 @@
   const bookmark = on => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
   function trialHTML(t, opts = {}) {
     const saved = !!shortlist[t.id];
-    const status = t.status === "RECRUITING" ? `<span class="pill good">Recruiting</span>` : t.status === "NOT_YET_RECRUITING" ? `<span class="pill soon">Opening soon</span>` : `<span class="pill bad">${esc((t.status || "Unknown").replace(/_/g, " ").toLowerCase())}</span>`;
+    const sk = t.status === "RECRUITING" ? "rec" : t.status === "NOT_YET_RECRUITING" ? "soon" : /COMPLETED|WITHDRAWN|TERMINATED|SUSPENDED/.test(t.status || "") ? "closed" : "not";
+    const status = `<span class="pill st-${sk}"><i class="sdot ${sk}"></i>${sk === "rec" ? "Recruiting" : sk === "soon" ? "Opening soon" : esc((t.status || "Unknown").replace(/_/g, " ").toLowerCase().replace(/^./, c => c.toUpperCase()))}</span>`;
     const changed = opts.changed ? `<span class="pill bad">Status changed since you saved it</span>` : "";
     const ages = (t.minAge || t.maxAge) ? `${t.minAge || "any age"} to ${t.maxAge || "no upper limit"}`.replace(/ Years/g, "") : "Any age";
     const tested = [...new Set(t.interventions.map(i => i.name).filter(Boolean))].slice(0, 3).join(", ");
     const lastPhase = PHASE[t.phases[t.phases.length - 1]];
-    return `<article class="tcard" data-id="${t.id}">
+    return `<article class="tcard st-${sk}" data-id="${t.id}">
       <div class="tc-top">${status}${changed}<span class="tc-fresh">${freshLine(t)}</span>
         <button class="bm" data-save="${t.id}" aria-pressed="${saved}" aria-label="Save to shortlist" title="Save to shortlist">${bookmark(saved)}</button></div>
+      ${rotHTML(t)}
       <h3 class="tc-title">${esc(plainTitle(t))}</h3>
-      <p class="tc-place"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>${esc(nearestPlace(t))}</p>
       <p class="tc-kind">${esc(studyKind(t))}</p>
+      <div class="tc-sec"><h4>Where it runs</h4>${siteListHTML(t)}</div>
       <div class="tc-sec"><h4>What is this trial about?</h4><p>${gloss(firstSentence(t.summary) || t.title)}</p>${tested ? `<p class="small">Testing: ${esc(tested)}</p>` : ""}</div>
       <div class="tc-sec"><h4>Why this trial appeared</h4><ul class="why">${reasons(t).map(([k, txt]) => `<li class="r-${k}"><span class="ic" aria-hidden="true">${ICON[k]}</span>${esc(txt)}</li>`).join("")}</ul></div>
       <div class="tc-sec"><h4>What would taking part involve?</h4>
@@ -275,7 +404,6 @@
           <p><b>Official title:</b> ${gloss(t.officialTitle || t.title)}</p>
           <p><b>Trial ID:</b> <a href="${trialUrl(t)}" target="_blank" rel="noopener">${t.id}</a>${isANZ(t) ? " (Australian registry, ANZCTR)" : " (ClinicalTrials.gov)"} · Run by ${esc(t.sponsor || "not stated")}${SPONSOR[t.sponsorClass] ? ", " + SPONSOR[t.sponsorClass] : ""}</p>
           ${lastPhase && lastPhase[1] ? `<p><b>Phase:</b> ${esc(lastPhase[1])}.</p>` : ""}
-          <p><b>Australian sites:</b> ${liveSites(t).map(l => esc([l.facility, l.city, l.state].filter(Boolean).join(", "))).filter(Boolean).join("; ") || "Not named"}</p>
           <h4>Description</h4><p>${gloss(t.summary)}</p>
           <h4>Who can and can't join (original wording)</h4><div class="criteria">${gloss(t.criteria)}</div>
           ${contactHTML(t)}
@@ -296,14 +424,17 @@
     const fit = t => reasons(t).filter(r => r[0] === "ok").length;
     const near = t => t.au.some(l => l.state === p.state) ? 1 : 0;
     list.sort((a, b) => near(b) - near(a) || fit(b) - fit(a) || freshMonths(a) - freshMonths(b));
-    $("#list").innerHTML = list.length ? list.map(t => trialHTML(t)).join("")
+    $("#list").innerHTML = list.length ? list.slice(0, shown).map(t => trialHTML(t)).join("") + (list.length > shown ? `<button class="btn-big more-btn" id="moreBtn">Show ${Math.min(20, list.length - shown)} more trials</button>` : "")
       : `<div class="empty card"><h3>No trials found with these answers right now</h3><p>Try showing trials in other states. New trials open often, so check back, and ask your doctor about trials not listed online.</p></div>`;
     const nAnz = list.filter(isANZ).length;
     $("#status").textContent = `${list.length} trial${list.length === 1 ? "" : "s"}` +
       (hidden ? ` · ${hidden} more in other states` : "") +
       ` · checked live at ${fetchedAt?.toLocaleTimeString("en-AU", { hour: "numeric", minute: "2-digit" })}` +
       (nAnz ? ` · ${nAnz} from the Australian registry` : "");
+    initRotators($("#list"));
+    const mb = $("#moreBtn"); if (mb) mb.onclick = () => { shown += 20; applyFilters(); };
   }
+  let shown = 20;
   function renderSourcesNote() {
     $("#anzNote").innerHTML = anz
       ? `Includes trials from <a href="https://www.anzctr.org.au/" target="_blank" rel="noopener">ANZCTR</a>, the Australian registry, from our copy dated <b>${fmtDate(anz.snapshot)}</b>. ANZCTR has no live feed, so confirm these trials' status with the trial team. Trials on both registries are shown once.`
@@ -321,6 +452,7 @@
     renderProfile();
     $("#otherStates").checked = !profile.state || profile.state === "any";
     const key = cancerKey(profile);
+    shown = 20;
     if (!force && key === lastKey && results.length) return applyFilters();
     $("#list").innerHTML = ""; $("#status").textContent = "Checking for the latest trials…";
     try {
@@ -350,7 +482,8 @@
   function renderShortlist() {
     const items = Object.values(shortlist);
     $("#shortList").innerHTML = items.length ? questionsHTML() + items.map(x => trialHTML(x.t, { changed: x.savedStatus !== x.t.status })).join("")
-      : `<div class="empty card"><h3>Nothing saved yet</h3><p>Tap the bookmark on any trial, or "Prepare questions for my doctor".</p><a class="btn primary" href="#start">Find trials</a></div>`;
+      : `<div class="empty card"><h3>Nothing saved yet</h3><p>Tap the bookmark on any trial, or "Prepare questions for my doctor".</p><a class="btn primary" href="${profile ? "#results" : "#start"}">Find trials</a></div>`;
+    initRotators($("#shortList"));
     const checked = items.map(x => x.checkedAt).filter(Boolean).sort().pop();
     $("#shortStatus").textContent = items.length ? `${items.length} saved · status last checked ${checked ? new Date(checked).toLocaleString("en-AU") : "when saved"}` : "";
   }
@@ -381,7 +514,7 @@
           <tr><td>Status</td><td>${esc((t.status || "").replace(/_/g, " ").toLowerCase())}${x.savedStatus !== t.status ? " (changed since saved)" : ""} · ${isANZ(t) ? "registry copy " + fmtDate(anz?.snapshot) : "updated " + fmtDate(t.updated)}</td></tr>
           <tr><td>Type</td><td>${esc(studyKind(t))} · run by ${esc(t.sponsor || "not stated")}</td></tr>
           <tr><td>Testing</td><td>${esc(t.interventions.slice(0, 5).map(i => i.name).join(", ") || "Not stated")}</td></tr>
-          <tr><td>Australian sites</td><td>${esc(liveSites(t).slice(0, 6).map(l => [l.facility, l.city, l.state].filter(Boolean).join(", ")).join("; ") || "Not named")}</td></tr>
+          <tr><td>Australian sites</td><td>${esc(sitesFor(t).slice(0, 8).map(l => `${[siteName(l), l.city, l.state].filter(Boolean).join(", ")} (${l.ss[1].toLowerCase()})`).join("; ") || "Not named")}</td></tr>
           <tr><td>Contact</td><td>${ci.ok ? esc(ci.sites.map(s => s.contacts.slice(0, 1).map(c => `${s.facility}: ${c.name || ""} ${c.phone || ""} ${c.email || ""}`).join("")).join("; ")) : "No Australian contact listed. Referral through my doctor."}</td></tr>
         </table></div>`; }).join("")}
       <p style="font-size:9pt;color:#555">A trial listing is not a recommendation and does not confirm eligibility.</p>`;
@@ -390,33 +523,80 @@
 
   // ---------- quiz ----------
   const steps = () => QUIZ.filter(q => !q.onlyIf || q.onlyIf(answers));
+  const groupsOf = q => q.groups || [q];
+  const stepDone = q => groupsOf(q).every(g => answers[g.key]);
+  let accountScreen = false;
+  function optsHTML(g) {
+    return (g.postcode ? `<div class="q-pc"><label for="qPostcode">Postcode</label><input id="qPostcode" inputmode="numeric" maxlength="4" placeholder="e.g. 2010" value="${esc(answers.postcode || "")}"><span class="small">or choose a state</span></div>` : "") +
+      `<div class="q-opts${g.grid ? " grid" : ""}${g.key === "state" ? " states" : ""}">` +
+      g.options.map(([v, l]) => `<button class="q-opt${g.grid ? "" : " radio"}" data-k="${g.key}" data-v="${v}" aria-pressed="${answers[g.key] === v}"${g.key === "state" && v !== "any" ? ` title="${esc(stateName(v))}"` : ""}>${esc(l)}</button>`).join("") + `</div>`;
+  }
   function renderQuiz() {
+    const box = $("#qOptions");
+    if (accountScreen) return renderAccount();
+    $("#view-start").classList.remove("acct");
     const list = steps(); qi = Math.min(qi, list.length - 1); const q = list[qi];
     const main = list.filter(x => x.key !== "cancerOther"); const n = q.key === "cancerOther" ? 1 : main.indexOf(q) + 1;
     $("#qStep").textContent = `Step ${n} of ${main.length} · ${q.label}`;
-    $("#qBar").style.width = (n / main.length * 100) + "%";
-    $("#qTitle").textContent = q.title; $("#qHelp").textContent = q.help;
-    $("#qOptions").className = "q-opts" + (q.grid ? " grid" : "");
-    $("#qOptions").innerHTML = (q.postcode ? `<div class="q-pc"><label for="qPostcode">Your postcode</label><input id="qPostcode" inputmode="numeric" maxlength="4" placeholder="e.g. 2010" value="${esc(answers.postcode || "")}"><span class="small">or choose a state</span></div>` : "") +
-      q.options.map(([v, l]) => `<button class="q-opt${q.grid ? "" : " radio"}" data-v="${v}" aria-pressed="${answers[q.key] === v}">${esc(l)}</button>`).join("");
+    $("#qBar").style.width = (n / (main.length + 1) * 100) + "%";
+    $("#qTitle").textContent = q.title; $("#qSub").textContent = ""; $("#qHelp").textContent = q.help;
+    box.className = q.groups ? "q-groups" : "";
+    box.innerHTML = q.groups ? q.groups.map(g => `<fieldset class="q-group"><legend>${esc(g.title)}</legend>${optsHTML(g)}</fieldset>`).join("") : optsHTML(q);
     const last = qi === list.length - 1;
-    $("#qNext").textContent = last ? "Show me trials" : "Next";
-    $("#qNext").classList.toggle("hidden", !(last && answers[q.key]));
+    $("#qNext").textContent = last ? (account ? "Show my trials" : "Continue") : "Next";
+    $("#qNext").classList.toggle("hidden", !((last || q.groups) && stepDone(q)));
     $("#qBack").style.visibility = qi === 0 ? "hidden" : "visible";
     const pc = $("#qPostcode");
     if (pc) pc.oninput = () => { answers.postcode = pc.value.trim(); const st = postcodeToState(answers.postcode); if (st) { answers.state = st;
-      document.querySelectorAll(".q-opt").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === st)); $("#qNext").classList.remove("hidden"); } };
+      document.querySelectorAll('.q-opt[data-k="state"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.v === st)); $("#qNext").classList.toggle("hidden", !stepDone(q)); } };
     $("#qTitle").focus?.();
   }
-  function choose(v) {
-    const q = steps()[qi]; answers[q.key] = v;
-    if (q.key === "cancer" && v !== "other") delete answers.cancerOther;
-    if (q.key === "state") answers.postcode = postcodeToState(answers.postcode || "") === v ? answers.postcode : "";
-    document.querySelectorAll(".q-opt").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
-    if (qi === steps().length - 1) { $("#qNext").classList.remove("hidden"); return; }
+  function renderAccount() {
+    $("#view-start").classList.add("acct");
+    $("#qStep").textContent = "Last step · Your account"; $("#qBar").style.width = "100%";
+    $("#qTitle").textContent = "Create your free account";
+    $("#qSub").textContent = "Keep your answers and shortlist, and come back to new trials any time.";
+    $("#qOptions").className = "acct-form";
+    $("#qOptions").innerHTML = `<label for="acName">First name <span class="small">(optional)</span></label>
+      <input id="acName" autocomplete="given-name" maxlength="40" placeholder="e.g. Sam" value="${esc(account?.name || "")}">
+      <ul class="acct-points"><li>No email or password needed</li><li>Free, with no ads or drug company sponsors</li><li>Delete it any time from the About page</li></ul>
+      <p class="small">Your account is saved privately in this browser on this device. Signing in on other devices: coming soon.</p>
+      <button class="link-btn" id="acSkip">Continue without an account</button>`;
+    $("#qHelp").textContent = "";
+    $("#qNext").textContent = "Create account"; $("#qNext").classList.remove("hidden");
+    $("#qBack").style.visibility = "visible";
+    $("#acSkip").onclick = () => finishQuiz(false);
+    $("#acName").onkeydown = e => { if (e.key === "Enter") finishQuiz(true); };
+  }
+  function choose(k, v) {
+    const q = steps()[qi]; answers[k] = v;
+    if (k === "cancer" && v !== "other") delete answers.cancerOther;
+    if (k === "state") answers.postcode = postcodeToState(answers.postcode || "") === v ? answers.postcode : "";
+    document.querySelectorAll(`.q-opt[data-k="${k}"]`).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
+    if (q.groups || qi === steps().length - 1) { $("#qNext").classList.toggle("hidden", !stepDone(q)); if (q.groups && stepDone(q) && k === "state") $("#qNext").focus(); return; }
     setTimeout(() => { qi++; renderQuiz(); }, 160);
   }
-  function finishQuiz() { profile = { ...answers }; save(LS.profile, profile); lastKey = ""; location.hash = "#results"; }
+  function next() {
+    if (accountScreen) return finishQuiz(true);
+    if (qi < steps().length - 1) { qi++; return renderQuiz(); }
+    if (account) return finishQuiz(false);
+    accountScreen = true; renderQuiz();
+  }
+  function finishQuiz(create) {
+    if (create) { account = { name: ($("#acName")?.value || "").trim().slice(0, 40), createdAt: account?.createdAt || new Date().toISOString() }; save(LS.account, account); }
+    profile = { ...answers }; save(LS.profile, profile); lastKey = ""; accountScreen = false; renderAccountUI(); location.hash = "#results";
+  }
+  function renderAccountUI() {
+    document.querySelectorAll("[data-cta]").forEach(a => {
+      if (account) { a.textContent = a.dataset.cta === "top" ? (account.name ? `Hi, ${account.name}` : "My trials") : "See my trials"; a.href = profile ? "#results" : "#start"; }
+      else { a.textContent = "Create an account"; a.href = "#start"; }
+    });
+    const box = $("#acctAbout"); if (box) box.innerHTML = account
+      ? `You created an account on this device on ${fmtDate(account.createdAt.slice(0, 10))}. <button class="link-btn" id="acDelete">Delete my account and saved trials</button>`
+      : "You don't have an account on this device.";
+    const del = $("#acDelete"); if (del) del.onclick = () => { if (confirm("Delete your account, answers and shortlist from this device?")) {
+      [LS.account, LS.profile, LS.short].forEach(k => localStorage.removeItem(k)); account = null; profile = null; shortlist = {}; updateCount(); renderAccountUI(); } };
+  }
 
   // ---------- routing ----------
   const VIEWS = ["home", "start", "results", "shortlist", "words", "about"];
@@ -432,7 +612,8 @@
       answers = {}; const pre = Object.fromEntries(new URLSearchParams(qs || ""));
       Object.assign(answers, pre);
       // Skip straight past any question answered by the link (e.g. a cancer-type card).
-      qi = 0; const list = steps(); while (qi < list.length - 1 && answers[list[qi].key] && pre[list[qi].key]) qi++;
+      accountScreen = false;
+      qi = 0; const list = steps(); while (qi < list.length - 1 && groupsOf(list[qi]).every(g => pre[g.key])) qi++;
       renderQuiz();
     }
     if (v === "results") search(false);
@@ -443,12 +624,14 @@
 
   document.addEventListener("click", e => {
     const g = e.target.closest("abbr.g"); if (g) showTip(g); else hideTip();
-    const o = e.target.closest(".q-opt"); if (o) return choose(o.dataset.v);
+    const o = e.target.closest(".q-opt"); if (o) return choose(o.dataset.k, o.dataset.v);
+    const rs = e.target.closest("[data-rot-step]"); if (rs) { const el = rs.closest(".site-rot"); return showSite(el, +el.dataset.i + +rs.dataset.rotStep); }
+    const rg = e.target.closest("[data-rot-go]"); if (rg) { const el = document.querySelector(`.tcard[data-id="${CSS.escape(rg.dataset.rotGo)}"] .site-rot`) || rg.closest(".tcard")?.querySelector(".site-rot"); if (el) { showSite(el, +rg.dataset.n); el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } return; }
     const s = e.target.closest("[data-save]"); if (s) return setSaved(s.dataset.save, !shortlist[s.dataset.save]);
     const pr = e.target.closest("[data-prepare]"); if (pr) { setSaved(pr.dataset.prepare, true); location.hash = "#shortlist"; }
   });
-  $("#qNext").onclick = () => { if (qi < steps().length - 1) { qi++; renderQuiz(); } else finishQuiz(); };
-  $("#qBack").onclick = () => { if (qi > 0) { qi--; renderQuiz(); } };
+  $("#qNext").onclick = next;
+  $("#qBack").onclick = () => { if (accountScreen) { accountScreen = false; return renderQuiz(); } if (qi > 0) { qi--; renderQuiz(); } };
   ["#otherStates", "#incSoon"].forEach(s => $(s).addEventListener("change", applyFilters));
   $("#printBtn").onclick = printSheet;
   $("#recheckBtn").onclick = recheck;
@@ -463,5 +646,5 @@
   const RAIL = [["breast","#0b1a5e"],["lung","#26346f"],["prostate","#3a5ee0"],["bowel","#5b74d6"],["blood","#8a4b5e"],["pancreas","#4d6b8a"],["melanoma","#6b5a8e"],["ovary","#2f6f7a"],["unsure","#1d2124"]];
   $("#cancerRail").innerHTML = RAIL.map(([k, c]) => `<a class="r-card" href="#start?${k === "melanoma" || k === "ovary" ? "cancer=other&cancerOther=" + k : "cancer=" + k}"><div class="r-img" style="background:linear-gradient(160deg, ${c}, ${c}cc 60%, #8ea2e6)"><span>${esc(k === "unsure" ? "I'm not sure" : CANCERS[k][0])}</span></div><h3>${esc(k === "unsure" ? "Not sure yet" : CANCERS[k][0])}</h3><p class="muted">${k === "unsure" ? "See all cancer trials near you" : "See recruiting trials"}</p></a>`).join("");
 
-  updateCount(); route();
+  updateCount(); renderAccountUI(); route();
 })();
