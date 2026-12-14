@@ -20,56 +20,6 @@ const go = async (page, hash) => { await page.evaluate(h => { location.hash = h;
 const clean = async page => { assert.deepEqual(page.errors, [], "no JS errors"); assert.deepEqual(page.reg.external, [], "no requests outside the site and registry"); };
 const loc = (facility, city, state, status) => ({ facility, city, state, country: "Australia", ...(status ? { status } : {}), contacts: [] });
 
-// Quiz as a carer, through the real home-page entry point.
-async function carerSearch(page, { cancer = "breast", state = "NSW" } = {}) {
-  await page.goto(BASE + "index.html#home");
-  await page.click('.tw-hero a:has-text("I\'m helping someone I love")');
-  await page.waitForFunction(() => location.hash.startsWith("#start"));
-  await page.click(`.q-opt[data-k="cancer"][data-v="${cancer}"]`);
-  await page.click('.q-opt[data-k="spread"][data-v="unsure"]');
-  await page.click('.q-opt[data-k="treated"][data-v="unsure"]');
-  await page.click(`.q-opt[data-k="state"][data-v="${state}"]`);
-  await page.click("#qNext");
-  await page.waitForFunction(() => location.hash.startsWith("#results"));
-  await page.waitForSelector("#status:not(:empty), #list .empty");
-}
-
-// ---------- 1. Carer entry leads to the real search, in carer language ----------
-test("T35 carer CTA opens the real registry search with carer wording, not the fictional workspace", async () => {
-  const p = await openPage(browser);
-  for (const sel of [".tw-hero", ".tw-end"]) {
-    const hrefs = await p.$$eval(`${sel} a`, as => as.map(a => a.getAttribute("href")));
-    assert.ok(hrefs.includes("#start?who=carer"), `${sel}: ${hrefs}`);
-    assert.ok(!hrefs.includes("#support"), `${sel} must not send carers to the preview`);
-  }
-  await p.click('.tw-hero a:has-text("I\'m helping someone I love")');
-  await p.waitForSelector("#qTitle:has-text(\"person you're helping\")");
-  assert.equal(await p.getAttribute('[data-who="carer"]', "aria-pressed"), "true");
-  await p.click('.q-opt[data-k="cancer"][data-v="breast"]');
-  await p.waitForSelector('#qTitle:has-text("What have they been told about their cancer?")');
-  assert.match(await p.textContent("#qOptions"), /spread to other parts of their body/);
-  assert.doesNotMatch(await p.textContent("#qOptions"), /my body/);
-  await p.click('.q-opt[data-k="spread"][data-v="unsure"]');
-  await p.waitForSelector('#qTitle:has-text("Their treatment and location")');
-  assert.match(await p.textContent("#qOptions"), /Have they started cancer treatment\?.*Where could they take part\?/s);
-  // Switching to "For me" changes the wording, not the answers.
-  await p.click('[data-who="self"]');
-  assert.match(await p.textContent("#qOptions"), /Have you started cancer treatment\?/);
-  await p.click('[data-who="carer"]');
-  await p.click('.q-opt[data-k="treated"][data-v="unsure"]'); await p.click('.q-opt[data-k="state"][data-v="NSW"]'); await p.click("#qNext");
-  await p.waitForSelector("#list .tcard");
-  assert.match(p.url(), /#results/);
-  assert.match(await p.textContent("#profChip"), /^Searching for someone you support: Breast cancer/);
-  assert.match(await p.textContent("#resSub"), /someone you support.*not confirmed eligibility/);
-  assert.match(await card(p, "DEMO-T06").locator(".tc-note").textContent(), /they're eligible/);
-  assert.ok((await ids(p)).includes("DEMO-T06"), "real (fixture) registry results, not fictional DEMO-0x studies");
-  // Editing keeps the carer choice.
-  await p.click("text=Edit answers");
-  assert.equal(await p.getAttribute('[data-who="carer"]', "aria-pressed"), "true");
-  assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem("tw.profile.v2")).who), "carer");
-  await clean(p);
-});
-
 // ---------- 2. Plain-English titles, with the registry and scientific titles kept ----------
 test("T36 plain-English titles come only from the study's own fields; registry and official titles kept", async () => {
   const p = await openPage(browser);
@@ -294,36 +244,21 @@ test("T42 home: no diagnosis photo tiles, cancer rail, photo split or teaser; V2
 });
 
 // ---------- 9. Preview routes are consistent ----------
-test("T43 account, patient, carer and sponsor previews: consistent labels, headings and links", async () => {
-  const p = await openPage(browser);
-  for (const r of ["account", "dashboard", "profile", "updates", "preferences", "support", "research"]) {
-    await go(p, "#" + r);
-    const v = p.locator("#view-" + r);
-    assert.equal(await v.locator("h1").count(), 1, r + " has one h1");
-    assert.equal(await v.locator(".d-head .tag").first().textContent(), "Preview", r);
-    assert.ok(await p.isVisible("#demoBanner"), r + " shows the preview banner");
-    assert.doesNotMatch(await v.textContent(), /(^|[^a-z])Recruiting(?! study)/, r + ": bare 'Recruiting' label");
-  }
-  // Same cancer list as the live quiz.
-  await go(p, "#profile");
-  const opts = await p.$$eval("#dpC option", os => os.map(o => o.value));
-  for (const k of ["breast", "lung", "bowel", "blood", "ovary", "meso", "unsure"]) assert.ok(opts.includes(k), k);
-  // Carer workspace links to the real search for the active person.
-  await go(p, "#support");
-  const href = await p.getAttribute('#view-support a:has-text("Search real registry listings")', "href");
-  assert.equal(href, "#start?who=carer&cancer=breast&state=NSW");
-  await p.click('#view-support a:has-text("Search real registry listings")');
-  // Cancer type and state are pre-filled, so the quiz opens at the next question, in carer wording.
-  await p.waitForSelector('#qTitle:has-text("What have they been told about their cancer?")');
-  // Demo sign-in labels stay "Preview".
-  await go(p, "#account"); await p.click('[data-d="createCarer"]');
-  // The preview no longer takes over the main navigation (the real account owns it); its own bar says it's a demo.
-  await p.waitForFunction(() => location.hash === "#support" && /Signed in as a demo carer/.test(document.querySelector("#view-support").textContent));
-  assert.doesNotMatch(await p.textContent("#navAccount"), /People I support/);
-  assert.equal((await p.textContent("#view-support h1")).trim(), "People I support");
+test("T43 single-patient product: no carer journeys, accounts or wording anywhere a patient can reach", async () => {
+  const p = await openPage(browser, { signedIn: false });
+  assert.equal(await p.locator('a[href*="who=carer"], [data-who]').count(), 0);
+  assert.doesNotMatch(await p.textContent("#view-home"), /someone I love|someone you support|carer workspace/i);
+  assert.doesNotMatch(await p.textContent("footer"), /People I support/);
+  // A carer link from before is ignored: the quiz is worded for the patient.
+  await go(p, "#start?who=carer&cancer=breast&state=NSW");
+  assert.equal(await p.getAttribute("#view-start", "aria-label"), "Find trials for me");
+  assert.doesNotMatch(await p.textContent("#qTitle"), /they|their/i);
+  // The research preview keeps its single heading and Preview tag.
+  await go(p, "#research");
+  assert.equal(await p.locator("#view-research h1").count(), 1);
+  assert.equal(await p.locator("#view-research .d-head .tag").first().textContent(), "Preview");
   await clean(p);
 });
-
 // ---------- 10/11. Accessibility (axe), printing and mobile ----------
 test("T44 axe: no serious or critical WCAG 2.2 AA violations on main routes (desktop and 390px)", async () => {
   const axe = await readFile(require.resolve("axe-core/axe.min.js"), "utf8");
@@ -342,14 +277,14 @@ test("T44 axe: no serious or critical WCAG 2.2 AA violations on main routes (des
   assert.deepEqual(found, []);
 });
 
-test("T45 print: carer printout wording, plain and registry titles, print CSS hides the site chrome", async () => {
-  const p = await openPage(browser); await carerSearch(p);
+test("T45 print: patient printout wording, plain and registry titles, print CSS hides the site chrome", async () => {
+  const p = await openPage(browser); await results(p);
   await p.click('[data-save="DEMO-T06"]');
   await go(p, "#shortlist"); await p.check("#printProfile"); await p.click("#printBtn");
   const sheet = await p.textContent("#printSheet");
-  assert.match(sheet, /Clinical trials we'd like to discuss/);
-  assert.match(sheet, /About the person I support \(as I reported it\): Breast cancer/);
-  assert.match(sheet, /Do they meet the requirements/);
+  assert.match(sheet, /Clinical trials I'd like to discuss/);
+  assert.match(sheet, /About me \(self-reported\): Breast cancer/);
+  assert.doesNotMatch(sheet, /person I support|Do they meet/);
   assert.match(sheet, /Testing DEMO-drug A for breast cancer/);
   assert.match(sheet, /Registry title\s*DEMO T06 early breast cancer surgery study/);
   await p.emulateMedia({ media: "print" });
@@ -367,7 +302,7 @@ test("T45 print: carer printout wording, plain and registry titles, print CSS hi
 });
 
 // ---------- 12. Accounts: email code, no password; My Trialwise; alerts; demo accounts ----------
-async function codeSignIn(page, email, { name = "", carer = false, alerts = null } = {}) {
+async function codeSignIn(page, email, { name = "", alerts = null } = {}) {
   await page.waitForSelector("#authSheet[open] #authEmailIn");
   await page.fill("#authEmailIn", email); await page.click("#authEmail button[type=submit]");
   await page.waitForSelector("#authShown");
@@ -376,7 +311,6 @@ async function codeSignIn(page, email, { name = "", carer = false, alerts = null
   assert.match(await page.textContent("#authErr"), /didn't match/);
   await page.fill("#authCodeIn", await page.textContent("#authShown")); await page.click("#authCode button[type=submit]");
   if (await page.locator("#authSetup").count()) {
-    if (carer) await page.check('input[name=atype][value=carer]');
     if (name) await page.fill("#authName", name);
     if (alerts !== null) await page.setChecked("#authAlerts", alerts);
     await page.click("#authSetup button[type=submit]");
@@ -384,23 +318,24 @@ async function codeSignIn(page, email, { name = "", carer = false, alerts = null
   await page.waitForFunction(() => !document.querySelector("#authSheet[open]"));
 }
 
-test("T46 saving as a guest: email code sign-in finishes the save; returning visit lands on My Trialwise", async () => {
+test("T46 a guest finishing the questions signs in with an email code and lands on My matches; returning visit says welcome back", async () => {
   const p = await openPage(browser, { signedIn: false }); await results(p);
-  await p.click('[data-save="DEMO-T06"]');
   await codeSignIn(p, "sam@example.com", { name: "Sam" });
-  assert.match(p.url(), /#results/);
+  assert.match(p.url(), /#my$/);
+  await p.waitForSelector("#list .tcard:visible");
+  await p.click('[data-save="DEMO-T06"]');
   assert.equal(await p.textContent("#shortCount"), "1");
   assert.equal(await p.getAttribute('[data-save="DEMO-T06"]', "aria-pressed"), "true");
-  // Come back later: land on My Trialwise.
-  await p.goto(BASE + "index.html"); await p.waitForSelector("#view-my:not(.hidden) .my-metrics");
-  assert.equal((await p.textContent("#myTitle")).trim(), "Welcome back, Sam.");
-  assert.match(await p.textContent("#view-my .my-metrics"), /1\s*Saved trial/);
-  assert.match(await p.textContent("#view-my"), /Has anything changed since we last spoke\?/);
-  assert.match(await p.textContent("#view-my"), /1 saved trial to discuss with your oncologist/);
+  // Come back later: land on My matches, with a light check-in.
+  await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("tw.session")); s.lastVisit = new Date(Date.now() - 5 * 864e5).toISOString(); localStorage.setItem("tw.session", JSON.stringify(s)); });
+  await p.goto(BASE + "index.html"); await p.waitForSelector("#view-results:not(.hidden) #list .tcard");
+  assert.equal(await p.evaluate(() => location.hash), "#my");
+  assert.match(await p.textContent("#myCheck"), /Welcome back, Sam\. Has anything changed since we last spoke\?/);
   await p.click('[data-changed="none"]');
   assert.match(await p.textContent("#toast"), /same answers/);
-  // Sign out: back to guest, no account in storage; signing in again with the same email skips setup.
-  assert.equal(await p.locator(".my-side .my-signout").count(), 0, "sign out lives in Settings only");
+  assert.equal(await p.textContent("#myCheck"), "");
+  // Sign out lives in Settings only: back to guest, no account in storage; signing in again with the same email skips setup.
+  assert.equal(await p.locator(".my-side .my-signout").count(), 0);
   await go(p, "#my?p=settings"); await p.click("#view-my .my-signout");
   assert.equal(await p.evaluate(() => localStorage.getItem("tw.session")), null);
   assert.equal((await p.textContent("#navAccount .acct-label")).trim(), "Sign in");
@@ -409,34 +344,32 @@ test("T46 saving as a guest: email code sign-in finishes the save; returning vis
   await clean(p);
 });
 
-test("T47 no local results: alert card sets up alerts through the same email code, never a password", async () => {
+test("T47 no local results: the gate says what was checked; after the email code, the alert card turns alerts on", async () => {
   const p = await openPage(browser, { signedIn: false }); await results(p, { cancer: "bowel" });
+  await p.click("#authSheet >> text=Not now");
+  assert.match(await p.textContent("#resGate"), /We checked \d+ stud(y|ies) for bowel cancer/);
+  await p.click('#resGate [data-signin="results"]');
+  await codeSignIn(p, "pat@example.com", { alerts: false });
   const card = p.locator("#noLocal .alert-card");
   assert.match(await card.textContent(), /New trials open regularly\..*Free\. Optional\. Unsubscribe at any time\./s);
-  await p.fill("#alertEmail", "pat@example.com"); await p.click("#noLocal >> text=Set up trial alerts");
-  assert.equal(await p.inputValue("#authEmailIn"), "pat@example.com");
-  await p.click("#authEmail button[type=submit]");
-  await p.fill("#authCodeIn", await p.textContent("#authShown")); await p.click("#authCode button[type=submit]");
-  assert.equal(await p.isChecked("#authAlerts"), true, "alerts pre-ticked when asked for");
-  await p.click("#authSetup button[type=submit]");
+  assert.equal(await p.locator("#alertEmail").count(), 0, "signed in: no email field");
+  await p.click("#noLocal >> text=Set up trial alerts");
   await p.waitForSelector("#noLocal .alert-card.on");
   assert.match(await p.textContent("#noLocal"), /Trial alerts are on/);
   assert.equal(JSON.parse(await p.evaluate(() => localStorage.getItem("tw.session"))).alerts, true);
   await clean(p);
 });
 
-test("T48 demo accounts switcher: top-centre menu switches guest, patient, returning patient, carer and sponsor views", async () => {
+test("T48 demo accounts switcher: top-centre menu switches guest, new patient, returning patient and sponsor views", async () => {
   const p = await openPage(browser, { signedIn: false });
   const box = await p.locator("#demoBtn").boundingBox();
   assert.ok(Math.abs(box.x + box.width / 2 - 640) < 40 && box.y < 30, "button sits at the top centre");
   const pick = async id => { await p.click("#demoBtn"); await p.click(`#demoMenu [data-persona="${id}"]`); };
-  await pick("returning"); await p.waitForSelector("#view-my:not(.hidden) .my-new h2:not(:has-text('Checking'))");
+  assert.equal(await p.locator('#demoMenu [data-persona="carer"]').count(), 0, "no carer persona");
+  await pick("returning"); await p.waitForSelector("#view-results:not(.hidden) #list .tcard");
   assert.match(await p.textContent("#demoBtn"), /Sam · returning patient/);
-  assert.match(await p.textContent("#view-my"), /Breast cancer · NSW/);
+  assert.match(await p.textContent("#profChip"), /Breast cancer/);
   assert.ok(+(await p.textContent("#shortCount")) > 0);
-  await pick("carer"); await p.waitForFunction(() => /Alex/.test(document.querySelector("#myTitle").textContent));
-  assert.match(await p.textContent("#view-my"), /for someone you support/);
-  assert.match(await p.textContent("#navAccount"), /My carer workspace/);
   await pick("research"); await p.waitForFunction(() => location.hash === "#research");
   await pick("guest"); await p.waitForFunction(() => location.hash === "#home");
   assert.equal((await p.textContent("#navAccount .acct-label")).trim(), "Sign in");
@@ -524,28 +457,42 @@ test("T49 resources: nav link, cancer and treatment pages, treatment links on tr
   assert.deepEqual(found, []);
 });
 
-test("T50 My Trialwise: progress stages drive the printout; Discover shows real new studies; mark all read clears the bell", async () => {
+test("T50 My Trialwise: Discover inbox shows real updates, View study opens it on My matches, mark all read; stages drive the printout", async () => {
   const p = await openPage(browser, { signedIn: false });
   await p.click("#demoBtn"); await p.click('#demoMenu [data-persona="returning"]');
-  await p.waitForSelector("#view-my:not(.hidden) .my-new h2:not(:has-text('Checking'))");
-  for (const t of ["Overview", "Discover", "My trials", "My resources", "Settings"]) assert.equal(await p.locator("#mySide a", { hasText: t }).count(), 1, t);
-  const bell = +(await p.textContent("#mySide .num"));
-  assert.ok(bell > 0, "bell shows new updates");
-  await go(p, "#my?p=discover");
-  assert.equal(await p.locator("#view-my .my-event").count(), bell);
-  assert.match(await p.textContent("#view-my .my-event"), /New study listed/);
-  await p.click("[data-mark-read]");
+  await p.waitForSelector("#view-results:not(.hidden) #list .tcard");
+  const side = "#view-results .my-side-links";
+  for (const t of ["My matches", "Discover", "My trials", "My resources", "Settings"]) assert.equal(await p.locator(side + " a", { hasText: t }).count(), 1, t);
+  assert.equal(await p.getAttribute(side + " a[aria-current=page]", "href"), "#my");
+  const bell = +(await p.textContent(side + " .num"));
+  assert.ok(bell > 0, "Discover shows a count of unread updates");
+  await go(p, "#my?p=discover"); await p.waitForSelector("#view-my .ev");
+  assert.equal((await p.textContent("#myTitle")).trim(), "Your research updates");
+  assert.equal(await p.locator("#view-my .ev.unread").count(), bell);
+  assert.match(await p.textContent("#inboxH"), new RegExp(bell + " unread"));
+  assert.match(await p.textContent("#view-my .ev-search"), /Based on your saved search.*Breast cancer · New South Wales/s);
+  assert.equal(await p.getAttribute("#view-my .my-head-action", "href"), "#my?p=settings");
+  assert.equal(await p.locator("#view-my .ev-steps li").count(), 5);
+  // Upcoming study: notify me when it opens.
+  const w = p.locator("#view-my [data-watch]").first();
+  if (await w.count()) { await w.click(); assert.match(await p.textContent("#toast"), /starts recruiting/); assert.equal(await p.getAttribute("#view-my [data-watch]", "aria-pressed"), "true"); }
+  // View study: opens My matches at that study, with its details open.
+  const link = p.locator('#view-my .ev[data-ev="new"] a:has-text("View study")').first();
+  const id = decodeURIComponent((await link.getAttribute("href")).split("study=")[1]);
+  await link.click(); await p.waitForSelector("#list .tcard.tc-focus");
+  assert.equal(await p.getAttribute("#list .tcard.tc-focus", "data-id"), id);
+  assert.equal(await p.$eval("#list .tcard.tc-focus details.full", d => d.open), true);
+  await go(p, "#my?p=discover"); await p.click("[data-mark-read]");
   assert.equal(await p.locator("#mySide .num").count(), 0);
+  assert.equal(await p.locator("#view-my .ev.unread").count(), 0);
   await go(p, "#my?p=trials"); await p.waitForFunction(() => location.hash === "#shortlist");
-  const sel = p.locator("#shortList select[data-stage]").first(); const id = await sel.getAttribute("data-stage");
+  const sel = p.locator("#shortList select[data-stage]").first(); const sid = await sel.getAttribute("data-stage");
   assert.equal(await sel.inputValue(), "To review");
   await sel.selectOption("Ready to discuss");
   assert.match(await p.textContent("#toast"), /your own notes, not a clinical assessment/);
-  const entry = await p.evaluate(i => JSON.parse(localStorage.getItem("tw.shortlist"))[i], id);
+  const entry = await p.evaluate(i => JSON.parse(localStorage.getItem("tw.shortlist"))[i], sid);
   assert.equal(entry.stage, "Ready to discuss"); assert.equal(entry.selected, true);
-  await go(p, "#shortlist");
-  assert.equal(await p.inputValue(`#shortList select[data-stage="${id}"]`), "Ready to discuss");
   await go(p, "#my?p=foryou");
-  assert.ok(await p.locator('#view-my a[href="#resources/cancer/breast"]').count() > 0, "links into Resources for the user's cancer");
+  assert.ok(await p.locator('#view-my a[href="#resources/cancer/breast"]').count() > 0, "links into Resources for the patient's cancer");
   await clean(p);
 });

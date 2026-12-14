@@ -109,5 +109,5 @@ export async function search(page, { cancer = "breast", spread = "unsure", treat
   await page.click(`.q-opt[data-k="treated"][data-v="${treated}"]`);
   await page.click(`.q-opt[data-k="state"][data-v="${state}"]`);
   await page.click("#qNext");
-  await page.waitForFunction(() => location.hash.startsWith("#results"));
+  await page.waitForFunction(() => location.hash === "#my" && document.body.dataset.view === "results");
 }

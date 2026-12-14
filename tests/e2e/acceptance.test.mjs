@@ -158,12 +158,17 @@ test("T12 registry down with no data: error, not 'no trials'; retry; no hardcode
 });
 
 // ---------- P1 ----------
-test("T13 guest search with skipped questions: no account or email gate", async () => {
+test("T13 guest search with skipped questions: questions never block; matches need a free account", async () => {
+  // Product decision 14 Dec 2026: answering is open; seeing the matches needs a free account (email code, no password).
   const p = await openPage(browser, { signedIn: false });
-  assert.equal(await p.locator("text=Create an account").count(), 0);
   await results(p, { spread: "unsure", treated: "unsure" });
-  assert.ok((await ids(p)).length > 0);
-  assert.equal(await p.locator("input[type=email]:not([disabled])").count(), 0);
+  await p.waitForSelector("#authSheet[open]");
+  assert.match(await p.textContent("#authSheet"), /See your matches/);
+  assert.equal(await p.locator("#authSheet input[type=password]").count(), 0, "no password");
+  await p.click("#authSheet >> text=Not now");
+  assert.match(await p.textContent("#resGate"), /We found 5 studies recruiting in NSW/);
+  assert.equal(await p.locator("#list .tcard:visible").count(), 0, "studies stay hidden until sign-in");
+  assert.equal(await p.locator("#view-results .my-side:visible").count(), 0);
 });
 
 test("T14 edit answers: prefilled, change updates results, cancel keeps previous", async () => {
@@ -189,7 +194,7 @@ test("T14 edit answers: prefilled, change updates results, cancel keeps previous
 test("T15 saving keeps you on results, updates count, no duplicates", async () => {
   const p = await openPage(browser); await results(p);
   await p.click('[data-save="DEMO-T06"]'); await p.click('[data-save="DEMO-T08"]');
-  assert.match(p.url(), /#results/);
+  assert.match(p.url(), /#my$/);
   assert.equal(await p.textContent("#shortCount"), "2");
   assert.match(await p.textContent("#toast"), /Added to your shortlist\. Keep exploring\./);
   assert.equal(await p.getAttribute('[data-save="DEMO-T06"]', "aria-pressed"), "true");
@@ -265,115 +270,26 @@ test("T19 print: only selected studies, sources, local status, dates, questions,
 });
 
 // ---------- P2 previews ----------
-test("T20 guests search freely; saving asks for an account, declining saves nothing; nothing opted in", async () => {
-  // Product decision 14 Dec 2026: saving a shortlist needs a free account (email code, no password). Search stays open.
+test("T20 guests sign in from the gate with an email code and land on their matches; nothing opted in", async () => {
   const p = await openPage(browser, { signedIn: false }); await results(p);
-  await p.click("#resPromo [data-promo-dismiss]");
-  assert.equal(await p.locator(".promo").count(), 0);
-  await p.click('[data-save="DEMO-T06"]');
-  await p.waitForSelector("#authSheet[open]");
-  assert.match(await p.textContent("#authSheet"), /No password/);
   await p.click("#authSheet >> text=Not now");
-  assert.equal(await p.locator("#authSheet[open]").count(), 0);
-  assert.equal(await p.textContent("#shortCount"), "0");
-  assert.equal(await p.getAttribute('[data-save="DEMO-T06"]', "aria-pressed"), "false");
-  assert.ok((await ids(p)).length > 0, "results still shown");
-  assert.equal(await p.evaluate(() => localStorage.getItem("tw.session")), null);
-  await go(p, "#shortlist");
-  assert.match(await p.textContent("#shortList"), /Create a free account to save studies/);
-  await go(p, "#preferences");
-  assert.equal(await p.locator("#view-preferences input[type=checkbox]:checked").count(), 0);
+  await p.click('#resGate [data-signin="results"]');
+  await p.waitForSelector("#authSheet[open] #authEmailIn");
+  await p.fill("#authEmailIn", "new.patient@example.com"); await p.click("#authEmail button[type=submit]");
+  await p.waitForSelector("#authShown");
+  await p.fill("#authCodeIn", await p.textContent("#authShown")); await p.click("#authCode button[type=submit]");
+  await p.waitForSelector("#authSetup");
+  assert.equal(await p.locator('#authSetup input[name=atype]').count(), 0, "no account-type question");
+  assert.equal(await p.isChecked("#authAlerts"), false, "alerts are off unless chosen");
+  await p.click("#authSetup button[type=submit]");
+  await p.waitForSelector("#list .tcard:visible");
+  assert.equal(await p.evaluate(() => location.hash), "#my");
+  assert.equal(await p.textContent("#resGate"), "");
+  assert.ok((await ids(p)).length > 0);
+  assert.equal(await p.getAttribute("#view-results .my-side-links a[aria-current=page]", "href"), "#my");
+  const s = JSON.parse(await p.evaluate(() => localStorage.getItem("tw.session")));
+  assert.equal(s.type, "patient"); assert.equal(s.alerts, false);
   await clean(p);
-});
-
-test("T21 demo account: explicit demo label, no contact data collected or stored", async () => {
-  const p = await openPage(browser);
-  await go(p, "#account");
-  assert.match(await p.textContent("#view-account"), /Demo only — no account is created/);
-  assert.ok(await p.locator("#view-account input").evaluateAll(els => els.every(e => e.disabled)));
-  assert.ok(await p.isVisible("#demoBanner"));
-  await p.click("text=Continue as demo patient");
-  await p.waitForSelector("#view-dashboard:not(.hidden) h1");
-  assert.match(await p.textContent("#view-dashboard"), /demo patient/);
-  assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
-  await clean(p);
-});
-
-test("T22 profile question: skip or not sure never blocks or infers", async () => {
-  const p = await openPage(browser); await go(p, "#profile");
-  assert.match(await p.textContent("#view-profile"), /Has your doctor mentioned HER2\?/);
-  await p.click('[data-d="skip:her2"]');
-  assert.match(await p.textContent("#view-profile"), /Has your doctor mentioned hormone receptors/);
-  await p.click('#view-profile button:has-text("Not tested, or I\'m not sure")');
-  const table = await p.textContent("#view-profile .site-table");
-  assert.match(table, /hormone receptors.*Not tested, or I'm not sure.*Self-reported/s);
-  assert.doesNotMatch(table, /HER2|positive|negative/);
-});
-
-test("T23 fresh preferences: all off; channels and sponsor purposes independent", async () => {
-  const p = await openPage(browser); await go(p, "#preferences");
-  assert.equal(await p.locator("#view-preferences input[type=checkbox]").count(), 6);
-  assert.equal(await p.locator("#view-preferences input[type=checkbox]:checked").count(), 0);
-  await p.check("#dPrE");
-  assert.equal(await p.isChecked("#dPrS"), false);
-  await p.check("#dPrU");
-  assert.equal(await p.isChecked("#dPrSE"), false); assert.equal(await p.isChecked("#dPrSS"), false);
-});
-
-test("T24 sponsored email without health-profile permission is not eligible", async () => {
-  const p = await openPage(browser); await go(p, "#preferences");
-  await p.check("#dPrSE");
-  assert.match(await p.textContent("#view-preferences"), /You won't receive sponsored invitations: you've chosen a channel but haven't allowed your health profile/);
-  await p.click('[data-d="savePrefs"]'); await go(p, "#updates");
-  assert.match(await p.textContent("#view-updates"), /haven't allowed Trialwise to use your health profile/);
-  const r = await p.evaluate(() => TrialwiseDemo._rules.dispatchDecision({ type: "sponsored" },
-    { sponsorUse: false, sponsorEmail: true, email: true }, "email", { status: "Approved (simulated)", studyId: "DEMO-01", siteId: "S1", ethicsRef: "x", copyRef: "x", expiry: "2099-01-01", copy: "ok", checks: { ethics: true, site: true, copy: true } }));
-  assert.equal(r.allowed, false);
-  assert.ok(r.reasons.some(x => /health profile/.test(x)));
-});
-
-test("T25 opt-out, pause or revoke after queueing: nothing dispatched", async () => {
-  const p = await openPage(browser); await go(p, "#preferences");
-  await p.check("#dPrE"); await p.check("#dPrS"); await p.click('[data-d="savePrefs"]');
-  await go(p, "#updates"); await p.click('[data-d="queue"]');
-  assert.match(await p.textContent("#view-updates"), /simulated messages queued/);
-  await go(p, "#preferences"); await p.click('[data-d="unsubscribe"]');
-  await go(p, "#updates"); await p.click('[data-d="process"]');
-  const log = await p.locator("#view-updates .log li").allTextContents();
-  assert.ok(log.length > 0 && log.every(l => /suppressed because/.test(l)), log.join("\n"));
-  assert.match(await p.textContent("#view-updates"), /Messages sent by this preview: 0/);
-  // Pause also suppresses at send time.
-  await go(p, "#preferences"); await p.check("#dPrE"); await p.click('[data-d="savePrefs"]');
-  await go(p, "#updates"); await p.click('[data-d="queue"]');
-  await go(p, "#preferences"); await p.check("#dPrP"); await p.click('[data-d="savePrefs"]');
-  await go(p, "#updates"); await p.click('[data-d="process"]');
-  assert.match((await p.locator("#view-updates .log li").first().textContent()), /updates are paused/);
-  await clean(p);
-});
-
-test("T26 the same site event twice creates one inbox item", async () => {
-  const p = await openPage(browser); await go(p, "#updates");
-  await p.click('[data-d="refresh"]'); await p.click('[data-d="refresh"]');
-  assert.equal(await p.locator("#view-updates h3", { hasText: "A NSW site may now be recruiting" }).count(), 1);
-  assert.match(await p.textContent("#view-updates"), /no changes since the last check\. No duplicate update created/);
-});
-
-test("T27 support cases are isolated; print shows the active case only", async () => {
-  const p = await openPage(browser); await go(p, "#support");
-  const a = await p.textContent("#view-support");
-  assert.match(a, /Person A/); assert.ok(await p.locator('#view-support [data-d="untrack:DEMO-01"]').count());
-  await p.click('[data-d="case:B"]');
-  assert.equal(await p.locator('#view-support [data-d="untrack:DEMO-01"]').count(), 0);
-  assert.equal(await p.locator('#view-support [data-d="untrack:DEMO-04"]').count(), 1);
-  assert.equal(await p.inputValue("#dcC"), "lung");
-  await p.selectOption("#dstDEMO-04", "Ready to discuss");
-  await p.click('[data-d="printCase"]');
-  const sheet = await p.textContent("#printSheet");
-  assert.match(sheet, /Studies to discuss: Person B/); assert.match(sheet, /DEMO-04/); assert.doesNotMatch(sheet, /DEMO-01|Person A/);
-  await p.click('[data-d="addCase"]');
-  assert.match(await p.textContent("#view-support"), /No tracked studies yet/);
-  await p.click('[data-d="case:A"]');
-  assert.equal(await p.inputValue("#dstDEMO-01"), "Ready to discuss");
 });
 
 test("T28 campaign without ethics reference or verified site cannot progress; no send", async () => {
@@ -405,23 +321,6 @@ test("T29 sponsor dashboard: aggregates only, small cells suppressed, no export,
   assert.match(t, /Funding never changes organic search ranking/);
   assert.equal(await p.locator("#view-research a[download], #view-research button", { hasText: /export|download|rank|boost/i }).count(), 0);
   assert.doesNotMatch(t, /Person A|@example|\b04\d{2}\b/);
-});
-
-test("T30 sponsored invitation: labelled, dismissable, referral needs separate consent", async () => {
-  const p = await openPage(browser); await go(p, "#preferences");
-  await p.check("#dPrU"); await p.check("#dPrSE"); await p.click('[data-d="savePrefs"]');
-  await go(p, "#updates");
-  assert.match(await p.textContent("#view-updates .sponsored .pill"), /Sponsored research invitation · Funded by Example Research Pty Ltd \(fictional\)/);
-  assert.match(await p.textContent("#view-updates .sponsored"), /Search rankings are independent\. A study team must assess eligibility\./);
-  await p.click('[data-d="openReferral"]');
-  assert.match(await p.textContent("#view-updates"), /Separate, optional permission/);
-  await p.click('[data-d="confirmReferral"]');
-  assert.match(await p.textContent("#view-updates"), /Tick the box to agree first/);
-  await p.check("#dInvAgree"); await p.click('[data-d="confirmReferral"]');
-  assert.match(await p.textContent("#view-updates"), /Demo only: nothing was shared/);
-  await p.click('[data-d="notInterested"]');
-  assert.equal(await p.locator("#view-updates .sponsored").count(), 0);
-  await clean(p);
 });
 
 // ---------- Regression, accessibility, security ----------
@@ -493,20 +392,15 @@ test("T33 legacy routes, base path, glossary, registry links and old shortlists 
   await clean(p2);
 });
 
-test("T34 demo state is in memory only: reload clears it; no new network or storage", async () => {
-  const p = await openPage(browser);
-  await go(p, "#preferences"); await p.check("#dPrE"); await p.click('[data-d="savePrefs"]');
-  await go(p, "#support"); await p.click('[data-d="addCase"]');
+test("T34 old preview pages now open My Trialwise; the research preview stays in memory only", async () => {
+  const p = await openPage(browser, { signedIn: false, storage: { "tw.profile.v2": { cancer: "breast", spread: "unsure", treated: "unsure", state: "NSW" } } });
+  for (const [from, to] of [["#account", "#my"], ["#dashboard", "#my"], ["#profile", "#my"], ["#support", "#my"], ["#updates", "#my?p=discover"], ["#preferences", "#my?p=settings"], ["#results", "#my"]]) {
+    await go(p, from); assert.equal(await p.evaluate(() => location.hash), to, from);
+  }
+  await p.evaluate(() => { window.__storageWrites.length = 0; });   // only the research preview's own writes count below
   await go(p, "#research"); await p.fill("#dkE", "DEMO-HREC-0001"); await p.press("#dkE", "Tab");
-  await go(p, "#profile"); await p.click('[data-d="skip:her2"]');
-  await go(p, "#account"); await p.click('[data-d="createAccount"]');
   assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
   assert.equal(await p.evaluate(() => document.cookie), "");
-  await p.reload(); await go(p, "#preferences");
-  assert.equal(await p.locator("#view-preferences input[type=checkbox]:checked").count(), 0);
-  await go(p, "#support"); assert.doesNotMatch(await p.textContent("#view-support"), /Person C/);
-  await go(p, "#research"); assert.equal(await p.inputValue("#dkE"), "");
-  await go(p, "#dashboard"); assert.doesNotMatch(await p.textContent("#view-dashboard"), /demo patient/);
-  assert.deepEqual(p.reg.calls, []);
+  await p.reload(); await go(p, "#research"); assert.equal(await p.inputValue("#dkE"), "");
   await clean(p);
 });
