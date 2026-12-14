@@ -607,52 +607,54 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
   #topCta { display: none; }
   body.menu-open .nav-links .nav-find { display: flex !important; font-weight: 600; }
 }
-/* ---------- Result cards: simple, full width on large screens ---------- */
+/* ---------- Result cards: one study per row, simple card (reference 17) ---------- */
 .list { max-width: none; }
-#list .grp, #shortList.grid-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 20px; align-items: start; }
+.tcard.tcard { border-top: 1px solid #e3e6ee; }
+#list .grp, #shortList.grid-list { display: flex; flex-direction: column; gap: 16px; }
 #list .grp + .grp { margin-top: 28px; }
-#list .grp > :not(.tcard), #shortList.grid-list > :not(.tcard), #list > .empty, #list > .more-btn { grid-column: 1 / -1; }
 #list .group-h { margin: 0; }
-.tcard { padding: 0; border-top-width: 0; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
-.tc-body { padding: 18px 22px 18px; display: flex; flex-direction: column; flex: 1; }
-.tc-media { position: relative; height: 150px; background: linear-gradient(135deg, #e3ebf3 0%, #cfdbe8 55%, #b9cadb 100%) center / cover no-repeat; transition: opacity .25s ease; border-bottom: 5px solid var(--st-unk); }
-.tcard.st-rec .tc-media { border-bottom-color: var(--st-rec); } .tcard.st-soon .tc-media { border-bottom-color: var(--st-soon); }
-.tcard.st-not .tc-media { border-bottom-color: var(--st-not); } .tcard.st-closed .tc-media { border-bottom-color: var(--st-closed); }
+.tcard { padding: 0; border: 1px solid #e3e6ee; border-top-width: 1px; border-radius: 18px; display: grid; grid-template-columns: 1fr; overflow: hidden; background: #fff; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+.tcard.has-media { grid-template-columns: 260px 1fr; }
+.tc-body { padding: 20px 24px; min-width: 0; }
+.tc-media { position: relative; min-height: 100%; background: #dfe6ee center / cover no-repeat; transition: opacity .25s ease; }
+.tc-media[hidden] { display: none; }
 .tc-media.swap { opacity: .35; }
-.tc-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,20,40,0) 35%, rgba(10,20,40,.62) 100%); }
-.tc-media:not(.has-photo)::after { background: linear-gradient(180deg, rgba(10,20,40,0) 30%, rgba(10,20,40,.38) 100%); }
-.tc-media-name { position: absolute; left: 16px; right: 16px; bottom: 12px; z-index: 1; color: #fff; font-weight: 600; font-size: 15px; line-height: 1.3; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
-.tc-credit { position: absolute; right: 8px; top: 8px; z-index: 1; font-size: 11px; color: #fff; background: rgba(0,0,0,.45); border-radius: 6px; padding: 2px 6px; text-decoration: none; max-width: 70%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tc-dots { position: absolute; left: 16px; top: 12px; z-index: 1; display: flex; gap: 5px; }
+.tc-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,20,40,0) 45%, rgba(10,20,40,.65) 100%); }
+.tc-media-name { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 1; color: #fff; font-weight: 600; font-size: 14px; line-height: 1.3; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.tc-credit { position: absolute; left: 8px; top: 8px; z-index: 1; font-size: 11px; color: #fff; background: rgba(0,0,0,.45); border-radius: 6px; padding: 2px 6px; text-decoration: none; max-width: 85%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tc-dots { position: absolute; right: 12px; top: 12px; z-index: 1; display: flex; gap: 5px; }
 .tc-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.55); }
 .tc-dots i.on { background: #fff; }
 @media (prefers-reduced-motion: reduce) { .tc-media { transition: none; } }
-.tc-top { justify-content: space-between; flex-wrap: nowrap; align-items: flex-start; }
-.tc-mark { flex: none; width: 44px; height: 44px; margin: -6px -10px 0 0; border: 0; background: none; border-radius: 10px; color: #c3cad6; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-.tc-mark svg path { fill: none; } .tc-mark:hover { color: var(--ink-2); }
-.tc-mark[aria-pressed="true"] { color: var(--tw-navy, #1f2a5c); } .tc-mark[aria-pressed="true"] svg path { fill: currentColor; }
-.tcard .tc-title { font-size: 20px; margin: 10px 0 4px; line-height: 1.3; }
-.tcard .tc-kind { font-size: 14px; color: var(--muted); }
-.tc-loc { display: flex; align-items: center; gap: 6px; margin: 14px 0 0; font-weight: 600; color: var(--ink); font-size: 15px; }
+@media (max-width: 700px) { .tcard.has-media { grid-template-columns: 1fr; } .tc-media { min-height: 160px; } .tc-body { padding: 18px; } }
+.tc-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: nowrap; }
+.tcard .pill { background: none !important; padding: 0; min-height: 0; border: 0; font-size: 14px; font-weight: 500; gap: 6px; white-space: normal; }
+.tcard .pill.st-rec { color: #1f7a45; } .tcard .pill.st-soon { color: #8a5a00; } .tcard .pill.st-not { color: #4b5567; } .tcard .pill.st-closed { color: #a3241a; } .tcard .pill.st-unk { color: #4b5567; }
+.st-ic { display: inline-flex; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid currentColor; align-items: center; justify-content: center; font-size: 10px; line-height: 1; flex: none; }
+.tc-mark { flex: none; width: 44px; height: 44px; margin: -8px -10px -8px 0; border: 0; background: none; border-radius: 10px; color: var(--tw-navy, #1f2a5c); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.tc-mark svg path { fill: none; } .tc-mark:hover { background: #f2f4f9; }
+.tc-mark[aria-pressed="true"] svg path { fill: currentColor; }
+.tcard .tc-title { font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; color: var(--tw-navy, #1f2a5c); margin: 12px 0 12px; line-height: 1.22; letter-spacing: -.02em; }
+.tc-loc { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--ink); font-size: 15px; }
 .tc-loc svg { flex: none; color: var(--ink-2); }
-.tc-site { min-width: 0; overflow-wrap: anywhere; }
-.tc-count { margin-left: auto; font-weight: 400; color: var(--muted); font-size: 14px; white-space: nowrap; padding-left: 8px; }
-.tcard .tc-where { margin: 2px 0 0 24px; font-weight: 400; color: var(--muted); font-size: 13px; }
-.tc-study { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-soft, #e6e9f4); }
-.tc-study h4, .tcard .tc-why h4 { font-size: 15px; margin: 0 0 4px; color: var(--ink); }
-.tcard .tc-purpose { margin: 0; }
-.tcard .tc-why { margin-top: 14px; }
-.tcard .tc-actions { margin-top: auto; padding-top: 16px; }
-.tcard .save-btn { width: 100%; min-height: 48px; font-weight: 600; }
-.save-btn.is-saved { background: #eef3ee; border-color: #cfe0cf; color: #1d5a32; }
-.tcard .tc-actions:has([data-remove]) { justify-content: space-between; }
-.tc-more { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; color: var(--ink-2); font-weight: 500; font-size: 15px; border-top: 1px solid var(--line-soft, #e6e9f4); margin-top: 12px; }
+.tc-count { color: var(--ink); }
+.tcard .tc-kind { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+.tcard .tc-purpose { margin: 10px 0 0; color: var(--ink); font-size: 16px; }
+.tcard .tc-why { margin-top: 16px; background: #f4f4f2; border-radius: 12px; padding: 14px 16px; }
+.tcard .tc-why h4 { font-size: 15px; margin: 0 0 6px; color: var(--ink); }
+.tcard .why li { font-size: 15px; margin: 6px 0; }
+.tcard .why .ic { border: 0; background: none; color: var(--ink-2); }
+.tcard .tc-actions { margin-top: 14px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.tcard details.full { margin-top: 14px; }
+.tc-more { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 999px; background: #111827; color: #fff; font-weight: 500; font-size: 15px; }
 .tc-more::-webkit-details-marker { display: none; }
-.tc-more::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform .2s; }
-details.full[open] .tc-more::after { transform: rotate(-135deg) translateY(-2px); }
-.tcard details.full { margin-top: 0; }
-.tcard .tc-note { margin-top: 10px; }
-.new-tag { align-self: flex-start; margin-top: 10px; background: #e8f0fe; color: #1c3f9a; }
+.tc-more::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); }
+details.full[open] .tc-more::after { transform: rotate(-135deg) translateY(-1px); }
+details.full .when-open, details.full[open] .when-closed { display: none; }
+details.full[open] .when-open { display: inline; }
+.tcard .full-body { padding-top: 14px; }
+.tcard .tc-where { color: var(--ink); font-size: 15px; margin: 0 0 8px; font-weight: 400; }
+.new-tag { display: inline-block; margin-top: 10px; background: #e8f0fe; color: #1c3f9a; }
 
 /* ---------- Demo-account switcher: slim strip, top centre ---------- */
 .demo-strip { background: #eef1f7; border-bottom: 1px solid #dde2f2; display: flex; justify-content: center; padding: 4px 12px; position: relative; z-index: 60; }
@@ -1680,11 +1682,15 @@ window.GLOSSARY = {
   }
   const siteName = l => GENERIC.test(l.facility || "") || !l.facility ? "Site name not published" : l.facility;
   const sitePlace = l => [l.city, l.state].filter(Boolean).join(", ") || "Australia";
+  // Only hospitals with a photo take part in the rotation; a card with none shows no photo panel.
   function paintSite(m, step = 0) {
-    const sites = rotSites.get(m.dataset.id) || [];
+    const sites = (rotSites.get(m.dataset.id) || []).filter(l => PHOTOS && !GENERIC.test(l.facility || "") && PHOTOS[photoKey(l)]);
+    m.hidden = !sites.length; m.closest(".tcard")?.classList.toggle("has-media", !!sites.length);
     if (!sites.length) return;
+    const dots = m.querySelector(".tc-dots");
+    if (dots.children.length !== sites.length) dots.innerHTML = sites.length > 1 ? sites.map(() => "<i></i>").join("") : "";
     const i = ((+m.dataset.i || 0) + step) % sites.length; m.dataset.i = i;
-    const l = sites[i], ph = PHOTOS && !GENERIC.test(l.facility || "") ? PHOTOS[photoKey(l)] : null;
+    const l = sites[i], ph = PHOTOS[photoKey(l)];
     const card = m.closest(".tcard");
     m.classList.toggle("has-photo", !!ph);
     m.style.backgroundImage = ph ? `url("${String(ph.src).replace(/["\\()]/g, "")}")` : "";
@@ -1692,14 +1698,14 @@ window.GLOSSARY = {
     const cr = m.querySelector(".tc-credit");
     if (ph) { cr.hidden = false; cr.textContent = "Photo: " + (ph.credit || "Wikimedia Commons"); cr.href = safeUrl(ph.page || "https://commons.wikimedia.org/"); }
     else cr.hidden = true;
-    const s = card?.querySelector(".tc-site"); if (s) s.textContent = sitePlace(l);
+    const s = card?.querySelector(".tc-site"); if (s) s.textContent = l.city || l.state || "Australia";
     const n = card?.querySelector(".tc-dots"); if (n) [...n.children].forEach((d, k) => d.classList.toggle("on", k === i));
   }
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   setInterval(() => {
     if (reduceMotion.matches || document.hidden) return;
     document.querySelectorAll(".view:not(.hidden) .tc-media[data-id]").forEach(m => {
-      if ((rotSites.get(m.dataset.id) || []).length < 2 || m.closest(".tcard").matches(":hover, :focus-within")) return;
+      if (m.hidden || m.querySelectorAll(".tc-dots i").length < 2 || m.closest(".tcard").matches(":hover, :focus-within")) return;
       m.classList.add("swap"); setTimeout(() => { paintSite(m, 1); m.classList.remove("swap"); }, 250);
     });
   }, 3800);
@@ -1728,11 +1734,6 @@ window.GLOSSARY = {
   }
   const BOOKMARK = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
   const PIN = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>`;
-  function countLine(c) {
-    if (c.recHere.length) return c.group === "local" ? plural(c.recHere.length, "recruiting site") : plural(c.recHere.length, "site") + " listed as recruiting";
-    if (c.group === "elsewhere") return plural(c.recAway.length, "recruiting site") + " interstate";
-    return plural(c.here.length || c.sites.length, c.here.length || c.any ? "site" : "Australian site");
-  }
   function trialHTML(t, opts = {}) {
     const p = opts.profile || profile || {};
     const c = classify(t, p.state);
@@ -1745,34 +1746,33 @@ window.GLOSSARY = {
     const fi = freshInfo(t);
     const idAttr = esc(t.id);
     const sites = shuffleSites(t, c); rotSites.set(t.id, sites);
-    const first = sites[0];
     const whyLi = e => `<li class="r-${e.kind}"><span class="ic" aria-hidden="true">${ICON[e.kind]}</span><span>${esc(e.text)}</span></li>`;
     const top = ev.slice(0, 3), rest = ev.slice(3, 8);
     const sentence = t.summary ? firstSentence(t.summary) : "";
+    const shortLabel = sl.replace(/^Registry reports recruiting/, "Recruiting");
+    const here = c.recHere.length ? c.recHere : c.here.length ? c.here : c.sites;
+    const nSites = c.recHere.length || c.here.length || c.sites.length;
     return `<article class="tcard st-${sk}" data-id="${idAttr}" aria-labelledby="h-${idAttr}">
-      <div class="tc-media" data-id="${idAttr}" data-i="0" aria-hidden="true">
-        <span class="tc-media-name">${first ? esc(siteName(first)) : "No Australian site named"}</span>
+      <div class="tc-media" data-id="${idAttr}" data-i="0" aria-hidden="true" hidden>
+        <span class="tc-media-name"></span>
         <a class="tc-credit" hidden target="_blank" rel="noopener" tabindex="-1"></a>
-        ${sites.length > 1 ? `<span class="tc-dots">${sites.map((_, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</span>` : ""}
+        <span class="tc-dots"></span>
       </div>
       <div class="tc-body">
-      <div class="tc-top"><span class="pill st-${sk}"><i class="sdot ${sk}" aria-hidden="true"></i>${esc(sl)}</span>
-        ${x ? "" : `<button class="tc-mark" type="button" data-mark="${idAttr}" aria-pressed="${saved}" aria-label="${saved ? "On my shortlist" : "Add to my shortlist"}" title="${saved ? "On my shortlist" : "Add to my shortlist"}">${BOOKMARK}</button>`}</div>
+      <div class="tc-top"><span class="pill st-${sk}" title="${esc(sl)}"><span class="st-ic" aria-hidden="true">${sk === "rec" ? "&#10003;" : sk === "closed" ? "&#215;" : sk === "soon" ? "&#8987;" : "?"}</span>${esc(shortLabel)}</span>
+        ${x ? "" : `<button class="tc-mark" type="button" data-save="${idAttr}" aria-pressed="${saved}" aria-label="${saved ? "On my shortlist" : "Save to my shortlist"}" title="${saved ? "On my shortlist" : "Save to my shortlist"}">${BOOKMARK}</button>`}</div>
       ${!x && session && c.group === "local" && session.seen && !session.seen.includes(t.id) ? `<span class="tag new-tag">New since your last visit</span>` : ""}
       <h3 class="tc-title" id="h-${idAttr}">${gloss(plainTitle(t))}</h3>
+      <p class="tc-loc">${PIN}<span class="tc-site">${here[0] ? esc(here[0].city || here[0].state || "Australia") : "Location not stated"}</span><span class="tc-count">· ${plural(nSites, "site")}</span></p>
       <p class="tc-kind">${esc(studyKind(t))}</p>
-      <p class="tc-loc">${PIN}<span class="tc-site">${first ? esc(sitePlace(first)) : "Ask the study team where it runs"}</span><span class="tc-count">${esc(countLine(c))}</span></p>
-      <p class="tc-where small">${esc(whereLine(c))}</p>
+      ${sentence ? `<p class="tc-purpose">${gloss(sentence)}</p>` : ""}
       ${x ? changesHTML(x) : ""}
-      ${sentence ? `<div class="tc-study"><h4>What researchers are studying</h4><p class="tc-purpose"><span class="small">From the registry:</span> ${gloss(sentence)}</p></div>` : ""}
-      <div class="tc-why"><h4>Why this appeared for ${p.who === "carer" ? "them" : "you"}</h4><ul class="why">${top.map(whyLi).join("")}</ul></div>
-      ${x ? checkHTML(x) : ""}
-      <div class="tc-actions noprint">
-        ${x ? `<label class="switch sel"><input type="checkbox" data-select="${idAttr}" ${x.selected ? "checked" : ""}> <span>Include in my appointment printout</span></label><button class="btn" data-remove="${idAttr}">Remove</button>`
-            : `<button class="btn save-btn${saved ? " is-saved" : " primary"}" data-save="${idAttr}" aria-pressed="${saved}">${saved ? "&#10003; On my shortlist" : "+ Add to my shortlist"}</button>`}
-      </div>
-      <details class="full"><summary class="tc-more">View study details and hospitals</summary>
+      <div class="tc-why"><h4>Why this appeared</h4><ul class="why">${top.map(whyLi).join("")}</ul></div>
+      ${x ? checkHTML(x) + `<div class="tc-actions noprint"><label class="switch sel"><input type="checkbox" data-select="${idAttr}" ${x.selected ? "checked" : ""}> <span>Include in my appointment printout</span></label><button class="btn" data-remove="${idAttr}">Remove</button></div>` : ""}
+      <details class="full"><summary class="tc-more"><span class="when-closed">View study details</span><span class="when-open">Hide study details</span></summary>
         <div class="full-body">
+          <p class="tc-where"><b>Where:</b> ${esc(whereLine(c))}</p>
+          <p class="tc-note">${p.who === "carer" ? "This doesn't confirm they're eligible, or that the study is right for them. Their doctor and the study team decide that." : "This doesn't confirm you're eligible, or that the study is right for you. Your doctor and the study team decide that."}</p>
           ${rest.length ? `<h4>More about why it appeared</h4><ul class="why">${rest.map(whyLi).join("")}</ul>` : ""}
           ${plainSummary(t) ? `<p class="tc-plain">${gloss(plainSummary(t))}</p>` : ""}
           ${isANZ(t) && (!t.officialTitle || t.officialTitle === t.title)
@@ -1800,7 +1800,6 @@ window.GLOSSARY = {
           ${contactHTML(t)}
           <p class="small">Hospital photos come from Wikimedia Commons and may not show the exact building or ward.</p>
         </div></details>
-      <p class="tc-note">${p.who === "carer" ? "This doesn't confirm they're eligible, or that the study is right for them. Their doctor and the study team decide that." : "This doesn't confirm you're eligible, or that the study is right for you. Your doctor and the study team decide that."}</p>
       </div>
     </article>`;
   }
@@ -1890,7 +1889,7 @@ window.GLOSSARY = {
     renderSourceNotices();
     renderPromo("#resPromo", "results");
     const mb = $("#moreBtn"); if (mb) mb.onclick = () => { shown += 20; applyFilters(); };
-    loadPhotos(); markSeen();
+    loadPhotos(); if (PHOTOS) document.querySelectorAll("#list .tc-media").forEach(m => paintSite(m)); markSeen();
   }
   // Empty local results: say exactly what was and wasn't checked. Never "no trials".
   function noLocalHTML(groups, any, st, filteredOut) {
@@ -1996,10 +1995,7 @@ window.GLOSSARY = {
   }
   function refreshSaveButtons(id) {
     document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach(b => {
-      const on = !!shortlist[id]; b.setAttribute("aria-pressed", on); b.innerHTML = on ? "&#10003; On my shortlist" : "+ Add to my shortlist"; b.classList.toggle("primary", !on); b.classList.toggle("is-saved", on);
-    });
-    document.querySelectorAll(`[data-mark="${CSS.escape(id)}"]`).forEach(b => {
-      const on = !!shortlist[id], l = on ? "On my shortlist" : "Add to my shortlist"; b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", l); b.title = l;
+      const on = !!shortlist[id], l = on ? "On my shortlist" : "Save to my shortlist"; b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", l); b.title = l;
     });
   }
   function addSaved(t) {
@@ -2045,6 +2041,7 @@ window.GLOSSARY = {
       : session ? `<div class="empty card"><h2>No studies saved yet</h2><p>Save studies while you browse. They'll appear here, ready to take to your doctor.</p><a class="btn primary" href="${profile ? "#results" : "#start"}">Find studies</a></div>`
       : `<div class="empty card"><h2>Keep a shortlist for your next appointment</h2><p>Create a free account to save studies, print them with questions for your doctor, and hear when new studies open. No password: we email you a 6-digit code.</p><div class="row" style="justify-content:center"><button class="btn primary" data-signin="signin">Sign in or create an account</button><a class="btn" href="${profile ? "#results" : "#start"}">Keep searching</a></div></div>`;
     $("#shortList").classList.toggle("grid-list", items.length > 0);
+    loadPhotos(); if (PHOTOS) document.querySelectorAll("#shortList .tc-media").forEach(m => paintSite(m));
     $("#printBtn").disabled = !nSel; $("#recheckBtn").disabled = !items.length;
     $("#shortStatus").textContent = items.length ? `${plural(items.length, "study", "studies")} saved · ${nSel} selected for printing (up to ${MAX_SELECT})` : "";
     renderPromo("#shortPromo", "shortlist");
@@ -2591,7 +2588,6 @@ window.GLOSSARY = {
     if (e.target.closest("[data-show-other]")) { $("#otherStates").checked = true; applyFilters(); return $("#list .tcard")?.querySelector("h3")?.scrollIntoView({ block: "center" }); }
     if (e.target.closest("[data-promo-dismiss]")) { promoDismissed = true; document.querySelectorAll(".promo").forEach(p => p.remove()); return; }
     if (e.target.closest("[data-clear-local]")) return clearLocal();
-    const mk = e.target.closest("[data-mark]"); if (mk) return setSaved(mk.dataset.mark, !shortlist[mk.dataset.mark]);
   });
   document.addEventListener("change", e => {
     const sel = e.target.closest("[data-select]"); if (sel) toggleSelect(sel.dataset.select, sel.checked, sel);

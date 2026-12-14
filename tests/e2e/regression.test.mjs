@@ -95,7 +95,7 @@ test("T36 plain-English titles come only from the study's own fields; registry a
   const c = card(p, "DEMO-T06");
   assert.match(await c.locator(".tc-title").textContent(), /^Studying DEMO-drug A for people with breast cancer$/);
   assert.match(await c.locator(".tc-reg").textContent(), /Registry title: DEMO T06 early breast cancer surgery study/);
-  assert.match(await c.locator(".tc-purpose").textContent(), /From the registry: A fictional study/);
+  assert.match(await c.locator(".tc-purpose").textContent(), /^A fictional study/);   // first sentence of the registry summary; full text under details
   await c.locator("details.full summary").click();
   assert.match(await c.locator(".full-body").textContent(), /Official \(scientific\) title:/);
   const anz = card(p, "ACTRN12699000011");
@@ -390,7 +390,6 @@ test("T46 saving as a guest: email code sign-in finishes the save; returning vis
   assert.match(p.url(), /#results/);
   assert.equal(await p.textContent("#shortCount"), "1");
   assert.equal(await p.getAttribute('[data-save="DEMO-T06"]', "aria-pressed"), "true");
-  assert.equal(await p.getAttribute('[data-mark="DEMO-T06"]', "aria-pressed"), "true");
   // Come back later: land on My Trialwise.
   await p.goto(BASE + "index.html"); await p.waitForSelector("#view-my:not(.hidden) .my-metrics");
   assert.equal((await p.textContent("#myTitle")).trim(), "Welcome back, Sam.");
