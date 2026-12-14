@@ -409,7 +409,12 @@ fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; }
 
 /* Quiz step 1: photo cards (2x2), then plain options */
 .quiz.centered .q-step, .quiz.centered .q-title, .quiz.centered .q-sub { text-align: center; }
-.quiz.centered .q-title { margin-bottom: 8px; }
+.quiz.centered .q-title { margin-bottom: 8px; font-size: clamp(26px, 3.6vw, 38px); }
+/* Like the reference: no progress bar on the first screen; the step text stays for screen readers */
+.quiz.centered .q-bar { display: none; }
+.quiz.centered .q-step { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.quiz.centered .quiz-body { max-width: 720px; padding-top: 28px; }
+.quiz.centered #qOptions { max-width: 540px; margin: 0 auto; }
 .quiz.centered .q-sub { margin: 0 -100vmax 28px; padding: 0 100vmax 22px; border-bottom: 1px solid #eceef2; color: #2b2b2b; font-size: 15px; }
 .quiz.centered { overflow-x: clip; }
 .q-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
