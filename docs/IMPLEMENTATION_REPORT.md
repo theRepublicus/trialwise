@@ -51,6 +51,8 @@ What the automated tests do **not** cover (not claimed as passing):
 
 ## Outstanding issues and gaps
 
+> **Update (audit round 2, 14 Dec 2026):** items 1 (sort), 3 (ANZCTR "needs checking" hidden by default), 6 (mobile navigation, fixed by the menu button) and 8 (no CI) are resolved. See [AUDIT_ROUND_2.md](AUDIT_ROUND_2.md) for the current findings, tests and remaining gaps.
+
 1. **Sort control:** the spec lists "sort and pagination". Pagination ("Show 20 more") is implemented; a user-selectable sort is not. Results use the organic order only.
 2. **Separate detail route:** there is no `#trial/:id` route; details expand in place (the spec allows either). Shortlist links point to the registry record.
 3. **ANZCTR-only studies are hidden by default** because they lack site status. Options: improve `scripts/anzctr_import.py`, or show them in a visible "needs checking" section by default. This is a product decision.
