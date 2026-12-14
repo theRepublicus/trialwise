@@ -400,7 +400,8 @@ test("T46 saving as a guest: email code sign-in finishes the save; returning vis
   await p.click('[data-changed="none"]');
   assert.match(await p.textContent("#toast"), /same answers/);
   // Sign out: back to guest, no account in storage; signing in again with the same email skips setup.
-  await p.click("#view-my .my-signout");
+  assert.equal(await p.locator(".my-side .my-signout").count(), 0, "sign out lives in Settings only");
+  await go(p, "#my?p=settings"); await p.click("#view-my .my-signout");
   assert.equal(await p.evaluate(() => localStorage.getItem("tw.session")), null);
   assert.equal((await p.textContent("#navAccount .acct-label")).trim(), "Sign in");
   await p.click("#navAccount"); await codeSignIn(p, "sam@example.com");
@@ -527,7 +528,7 @@ test("T50 My Trialwise: progress stages drive the printout; Discover shows real 
   const p = await openPage(browser, { signedIn: false });
   await p.click("#demoBtn"); await p.click('#demoMenu [data-persona="returning"]');
   await p.waitForSelector("#view-my:not(.hidden) .my-new h2:not(:has-text('Checking'))");
-  for (const t of ["Overview", "Discover", "My trials", "For you", "Settings"]) assert.equal(await p.locator("#mySide a", { hasText: t }).count(), 1, t);
+  for (const t of ["Overview", "Discover", "My trials", "Resources", "Settings"]) assert.equal(await p.locator("#mySide a", { hasText: t }).count(), 1, t);
   const bell = +(await p.textContent("#mySide .num"));
   assert.ok(bell > 0, "bell shows new updates");
   await go(p, "#my?p=discover");
