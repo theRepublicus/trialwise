@@ -929,6 +929,10 @@ body:not(.signed-in) #view-results .res-gated { display: none; }
   .ev { grid-template-columns: 40px minmax(0, 1fr); } .ev-act { grid-column: 2; justify-content: flex-start; }
   .ev-steps { grid-template-columns: 1fr; }
 }
+
+/* Audit 14 Dec 2026: one edit-search control on My matches (the page has its own) */
+body[data-view="results"] #topCta { display: none; }
+#rcWrap .res-tools { margin: 12px 0 4px; }
 </style>
 </head>
 <body>
@@ -1116,6 +1120,7 @@ body:not(.signed-in) #view-results .res-gated { display: none; }
     <div id="resGate" role="status"></div>
     <div id="myCheck"></div>
     <div class="res-gated">
+    <details class="rc-wrap" id="rcWrap"><summary class="btn sm">Filter and sort <span class="small" id="rcActive"></span></summary>
     <fieldset class="res-tools">
       <legend class="small">Also show</legend>
       <label class="switch"><input type="checkbox" id="incSoon"> <span>Opening soon in <span class="stName"></span> (<span id="nSoon">0</span>)</span></label>
@@ -1123,7 +1128,6 @@ body:not(.signed-in) #view-results .res-gated { display: none; }
       <label class="switch" id="otherWrap"><input type="checkbox" id="otherStates"> <span>Recruiting in other states (<span id="nOther">0</span>)</span></label>
       <label class="switch"><input type="checkbox" id="incNot"> <span>No confirmed recruiting site in <span class="stName"></span> (<span id="nNot">0</span>)</span></label>
     </fieldset>
-    <details class="rc-wrap" id="rcWrap"><summary class="btn sm">Sort and filter <span class="small" id="rcActive"></span></summary>
     <div class="res-controls" role="group" aria-label="Sort and filter studies">
       <div class="rc-field"><label for="sortBy">Sort within each section</label>
         <select id="sortBy"><option value="suggested">Suggested order</option><option value="updated">Most recently updated</option><option value="sites">Most recruiting sites in my area</option><option value="phaseLate">Later phase first</option><option value="phaseEarly">Earlier phase first</option></select></div>
@@ -1135,7 +1139,6 @@ body:not(.signed-in) #view-results .res-gated { display: none; }
       <label class="switch rc-fresh"><input type="checkbox" id="fFresh"> <span>Hide listings not updated in the last 12 months</span></label>
       <button class="btn sm ghost" id="fReset" type="button">Clear sort and filters</button>
     </div></details>
-    <p class="legend" aria-label="Site status colours"><span><i class="sdot rec"></i>Registry reports recruiting</span><span><i class="sdot soon"></i>Not yet recruiting</span><span><i class="sdot not"></i>No confirmed recruiting site</span><span><i class="sdot closed"></i>Closed</span><span><i class="sdot unk"></i>Not stated or needs checking</span></p>
     <div id="srcNotice"></div>
     <p class="small anz-top" id="anzTop"></p>
     <p class="status" id="status" aria-live="polite"></p>
@@ -2024,9 +2027,7 @@ window.GLOSSARY = {
           ${c.conflict || c.reason === "global" ? `<p class="notice warn">A site is listed as recruiting but the overall study status is “${STATUS_LABEL[c.global]}”. Don't assume it's open: check with the study team.</p>` : ""}
           <h4>Registry records</h4>
           <ul class="prov">${fi.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.src)} ${esc(f.id)}</a> · ${freshText(f)}</li>`).join("")}</ul>
-          ${x ? "" : `<p class="tc-fresh">${fi.map(freshText).join("<br>")}</p>`}
-          <p><b>Registry title:</b> ${gloss(t.title || t.officialTitle)}</p>
-          <p><b>Official (scientific) title:</b> ${gloss(t.officialTitle || t.title)}</p>
+          ${t.officialTitle && t.officialTitle !== t.title ? `<p><b>Official (scientific) title:</b> ${gloss(t.officialTitle)}</p>` : ""}
           <p><b>Run by:</b> ${esc(t.sponsor || "not stated")}${SPONSOR[t.sponsorClass] ? ", " + SPONSOR[t.sponsorClass] : ""}</p>
           <p><b>Type of study:</b> ${esc(studyKind(t))}.${(t.phases || []).filter(x => PHASE[x]?.[1]).map(x => " " + esc(PHASE[x][0]) + ": " + esc(PHASE[x][1].toLowerCase()) + ".").join("")}${t.allocation === "RANDOMIZED" ? " Randomised: people are put into groups by chance." : ""}</p>
           ${tested ? `<p><b>Being studied:</b> ${window.TrialwiseResources?.interventionsHTML(t.interventions) || esc(tested)}</p>` : ""}
@@ -3004,7 +3005,6 @@ window.GLOSSARY = {
   }
   $("#fReset").onclick = clearFilters;
   // Open on wider screens; on phones the controls start folded so results come first.
-  if (matchMedia("(min-width: 641px)").matches) $("#rcWrap").open = true;
   $("#printBtn").onclick = printShortlist;
   $("#recheckBtn").onclick = recheck;
 

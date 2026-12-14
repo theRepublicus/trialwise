@@ -11,7 +11,9 @@ after(async () => { await browser?.close(); });
 
 const ids = page => page.$$eval("#list .tcard", els => els.map(e => e.dataset.id));
 const card = (page, id) => page.locator(`.view:not(.hidden) .tcard[data-id="${id}"]`).first();
-const results = async (page, opts) => { await search(page, opts); await page.waitForFunction(() => { const s = document.querySelector("#status")?.textContent || ""; return (s && !/^Checking/.test(s)) || document.querySelector("#list .empty"); }); };
+// The "Filter and sort" panel starts folded; tests that use its controls open it (openFilters: false keeps the default).
+const results = async (page, opts, { openFilters = true } = {}) => { await search(page, opts); await page.waitForFunction(() => { const s = document.querySelector("#status")?.textContent || ""; return (s && !/^Checking/.test(s)) || document.querySelector("#list .empty"); });
+  if (openFilters) await page.evaluate(() => { const d = document.querySelector("#rcWrap"); if (d) d.open = true; }); };
 const go = async (page, hash) => { await page.evaluate(h => { location.hash = h; }, hash); await page.waitForTimeout(60); };
 const clean = async page => { assert.deepEqual(page.errors, [], "no JS errors"); assert.deepEqual(page.reg.external, [], "no requests outside the site and registry"); };
 
@@ -137,7 +139,7 @@ test("T11 cached results are labelled as a saved copy with source dates", async 
   assert.match(await p.textContent("#ctNote"), /a saved copy from earlier in this visit/);
   assert.equal(p.reg.calls.filter(u => u.includes("query.cond")).length, 1);
   assert.match(await p.textContent("#anzNote"), /copy dated\s*30 Nov 2026/);
-  assert.match(await card(p, "DEMO-T06").locator(".tc-fresh").textContent(), /record updated 20 Nov 2026 · retrieved/);
+  assert.match(await card(p, "DEMO-T06").locator(".prov li").first().textContent(), /record updated 20 Nov 2026 · retrieved/);
 });
 
 test("T12 registry down with no data: error, not 'no trials'; retry; no hardcoded count", async () => {

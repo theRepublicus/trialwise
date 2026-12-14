@@ -15,7 +15,9 @@ after(async () => { await browser?.close(); });
 const ids = page => page.$$eval("#list .tcard", els => els.map(e => e.dataset.id));
 const inGroup = (page, g) => page.$$eval(`#list .grp-${g} .tcard`, els => els.map(e => e.dataset.id));
 const card = (page, id) => page.locator(`.view:not(.hidden) .tcard[data-id="${id}"]`).first();
-const results = async (page, opts) => { await search(page, opts); await page.waitForFunction(() => { const s = document.querySelector("#status")?.textContent || ""; return (s && !/^Checking/.test(s)) || document.querySelector("#list .empty"); }); };
+// The "Filter and sort" panel starts folded; tests that use its controls open it (openFilters: false keeps the default).
+const results = async (page, opts, { openFilters = true } = {}) => { await search(page, opts); await page.waitForFunction(() => { const s = document.querySelector("#status")?.textContent || ""; return (s && !/^Checking/.test(s)) || document.querySelector("#list .empty"); });
+  if (openFilters) await page.evaluate(() => { const d = document.querySelector("#rcWrap"); if (d) d.open = true; }); };
 const go = async (page, hash) => { await page.evaluate(h => { location.hash = h; }, hash); await page.waitForTimeout(60); };
 const clean = async page => { assert.deepEqual(page.errors, [], "no JS errors"); assert.deepEqual(page.reg.external, [], "no requests outside the site and registry"); };
 const loc = (facility, city, state, status) => ({ facility, city, state, country: "Australia", ...(status ? { status } : {}), contacts: [] });
@@ -48,7 +50,7 @@ test("T36 plain-English titles come only from the study's own fields; registry a
   assert.match(await c.locator(".tc-purpose").textContent(), /^Researchers are studying whether DEMO-drug A/);   // plain-language aim; registry wording under details
   assert.match(await c.locator(".tc-registry-aim").textContent(), /From the registry: A fictional study/);
   await c.locator("details.full summary").click();
-  assert.match(await c.locator(".full-body").textContent(), /Official \(scientific\) title:/);
+  assert.doesNotMatch(await c.locator(".full-body").textContent(), /Official \(scientific\) title:/, "not repeated when it matches the registry title");
   const anz = card(p, "ACTRN12699000011");
   assert.match(await anz.locator(".tc-title").textContent(), /DEMO A11 ANZCTR-only breast study/);
   assert.match(await anz.locator(".tc-reg").textContent(), /Public title from the ANZCTR record/);   // no separate scientific title in this record
@@ -292,9 +294,9 @@ test("T45 print: patient printout wording, plain and registry titles, print CSS 
   assert.equal(await p.$eval("#printSheet", e => getComputedStyle(e).display), "block");
   assert.equal(await p.$eval("#view-shortlist", e => getComputedStyle(e).display), "none");
   // Mobile: results with the unknown-status section and controls don't overflow.
-  const m = await openPage(browser, { viewport: { width: 390, height: 844 } }); await results(m);
+  const m = await openPage(browser, { viewport: { width: 390, height: 844 } }); await results(m, undefined, { openFilters: false });
   assert.equal(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-  assert.equal(await m.$eval("#rcWrap", d => d.open), false, "filters start folded on phones");
+  assert.equal(await m.$eval("#rcWrap", d => d.open), false, "filters start folded");
   await m.click("#rcWrap > summary"); assert.ok(await m.isVisible("#sortBy"));
   assert.equal(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   assert.ok(await m.isVisible("#list .grp-verify"));
