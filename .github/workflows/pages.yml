@@ -13,7 +13,11 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  # Deployment is blocked unless the import unit tests and all acceptance/regression tests pass.
+  test:
+    uses: ./.github/workflows/test.yml
   deploy:
+    needs: test
     runs-on: ubuntu-latest
     environment:
       name: github-pages
