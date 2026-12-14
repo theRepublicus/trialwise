@@ -64,7 +64,7 @@ header.top { position: sticky; top: 0; background: #fff; border-bottom: 1px soli
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: 100%; margin: 0; }
 .tile { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-card); overflow: hidden; display: flex; align-items: flex-end; padding: 24px; text-decoration: none; color: #fff; isolation: isolate; }
 .tile::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--img) center/cover no-repeat, var(--fallback); transition: transform .4s ease; }
-.tile::after { content: ""; position: absolute; inset: 50% 0 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,.3), transparent); }
+.tile::after { content: ""; position: absolute; inset: 40% 0 0; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,.6), transparent); }
 .tile:hover::before { transform: scale(1.05); }
 .tile span { font-size: var(--tile); line-height: 1.1; max-width: 80%; }
 .chip { position: absolute; right: 24px; bottom: 24px; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #000; display: grid; place-items: center; font-style: normal; box-shadow: 0 0 12.5px rgba(0,0,0,.1); }
