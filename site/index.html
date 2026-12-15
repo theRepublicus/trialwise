@@ -3098,14 +3098,14 @@ window.GLOSSARY = {
   function renderMe() { location.replace("#my?p=settings"); }
   function syncAccount() {
     const a = $("#navAccount");
-    a.querySelector(".acct-label").textContent = session ? "My Trialwise" : "Sign in";
+    a.querySelector(".acct-label").textContent = session ? "Your dashboard" : "Sign in";
     a.href = session ? "#my" : "#me"; syncBell();
     const v = document.body.dataset.view;
     if (v !== "my") fillSide(v === "shortlist" ? "trials" : v === "results" ? "matches" : "", session ? unreadCount() : 0);
     if (v === "results") { renderGate(); renderCheck(); renderSteps(); }
     a.toggleAttribute("data-signin", !session);
     document.body.classList.toggle("signed-in", !!session);
-    $("#brandLink").href = session ? "#my" : "#home";
+    $("#brandLink").href = "#home";
     demoSwitchLabel();
   }
 

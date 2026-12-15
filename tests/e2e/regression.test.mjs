@@ -341,7 +341,8 @@ test("T46 a guest finishing the questions signs in with an email code and lands 
   assert.equal(await p.evaluate(() => localStorage.getItem("tw.session")), null);
   assert.equal((await p.textContent("#navAccount .acct-label")).trim(), "Sign in");
   await p.click("#navAccount"); await codeSignIn(p, "sam@example.com");
-  assert.match(await p.textContent("#navAccount"), /My Trialwise/);
+  assert.match(await p.textContent("#navAccount"), /Your dashboard/);
+  assert.equal(await p.getAttribute("#brandLink", "href"), "#home", "the logo always goes home");
   await clean(p);
 });
 
