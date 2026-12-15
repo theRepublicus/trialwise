@@ -462,7 +462,7 @@ test("T50 My Trialwise: Discover inbox shows real updates, View study opens it o
   await p.click("#demoBtn"); await p.click('#demoMenu [data-persona="returning"]');
   await p.waitForSelector("#view-results:not(.hidden) #list .tcard");
   const side = "#view-results .my-side-links";
-  for (const t of ["My matches", "Discover", "My trials", "My resources", "Settings"]) assert.equal(await p.locator(side + " a", { hasText: t }).count(), 1, t);
+  for (const t of ["My matches", "Discover", "My trials", "Settings"]) assert.equal(await p.locator(side + " a", { hasText: t }).count(), 1, t);
   assert.equal(await p.getAttribute(side + " a[aria-current=page]", "href"), "#my");
   const bell = +(await p.textContent(side + " .num"));
   assert.ok(bell > 0, "Discover shows a count of unread updates");
@@ -472,7 +472,7 @@ test("T50 My Trialwise: Discover inbox shows real updates, View study opens it o
   assert.match(await p.textContent("#inboxH"), new RegExp(bell + " unread"));
   assert.match(await p.textContent("#view-my .ev-search"), /Based on your saved search.*Breast cancer · New South Wales/s);
   assert.equal(await p.getAttribute("#view-my .my-head-action", "href"), "#my?p=settings");
-  assert.equal(await p.locator("#view-my .ev-steps li").count(), 5);
+  assert.equal(await p.locator("#view-my .ev-how").count(), 0, "no How research updates work explainer");
   // Upcoming study: notify me when it opens.
   const w = p.locator("#view-my [data-watch]").first();
   if (await w.count()) { await w.click(); assert.match(await p.textContent("#toast"), /starts recruiting/); assert.equal(await p.getAttribute("#view-my [data-watch]", "aria-pressed"), "true"); }
@@ -492,8 +492,8 @@ test("T50 My Trialwise: Discover inbox shows real updates, View study opens it o
   assert.match(await p.textContent("#toast"), /your own notes, not a clinical assessment/);
   const entry = await p.evaluate(i => JSON.parse(localStorage.getItem("tw.shortlist"))[i], sid);
   assert.equal(entry.stage, "Ready to discuss"); assert.equal(entry.selected, true);
-  await go(p, "#my?p=foryou");
-  assert.ok(await p.locator('#view-my a[href="#resources/cancer/breast"]').count() > 0, "links into Resources for the patient's cancer");
+  // No For you page: an old link opens Discover.
+  await go(p, "#my?p=foryou"); assert.equal(await p.locator("#view-my .my-side a", { hasText: "My resources" }).count(), 0);
   await clean(p);
 });
 
@@ -578,7 +578,7 @@ test("T53 My next steps: history, one Now card, Up next, dismissible why, picked
   assert.match(await p.textContent("#mySteps .steps-hist summary"), /1 completed/);
   assert.match(await p.textContent("#mySteps .step-now h3"), /Look through your matches/);
   assert.match(await p.textContent("#mySteps .step-next"), /Up next: Save the studies/);
-  assert.match(await p.textContent("#mySteps .steps-pick"), /Picked for you/);
+  assert.equal(await p.locator("#mySteps .steps-pick").count(), 0, "no Picked for you");
   // Dismiss the explainer; it stays dismissed after a reload.
   await p.click("#mySteps [data-why-hide]");
   assert.equal(await p.locator("#mySteps .step-why").count(), 0);
@@ -595,7 +595,7 @@ test("T53 My next steps: history, one Now card, Up next, dismissible why, picked
   const m = await openPage(browser, { viewport: { width: 390, height: 844 }, storage: { "tw.profile.v2": prof }, hash: "#my" });
   await m.waitForSelector("#mySteps .step-now");
   assert.ok(await m.isVisible("#mySteps .step-now"));
-  for (const sel of [".steps-hist", ".step-next", ".steps-pick"]) assert.equal(await m.isVisible("#mySteps " + sel), false, sel + " hidden on mobile");
+  for (const sel of [".steps-hist", ".step-next"]) assert.equal(await m.isVisible("#mySteps " + sel), false, sel + " hidden on mobile");
   const hgt = await m.$eval("#mySteps", el => el.getBoundingClientRect().height);
   assert.ok(hgt < 520, "steps card is short on mobile: " + hgt);
   await clean(m);
@@ -618,4 +618,15 @@ test("T54 preview sign-in from See your matches still asks for an email but acce
   await p.waitForFunction(() => !document.querySelector("#authSheet[open]"));
   await p.waitForSelector("#list .tcard");
   await clean(p);
+});
+
+test("T55 phone: every My Trialwise page shows its content (the side menu is hidden, the page isn't)", async () => {
+  const prof = { who: "self", cancer: "breast", spread: "unsure", treated: "unsure", state: "NSW" };
+  for (const h of ["#my?p=discover", "#my?p=settings"]) {
+    const p = await openPage(browser, { viewport: { width: 390, height: 844 }, hash: h, storage: { "tw.profile.v2": prof } });
+    await p.waitForFunction(() => (document.querySelector("#myBody")?.innerText || "").length > 40);
+    assert.ok(await p.isVisible("#view-my .my-main"), h + " main content visible");
+    assert.ok(await p.$eval("#myBody", el => el.getBoundingClientRect().height) > 100, h + " has height");
+    await clean(p);
+  }
 });
