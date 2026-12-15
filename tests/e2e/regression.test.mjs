@@ -49,7 +49,7 @@ test("T36 plain-English titles come only from the study's own fields; registry a
   assert.match(await c.locator(".tc-reg").textContent(), /Registry title: DEMO T06 early breast cancer surgery study/);
   assert.match(await c.locator(".tc-purpose").textContent(), /^Researchers are studying whether DEMO-drug A/);   // plain-language aim; registry wording under details
   assert.match(await c.locator(".tc-registry-aim").textContent(), /From the registry: A fictional study/);
-  await c.locator("details.full summary").click();
+  await c.locator("summary.tc-more").click();
   assert.doesNotMatch(await c.locator(".full-body").textContent(), /Official \(scientific\) title:/, "not repeated when it matches the registry title");
   const anz = card(p, "ACTRN12699000011");
   assert.match(await anz.locator(".tc-title").textContent(), /DEMO A11 ANZCTR-only breast study/);
@@ -78,9 +78,9 @@ test("T37 ANZCTR: 'Bowel cancer', trailing-p IDs and missing states are covered 
   assert.match(await c.locator(".pill").first().textContent(), /Needs checking: site location not stated/);
   assert.match(await p.textContent("#list .grp-verify .grp-note"), /Missing information doesn't mean a study is closed/);
   assert.equal(await p.locator("#list .grp-verify").evaluate(e => getComputedStyle(e).borderStyle), "dashed");
-  await c.locator("details.full summary").click();
+  await c.locator("summary.tc-more").click();
   const body = await c.locator(".full-body").textContent();
-  assert.match(body, /Contact listed in the ANZCTR record\. Site recruitment status isn't stated/);
+  assert.match(body, /ANZCTR contact\. Ask them if the site is recruiting/);
   assert.doesNotMatch(body, /contact listed for a recruiting site/i);
   assert.match(await c.locator(".prov a").getAttribute("href"), /ACTRN=12699000012$/);
   await clean(p);
@@ -213,7 +213,7 @@ test("T41 sort and filter controls: type, phase, keyword, freshness; sections an
   assert.equal((await inGroup(p, "local")).at(-1), "DEMO-S01");             // oldest last
   await p.selectOption("#fType", "OBSERVATIONAL");
   assert.deepEqual(await inGroup(p, "local"), ["DEMO-T10"]);
-  assert.match(await p.textContent("#status"), /hidden by your filters/);
+  assert.match(await p.textContent("#status"), /hidden by filters/);
   await p.selectOption("#fType", ""); await p.selectOption("#fPhase", "3");
   assert.deepEqual(await inGroup(p, "local"), ["DEMO-T08"]);
   await p.selectOption("#fPhase", ""); await p.fill("#fText", "basket"); await p.waitForTimeout(400);
@@ -410,14 +410,14 @@ test("T49 resources: nav link, cancer and treatment pages, treatment links on tr
   for (const h of ["What it is", "How it is given", "What it might mean in a trial", "Questions to ask your doctor", "Talk to your doctor"]) assert.equal(await p.locator(`#view-resources h2:text-is("${h}")`).count(), 1, h);
   // Treatment words on a trial card lead to their page.
   await results(p);
-  await card(p, "DEMO-R01").locator("summary").click();
+  await card(p, "DEMO-R01").locator("summary.tc-more").click();
   await card(p, "DEMO-R01").locator('.tc-registry-aim a.g:text-is("immunotherapy")').click(); await at("#resources/treatment/immunotherapy");
   assert.deepEqual(await h1s(), ["Immunotherapy"]);
   // Interventions: a known treatment type goes to its guide, anything else to a fallback page.
-  await go(p, "#results"); await card(p, "DEMO-R01").locator("summary").click();
+  await go(p, "#results"); await card(p, "DEMO-R01").locator("summary.tc-more").click();
   await card(p, "DEMO-R01").locator('a.tlink:text-is("Stereotactic radiation")').click(); await at("#resources/treatment/radiotherapy");
   assert.deepEqual(await h1s(), ["Radiotherapy"]);
-  await go(p, "#results"); await card(p, "DEMO-R01").locator("summary").click();
+  await go(p, "#results"); await card(p, "DEMO-R01").locator("summary.tc-more").click();
   await card(p, "DEMO-R01").locator('a.tlink:text-is("DEMO-mab Z")').click();
   await p.waitForFunction(() => location.hash.startsWith("#resources/treatment/demo-mab-z")); await p.waitForTimeout(60);
   assert.deepEqual(await h1s(), ["DEMO-mab Z"]);

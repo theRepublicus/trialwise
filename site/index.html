@@ -39,6 +39,7 @@ input[type=text], input[type=number], select { font: inherit; padding: 9px 11px;
 .list { display: flex; flex-direction: column; }
 details { margin-top: 8px; }
 details summary { cursor: pointer; color: var(--accent); font-size: 15px; }
+.tc-orig { margin: 16px 0 0; } .tc-orig > summary { cursor: pointer; font-weight: 600; color: var(--accent, #2b5bd7); }
 .criteria { white-space: pre-wrap; font-size: 15px; background: var(--surface); padding: 12px; border-radius: var(--radius); max-height: 420px; overflow: auto; }
 .contact { margin-top: 10px; padding: 10px 12px; border-radius: var(--radius); border: 1px dashed var(--line-2); font-size: 15px; }
 .contact.soon { background: var(--surface); }
@@ -1186,7 +1187,7 @@ body[data-view="results"] #topCta, body[data-view="my"] #topCta { display: none;
     <p class="status" id="status" aria-live="polite"></p>
     <div class="list" id="list"></div>
     <div id="resPromo"></div>
-    <p class="small sources-line">A study appearing here is not a recommendation and doesn't mean you can join. <a href="#sources">Where these studies come from</a></p>
+    <p class="small sources-line">Not a recommendation. <a href="#sources">Where these studies come from</a></p>
       </div>
     </div>
    </div>
@@ -1794,7 +1795,7 @@ window.GLOSSARY = {
     if (p.spread === "back") topics.push("recurrence");
     if (p.treated === "no" || p.treated === "current" || p.treated === "past") topics.push("treatment");
     topics.forEach(k => out.push(Object.assign({ topic: k }, topicEvidence(t, k))));
-    out.push({ kind: "unknown", text: "Other medical requirements and test results need checking with your doctor." });
+    out.push({ kind: "unknown", text: "Other requirements: check with your doctor." });
     return out;
   }
   const ICON = { listed: "&#10003;", possible: "?", check: "?", unknown: "?", conflict: "!" };
@@ -1967,9 +1968,9 @@ window.GLOSSARY = {
   }
   function contactHTML(t) {
     const ci = contactInfo(t);
-    if (ci.ok) return `<div class="contact"><b>${isANZ(t) ? "Contact listed in the ANZCTR record." : "Australian contact listed for a recruiting site."}</b>${isANZ(t) ? " Site recruitment status isn't stated, so check it with them." : ""} Talk to your doctor first. They can refer you directly.
+    if (ci.ok) return `<div class="contact"><b>${isANZ(t) ? "ANZCTR contact." : "Contact at a recruiting site."}</b>${isANZ(t) ? " Ask them if the site is recruiting." : ""} Talk to your doctor first: they can refer you.
       <ul>${ci.sites.map(s => s.contacts.slice(0, 2).map(c => `<li>${esc(s.facility)}${s.city ? ", " + esc(s.city) : ""}: ${esc(c.name || "Trial team")}${c.phone ? " · " + esc(c.phone) : ""}${c.email ? " · " + esc(c.email) : ""}</li>`).join("")).join("")}</ul>
-      <span class="small">Contact details come from the registry and haven't been verified by Trialwise.</span></div>`;
+      <span class="small">From the registry, not checked by Trialwise.</span></div>`;
     return `<div class="contact soon"><b>Contact through your doctor.</b> ${!ci.fresh ? "This listing may be out of date." : "This listing doesn't name an Australian contact for a recruiting site."}</div>`;
   }
 
@@ -2148,14 +2149,14 @@ window.GLOSSARY = {
     const company = t.sponsorClass === "INDUSTRY";
     const st = p.state && p.state !== "any" ? p.state : "";
     const sponsorLine = company
-      ? "This study is run by a company. Ask the study team whether the study pays for travel and accommodation: company-run studies often do, and you shouldn't be out of pocket."
-      : "Ask the study team whether the study helps with travel and accommodation. Taking part shouldn't cost you more than your usual care.";
+      ? "Company-run studies often pay for travel and accommodation. Ask the study team."
+      : "Ask the study team if it helps with travel. It shouldn't cost more than usual care.";
     const stateLine = st === "NSW"
       ? (company
-        ? `In NSW, the government travel scheme (<a href="${IPTAAS}" target="_blank" rel="noopener">IPTAAS</a>) doesn't cover company-run studies.`
-        : `In NSW, the government travel scheme (<a href="${IPTAAS}" target="_blank" rel="noopener">IPTAAS</a>) can help with non-commercial studies registered on ANZCTR, if you travel more than 100 km one way and the study itself doesn't pay for travel.`)
-      : `${st ? `In ${esc(st)}, the` : "State"} patient travel scheme${st ? "" : "s"} usually cover${st ? "s" : ""} travel for care that isn't available locally, but may not cover clinical trials. Check with the hospital's social worker.`;
-    return `<div class="tc-travel"><p><b>Travel and costs.</b> ${sponsorLine}</p><p class="small">${stateLine} Cancer Council (13 11 20) can also tell you about practical and financial help.</p></div>`;
+        ? `NSW's travel scheme (<a href="${IPTAAS}" target="_blank" rel="noopener">IPTAAS</a>) doesn't cover company-run studies.`
+        : `NSW's travel scheme (<a href="${IPTAAS}" target="_blank" rel="noopener">IPTAAS</a>) may help for non-commercial ANZCTR studies if you travel over 100 km one way.`)
+      : `${st ? esc(st) + "'s" : "State"} patient travel scheme${st ? "" : "s"} may not cover trials. Ask the hospital social worker.`;
+    return `<div class="tc-travel"><p><b>Travel and costs.</b> ${sponsorLine}</p><p class="small">${stateLine} Cancer Council 13 11 20 can help too.</p></div>`;
   }
   function trialHTML(t, opts = {}) {
     const p = opts.profile || profile || {};
@@ -2195,8 +2196,7 @@ window.GLOSSARY = {
       ${x ? checkHTML(x) + `<div class="tc-actions noprint"><label class="tc-stage"><span class="small">My progress</span>${stageSelect(x)}</label><label class="switch sel"><input type="checkbox" data-select="${idAttr}" ${x.selected ? "checked" : ""}> <span>Include in my appointment printout</span></label><button class="btn" data-remove="${idAttr}">Remove</button></div>` : ""}
       <details class="full"><summary class="tc-more"><span class="when-closed">View study details</span><span class="when-open">Hide study details</span></summary>
         <div class="full-body">
-          <p class="tc-where"><b>Where:</b> ${esc(whereLine(c))}</p>
-          <p class="tc-note">${"This doesn't confirm you're eligible, or that the study is right for you. Your doctor and the study team decide that."}</p>
+          ${c.group === "local" ? "" : `<p class="tc-where"><b>Where:</b> ${esc(whereLine(c))}</p>`}
           ${rest.length ? `<h4>More about why it appeared</h4><ul class="why">${rest.map(whyLi).join("")}</ul>` : ""}
           ${plainSummary(t) ? `<p class="tc-plain">${gloss(plainSummary(t))}</p>` : ""}
           ${sentence && plainAim(t) ? `<p class="tc-registry-aim"><span class="small">From the registry:</span> ${gloss(sentence)}</p>` : ""}
@@ -2209,20 +2209,21 @@ window.GLOSSARY = {
           <ul class="prov">${fi.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.src)} ${esc(f.id)}</a> · ${freshText(f)}</li>`).join("")}</ul>
           ${t.officialTitle && t.officialTitle !== t.title ? `<p><b>Official (scientific) title:</b> ${gloss(t.officialTitle)}</p>` : ""}
           <p><b>Run by:</b> ${esc(t.sponsor || "not stated")}${SPONSOR[t.sponsorClass] ? ", " + SPONSOR[t.sponsorClass] : ""}</p>
-          <p><b>Type of study:</b> ${esc(studyKind(t))}.${(t.phases || []).filter(x => PHASE[x]?.[1]).map(x => " " + esc(PHASE[x][0]) + ": " + esc(PHASE[x][1].toLowerCase()) + ".").join("")}${t.allocation === "RANDOMIZED" ? " Randomised: people are put into groups by chance." : ""}</p>
+          <p><b>Type of study:</b> ${esc(studyKind(t))}${t.allocation === "RANDOMIZED" ? ", randomised" : ""}</p>
           ${tested ? `<p><b>Being studied:</b> ${window.TrialwiseResources?.interventionsHTML(t.interventions) || esc(tested)}</p>` : ""}
-          <p><b>Overall study status:</b> ${STATUS_LABEL[c.global]} <span class="small">(registry value ${esc(c.global)})</span>. This is for the whole study, worldwide. Site status is listed above.</p>
+          <p><b>Whole study, worldwide:</b> ${STATUS_LABEL[c.global]} <span class="small">(registry: ${esc(c.global)})</span></p>
           <h4>Who can join (as listed)</h4>
-          <dl class="involve"><dt>Age</dt><dd>${esc(ageText(t))}</dd><dt>Sex</dt><dd>${esc(sexText(t))}</dd>
-            ${t.enrol ? `<dt>Planned number of participants</dt><dd>${Number(t.enrol).toLocaleString("en-AU")} in total, across all sites and countries. This is a target, not the number of places available.</dd>` : ""}</dl>
+          <dl class="involve"><dt>Age</dt><dd>${esc(ageText(t))}</dd>${sexText(t) === "Not stated in the listing" ? "" : `<dt>Sex</dt><dd>${esc(sexText(t))}</dd>`}
+            ${t.enrol ? `<dt>Planned size</dt><dd>${Number(t.enrol).toLocaleString("en-AU")} people worldwide (a target)</dd>` : ""}</dl>
           <h4>What taking part involves</h4>
-          <p>Visits and study length aren't published in the registry listing. Ask the study team.</p>
+          <p>Visits and length aren't in the listing. Ask the study team.</p>
           ${travelHTML(t, p)}
           ${quotes.length ? `<h4>Requirements to ask about</h4><ul class="req-list">${quotes.map(e => e.quotes.map(([sec, q]) => `<li><span class="small">${sec} criteria:</span> “${gloss(q)}”</li>`).join("")).join("")}</ul>` : ""}
-          <h4>Description</h4><p>${gloss(t.summary || "Not provided.")}</p>
-          <h4>Who can and can't join (original wording)</h4><div class="criteria">${gloss(t.criteria || "Not provided in our copy.")}</div>
+          <details class="tc-orig"><summary>Original registry wording</summary>
+            ${t.summary && t.summary.trim() !== (sentence || "").trim() ? `<h4>Description</h4><p>${gloss(t.summary)}</p>` : ""}
+            <h4>Who can and can't join</h4><div class="criteria">${gloss(t.criteria || "Not provided in our copy.")}</div></details>
           ${contactHTML(t)}
-          <p class="small">Hospital photos come from Wikimedia Commons and may not show the exact building or ward.</p>
+          <p class="small">Photos: Wikimedia Commons. May not show the exact building.</p>
         </div></details>
       </div>
     </article>`;
@@ -2327,10 +2328,10 @@ window.GLOSSARY = {
     const anzCount = cur.studies.filter(t => t.provenance.some(x => x.source === "ANZCTR")).length;
     $("#status").textContent = (cur.ctOk ? "" : "ClinicalTrials.gov couldn't be checked · ") +
       `${plural(groups.local.length, "study", "studies")} with a recruiting site in ${st} (${plural(sites, "site")})` +
-      (groups.verify.length && on.verify ? ` · ${plural(groups.verify.length, "study", "studies")} with recruitment status not confirmed, in a separate section` : "") +
-      (ordered.length > groups.local.length + (on.verify ? groups.verify.length : 0) ? ` · ${ordered.length - groups.local.length - (on.verify ? groups.verify.length : 0)} more shown below` : "") +
-      (hiddenByFilters ? ` · ${hiddenByFilters} hidden by your filters` : "") +
-      (anzCount ? ` · ${anzCount} from the Australian registry copy` : "");
+      (groups.verify.length && on.verify ? ` · ${plural(groups.verify.length, "study", "studies")} to check, below` : "") +
+      (ordered.length > groups.local.length + (on.verify ? groups.verify.length : 0) ? ` · ${ordered.length - groups.local.length - (on.verify ? groups.verify.length : 0)} more below` : "") +
+      (hiddenByFilters ? ` · ${hiddenByFilters} hidden by filters` : "") +
+      (anzCount ? ` · ${anzCount} from ANZCTR` : "");
     renderSourceNotices(); renderGate(); setTimeout(focusStudy, 0);
     renderPromo("#resPromo", "results");
     const mb = $("#moreBtn"); if (mb) mb.onclick = () => { shown += 20; applyFilters(); };
@@ -2981,17 +2982,17 @@ window.GLOSSARY = {
     return [
       { key: "answered", title: "Tell us about your situation", done: !!profile, doneText: "Answers saved" },
       { key: "reviewed", title: "Look through your matches", done: !!(st.reviewed || saved.length), doneText: "Opened a study",
-        desc: "Open a study to read what it involves, where it runs and who can join.", cta: ["Open the first study", "data-step-go=\"first\""],
-        why: "Reading a few studies shows you what's out there. Nothing here signs you up or commits you to anything." },
+        desc: "Open a study to see what it involves and where.", cta: ["Open the first study", "data-step-go=\"first\""],
+        why: "Looking doesn't sign you up to anything." },
       { key: "saved", title: "Save the studies you'd like to ask about", done: saved.length > 0, doneText: `${plural(saved.length, "study", "studies")} saved`,
-        desc: "Tap the bookmark on a study. Saved studies go to My trials.", cta: ["Show me a study to save", "data-step-go=\"first\""],
-        why: "Your doctor can only check studies you bring to them. Saving keeps them in one place." },
+        desc: "Tap the bookmark. Saved studies go to My trials.", cta: ["Show me a study to save", "data-step-go=\"first\""],
+        why: "Your doctor can only check studies you bring." },
       { key: "prepared", title: "Print or save your appointment sheet", done: !!st.printed, doneText: "Appointment sheet printed",
-        desc: "Choose up to a few saved studies and print one page with their numbers and questions to ask.", cta: ["Open My trials", "href=\"#shortlist\""],
-        why: "A one-page list with study numbers makes a short appointment easier, and your doctor can look them up quickly." },
+        desc: "One page with study numbers and questions.", cta: ["Open My trials", "href=\"#shortlist\""],
+        why: "It makes a short appointment easier." },
       { key: "talked", title: "Talk to your doctor or the site coordinator", done: saved.some(x => TALKED.has(x.stage)), doneText: "Talked it through",
-        desc: "Ask whether any saved study suits you. Then update My progress on each study in My trials.", cta: ["Update my progress", "href=\"#shortlist\""],
-        why: "Only your treating team and the study team can decide whether a study is right and safe for you." }
+        desc: "Ask if a saved study suits you, then update your progress.", cta: ["Update my progress", "href=\"#shortlist\""],
+        why: "Only they can say if a study is right and safe for you." }
     ];
   }
   function renderSteps() {
@@ -3005,7 +3006,7 @@ window.GLOSSARY = {
       <div class="steps-main">
         <p class="eyebrow">My next steps</p>
         <h2 id="stepsH" tabindex="-1">Good to see you${session.name ? ", " + esc(session.name) : ""}.</h2>
-        <p class="muted">${now ? "Here's what's next. Go at your own pace." : "You're up to date. New studies will appear in Discover."}</p>
+        <p class="muted">${now ? "Go at your own pace." : "You're up to date. New studies appear in Discover."}</p>
         ${done.length ? `<details class="steps-hist"><summary>Show history (${done.length} completed)</summary><ol>${done.map(x => `<li><span class="step-tick" aria-hidden="true">&#10003;</span><span><b>${esc(x.title)}</b><span class="muted"> · ${esc(x.doneText)}</span></span></li>`).join("")}</ol></details>` : ""}
         ${now ? `<div class="step-now"><p class="step-tag">Now · step ${steps.indexOf(now) + 1} of ${steps.length}</p><h3>${esc(now.title)}</h3><p>${esc(now.desc)}</p>
           ${!hidden.has(now.key) ? `<div class="step-why"><p><b>Why this step</b> ${esc(now.why)}</p><button type="button" class="link-btn" data-why-hide="${now.key}">Got it<span class="sr-only">, hide this explanation</span></button></div>` : ""}

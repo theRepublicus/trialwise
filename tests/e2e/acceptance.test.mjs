@@ -101,8 +101,8 @@ test("T08 missing ages and logistics are 'not stated', enrolment is a target", a
   const p = await openPage(browser); await results(p);
   const text = await card(p, "DEMO-T08").textContent();
   assert.match(text, /Age range not stated in the listing/);
-  assert.match(text, /This is a target, not the number of places available/);
-  assert.match(text, /aren't published in the registry listing/);
+  assert.match(text, /people worldwide \(a target\)/);
+  assert.match(text, /aren't in the listing/);
   assert.doesNotMatch(text, /any age|\bfree\b|places available now|spots/i);
   assert.match(await card(p, "DEMO-T10").locator(".tc-kind").textContent(), /Observational study/);
   // Plain titles come from each study's own registry fields; the registry title is always kept beside it.
@@ -362,7 +362,7 @@ test("T32 untrusted registry text and URL parameters are escaped", async () => {
   const c = card(p, "DEMO-X01");
   assert.match(await c.locator(".tc-reg").textContent(), /<img src=x onerror/);
   assert.match(await c.textContent(), /<svg onload/);   // condition text is shown as text in "Why this appeared"
-  await c.locator("summary").click(); await c.hover(); await p.waitForTimeout(200);
+  await c.locator("summary.tc-more").click(); await c.hover(); await p.waitForTimeout(200);
   assert.equal(await p.evaluate(() => window.__xss), undefined);
   assert.equal(await p.locator("#list img[src=x], #list script, #list svg[onload]").count(), 0);
   await p.goto(BASE + `index.html#start?cancer=%3Cscript%3Ewindow.__xss%3D9%3C/script%3E&state=XX&postcode=abcd`);
