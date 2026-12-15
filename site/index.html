@@ -460,6 +460,19 @@ body[data-view="home"] .pill.dark { background: var(--tw-navy); color: #fff; }
 .tw-card { background: #fff; border-radius: 20px; padding: 30px; }
 .tw-card h3, .tw-demo h3, .tw-paper h3, .tw-caution h3 { color: var(--tw-navy); font-size: 22px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 12px; }
 .tw-card p { margin: 0; }
+.tw-card > svg { display: block; width: 100%; height: auto; margin: 0 0 18px; }
+.tw-illo { margin: 24px 0 0; } .tw-illo svg { display: block; width: 100%; max-width: 420px; height: auto; }
+.tw-qsplit { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: start; }
+.tw-qsplit .tw-questions { grid-template-columns: 1fr; gap: 10px; }
+.tw-qsplit .tw-q summary { min-height: 0; padding: 18px 22px; font-size: 18px; }
+.tw-end-inner { display: grid; grid-template-columns: 2fr 3fr; gap: 48px; align-items: center; }
+.tw-end-inner .tw-illo { margin: 0; }
+.tw-end .tw-end-inner { text-align: left; } .tw-end .tw-end-inner .tw-h2 { margin: 0 0 18px; } .tw-end .tw-end-inner .tw-actions { justify-content: flex-start; }
+.tw-mission-context { grid-template-columns: 1fr; justify-items: center; text-align: center; } .tw-mission-context p { max-width: 560px; }
+.tw-mission-inner { min-height: clamp(300px, 46vh, 460px); }
+p.tw-caution { font-size: 16px; color: #3a4a41; }
+.tw-trust li b { font-size: 15px; }
+@media (max-width: 820px) { .tw-qsplit, .tw-end-inner { grid-template-columns: 1fr; gap: 20px; } .tw-illo svg { max-width: 320px; } .tw-grid3 .tw-card { display: grid; grid-template-columns: 112px 1fr; column-gap: 16px; align-items: center; padding: 18px; } .tw-card > svg { grid-row: span 2; margin: 0; } .tw-card h3 { margin: 0 0 4px; font-size: 19px; align-self: end; } .tw-card p { align-self: start; } }
 .tw-caution { margin-top: 18px; background: #fff; border-left: 4px solid var(--tw-sage); border-radius: 12px; padding: 22px 26px; max-width: 960px; }
 .tw-caution h3 { font-size: 19px; margin-bottom: 6px; }
 .tw-caution p { margin: 0; font-size: 16px; color: #3a4a41; }
@@ -1027,7 +1040,7 @@ body[data-view="results"] #topCta, body[data-view="my"] #topCta { display: none;
       <div class="tw-hero-copy">
         <p class="tw-eyebrow">For you, at your own pace.</p>
         <h1>Explore clinical trials <em>together.</em></h1>
-        <p class="tw-lede">Discover emerging cancer treatments, understand your options and prepare for conversations with your cancer care team. Explore clinical trials across Australia.</p>
+        <p class="tw-lede">Cancer trials across Australia, in plain English. Take what you find to your care team.</p>
         <div class="tw-actions">
           <a class="pill dark lg" href="#start?who=self" data-find>Find my trials <span aria-hidden="true">&#8599;</span></a>
         </div>
@@ -1041,9 +1054,9 @@ body[data-view="results"] #topCta, body[data-view="my"] #topCta { display: none;
 
     <div class="tw-wrap">
       <ul class="tw-trust" aria-label="About Trialwise">
-        <li><span class="tw-mark" aria-hidden="true">&#10003;</span><span><b>Public trial registries</b><small>See original study information</small></span></li>
-        <li><span class="tw-mark" aria-hidden="true">&#10003;</span><span><b>Free for patients</b><small>Explore at your own pace</small></span></li>
-        <li><span class="tw-mark" aria-hidden="true">&#10003;</span><span><b>Your decision, with your doctor</b><small>Discovery, not medical advice</small></span></li>
+        <li><span class="tw-mark" aria-hidden="true">&#10003;</span><b>Public trial registries</b></li>
+        <li><span class="tw-mark" aria-hidden="true">&#10003;</span><b>Free, no one pays to be listed</b></li>
+        <li><span class="tw-mark" aria-hidden="true">&#10003;</span><b>You decide, with your doctor</b></li>
       </ul>
     </div>
 
@@ -1054,101 +1067,73 @@ body[data-view="results"] #topCta, body[data-view="my"] #topCta { display: none;
       </div>
     </section>
     <div class="tw-wrap tw-mission-context">
-      <p>Research isn't only for people who have run out of treatment options. There are studies for people at different stages of cancer.</p>
-      <p>Asking about a trial doesn't mean giving up on your current treatment. It's a way to learn what's being studied and discuss whether it could be relevant to you. Choosing not to take part is always okay.</p>
+      <p>Trials aren't only for when other options run out. Asking about one doesn't mean giving up your treatment, and saying no is always okay.</p>
     </div>
 
-    <section class="tw-wrap tw-section" aria-labelledby="twQuestions">
+    <section class="tw-wrap tw-section tw-qsplit" aria-labelledby="twQuestions">
       <div class="tw-intro">
         <p class="tw-eyebrow">It's okay to have questions</p>
-        <h2 id="twQuestions" class="tw-h2">Let's talk about clinical trials differently.</h2>
-        <p>Some of the biggest barriers are the things we worry about but don't know how to ask. Select a question to learn more.</p>
+        <h2 id="twQuestions" class="tw-h2">The questions people often ask.</h2>
+        <figure class="tw-illo"><svg viewBox="0 0 240 160" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="160" rx="22" fill="#e2e9e1"/><circle cx="120" cy="58" r="40" fill="#f3e6d0"/><path d="M0 128Q70 108 130 124T240 116V138Q240 160 218 160H22Q0 160 0 138Z" fill="#c3d3c6"/><path d="M34 162Q34 120 72 118Q110 120 110 162Z" fill="#344a73"/><path d="M65 106H79V121Q72 125 65 121Z" fill="#d5a88c"/><circle cx="72" cy="92" r="20" fill="#d5a88c"/><path d="M51 94Q49 68 72 69Q95 68 93 94Q88 81 72 81Q60 81 51 94Z" fill="#e6ddd0"/><circle cx="65" cy="94" r="1.8" fill="#293a54"/><circle cx="77" cy="94" r="1.8" fill="#293a54"/><path d="M67 101Q71 106 76 101" fill="none" stroke="#293a54" stroke-width="1.8" stroke-linecap="round"/><circle cx="60" cy="100" r="3" fill="#dcb59c" opacity=".55"/><path d="M146 90Q142 122 154 128H182Q194 122 190 90Z" fill="#493d39"/><path d="M130 162Q130 120 168 118Q206 120 206 162Z" fill="#a8775f"/><path d="M161 106H175V121Q168 125 161 121Z" fill="#b98266"/><circle cx="168" cy="92" r="20" fill="#b98266"/><path d="M147 94Q145 68 168 69Q191 68 189 94Q184 81 168 81Q156 81 147 94Z" fill="#493d39"/><circle cx="175" cy="94" r="1.8" fill="#293a54"/><circle cx="163" cy="94" r="1.8" fill="#293a54"/><path d="M163 101Q169 106 172 101" fill="none" stroke="#293a54" stroke-width="1.8" stroke-linecap="round"/><circle cx="180" cy="100" r="3" fill="#dcb59c" opacity=".55"/><rect x="38" y="18" width="46" height="34" rx="12" fill="#fffaf1"/><path d="M56 52l4 9 6-9Z" fill="#fffaf1"/><text x="61" y="44" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#344a73">?</text><rect x="158" y="20" width="46" height="32" rx="12" fill="#fffaf1"/><path d="M180 52l-4 9-6-9Z" fill="#fffaf1"/><path d="M181 45.1C168.4 37 172 28 177.4 28.9Q181 28.9 181 33.4Q181 28.9 184.6 28.9C190 28 193.6 37 181 45.1Z" fill="#dcb59c"/></svg></figure>
       </div>
-      <div class="tw-questions">
-        <details class="tw-q"><summary>Are trials only a last resort?</summary><div class="tw-a"><b>What to know</b><p>Not necessarily. Studies may be available before, during or after treatment. Your oncologist can explain which options are appropriate at your stage.</p></div></details>
-        <details class="tw-q"><summary>Will I be treated like an experiment?</summary><div class="tw-a"><b>What to know</b><p>Trials are research, but they have protocols, ethics review, informed consent and safety procedures. You can ask about risks and how you will be monitored.</p></div></details>
-        <details class="tw-q"><summary>Could I be given a placebo instead of treatment?</summary><div class="tw-a"><b>What to know</b><p>Some studies use a placebo, often alongside standard treatment. Others compare treatments directly. The study team should explain the design and your options before you decide.</p></div></details>
-        <details class="tw-q"><summary>Will my doctor think I don't trust them?</summary><div class="tw-a"><b>What to know</b><p>Exploring research can be part of a shared treatment conversation. Bring your questions and shortlist to your oncologist rather than changing treatment on your own.</p></div></details>
-        <details class="tw-q"><summary>Do I have to stay once I join?</summary><div class="tw-a"><b>What to know</b><p>Taking part is voluntary, and you can withdraw. Ask the study team how withdrawing would affect your follow-up and continuing care.</p></div></details>
-        <details class="tw-q"><summary>Will a new treatment be better for me?</summary><div class="tw-a"><b>What to know</b><p>That is what researchers are trying to find out. An experimental approach might help, might not work, or may cause side effects. Your treating team can help you weigh the possible benefits and risks.</p></div></details>
+      <div>
+        <div class="tw-questions">
+          <details class="tw-q"><summary>Are trials only a last resort?</summary><div class="tw-a"><p>No. Some studies are for people before, during or after treatment.</p></div></details><details class="tw-q"><summary>Will I be treated like an experiment?</summary><div class="tw-a"><p>Trials follow ethics review, consent and safety checks. Ask how you'd be monitored.</p></div></details><details class="tw-q"><summary>Could I get a placebo instead of treatment?</summary><div class="tw-a"><p>Some studies use one, usually alongside standard treatment. The study team will tell you.</p></div></details><details class="tw-q"><summary>Will my doctor think I don't trust them?</summary><div class="tw-a"><p>No. Bringing questions is part of a shared conversation.</p></div></details><details class="tw-q"><summary>Do I have to stay once I join?</summary><div class="tw-a"><p>No. Taking part is voluntary and you can leave.</p></div></details><details class="tw-q"><summary>Will a new treatment be better for me?</summary><div class="tw-a"><p>That's what the study is finding out. It may help, or not, and can have side effects.</p></div></details>
+        </div>
+        <p class="tw-read">Read more: <a href="https://www.healthdirect.gov.au/healthcare-and-services/general-health/clinical-trials" target="_blank" rel="noopener">healthdirect</a> · <a href="https://www.cancer.org.au/cancer-information/screening-tests-and-treatments/treatment/clinical-trials" target="_blank" rel="noopener">Cancer Council</a></p>
       </div>
-      <p class="tw-read">Read more: <a href="https://www.healthdirect.gov.au/healthcare-and-services/general-health/clinical-trials" target="_blank" rel="noopener">healthdirect: clinical trials</a> · <a href="https://www.cancer.org.au/cancer-information/screening-tests-and-treatments/treatment/clinical-trials" target="_blank" rel="noopener">Cancer Council: clinical trials</a> · <a href="https://www.cancercouncil.com.au/cancer-information/cancer-treatment/clinical-trials/clinical-trials-explained/randomised-controlled-trials/standard-treatment-and-placebos/" target="_blank" rel="noopener">Cancer Council NSW: standard treatment and placebos</a> · <a href="https://www.cancer.nsw.gov.au/research-and-data/cancer-clinical-trials-in-nsw/consideration-for-taking-part-in-a-clinical-trial" target="_blank" rel="noopener">Cancer Institute NSW: considering a trial</a></p>
     </section>
 
     <section class="tw-band" aria-labelledby="twWhy">
       <div class="tw-wrap">
         <div class="tw-intro">
-          <p class="tw-eyebrow">Why explore research?</p>
-          <h2 id="twWhy" class="tw-h2">More to understand.<br>More possibilities to discuss.</h2>
-          <p>Some clinical trials offer options that are not yet part of routine care.</p>
+          <p class="tw-eyebrow">Why look at research?</p>
+          <h2 id="twWhy" class="tw-h2">More options to talk about.</h2>
         </div>
         <div class="tw-grid3">
-          <article class="tw-card"><h3>Access to emerging treatments</h3><p>Some studies test medicines or approaches that are not yet generally available.</p></article>
-          <article class="tw-card"><h3>Possibly closer monitoring</h3><p>Depending on the study, participants may have additional tests, visits and contact with the research team.</p></article>
-          <article class="tw-card"><h3>Help shape future care</h3><p>Clinical research builds knowledge that can improve care for people facing cancer in the future.</p></article>
+          <article class="tw-card"><svg viewBox="0 0 240 160" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="160" rx="22" fill="#e2e9e1"/><circle cx="160" cy="58" r="38" fill="#f3e6d0"/><path d="M0 128Q70 108 130 124T240 116V138Q240 160 218 160H22Q0 160 0 138Z" fill="#c3d3c6"/><rect x="80" y="44" width="40" height="14" rx="4" fill="#a8775f"/><rect x="72" y="56" width="56" height="78" rx="12" fill="#344a73"/><rect x="80" y="78" width="40" height="34" rx="6" fill="#fffaf1"/><path d="M100 85v20M90 95h20" stroke="#8fa08a" stroke-width="5" stroke-linecap="round"/><g transform="rotate(-30 160 118)"><rect x="140" y="108" width="40" height="20" rx="10" fill="#fffaf1"/><path d="M160 108h10a10 10 0 0 1 0 20h-10Z" fill="#dcb59c"/></g><path d="M150 31Q151.6 38.4 159 40Q151.6 41.6 150 49Q148.4 41.6 141 40Q148.4 38.4 150 31Z" fill="#fffaf1"/><path d="M178 72Q179.1 76.9 184 78Q179.1 79.1 178 84Q176.9 79.1 172 78Q176.9 76.9 178 72Z" fill="#fffaf1"/><path d="M52 53Q53.3 58.7 59 60Q53.3 61.3 52 67Q50.7 61.3 45 60Q50.7 58.7 52 53Z" fill="#fffaf1"/></svg><h3>Newer treatments</h3><p>Some aren't available outside a study yet.</p></article>
+          <article class="tw-card"><svg viewBox="0 0 240 160" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="160" rx="22" fill="#e2e9e1"/><circle cx="84" cy="60" r="38" fill="#f3e6d0"/><path d="M0 128Q70 108 130 124T240 116V138Q240 160 218 160H22Q0 160 0 138Z" fill="#c3d3c6"/><path d="M72.1 155.5Q72.1 111.4 112 109.3Q151.9 111.4 151.9 155.5Z" fill="#8fa08a"/><path d="M104.7 96.7H119.3V112.5Q112 116.7 104.7 112.5Z" fill="#8a5a44"/><circle cx="112" cy="82" r="21" fill="#8a5a44"/><circle cx="112" cy="56.8" r="9.5" fill="#2b2421"/><path d="M90 84.1Q87.8 56.8 112 57.8Q136.2 56.8 134.1 84.1Q128.8 70.5 112 70.5Q99.4 70.5 90 84.1Z" fill="#2b2421"/><circle cx="104.7" cy="84.1" r="1.9" fill="#293a54"/><circle cx="117.2" cy="84.1" r="1.9" fill="#293a54"/><path d="M106.8 91.5Q111 96.7 116.2 91.5" fill="none" stroke="#293a54" stroke-width="1.9" stroke-linecap="round"/><circle cx="99.4" cy="90.4" r="3.2" fill="#dcb59c" opacity=".55"/><path d="M100 112l12 16 12-16" fill="none" stroke="#fffaf1" stroke-width="4" stroke-linejoin="round"/><rect x="148" y="70" width="44" height="58" rx="6" fill="#fffaf1" transform="rotate(8 170 99)"/><rect x="160" y="64" width="20" height="10" rx="3" fill="#a8775f" transform="rotate(8 170 69)"/><path d="M158 92h24M157 102h22M156 112h16" stroke="#c3d3c6" stroke-width="4" stroke-linecap="round" transform="rotate(8 170 102)"/><circle cx="190" cy="40" r="16" fill="#fffaf1"/><path d="M190 48.2C178.8 41 182 33 186.8 33.8Q190 33.8 190 37.8Q190 33.8 193.2 33.8C198 33 201.2 41 190 48.2Z" fill="#dcb59c"/></svg><h3>Closer care</h3><p>Some studies add extra check-ins and tests.</p></article>
+          <article class="tw-card"><svg viewBox="0 0 240 160" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="160" rx="22" fill="#e2e9e1"/><circle cx="120" cy="54" r="42" fill="#f3e6d0"/><path d="M0 128Q70 108 130 124T240 116V138Q240 160 218 160H22Q0 160 0 138Z" fill="#c3d3c6"/><path d="M46 94.4Q42.7 120.6 52.5 125.5H75.5Q85.3 120.6 82 94.4Z" fill="#8a5a3c"/><path d="M32.8 153.4Q32.8 119 64 117.3Q95.2 119 95.2 153.4Z" fill="#a8775f"/><path d="M58.3 107.5H69.7V119.8Q64 123.1 58.3 119.8Z" fill="#e8c3a6"/><circle cx="64" cy="96" r="16.4" fill="#e8c3a6"/><path d="M46.8 97.6Q45.1 76.3 64 77.1Q82.9 76.3 81.2 97.6Q77.1 87 64 87Q54.2 87 46.8 97.6Z" fill="#8a5a3c"/><circle cx="58.3" cy="97.6" r="1.5" fill="#293a54"/><circle cx="68.1" cy="97.6" r="1.5" fill="#293a54"/><path d="M59.9 103.4Q63.2 107.5 67.3 103.4" fill="none" stroke="#293a54" stroke-width="1.5" stroke-linecap="round"/><circle cx="54.2" cy="102.6" r="2.5" fill="#dcb59c" opacity=".55"/><path d="M144.8 153.4Q144.8 119 176 117.3Q207.2 119 207.2 153.4Z" fill="#8fa08a"/><path d="M170.3 107.5H181.7V119.8Q176 123.1 170.3 119.8Z" fill="#b98266"/><circle cx="176" cy="96" r="16.4" fill="#b98266"/><path d="M158.8 97.6Q157.1 76.3 176 77.1Q194.9 76.3 193.2 97.6Q189.1 87 176 87Q166.2 87 158.8 97.6Z" fill="#e6ddd0"/><circle cx="181.7" cy="97.6" r="1.5" fill="#293a54"/><circle cx="171.9" cy="97.6" r="1.5" fill="#293a54"/><path d="M171.9 103.4Q176.8 107.5 179.3 103.4" fill="none" stroke="#293a54" stroke-width="1.5" stroke-linecap="round"/><circle cx="185.8" cy="102.6" r="2.5" fill="#dcb59c" opacity=".55"/><path d="M83.9 152.5Q83.9 112.6 120 110.7Q156.1 112.6 156.1 152.5Z" fill="#344a73"/><path d="M113.3 99.3H126.7V113.5Q120 117.3 113.3 113.5Z" fill="#8a5a44"/><circle cx="120" cy="86" r="19" fill="#8a5a44"/><path d="M100 87.9Q98.2 63.2 120 64.2Q141.8 63.2 139.9 87.9Q135.2 75.5 120 75.5Q108.6 75.5 100 87.9Z" fill="#2b2421"/><circle cx="113.3" cy="87.9" r="1.7" fill="#293a54"/><circle cx="124.8" cy="87.9" r="1.7" fill="#293a54"/><path d="M115.2 94.5Q119 99.3 123.8 94.5" fill="none" stroke="#293a54" stroke-width="1.7" stroke-linecap="round"/><circle cx="108.6" cy="93.6" r="2.8" fill="#dcb59c" opacity=".55"/><path d="M42 27Q43.3 32.7 49 34Q43.3 35.3 42 41Q40.7 35.3 35 34Q40.7 32.7 42 27Z" fill="#fffaf1"/><path d="M200 22Q201.4 28.6 208 30Q201.4 31.4 200 38Q198.6 31.4 192 30Q198.6 28.6 200 22Z" fill="#fffaf1"/></svg><h3>Help others</h3><p>Research improves care for people in future.</p></article>
         </div>
-        <div class="tw-caution" role="note">
-          <h3>Weigh these against the burdens</h3>
-          <p>Every study is different, and possible benefits are not guaranteed. A trial may involve side effects, a placebo or a treatment you didn't choose, extra visits, tests or travel. Sites recruit separately, and the study team decides who is eligible. Discuss trials alongside standard treatment and supportive care with your treating team.</p>
-        </div>
+        <p class="tw-caution" role="note"><b>Not guaranteed.</b> Trials can mean side effects, extra visits and travel. Weigh it up with your care team.</p>
       </div>
     </section>
 
     <section class="tw-wrap tw-section tw-split" aria-labelledby="twHow">
       <div>
-        <p class="tw-eyebrow">A small first step</p>
-        <h2 id="twHow" class="tw-h2">Complicated research. Clear explanations.</h2>
-        <p class="tw-body">See what a clinical trial is studying, why it appeared in your search and what you could ask your cancer care team. You don't need to understand medical research to get started.</p>
+        <p class="tw-eyebrow">How it works</p>
+        <h2 id="twHow" class="tw-h2">Three small steps.</h2>
         <ol class="tw-steps">
-          <li><span class="tw-num" aria-hidden="true">1</span><div><b>Tell us a little</b>Answer four simple questions. Not sure about an answer? That's okay.</div></li>
-          <li><span class="tw-num" aria-hidden="true">2</span><div><b>Understand your options</b>Open a free account to see studies explained in everyday language, with locations and reported recruitment status.</div></li>
-          <li><span class="tw-num" aria-hidden="true">3</span><div><b>Feel more prepared</b>Save studies and print a summary to discuss with your oncologist. Searching doesn't commit you to taking part.</div></li>
+          <li><span class="tw-num" aria-hidden="true">1</span><div><b>Answer four questions</b>"Not sure" is fine.</div></li>
+          <li><span class="tw-num" aria-hidden="true">2</span><div><b>See studies in plain English</b>With sites near you.</div></li>
+          <li><span class="tw-num" aria-hidden="true">3</span><div><b>Print a list for your doctor</b>No commitment to take part.</div></li>
         </ol>
-        <p class="tw-preview-link"><a href="#about">How we find and explain studies</a></p>
+        
       </div>
       <article class="tw-demo tw-preview" aria-labelledby="twExampleTitle">
-        <p class="tw-demo-label">A look at your results</p>
-        <p class="tw-preview-disclaimer">Fictional example only — not a real clinical trial.</p>
-        <span class="tw-chip">Recruiting · example status</span>
+        <p class="tw-demo-label">Example result</p>
+        <span class="tw-chip">Recruiting</span>
         <h3 id="twExampleTitle">A study testing a new treatment for breast cancer</h3>
-        <p class="tw-preview-location"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Sydney, NSW · Example location</p>
+        <p class="tw-preview-location"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Sydney, NSW</p>
         <hr>
-        <h4>What is being studied?</h4>
-        <p class="tw-small">Researchers are looking at whether a new medicine, given alongside an existing cancer treatment, could improve outcomes.</p>
-        <hr>
-        <h4>Why this appeared</h4>
         <ul class="tw-preview-reasons">
-          <li><span aria-hidden="true">&#10003;</span>The study includes the cancer type you selected.</li>
-          <li><span aria-hidden="true">&#10003;</span>The registry reports a recruiting site in your chosen state.</li>
-          <li class="tw-preview-uncertain"><span aria-hidden="true">?</span>Your treatment history and eligibility still need to be checked with the study team.</li>
+          <li><span aria-hidden="true">&#10003;</span>Your cancer type</li>
+          <li><span aria-hidden="true">&#10003;</span>Recruiting in your state</li>
+          <li class="tw-preview-uncertain"><span aria-hidden="true">?</span>Eligibility: check with the study team</li>
         </ul>
-        <details class="tw-preview-details">
-          <summary>View example study details</summary>
-          <div class="tw-preview-detail-body">
-            <h4>Who may be able to join?</h4>
-            <p class="tw-small">This example includes adults with a particular type of breast cancer. Real studies have specific requirements for age, cancer type and previous treatments.</p>
-            <h4>What would taking part involve?</h4>
-            <p class="tw-small">Visit frequency, treatment length, possible side effects, travel and costs would need to be discussed with the study team.</p>
-            <h4>Where does the information come from?</h4>
-            <p class="tw-small">Real results link to the original public registry records and show the available Australian site information.</p>
-          </div>
-        </details>
-        <div class="tw-preview-question">
-          <h4>What to ask your doctor</h4>
-          <p class="tw-small">Could this study be relevant to my cancer and treatment history? What are the possible benefits and risks?</p>
-        </div>
-        <p class="tw-preview-disclaimer">A search result is not a confirmed match or a treatment recommendation.</p>
+        <p class="tw-preview-disclaimer">Fictional example. A result isn't a recommendation.</p>
         <a class="pill dark lg tw-block" href="#start?who=self" data-find>Find my trials <span aria-hidden="true">&#8599;</span></a>
       </article>
     </section>
 
     <section class="tw-end" aria-labelledby="twEnd">
-      <div class="tw-wrap">
-        <p class="tw-eyebrow">Your choice. Your pace.</p>
-        <h2 id="twEnd" class="tw-h2">Start with a question, not a commitment.</h2>
-        <p>Explore what's being researched. Take what you learn to your next appointment. Decide together with your care team.</p>
-        <div class="tw-actions">
-          <a class="pill dark lg" href="#start?who=self" data-find>Find my trials</a>
+      <div class="tw-wrap tw-end-inner">
+        <figure class="tw-illo"><svg viewBox="0 0 240 160" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="160" rx="22" fill="#e2e9e1"/><circle cx="182" cy="50" r="30" fill="#f3e6d0"/><path d="M0 96Q60 74 120 90T240 80V138Q240 160 218 160H22Q0 160 0 138Z" fill="#c3d3c6"/><path d="M58 160Q86 132 132 124T196 92" fill="none" stroke="#fffaf1" stroke-width="16" stroke-linecap="round"/><path d="M30 108v-14M30 98q-8-4-8-12M30 100q8-4 10-11" stroke="#637f65" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M214 104v-14M214 94q-7-3-8-10M214 96q8-3 9-10" stroke="#637f65" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="118" cy="78" r="9" fill="#b98266"/><path d="M109 78q0-12 9-12t9 10q-6-5-18 2Z" fill="#493d39"/><path d="M110 90q8-4 16 0l2 22h-20Z" fill="#344a73"/><path d="M112 111l-6 18M124 111l8 16" stroke="#293a54" stroke-width="5" stroke-linecap="round"/><path d="M111 94l-8 14M126 94l8 12" stroke="#b98266" stroke-width="4" stroke-linecap="round"/></svg></figure>
+        <div>
+          <h2 id="twEnd" class="tw-h2">Start with a question, not a commitment.</h2>
+          <div class="tw-actions">
+            <a class="pill dark lg" href="#start?who=self" data-find>Find my trials</a>
+          </div>
         </div>
       </div>
     </section>
