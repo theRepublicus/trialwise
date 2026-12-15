@@ -1274,7 +1274,7 @@ header.top .top-ctas a:hover, header.top .top-ctas a[aria-current="page"] { text
     <fieldset class="res-tools">
       <legend class="small">Also show</legend>
       <label class="switch"><input type="checkbox" id="incSoon"> <span>Opening soon in <span class="stName"></span> (<span id="nSoon">0</span>)</span></label>
-      <label class="switch"><input type="checkbox" id="incVerify" checked> <span>Recruitment status not confirmed (<span id="nVerify">0</span>)</span></label>
+      <label class="switch"><input type="checkbox" id="incVerify" checked> <span>Recruitment or details need checking (<span id="nVerify">0</span>)</span></label>
       <label class="switch" id="otherWrap"><input type="checkbox" id="otherStates"> <span>Recruiting in other states (<span id="nOther">0</span>)</span></label>
       <label class="switch"><input type="checkbox" id="incNot"> <span>No confirmed recruiting site in <span class="stName"></span> (<span id="nNot">0</span>)</span></label>
     </fieldset>
@@ -1827,6 +1827,10 @@ window.GLOSSARY = {
     else if (!here.length && unplaced.some(l => l.status === "UNKNOWN" || l.status === "RECRUITING") && open) { group = "verify"; reason = "location"; }
     else if (g === "RECRUITING" && recAway.length) group = "elsewhere";
     else group = "not";
+    // "Recruiting near you" needs a relevant population too (framework §6E): a study whose conditions don't name the person's
+    // cancer (e.g. a breast study listing lung metastases, for someone with lung cancer) moves to "needs checking".
+    const ck = cancerKey(profile || {});
+    if (group === "local" && ck !== "unsure" && conditionEvidence(t, ck).kind === "unknown") { group = "verify"; reason = "condition"; }
     return { group, conflict, reason, global: g, any, state, sites, here, away, unplaced, recHere, recAway };
   }
   function localLabel(c) {
@@ -1834,7 +1838,7 @@ window.GLOSSARY = {
     if (c.group === "local") return ["rec", `Registry reports recruiting in ${where}`];
     if (c.group === "soon") return ["soon", `Not yet recruiting in ${where}`];
     if (c.group === "verify") return ["unk", { conflict: "Needs checking: registry information conflicts", global: "Needs checking: overall study status not stated",
-      location: "Needs checking: site location not stated" }[c.reason] || "Site status not stated"];
+      location: "Needs checking: site location not stated", condition: "Needs checking: your cancer type isn't listed" }[c.reason] || "Site status not stated"];
     return ["not", `No confirmed recruiting site in ${where}`];
   }
   function whereLine(c) {
@@ -1877,10 +1881,15 @@ window.GLOSSARY = {
     if (i.length) return { kind: "check", text: `The requirements mention ${label}. Your doctor can check whether they apply to you.`, quotes: i.map(q => ["Inclusion", q]) };
     return { kind: "unknown", text: `Trialwise hasn't checked ${label}. Ask your doctor.`, quotes: [] };
   }
+  const SPREAD_SITE = /\b(?:metasta\w*|secondar\w*)\s+(?:to|in)\s+(?:the\s+)?(?:lungs?|liver|brain|bones?|peritoneum)\b|\b(?:lungs?|liver|brain|bones?|peritone\w*)\s+(?:metasta\w*|secondar\w*)\b/gi;
+  const primaryOnly = c => String(c || "").replace(SPREAD_SITE, " ");
   function conditionEvidence(t, key) {
     const conds = (t.conditions || []).filter(Boolean);
     if (key === "unsure") return { kind: "unknown", text: "You chose “I'm not sure”, so the cancer type wasn't checked." };
-    const hit = conds.find(c => COND_RE[key]?.test(c));
+    // Where a cancer has spread to is not a primary cancer: "Lung Metastases" in a breast study is not lung cancer (framework §3).
+    const hit = conds.find(c => COND_RE[key]?.test(primaryOnly(c)));
+    // A broad "lung cancer" answer doesn't tell us small cell or non-small cell, so a study limited to one type needs checking (framework §4).
+    if (hit && key === "lung" && /small[- ]cell|\bn?sclc\b/i.test(hit)) return { kind: "check", text: `Lists “${hit}”. Which type of lung cancer you have needs checking.`, rank: 0 };
     if (hit) return { kind: "listed", text: `Lists “${hit}” as a condition`, rank: 0 };
     if (conds.some(c => BASKET.test(c)) || BASKET.test(t.title || "")) return { kind: "possible", text: "Open to several cancer types. It may include yours; this isn't confirmed.", rank: 1 };
     return { kind: "unknown", text: `Appeared in the registry search for ${CANCERS[key][0].toLowerCase()}, but its listed conditions don't name it${conds.length ? ": " + conds.slice(0, 3).join(", ") : ""}.`, rank: 2 };
@@ -2340,7 +2349,7 @@ window.GLOSSARY = {
 
   // ---------- results ----------
   const GROUP_HEAD = { local: st => `Recruiting in ${st}`, soon: st => `Not yet recruiting in ${st}`,
-    verify: () => "Recruitment status not confirmed", elsewhere: () => "Recruiting in other states", not: st => `No confirmed recruiting site in ${st}` };
+    verify: () => "Recruitment or details need checking", elsewhere: () => "Recruiting in other states", not: st => `No confirmed recruiting site in ${st}` };
   const GROUP_NOTE = {
     verify: "These studies list Australian sites, but the registry doesn't say whether they're recruiting, doesn't say where the site is, or gives conflicting information. Missing information doesn't mean a study is closed: ask the study team or your doctor to check.",
     not: "None of these studies' sites in your area are listed as recruiting right now. Their sites may be closed, finished or not yet open."
@@ -2395,7 +2404,7 @@ window.GLOSSARY = {
     // Focus: 1 when every listed condition is the person's cancer (a study about their cancer, not a basket of many).
     const re = COND_RE[key];
     const focus = t => { const cs = (t.conditions || []).filter(c => c && !/^(cancer|neoplasms?|tumou?rs?|solid tumou?rs?)$/i.test(c.trim()));
-      return re && cs.length && cs.every(c => re.test(c)) ? 1 : 0; };
+      return re && cs.length && cs.every(c => re.test(primaryOnly(c))) ? 1 : 0; };
     return studies.map(t => ({ t, c: classify(t, p.state), r: conditionEvidence(t, key).rank ?? 2, f: focus(t) }))
       .sort((a, b) => by(a, b) || String(a.t.id).localeCompare(String(b.t.id)));
   }

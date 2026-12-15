@@ -630,3 +630,23 @@ test("T55 phone: every My Trialwise page shows its content (the side menu is hid
     await clean(p);
   }
 });
+
+test("T56 matching framework: spread sites aren't primary cancers, lung type isn't assumed, and group 1 needs a relevant population", async () => {
+  const loc = (city, state) => ({ facility: `Example ${city} Hospital`, city, state, country: "Australia", status: "RECRUITING", contacts: [] });
+  const S = [
+    ctStudy({ id: "DEMO-M01", title: "DEMO M01 non-small cell lung study", status: "RECRUITING", minAge: "18 Years", conditions: ["Non-small Cell Lung Cancer"], locations: [loc("Sydney", "New South Wales")] }),
+    ctStudy({ id: "DEMO-M02", title: "DEMO M02 small cell lung study", status: "RECRUITING", minAge: "18 Years", conditions: ["Small Cell Lung Cancer"], locations: [loc("Sydney", "New South Wales")] }),
+    ctStudy({ id: "DEMO-M03", title: "DEMO M03 breast cancer with lung spread", status: "RECRUITING", minAge: "18 Years", conditions: ["Breast Cancer", "Lung Metastases"], locations: [loc("Sydney", "New South Wales")] })
+  ];
+  const p = await openPage(browser, {});
+  await p.route("https://clinicaltrials.gov/**", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ studies: new URL(r.request().url()).searchParams.get("countTotal") ? [] : S }) }));
+  await search(p, { cancer: "lung", state: "NSW" });
+  await p.waitForSelector('#list .tcard[data-id="DEMO-M03"]');
+  const card = id => p.$eval(`#list .tcard[data-id="${id}"]`, el => ({ pill: el.querySelector(".tc-top .pill").innerText, why: [...el.querySelectorAll(".tc-why li")].map(li => li.className + "|" + li.innerText) }));
+  const m02 = await card("DEMO-M02"), m03 = await card("DEMO-M03");
+  assert.ok(m02.why.some(w => w.startsWith("r-check|") && /which type of lung cancer/i.test(w)), "SCLC-only study asks which type, no tick: " + m02.why);
+  assert.ok(!m03.why.some(w => w.startsWith("r-listed|") && /lung/i.test(w)), "lung metastases never ticked as lung cancer: " + m03.why);
+  assert.match(m03.pill, /needs checking/i, "a breast study isn't 'recruiting near you' for a lung patient");
+  assert.match((await card("DEMO-M01")).pill, /Recruiting in NSW/);
+  await clean(p);
+});
