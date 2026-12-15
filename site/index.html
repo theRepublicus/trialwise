@@ -1049,6 +1049,81 @@ header.top .top-ctas a:hover, header.top .top-ctas a[aria-current="page"] { text
 @keyframes twBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @media (max-width: 899px) { .tw-chip { font-size: 14px; padding: 0 14px; } .tw-chip.c1 { left: 4px; } .tw-chip.c2 { right: 4px; } .tw-chip.c3, .tw-chip.c4 { bottom: 64px; } .tw-chip.c3 { left: 4px; } .tw-chip.c4 { right: 4px; } }
 @media (prefers-reduced-motion: reduce) { .tw-art, .tw-hero-bg, .tw-l-sun, .tw-l-people, .tw-l-plant, .tw-chip { animation: none !important; transition: none !important; translate: none !important; transform: none !important; } }
+
+/* How matching works (#matching). Exhibit colours follow the Khala exhibit rules: green supported, amber check, red difference, grey n/a. */
+.mw { max-width: 1240px; margin: 0 auto; padding: 32px 24px 72px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; }
+.mw-nav { position: sticky; top: 92px; align-self: start; display: grid; gap: 2px; }
+.mw-nav p { margin: 18px 12px 6px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #6b7280; }
+.mw-nav a { display: flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 10px; color: #142454; font-size: 15px; text-decoration: none; }
+.mw-nav a:hover { background: #eef2ee; }
+.mw-nav a[aria-current="page"] { background: #e5eee7; font-weight: 700; }
+.mw-main { min-width: 0; max-width: 980px; }
+.mw-crumb { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #427568; }
+.mw-main h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.1; letter-spacing: -.02em; color: #142454; margin: 0 0 12px; }
+.mw-draft { display: inline-block; font-size: 13px; color: #6c5b36; background: #f5f3ec; border-radius: 8px; padding: 6px 10px; margin: 0 0 18px; }
+.mw-lede { font-size: 19px; line-height: 1.5; color: #252d38; max-width: 760px; margin: 0 0 26px; }
+.mw-ex { background: #fff; border: 1px solid #dde2de; border-radius: 16px; padding: 22px 24px; margin: 0 0 22px; }
+.mw-exn { margin: 0 0 4px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #6b7280; }
+.mw-ex h3 { margin: 0 0 16px; font-size: 20px; line-height: 1.3; color: #111; }
+.mw-fig { margin: 0; overflow-x: auto; }
+.mw-fig svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.mw-note { margin: 14px 0 0; font-size: 13px; color: #555; }
+.mw-key { display: inline-flex; align-items: center; gap: 6px; margin-right: 16px; }
+.mw-key i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box; }
+.mw-list { padding-left: 20px; color: #252d38; line-height: 1.6; }
+.mw-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mw-group { display: block; background: #fff; border: 1px solid #dde2de; border-radius: 16px; padding: 22px 24px; text-decoration: none; color: inherit; }
+.mw-group:hover { border-color: #427568; }
+.mw-group h3 { margin: 0 0 6px; color: #142454; font-size: 20px; }
+.mw-group p:not(.mw-exn) { margin: 0 0 12px; color: #444; }
+.mw-group span { font-weight: 700; color: #142454; }
+.mw-b { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; color: #fff; font: 800 13px/1 Arial, sans-serif; }
+.mw-b.lg { width: 38px; height: 38px; font-size: 18px; }
+.mw-states { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mw-state { display: flex; gap: 14px; align-items: flex-start; border: 1px solid #eee; border-radius: 12px; padding: 14px; }
+.mw-sn { margin: 0; font: 700 12px/1.3 Arial, sans-serif; letter-spacing: .08em; color: #111; }
+.mw-say { margin: 4px 0; font-weight: 600; color: #142454; }
+.mw-act { margin: 0; font-size: 13px; color: #555; }
+.mw-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.mw-tile { border: 1px solid #eee; border-radius: 12px; padding: 14px; }
+.mw-tile b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #e5eee7; color: #1a7a3a; font-size: 13px; }
+.mw-tile h4 { margin: 8px 0 4px; color: #142454; font-size: 16px; }
+.mw-tile p { margin: 0; font-size: 14px; color: #555; }
+.mw-tile.no { display: flex; gap: 10px; align-items: flex-start; }
+.mw-tile.no p { color: #111; font-weight: 600; }
+.mw-tablewrap { overflow-x: auto; }
+.mw-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px; }
+.mw-table th, .mw-table td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #eee; }
+.mw-table thead th { color: #1a7a3a; font-size: 15px; }
+.mw-table tbody th { color: #111; width: 150px; }
+.mw-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mw-card { border: 1px solid #dde2de; border-radius: 14px; padding: 16px; }
+.mw-who { margin: 2px 0 10px; font-weight: 700; color: #142454; }
+.mw-card h4 { margin: 0 0 8px; font-size: 14px; color: #111; }
+.mw-why { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; }
+.mw-why li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.mw-q { margin: 0; background: #f5f7f5; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.mw-q b { display: block; font-size: 12px; color: #555; margin-bottom: 2px; }
+.mw-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mw-col { border-radius: 12px; padding: 14px 16px; border: 2px solid; }
+.mw-col.good { border-color: #1a7a3a; } .mw-col.bad { border-color: #c0392b; }
+.mw-col h4 { margin: 0 0 6px; } .mw-col.good h4 { color: #1a7a3a; } .mw-col.bad h4 { color: #c0392b; }
+.mw-col ul { margin: 0; padding-left: 18px; line-height: 1.6; }
+.mw-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
+.mw-steps li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; column-gap: 12px; }
+.mw-steps li::before { content: counter(s); grid-row: span 2; width: 26px; height: 26px; border-radius: 50%; background: #0b1a5e; color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.mw-steps b { color: #111; } .mw-steps span { color: #555; font-size: 14px; }
+.mw-pn { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
+.mw-pn a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #cad4cb; border-radius: 999px; color: #142454; font-weight: 700; text-decoration: none; background: #fff; }
+@media (max-width: 899px) {
+  .mw { grid-template-columns: 1fr; gap: 16px; padding: 18px 16px 56px; }
+  .mw-nav { position: static; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
+  .mw-nav p { display: none; }
+  .mw-nav a { white-space: nowrap; border: 1px solid #dde2de; background: #fff; min-height: 44px; }
+  .mw-groups, .mw-states, .mw-cards, .mw-two { grid-template-columns: 1fr; }
+  .mw-ex { padding: 16px; }
+  .mw-lede { font-size: 17px; }
+}
 </style>
 </head>
 <body>
@@ -1269,6 +1344,7 @@ header.top .top-ctas a:hover, header.top .top-ctas a[aria-current="page"] { text
   </section>
 
   <!-- ============ About ============ -->
+  <section id="view-matching" class="view hidden"><div id="mwRoot"></div></section>
   <section id="view-sources" class="view hidden">
     <h1 tabindex="-1">Where these studies come from</h1>
     <div class="prose">
@@ -1334,7 +1410,7 @@ header.top .top-ctas a:hover, header.top .top-ctas a[aria-current="page"] { text
     <div><a class="brand light" href="#home">Trialwise</a><p>Free, independent cancer trial search for Australians. For discussion with your treating team. Not medical advice.</p></div>
     <div><h2>Find trials</h2><a href="#start" data-find>Find my trials</a><a href="https://therepublicus.github.io/trialwise-dashboard/">Your dashboard</a><a href="#resources">Cancer and treatment guides</a><a href="#resources/words">Medical words</a><a href="#about">How we stay neutral</a></div>
     <div><h2>Previews</h2><a href="#research">For researchers</a></div>
-    <div><h2>Sources</h2><a href="#sources">Where our studies come from</a><a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a><a href="https://www.anzctr.org.au" target="_blank" rel="noopener">ANZCTR</a></div>
+    <div><h2>Sources</h2><a href="#sources">Where our studies come from</a><a href="#matching">How our matching works</a><a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a><a href="https://www.anzctr.org.au" target="_blank" rel="noopener">ANZCTR</a></div>
   </div>
 </footer>
 
@@ -3192,7 +3268,7 @@ window.GLOSSARY = {
   document.addEventListener("click", e => { if (!e.target.closest("#demoSwitch") && !$("#demoMenu").hidden) setDemoMenu(false); });
   $("#demoMenu").innerHTML = PERSONAS.map(p => `<button type="button" role="menuitemradio" aria-checked="false" data-persona="${p.id}"><b>${esc(p.label)}</b><span>${esc(p.desc)}</span></button>`).join("");
 
-  const VIEWS = ["home", "start", "results", "shortlist", "resources", "about", "sources", "my", "me", "research"];
+  const VIEWS = ["home", "start", "results", "shortlist", "resources", "about", "sources", "matching", "my", "me", "research"];
   const DEMO_VIEWS = new Set(["research"]);
   let refreshNext = false;   // "Refresh now" on the Sources page: go back to matches and fetch fresh
   let lastView = null;
@@ -3235,7 +3311,7 @@ window.GLOSSARY = {
     const myP = new URLSearchParams(qs || "").get("p");
     if (v === "my" && (!myP || myP === "overview" || myP === "matches")) v = "results";   // #my is the matches page
     if (MY_OFF && ["my", "results", "shortlist", "me"].includes(v)) { location.replace(DASH + (v === "shortlist" ? "#trials" : v === "me" ? "#overview" : "#matches")); return; }
-    const vk = v === "resources" ? rawV : v;   // each Resources page counts as its own view for scroll and focus
+    const vk = v === "resources" || v === "matching" ? rawV : v;   // each Resources page counts as its own view for scroll and focus
     if (v === "results" && !profile) { location.hash = "#start"; return; }
     VIEWS.forEach(x => $("#view-" + x).classList.toggle("hidden", x !== v));
     document.querySelectorAll(".chrome").forEach(el => el.classList.toggle("hidden", v === "start" || (el.id === "demoBanner" && !DEMO_VIEWS.has(v))));
@@ -3248,6 +3324,7 @@ window.GLOSSARY = {
     if (v === "my") renderMy();
     if (v === "me") renderMe();
     if (v === "resources") window.TrialwiseResources?.render(subV.join("/"), qs);
+    if (v === "matching") window.TrialwiseMatching?.render(subV.join("/"));
     demoSwitchLabel(); setDemoMenu(false);
     if (DEMO_VIEWS.has(v)) window.TrialwiseDemo?.render(v, new URLSearchParams(qs || ""));
     hideTip();
@@ -4161,6 +4238,197 @@ window.GLOSSARY = {
 
   window.TrialwiseDemo = { render, _rules: Object.freeze({ dispatchDecision, campaignBlockers, suppress }) };
   App.route();
+})();
+</script>
+<script>
+/* How matching works (#matching/...). Content from the Trialwise matching framework draft v1.0, 15 Dec 2026.
+   Visual rules (Khala exhibits): white panels, Arial in charts, green #1a7a3a = supported, amber #d4a017 = needs checking,
+   red #c0392b = possible difference, grey #999 = not applicable or unknown. A tick is only ever green. */
+(() => {
+  const G = "#1a7a3a", A = "#d4a017", R = "#c0392b", N = "#999", K = "#111";
+  const PAGES = [
+    ["", "Overview", null],
+    ["studies", "Study types", "medical"],
+    ["profile", "Your details", "medical"],
+    ["cancers", "Cancer types", "medical"],
+    ["examples", "Worked examples", "medical"],
+    ["evidence", "Evidence states", "technical"],
+    ["logic", "Requirement logic", "technical"],
+    ["order", "Result order", "technical"],
+    ["records", "Sources and records", "technical"],
+    ["safety", "Re-checks and safety", "technical"]
+  ];
+  const href = k => "#matching" + (k ? "/" + k : "");
+  const svg = (w, h, label, body) => `<figure class="mw-fig" tabindex="0" role="group" aria-label="Figure, scroll sideways on small screens"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}" font-family="Arial, Helvetica, sans-serif">${body}</svg></figure>`;
+  const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 13}" fill="${o.c || K}"${o.w ? ` font-weight="${o.w}"` : ""}${o.a ? ` text-anchor="${o.a}"` : ""}>${s}</text>`;
+  const sym = (state) => ({ yes: ["✓", G, "Corresponds"], check: ["?", A, "Needs checking"], diff: ["!", R, "Possible difference"], na: ["–", N, "Not applicable"] })[state];
+  const badge = st => { const [c, col, l] = sym(st); return `<span class="mw-b" style="background:${col}" aria-label="${l}">${c}</span>`; };
+  const ex = (n, title, body, note) => `<section class="mw-ex"><p class="mw-exn">Exhibit ${n}</p><h3>${title}</h3>${body}${note ? `<p class="mw-note">${note}</p>` : ""}</section>`;
+
+  const P = {};
+
+  P[""] = () => `
+    <p class="mw-lede">Trialwise compares what you tell us with what each study publishes, then explains why a study appeared and what still needs checking. It never decides whether you can join; the study team does.</p>
+    ${ex(1, "Five steps are automatic; the last one always belongs to the study team",
+      svg(980, 150, "Matching journey: your details, find studies, compare each requirement, explain the result, you answer what's missing, then the study team confirms.",
+        [["Your details", "What you choose to share"], ["Find studies", "Broad search by cancer and place"], ["Compare", "One requirement at a time"], ["Explain", "Why this appeared"], ["Your answers", "Only what's missing"], ["Study team", "Confirms who can join"]]
+          .map(([h, s], i) => { const x = 10 + i * 162, last = i === 5; return `<rect x="${x}" y="30" width="142" height="84" rx="12" fill="${last ? "#0b1a5e" : "#fff"}" stroke="${last ? "#0b1a5e" : "#cfd5dc"}"/>${T(x + 71, 64, h, { a: "middle", w: 700, fs: 15, c: last ? "#fff" : K })}${T(x + 71, 86, s, { a: "middle", fs: 11.5, c: last ? "#dfe5f5" : "#555" })}${i < 5 ? `<path d="M${x + 146} 72h12" stroke="${N}" stroke-width="2" marker-end="url(#ar)"/>` : ""}`; }).join("") +
+        `<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="${N}"/></marker></defs>${T(10, 140, "Trialwise", { fs: 12, c: "#555" })}<path d="M80 136h720" stroke="#cfd5dc"/>${T(820, 140, "Study team", { fs: 12, c: "#0b1a5e", w: 700 })}`),
+      "There is no match percentage and no “eligible” verdict at any step.")}
+    <div class="mw-groups">
+      <a class="mw-group" href="#matching/studies"><p class="mw-exn">Medical concepts</p><h3>What gets compared</h3><p>Study types, your details, the four cancer types and worked examples.</p><span>Start here →</span></a>
+      <a class="mw-group" href="#matching/evidence"><p class="mw-exn">Technical concepts</p><h3>How the comparison works</h3><p>Evidence states, requirement logic, result order, sources and safety.</p><span>Start here →</span></a>
+    </div>`;
+
+  // ---------- Medical ----------
+  P.studies = () => {
+    const cols = ["Diagnosis", "How far it has spread", "Test results", "Past treatment", "General health", "Risk or family history"];
+    const rows = [
+      ["Treatment", [1, 1, 1, 1, 1, 0]],
+      ["Surgery or radiotherapy", [1, 1, 2, 1, 2, 0]],
+      ["Tests and imaging", [1, 0, 1, 0, 0, 0]],
+      ["Screening or prevention", [2, 0, 0, 0, 0, 1]],
+      ["Observational", [1, 2, 2, 2, 0, 0]],
+      ["Supportive care", [2, 0, 0, 2, 1, 0]]
+    ];
+    const cw = 108, x0 = 230;
+    return `<p class="mw-lede">Treatment requirements are never applied to a quality-of-life or screening study.</p>
+    ${ex(1, "Treatment studies look at the most details; screening studies may not need a diagnosis at all",
+      svg(x0 + cols.length * cw + 10, 70 + rows.length * 44, "Grid of six study types against six kinds of detail, showing which details each study type usually compares.",
+        cols.map((c, i) => c.split(" ").reduce((acc, w) => { const l = acc[acc.length - 1]; if ((l + " " + w).length > 14 && l) acc.push(w); else acc[acc.length - 1] = (l ? l + " " : "") + w; return acc; }, [""]).map((ln, j) => T(x0 + i * cw + cw / 2, 18 + j * 15, ln, { a: "middle", fs: 12, w: 700 })).join("")).join("") +
+        rows.map(([r, v], j) => { const y = 62 + j * 44; return `<path d="M0 ${y - 22}H${x0 + cols.length * cw}" stroke="#eee"/>${T(0, y + 5, r, { fs: 14, w: 700 })}` + v.map((s, i) => { const cx = x0 + i * cw + cw / 2; return s === 1 ? `<circle cx="${cx}" cy="${y}" r="9" fill="${G}"/>` : s === 2 ? `<circle cx="${cx}" cy="${y}" r="8" fill="#fff" stroke="${A}" stroke-width="2.5"/>` : `<circle cx="${cx}" cy="${y}" r="3" fill="#ccc"/>`; }).join(""); }).join("")),
+      `<span class="mw-key"><i style="background:${G}"></i>Usually compared</span><span class="mw-key"><i style="border:2.5px solid ${A}"></i>Only if the study asks</span><span class="mw-key"><i style="background:#ccc;width:6px;height:6px"></i>Not used</span>`)}
+    <ul class="mw-list"><li>One study can have several groups (cohorts). Each group is checked on its own, and you see the study once.</li><li>Phase describes the stage of research. It is never a score for how much a study might help.</li><li>A “basket” study can include several cancers that share one test result.</li></ul>`;
+  };
+
+  P.profile = () => `
+    <p class="mw-lede">We ask for the least we need, and anything you don't know stays “not known”. It never quietly turns into a “no”.</p>
+    ${ex(1, "“I'm not sure” is stored as unknown, never as a negative result",
+      svg(900, 300, "Four examples of what you say, how it is stored, and what it is never turned into.",
+        `${T(0, 20, "What you say", { w: 700, fs: 13, c: "#555" })}${T(330, 20, "How we store it", { w: 700, fs: 13, c: "#555" })}${T(640, 20, "Never becomes", { w: 700, fs: 13, c: "#555" })}` +
+        [["“I'm not sure” about HER2", "HER2: unknown", "HER2-negative"], ["“Not tested” for EGFR", "EGFR: not tested", "No EGFR change"], ["No treatments listed yet", "Treatment history: not recorded", "No prior treatment"], ["Breast cancer, spread to lung", "Breast cancer, lung spread", "Lung cancer"]]
+          .map(([a, b, c], i) => { const y = 40 + i * 64; return `<rect x="0" y="${y}" width="290" height="46" rx="10" fill="#fff" stroke="#cfd5dc"/>${T(14, y + 28, a, { fs: 14 })}<path d="M296 ${y + 23}h26" stroke="${N}" stroke-width="2"/><rect x="330" y="${y}" width="270" height="46" rx="10" fill="#f6f6f6" stroke="${N}"/>${T(344, y + 28, b, { fs: 14, w: 700 })}<rect x="640" y="${y}" width="250" height="46" rx="10" fill="#fff" stroke="${R}" stroke-dasharray="5 4"/>${T(654, y + 28, c, { fs: 14, c: R })}<path d="M650 ${y + 23}h${c.length * 7.4 + 8}" stroke="${R}" stroke-width="1.6"/>`; }).join("")),
+      "Struck-through boxes show conversions the framework forbids.")}
+    ${ex(2, "Seven kinds of detail, asked only when a study needs them",
+      `<div class="mw-tiles">${[["Who the research is for", "You, or a healthy volunteer; age band"], ["Diagnosis", "Cancer type, where it started, exact type if known"], ["How far it has spread", "Stage, spread and where, whether surgery is possible"], ["Test results", "Marker, exact result, test type and date"], ["Treatments", "Medicines, dates, before or after surgery, what happened"], ["General health", "Only if a specific study asks"], ["What's practical", "Postcode, travel, remote visits"]].map(([h, s], i) => `<div class="mw-tile"><b>${i + 1}</b><h4>${h}</h4><p>${s}</p></div>`).join("")}</div>`,
+      "Every answer also records where it came from (you, a document, or your doctor) and when.")}`;
+
+  P.cancers = () => {
+    const C = [
+      ["Breast", "Invasive or in situ; ER, PR and HER2 kept separately", "Stage, spread, whether surgery is possible", "HER2 exact score; BRCA1/2, PIK3CA, ESR1 if a study asks", "Hormone therapy, CDK4/6 medicines, chemotherapy, HER2 medicines", "Do you know your HER2 test result?"],
+      ["Lung", "Non-small cell (NSCLC) or small cell (SCLC), never assumed", "TNM stage; limited or extensive for SCLC; brain spread", "Exact EGFR change, ALK or ROS1, PD-L1 score with its test", "Platinum chemotherapy, immunotherapy, targeted medicines", "Do you know if you have non-small cell or small cell lung cancer?"],
+      ["Ovarian", "Ovary, fallopian tube or peritoneum; the exact type", "FIGO stage, recurrence, surgery so far", "BRCA1/2 (inherited or tumour), HRD", "Date of last platinum treatment, PARP medicines, bevacizumab", "When did you last finish a platinum-based treatment?"],
+      ["Bowel", "Colon or rectum kept separate; anal and small-bowel not grouped in", "Stage, spread to liver or lung, whether surgery is possible", "MSI or MMR, KRAS/NRAS, BRAF", "Surgery, FOLFOX or FOLFIRI, targeted medicines, chemoradiation", "Was your cancer found in the colon or rectum?"]
+    ];
+    const rowsH = ["Diagnosis and type", "How far it has spread", "Tests", "Treatments", "Example question"];
+    return `<p class="mw-lede">The comparison and the screens you see stay the same for every cancer. Only the words, tests and treatments change.</p>
+    ${ex(1, "Four cancer modules plug into one comparison engine",
+      svg(900, 230, "One shared comparison engine in the centre, with breast, lung, ovarian and bowel modules connected to it.",
+        `<rect x="330" y="80" width="240" height="70" rx="14" fill="#0b1a5e"/>${T(450, 112, "One comparison engine", { a: "middle", fs: 16, w: 700, c: "#fff" })}${T(450, 132, "Same evidence states for all", { a: "middle", fs: 12, c: "#dfe5f5" })}` +
+        C.map(([n], i) => { const x = [40, 40, 690, 690][i], y = [20, 150, 20, 150][i]; return `<rect x="${x}" y="${y}" width="170" height="60" rx="12" fill="#fff" stroke="${G}" stroke-width="2"/>${T(x + 85, y + 36, n + " module", { a: "middle", fs: 15, w: 700, c: G })}<path d="M${x < 450 ? x + 170 : x} ${y + 30}L${x < 450 ? 330 : 570} ${y < 100 ? 100 : 130}" stroke="${N}" stroke-width="2" stroke-dasharray="4 4"/>`; }).join("") + T(450, 205, "A new cancer adds a module; nothing in the engine changes.", { a: "middle", fs: 12, c: "#555" }))) }
+    ${ex(2, "What each module knows",
+      `<div class="mw-tablewrap" tabindex="0" role="region" aria-label="Cancer modules compared"><table class="mw-table"><thead><tr><th></th>${C.map(c => `<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${rowsH.map((h, r) => `<tr><th scope="row">${h}</th>${C.map(c => `<td>${r === 4 ? `<i>“${c[5]}”</i>` : c[r + 1]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`,
+      "Illustrative fields for clinical review, not eligibility rules. Each study's own requirements decide which are used.")}`;
+  };
+
+  P.examples = () => {
+    const E = [
+      ["Breast cancer", "Advanced breast cancer, NSW. HER2 not recorded.", [["yes", "Breast cancer is listed in the study."], ["yes", "A study site is listed as recruiting in NSW."], ["check", "Your HER2 result and past treatments need checking."]], "Do you know your HER2 test result?"],
+      ["Lung cancer", "Non-small cell lung cancer, NSW. EGFR not recorded.", [["yes", "The study lists non-small cell lung cancer."], ["yes", "A study site is listed as recruiting in NSW."], ["check", "Your EGFR test result needs checking."]], "Has your doctor discussed an EGFR test result with you?"],
+      ["Ovarian cancer", "Epithelial ovarian cancer, VIC. Platinum dates unknown.", [["yes", "The study includes an ovarian cancer group."], ["check", "Local recruitment hasn't been confirmed."], ["check", "Dates of your last platinum treatment need checking."]], "Do you know when your last platinum-based treatment finished?"],
+      ["Bowel cancer", "Colon cancer that has spread, QLD. MSI/MMR unknown.", [["yes", "The study includes bowel (colorectal) cancer."], ["yes", "A study site is listed as recruiting in Queensland."], ["check", "Your MSI or MMR test result needs checking."]], "Has your cancer been tested for MSI or mismatch repair (MMR)?"]
+    ];
+    return `<p class="mw-lede">Four made-up people, four cancers, one explanation format. Each card shows at most three reasons, and anything uncertain is never given a tick.</p>
+    ${ex(1, "Every example ends on one question, not a verdict",
+      `<div class="mw-cards">${E.map(([c, p, why, q]) => `<article class="mw-card"><p class="mw-exn">${c}</p><p class="mw-who">${p}</p><h4>Why this appeared</h4><ul class="mw-why">${why.map(([s, t]) => `<li>${badge(s)}<span>${t}</span></li>`).join("")}</ul><p class="mw-q"><b>Next question</b>${q}</p></article>`).join("")}</div>`,
+      "Synthetic examples for showing the format only. They are not real studies or eligibility decisions.")}`;
+  };
+
+  // ---------- Technical ----------
+  P.evidence = () => {
+    const S = [["CORRESPONDS", "✓", G, "Your information corresponds to this requirement.", "Shown as a reason, only with enough evidence"], ["DIFFERENCE", "!", R, "A possible difference to discuss with the trial team.", "Kept in view; never a verdict"], ["UNKNOWN", "?", A, "This detail needs checking.", "We may ask one question; never assume"], ["CONFLICT", "≠", A, "Information differs between sources.", "Both sources kept; no positive claim"], ["UNREVIEWED", "…", N, "The study team needs to review this requirement.", "No automatic yes or no"], ["NOT APPLICABLE", "–", N, "Not shown to you", "Not evidence of fit"]];
+    return `<p class="mw-lede">Every requirement lands in one of six states. Only one can show a tick, and it is the only green one.</p>
+    ${ex(1, "Six evidence states, one tick",
+      `<div class="mw-states">${S.map(([n, s, c, say, act]) => `<div class="mw-state"><span class="mw-b lg" style="background:${c}">${s}</span><div><p class="mw-sn">${n}</p><p class="mw-say">${say}</p><p class="mw-act">${act}</p></div></div>`).join("")}</div>`)}
+    ${ex(2, "Inclusion and exclusion requirements flip what a known fact means",
+      svg(900, 200, "For an inclusion requirement a supporting fact corresponds. For an exclusion requirement a fact that triggers it is a possible difference, and a missing fact stays unknown in both cases.",
+        `${T(250, 22, "Inclusion requirement", { a: "middle", w: 700, fs: 14 })}${T(650, 22, "Exclusion requirement", { a: "middle", w: 700, fs: 14 })}` +
+        [["Fact supports it", "yes", "diff"], ["Fact is missing", "check", "check"], ["Absence is documented", "diff", "yes"]].map(([r, a, b], i) => { const y = 50 + i * 48, sa = sym(a), sb = sym(b); return `${T(0, y + 22, r, { fs: 13, w: 700 })}<rect x="160" y="${y}" width="180" height="36" rx="18" fill="#fff" stroke="${sa[1]}" stroke-width="2"/>${T(250, y + 23, sa[0] + "  " + sa[2], { a: "middle", fs: 13, c: sa[1], w: 700 })}<rect x="560" y="${y}" width="180" height="36" rx="18" fill="#fff" stroke="${sb[1]}" stroke-width="2"/>${T(650, y + 23, sb[0] + "  " + sb[2], { a: "middle", fs: 13, c: sb[1], w: 700 })}`; }).join("")),
+      "A missing fact is never read as “absent”. Absence has to be documented.")}`;
+  };
+
+  P.logic = () => {
+    const cell = (x, y, s) => { const m = { Y: ["Yes", G], N: ["No", R], U: ["Unknown", A] }[s]; return `<rect x="${x}" y="${y}" width="86" height="30" rx="6" fill="#fff" stroke="${m[1]}" stroke-width="2"/>${T(x + 43, y + 20, m[0], { a: "middle", fs: 12.5, w: 700, c: m[1] })}`; };
+    const and = { YY: "Y", YU: "U", YN: "N", UU: "U", UN: "N", NN: "N" }, or = { YY: "Y", YU: "Y", YN: "Y", UU: "U", UN: "U", NN: "N" };
+    const pairs = ["YY", "YU", "YN", "UU", "UN", "NN"];
+    return `<p class="mw-lede">“A or B” is never flattened into “both required”, and an unknown answer stays unknown through the whole calculation.</p>
+    ${ex(1, "A real-world style requirement, evaluated one part at a time",
+      svg(900, 260, "Requirement tree: HER2-low or HER2-zero, and previous CDK4/6 medicine. With HER2 unknown and CDK4/6 yes, the result is unknown.",
+        `<rect x="350" y="10" width="200" height="44" rx="10" fill="#fff" stroke="${A}" stroke-width="2.5"/>${T(450, 30, "AND", { a: "middle", w: 700, fs: 14 })}${T(450, 46, "Result: needs checking", { a: "middle", fs: 12, c: A, w: 700 })}
+         <path d="M400 54L230 104M500 54L670 104" stroke="${N}" stroke-width="2"/>
+         <rect x="130" y="104" width="200" height="44" rx="10" fill="#fff" stroke="${A}" stroke-width="2.5"/>${T(230, 124, "OR", { a: "middle", w: 700, fs: 14 })}${T(230, 140, "Unknown", { a: "middle", fs: 12, c: A, w: 700 })}
+         <rect x="570" y="104" width="200" height="44" rx="10" fill="#fff" stroke="${G}" stroke-width="2.5"/>${T(670, 124, "Had a CDK4/6 medicine", { a: "middle", w: 700, fs: 13 })}${T(670, 140, "You said yes", { a: "middle", fs: 12, c: G, w: 700 })}
+         <path d="M190 148L110 198M270 148L350 198" stroke="${N}" stroke-width="2"/>
+         <rect x="20" y="198" width="180" height="44" rx="10" fill="#fff" stroke="${A}" stroke-width="2.5"/>${T(110, 218, "HER2-low", { a: "middle", w: 700, fs: 13 })}${T(110, 234, "HER2 unknown", { a: "middle", fs: 12, c: A })}
+         <rect x="260" y="198" width="180" height="44" rx="10" fill="#fff" stroke="${A}" stroke-width="2.5"/>${T(350, 218, "HER2-zero", { a: "middle", w: 700, fs: 13 })}${T(350, 234, "HER2 unknown", { a: "middle", fs: 12, c: A })}`),
+      "Synthetic requirement for illustration. Knowing HER2 would settle it either way; we would ask that one question.")}
+    ${ex(2, "How Yes, No and Unknown combine",
+      svg(720, 270, "Truth table for AND and OR with Yes, No and Unknown values.",
+        `${T(0, 20, "Part A", { w: 700, fs: 13, c: "#555" })}${T(110, 20, "Part B", { w: 700, fs: 13, c: "#555" })}${T(300, 20, "A AND B", { w: 700, fs: 13, c: "#555" })}${T(470, 20, "A OR B", { w: 700, fs: 13, c: "#555" })}` +
+        pairs.map((p, i) => { const y = 34 + i * 38; return cell(0, y, p[0]) + cell(110, y, p[1]) + cell(300, y, and[p]) + cell(470, y, or[p]); }).join("")),
+      "Unknown only resolves when the other part settles the answer on its own: No in an AND, or Yes in an OR.")}
+    ${ex(3, "Dates follow the same rule",
+      svg(900, 140, "A 30-day gap after treatment: with a known end date the gap can be measured; with a missing date it stays unknown, never zero days.",
+        `<path d="M40 50H860" stroke="#ccc" stroke-width="2"/>${T(40, 30, "Last treatment ended", { fs: 12, c: "#555" })}<circle cx="120" cy="50" r="7" fill="${K}"/><rect x="120" y="40" width="300" height="20" fill="${G}" opacity=".18"/>${T(270, 80, "30-day gap required", { a: "middle", fs: 12, c: G, w: 700 })}<circle cx="560" cy="50" r="7" fill="#0b1a5e"/>${T(560, 30, "Screening", { a: "middle", fs: 12, c: "#555" })}
+         <path d="M40 112H860" stroke="#ccc" stroke-width="2" stroke-dasharray="6 6"/>${T(40, 100, "End date missing", { fs: 12, c: "#555" })}${T(450, 130, "Gap can't be measured: needs checking", { a: "middle", fs: 12.5, c: A, w: 700 })}<circle cx="560" cy="112" r="7" fill="#0b1a5e"/>`))}`;
+  };
+
+  P.order = () => `
+    <p class="mw-lede">Whether a study suits your cancer and whether there is a recruiting site you can reach are answered separately.</p>
+    ${ex(1, "Relevance and access are two different axes",
+      svg(900, 330, "Two by two grid: relevance of the study population against local access. Relevant with a recruiting local site is group one.",
+        `<path d="M120 20V290H880" stroke="${K}" stroke-width="1.5"/>${T(110, 16, "Fits your cancer", { a: "end", fs: 12, c: "#555" })}${T(880, 312, "Site near you listed as recruiting", { a: "end", fs: 12, c: "#555" })}
+         ${[[130, 30, "1. Recruiting near you", G, "Relevant, local site recruiting"], [510, 30, "2. Needs checking", A, "Relevant, local recruitment unclear"], [130, 165, "3. Upcoming", N, "Explicitly not yet open"], [510, 165, "4. Other locations", N, "Relevant, outside your area"]]
+          .map(([x, y, h, c, s]) => `<rect x="${x}" y="${y}" width="360" height="118" rx="12" fill="#fff" stroke="${c}" stroke-width="2.5"/>${T(x + 20, y + 44, h, { fs: 17, w: 700, c })}${T(x + 20, y + 70, s, { fs: 13, c: "#444" })}`).join("")}`),
+      "Closed studies sit in a separate archive. Missing, old or conflicting site data is never labelled “recruiting near you”.")}
+    ${ex(2, "Inside each group, order follows your preferences, never predicted benefit",
+      `<div class="mw-two"><div class="mw-col good"><h4>We sort by</h4><ul><li>Distance, when the location data is reliable</li><li>Study type you said you're interested in</li><li>The order you choose</li><li>Most recently updated source</li></ul></div><div class="mw-col bad"><h4>We never sort by</h4><ul><li>Expected clinical benefit</li><li>A chance-of-eligibility score</li><li>How many requirements happen to match</li><li>Which treatment looks “best”</li></ul></div></div>`,
+      "An incomplete profile never hides a study. It shows more “needs checking” items instead.")}`;
+
+  P.records = () => `
+    <p class="mw-lede">For each fact: which registry, which field, which version and when we fetched it.</p>
+    ${ex(1, "One record per study, with every requirement traced to its source",
+      svg(900, 300, "Data model: a study has cohorts, cohorts have requirements, the study has sites, and each requirement and site links to an evidence record.",
+        [["Study", 360, 14, "Registry IDs, title, sponsor, purpose, phase, status, dates"], ["Cohort", 120, 120, "Population, requirements, status"], ["Site", 600, 120, "State, facility, local status, contact"], ["Requirement", 120, 226, "Include or exclude, field, logic, source pointer"], ["Evidence", 600, 226, "Registry, URL, field or clause, version, fetched date"]]
+          .map(([h, x, y, s]) => `<rect x="${x}" y="${y}" width="250" height="62" rx="10" fill="#fff" stroke="#0b1a5e" stroke-width="1.5"/>${T(x + 14, y + 24, h, { fs: 15, w: 700, c: "#0b1a5e" })}${T(x + 14, y + 46, s, { fs: 11, c: "#444" })}`).join("") +
+        `<path d="M420 76L250 120M560 76L720 120M245 182V226M725 182V226M370 257H600" stroke="${N}" stroke-width="2"/>${T(485, 250, "cites", { a: "middle", fs: 11, c: "#555" })}`))}
+    ${ex(2, "What a result carries, and what it deliberately leaves out",
+      `<div class="mw-two"><div class="mw-col good"><h4>Included</h4><ul><li>The study and the relevant group</li><li>Up to three reasons, each with its evidence state</li><li>Each requirement's state and source</li><li>Versions of your details, the record and the rules</li><li>“Needs clinical review: yes”</li></ul></div><div class="mw-col bad"><h4>Left out on purpose</h4><ul><li>An “eligible” yes or no</li><li>A match percentage</li><li>Any claim without a source</li></ul></div></div>`,
+      "We read ClinicalTrials.gov and ANZCTR through separate adapters, and match duplicates by registry cross-references, not similar titles.")}`;
+
+  P.safety = () => `
+    <p class="mw-lede">Matching re-runs when something meaningful changes, and tells you what changed. It never gives treatment advice.</p>
+    ${ex(1, "What triggers a re-check, and what you'd see",
+      `<ol class="mw-steps">${[["You update a diagnosis, stage or test", "“Your updated information may help find relevant studies.”"], ["A new local site is listed", "A dated research update or new match"], ["A site's status becomes unclear or closes", "A clear status change; saved studies stay saved"], ["The study's requirements change", "Re-checked with the new requirements, shown openly"], ["The registry can't be reached", "“Couldn't be refreshed”, with the last good date. Never “no matches”"], ["Nothing fits right now", "“Has anything changed?” and the option to watch upcoming studies"]].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("")}</ol>`)}
+    ${ex(2, "Lines the matching never crosses",
+      `<div class="mw-tiles">${["Decide who can join", "Recommend or change your treatment", "Send your details to a trial team without you asking", "Let AI invent a requirement, a contact or a diagnosis", "Call a site recruiting without a source", "Use feedback about a past study to limit future matches"].map(s => `<div class="mw-tile no"><span class="mw-b" style="background:${R}">✕</span><p>${s}</p></div>`).join("")}</div>`,
+      "Urgent symptoms need your healthcare team or emergency services, not Trialwise.")}`;
+
+  function render(sub) {
+    const root = document.getElementById("mwRoot"); if (!root) return;
+    const k = PAGES.some(p => p[0] === sub) ? sub : "", i = PAGES.findIndex(p => p[0] === k), page = PAGES[i];
+    const grp = g => PAGES.filter(p => p[2] === g).map(([kk, l]) => `<a href="${href(kk)}"${kk === k ? ' aria-current="page"' : ""}>${l}</a>`).join("");
+    const prev = PAGES[i - 1], next = PAGES[i + 1];
+    const h1 = { "": "How our matching works", studies: "A study's purpose decides which details matter", profile: "Unknown stays unknown", cancers: "Each cancer adds its own details", examples: "Four people, one explanation format", evidence: "Six evidence states, one tick", logic: "Requirements keep their exact logic", order: "Fit and access are separate questions", records: "Every fact points back to a source", safety: "Re-checks, and the lines we don't cross" }[k];
+    root.innerHTML = `<div class="mw">
+      <nav class="mw-nav" aria-label="How matching works"><a href="#matching"${k === "" ? ' aria-current="page"' : ""}>Overview</a><p>Medical concepts</p>${grp("medical")}<p>Technical concepts</p>${grp("technical")}</nav>
+      <article class="mw-main"><p class="mw-crumb">${page[2] === "medical" ? "Medical concepts" : page[2] === "technical" ? "Technical concepts" : "How matching works"}</p><h1>${h1}</h1>
+      <p class="mw-draft">Framework draft v1.0, 15 Dec 2026. Under clinical review; some parts are still being built.</p>
+      ${P[k]()}
+      <nav class="mw-pn" aria-label="Previous and next">${prev ? `<a href="${href(prev[0])}">← ${prev[1]}</a>` : "<span></span>"}${next ? `<a href="${href(next[0])}">${next[1]} →</a>` : ""}</nav></article></div>`;
+  }
+  window.TrialwiseMatching = Object.freeze({ render, PAGES });
+  const m = (location.hash || "").match(/^#matching(?:\/([a-z]*))?/); if (m) render(m[1] || "");
 })();
 </script>
 </body>
