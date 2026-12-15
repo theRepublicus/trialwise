@@ -85,7 +85,8 @@ test("T06 exclusion of metastatic disease is never a positive stage claim", asyn
   const positive = await c.locator(".why li.r-listed").allTextContents();
   assert.ok(positive.every(t => !/spread|stage|metasta|treat/i.test(t)), positive.join(" | "));
   assert.match(await c.locator(".why li.r-conflict").first().textContent(), /exclusion criteria mention how far the cancer has spread/);
-  assert.match(await c.locator(".ev").textContent(), /Exclusion criteria:\s*“Metastatic disease”/);
+  assert.match(await c.locator(".req-list").textContent(), /Exclusion criteria:\s*“Metastatic disease”/);
+  assert.equal(await c.locator(".req-list").evaluate(e => getComputedStyle(e).display), "block", "requirements list is not styled as a Discover inbox row");
 });
 
 test("T07 basket study: may include, not confirmed; no score", async () => {

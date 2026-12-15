@@ -137,8 +137,9 @@ details.full[open] summary { margin-bottom: 12px; }
 .full-body { font-size: 15px; color: var(--ink); }
 .tc-note { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
 .res-help { margin: 16px 0; } .res-help h3 { margin-top: 0; }
+[tabindex="-1"]:focus:not(:focus-visible), h1[tabindex="-1"]:focus { outline: none; }
 .tc-travel { background: var(--soft, #f5f7f6); border-radius: 10px; padding: 12px 14px; margin: 8px 0 12px; }
-.tc-travel p { margin: 0 0 6px; } .tc-travel p:last-child { margin: 0; }
+.tc-travel p { margin: 0 0 6px; } .tc-travel .small { color: #4b5563; } .tc-travel p:last-child { margin: 0; }
 .contact ul { margin: 6px 0; padding-left: 18px; }
 .qcard { background: var(--accent-soft); border: 0; }
 .qcard ol { margin: 8px 0 0; padding-left: 20px; color: var(--ink); }
@@ -219,7 +220,7 @@ header.top { position: sticky; top: 0; background: #fff; border-bottom: 1px soli
 .checks b { color: #000; font-weight: 600; }
 footer.chrome { background: #000; color: rgba(255,255,255,.5); border: 0; border-radius: var(--r-sheet) var(--r-sheet) 0 0; margin: 0 8px; }
 .foot { max-width: 80rem; margin: 0 auto; padding: 56px 24px 64px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; font-size: 15px; }
-.foot h4 { color: rgba(255,255,255,.9); font-weight: 500; font-size: 14px; margin: 0 0 12px; }
+.foot h2 { color: rgba(255,255,255,.9); font-weight: 500; font-size: 14px; margin: 0 0 12px; }
 .foot a { display: block; color: rgba(255,255,255,.9); text-decoration: none; margin: 8px 0; }
 .foot a:hover { text-decoration: underline; }
 .foot .brand.light { color: #fff; font-size: 26px; margin: 0 0 12px; }
@@ -337,8 +338,8 @@ details.full { margin-top: 12px; }
 .site-table th { text-align: left; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--line-2); padding: 6px 8px 6px 0; }
 .site-table td { border-bottom: 1px solid var(--line); padding: 8px 8px 8px 0; vertical-align: top; overflow-wrap: anywhere; }
 .site-table .sdot { vertical-align: middle; }
-.ev { padding-left: 18px; }
-.ev li { margin: 6px 0; }
+.req-list { padding-left: 18px; }
+.req-list li { margin: 6px 0; }
 .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin: 8px 0; }
 .photos figure { margin: 0; }
 .photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
@@ -802,7 +803,7 @@ dialog.sheet::backdrop { background: rgba(14,22,40,.45); }
 .btn.ghost-light { background: transparent; border-color: transparent; color: var(--tw-navy, #1f2a5c); }
 .my-sec-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
 .my-sec-head h2, .my-card > h2 { font-size: 19px; margin: 0 0 2px; font-weight: 600; color: var(--tw-navy, #1f2a5c); }
-.my-card .muted, .my-event .muted, .my-trial .muted, .my-res .muted { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
+.my-card .muted, .my-event .muted, .my-trial .muted, .my-res .muted { color: #4b5563; font-size: 14px; margin: 2px 0 0; }
 .my-trial { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line-soft, #e6e9f4); }
 .my-trial:first-of-type { border-top: 0; padding-top: 4px; }
 .my-trial .info { flex: 1; min-width: 0; }
@@ -821,7 +822,7 @@ dialog.sheet::backdrop { background: rgba(14,22,40,.45); }
 .my-rows dt { color: var(--muted); } .my-rows dd { text-align: right; font-weight: 600; }
 .my-rows dt:last-of-type, .my-rows dd:last-of-type { border-bottom: 0; }
 .my-res { background: #f3f0e7; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
-.my-res h3 { font-size: 20px; font-weight: 500; margin: 0; color: var(--tw-navy, #1f2a5c); }
+.my-res h2 { font-size: 20px; font-weight: 500; margin: 0; color: var(--tw-navy, #1f2a5c); }
 .my-res a { font-weight: 600; margin-top: 6px; }
 .my-res-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-bottom: 14px; }
 .my-ctrl { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
@@ -954,7 +955,7 @@ body:not(.signed-in) #view-results .res-gated { display: none; }
 }
 
 /* Audit 14 Dec 2026: one edit-search control on My matches (the page has its own) */
-body[data-view="results"] #topCta { display: none; }
+body[data-view="results"] #topCta, body[data-view="my"] #topCta { display: none; }
 #rcWrap .res-tools { margin: 12px 0 4px; }
 </style>
 </head>
@@ -999,7 +1000,7 @@ body[data-view="results"] #topCta { display: none; }
         <h1>Explore clinical trials <em>together.</em></h1>
         <p class="tw-lede">Discover emerging cancer treatments, understand your options and prepare for conversations with your cancer care team. Explore clinical trials across Australia.</p>
         <div class="tw-actions">
-          <a class="pill dark lg" href="#start?who=self" data-find>Find trials for myself <span aria-hidden="true">&#8599;</span></a>
+          <a class="pill dark lg" href="#start?who=self" data-find>Find my trials <span aria-hidden="true">&#8599;</span></a>
         </div>
       </div>
       <div class="tw-art">
@@ -1108,7 +1109,7 @@ body[data-view="results"] #topCta { display: none; }
           <p class="tw-small">Could this study be relevant to my cancer and treatment history? What are the possible benefits and risks?</p>
         </div>
         <p class="tw-preview-disclaimer">A search result is not a confirmed match or a treatment recommendation.</p>
-        <a class="pill dark lg tw-block" href="#start?who=self" data-find>Find trials for myself <span aria-hidden="true">&#8599;</span></a>
+        <a class="pill dark lg tw-block" href="#start?who=self" data-find>Find my trials <span aria-hidden="true">&#8599;</span></a>
       </article>
     </section>
 
@@ -1118,7 +1119,7 @@ body[data-view="results"] #topCta { display: none; }
         <h2 id="twEnd" class="tw-h2">Start with a question, not a commitment.</h2>
         <p>Explore what's being researched. Take what you learn to your next appointment. Decide together with your care team.</p>
         <div class="tw-actions">
-          <a class="pill dark lg" href="#start?who=self" data-find>Find trials for myself</a>
+          <a class="pill dark lg" href="#start?who=self" data-find>Find my trials</a>
         </div>
       </div>
     </section>
@@ -1272,9 +1273,9 @@ body[data-view="results"] #topCta { display: none; }
 <footer class="chrome">
   <div class="foot">
     <div><a class="brand light" href="#home">Trialwise</a><p>Free, independent cancer trial search for Australians. For discussion with your treating team. Not medical advice.</p></div>
-    <div><h4>Find trials</h4><a href="#start" data-find>Find my trials</a><a href="#my">My Trialwise</a><a href="#resources">Cancer and treatment guides</a><a href="#resources/words">Medical words</a><a href="#about">How we stay neutral</a></div>
-    <div><h4>Previews</h4><a href="#research">For researchers</a></div>
-    <div><h4>Sources</h4><a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a><a href="https://www.anzctr.org.au" target="_blank" rel="noopener">ANZCTR</a></div>
+    <div><h2>Find trials</h2><a href="#start" data-find>Find my trials</a><a href="#my">My Trialwise</a><a href="#resources">Cancer and treatment guides</a><a href="#resources/words">Medical words</a><a href="#about">How we stay neutral</a></div>
+    <div><h2>Previews</h2><a href="#research">For researchers</a></div>
+    <div><h2>Sources</h2><a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a><a href="https://www.anzctr.org.au" target="_blank" rel="noopener">ANZCTR</a></div>
   </div>
 </footer>
 
@@ -2052,7 +2053,7 @@ window.GLOSSARY = {
       <div class="tc-body">
       <div class="tc-top"><span class="pill st-${sk}" title="${esc(sl)}"><span class="st-ic" aria-hidden="true">${sk === "rec" ? "&#10003;" : sk === "closed" ? "&#215;" : sk === "soon" ? "&#8987;" : "?"}</span>${esc(shortLabel)}</span>
         ${x ? "" : `<button class="tc-mark" type="button" data-save="${idAttr}" aria-pressed="${saved}" aria-label="${saved ? "On my shortlist" : "Save to my shortlist"}" title="${saved ? "On my shortlist" : "Save to my shortlist"}">${BOOKMARK}</button>`}</div>
-      ${!x && session && c.group === "local" && session.seen && !session.seen.includes(t.id) ? `<span class="tag new-tag">New since your last visit</span>` : ""}
+      ${!x && session && session.prevVisit && session.prevVisit !== session.lastVisit && c.group === "local" && session.seen && !session.seen.includes(t.id) ? `<span class="tag new-tag">New since your last visit</span>` : ""}
       <h3 class="tc-title" id="h-${idAttr}">${gloss(plainTitle(t))}</h3>
       <p class="tc-loc">${PIN}<span class="tc-site">${here[0] ? esc(here[0].city || here[0].state || "Australia") : "Location not stated"}</span><span class="tc-count">· ${plural(nSites, "site")}</span></p>
       <p class="tc-kind">${esc(studyKind(t))}</p>
@@ -2085,7 +2086,7 @@ window.GLOSSARY = {
           <h4>What taking part involves</h4>
           <p>Visits and study length aren't published in the registry listing. Ask the study team.</p>
           ${travelHTML(t, p)}
-          ${quotes.length ? `<h4>Requirements to ask about</h4><ul class="ev">${quotes.map(e => e.quotes.map(([sec, q]) => `<li><span class="small">${sec} criteria:</span> “${gloss(q)}”</li>`).join("")).join("")}</ul>` : ""}
+          ${quotes.length ? `<h4>Requirements to ask about</h4><ul class="req-list">${quotes.map(e => e.quotes.map(([sec, q]) => `<li><span class="small">${sec} criteria:</span> “${gloss(q)}”</li>`).join("")).join("")}</ul>` : ""}
           <h4>Description</h4><p>${gloss(t.summary || "Not provided.")}</p>
           <h4>Who can and can't join (original wording)</h4><div class="criteria">${gloss(t.criteria || "Not provided in our copy.")}</div>
           ${contactHTML(t)}
@@ -2794,13 +2795,13 @@ window.GLOSSARY = {
   function forYou() {
     const k = cancerKey(profile || {}), name = k === "unsure" ? "cancer" : cancerLabel(profile).toLowerCase();
     return [
-      { cat: "Your condition", title: `Understanding ${name}`, desc: "Plain-English information about this cancer, its common types and how it's usually treated.", href: k === "unsure" ? "#resources" : `#resources/cancer/${k}`, src: "Trialwise resources" },
-      { cat: "Treatments", title: "Types of treatment, explained", desc: "What words like immunotherapy, monotherapy or adjuvant mean in a trial listing.", href: "#resources", src: "Trialwise resources" },
-      { cat: "Appointments", title: "Questions to ask your treating team", desc: "Prepare for conversations about trials and your other options.", href: "https://www.cancer.org.au/cancer-information", src: "Cancer Council Australia", ext: true },
-      { cat: "Practical support", title: "Support for you and the people beside you", desc: "Emotional and practical support, including Cancer Council's 13 11 20 information line.", href: "https://www.cancer.org.au/support-and-services", src: "Cancer Council Australia", ext: true }
+      { cat: "Your condition", title: `Understanding ${name}`, desc: "Plain-English information about this cancer, its common types and how it's usually treated.", href: k === "unsure" ? "#resources" : `#resources/cancer/${k}`, src: `Read about ${name}` },
+      { cat: "Treatments", title: "Types of treatment, explained", desc: "What words like immunotherapy, monotherapy or adjuvant mean in a trial listing.", href: "#resources", src: "Read the treatment guides" },
+      { cat: "Appointments", title: "Questions to ask your treating team", desc: "Prepare for conversations about trials and your other options.", href: "https://www.cancer.org.au/cancer-information", src: "Cancer Council: cancer information", ext: true },
+      { cat: "Practical support", title: "Support for you and the people beside you", desc: "Emotional and practical support, including Cancer Council's 13 11 20 information line.", href: "https://www.cancer.org.au/support-and-services", src: "Cancer Council: support services", ext: true }
     ];
   }
-  const resCard = r => `<article class="my-res"><p class="eyebrow">${esc(r.cat)}</p><h3>${esc(r.title)}</h3><p class="muted">${esc(r.desc)}</p><a href="${esc(r.href)}"${r.ext ? ' target="_blank" rel="noopener"' : ""}>${esc(r.src)}${r.ext ? ' <span aria-hidden="true">&#8599;</span>' : " &rarr;"}</a></article>`;
+  const resCard = r => `<article class="my-res"><p class="eyebrow">${esc(r.cat)}</p><h2>${esc(r.title)}</h2><p class="muted">${esc(r.desc)}</p><a href="${esc(r.href)}"${r.ext ? ' target="_blank" rel="noopener"' : ""}>${esc(r.src)}${r.ext ? ' <span aria-hidden="true">&#8599;</span>' : " &rarr;"}</a></article>`;
   let resIdx = 0;
   const myHref = k => k === "trials" ? "#shortlist" : "#my" + (k === "matches" ? "" : "?p=" + k);
   const myNavHTML = (page, n = 0) => MY_PAGES.map(([k, t, d]) => `<a href="${myHref(k)}" ${k === page ? 'aria-current="page"' : ""}>${myIcon(d)}<span>${t}</span>${k === "discover" && n ? `<b class="num">${n}</b>` : ""}</a>`).join("");
