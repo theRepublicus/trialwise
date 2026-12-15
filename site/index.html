@@ -662,11 +662,13 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
 .tcard .tc-title { font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; color: var(--tw-navy, #1f2a5c); margin: 12px 0 12px; line-height: 1.22; letter-spacing: -.02em; }
 .tc-loc { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin: 0; color: var(--ink); font-size: 15px; }
 .tc-loc svg { flex: none; color: var(--ink-2); }
-.tc-art { float: right; width: 168px; margin: 4px 0 10px 18px; }
+.tc-art { float: right; width: 176px; margin: 0 0 10px 18px; }
 .tc-art svg { display: block; width: 100%; height: auto; border-radius: 18px; }
-.tc-art figcaption { font-size: 12px; line-height: 1.35; color: #4b5563; margin-top: 6px; text-align: center; }
+.tc-art figcaption { font-size: 13px; line-height: 1.4; color: #3f4a55; margin-top: 6px; }
+.tc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.tc-chip { font-size: 13px; line-height: 1.35; color: #3f4a55; background: #f3f0e7; border-radius: 10px; padding: 5px 10px; }
 .tcard .tc-why, .tcard details.full { clear: both; }
-@media (max-width: 560px) { .tc-art { width: 112px; margin: 2px 0 8px 12px; } .tc-art svg { border-radius: 14px; } .tc-art figcaption { font-size: 11px; } }
+@media (max-width: 560px) { .tc-art { float: none; display: flex; align-items: center; gap: 12px; width: auto; margin: 10px 0 0; } .tc-art svg { width: 88px; flex: none; border-radius: 12px; } .tc-art figcaption { margin: 0; font-size: 14px; } }
 @media print { .tc-art { display: none; } }
 .tc-count { color: var(--ink); } .tc-dist { color: var(--ink); }
 .tcard .tc-kind { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
@@ -1844,10 +1846,13 @@ window.GLOSSARY = {
   // Returns { what, n } where n is the number of medicines (for "combining two medicines").
   function plainTreatment(ivs) {
     const list = (ivs || []).filter(i => i.name && !/placebo/i.test(i.name));
-    const meds = [...new Set(list.filter(i => isMed(i) && !/radiother|radiat|surg/i.test(drugClass(i))).map(i => i.name.toLowerCase()))];
+    // One drug at several dose levels or in several cohorts is still one medicine.
+    const medKey = n => n.toLowerCase().replace(/\(.*?\)/g, " ").replace(/\b\d+(\.\d+)?\s*(mg|mcg|µg|g|ml|iu|units?)(\/(kg|m2|m²))?\b.*$/, " ")
+      .replace(/\b(doses?|dosing|levels?|cohorts?|arms?|parts?|regimens?|schedules?|low|high|mid|intermediate|escalation|expansion)\b(\s*[a-z0-9]\b)?(\s+or\s+[a-z0-9]\b)?/g, " ").replace(/\b(dl\d+|rp2d|mtd|q\d*[dw]|qd|bid|tid|qod|q\dw)\b/g, " ").replace(/[\s,:;-]+$/, "").replace(/\s+/g, " ").trim();
+    const meds = [...new Set(list.filter(i => isMed(i) && !/radiother|radiat|surg/i.test(drugClass(i)) && !/standard of care|\bsoc\b|usual care|physician'?s choice|investigator'?s choice|best supportive/i.test(i.name)).map(i => medKey(i.name) || i.name.toLowerCase()))];
     const other = [...new Set(list.filter(i => !isMed(i) || /radiother|surg/.test(drugClass(i))).map(drugClass))];
     let what = "";
-    if (meds.length === 1) what = drugClass(list.find(i => i.name.toLowerCase() === meds[0]));
+    if (meds.length === 1) what = drugClass(list.find(i => (medKey(i.name) || i.name.toLowerCase()) === meds[0]));
     else if (meds.length > 1) what = `${NUM[meds.length] || "several"} medicines`;
     if (other.length) what = what ? `${what} with ${other.slice(0, 1).join("")}${other.length > 1 ? " and other treatments" : ""}` : other.slice(0, 2).join(" and ") + (other.length > 2 ? " and other treatments" : "");
     return { what, n: meds.length };
@@ -1976,50 +1981,81 @@ window.GLOSSARY = {
   const distText = d => d.km < 5 ? "under 5 km" : `about ${(d.km < 50 ? Math.round(d.km) : Math.round(d.km / 5) * 5).toLocaleString("en-AU")} km`;
 
   // ---------- study drawings ----------
-  // A small drawing in the home illustration's palette, built only from the study's registry fields
-  // (study type, purpose, intervention types and names, randomisation), so people can tell studies apart at a glance.
-  // It shows the kind of study, not a promise about how a treatment is given: the caption says what it's based on.
-  const ART = { bg: "#dce7db", sun: "#f5e6cd", hill: "#b4c9b8", leaf: "#839b7d", navy: "#344a73", ink: "#293a54", peach: "#d5a88c", clay: "#b98266", cream: "#fffaf1", sage: "#9fae91" };
-  const ANTIBODY = /mab\b|mab$|deruxtecan|vedotin|govitecan|tirumotecan|mertansine|car[- ]?t\b|antibody|bispecific|infusion|intraven/i;
-  function artKinds(t) {
-    const type = String(t.studyType || "").toUpperCase(), purpose = String(t.purpose || "").toUpperCase();
-    if (type === "OBSERVATIONAL") return ["observe"];
-    const ap = approaches(t), out = [];
-    const names = (t.interventions || []).map(i => i.name || "").join(" ");
-    if (ap.has("med")) out.push(ANTIBODY.test(names) || (t.interventions || []).some(i => /BIOLOGICAL/i.test(i.type || "")) ? "drip" : "tablet");
-    if (ap.has("rad")) out.push("rad");
-    if (ap.has("surg")) out.push("surg");
-    if (ap.has("dev") || ["DIAGNOSTIC", "SCREENING"].includes(purpose)) out.push("scan");
-    if (ap.has("life")) out.push("life");
-    if (!out.length) out.push(purpose === "SUPPORTIVE_CARE" ? "life" : "tablet");
-    return [...new Set(out)].slice(0, 2);
+  // A small drawing in the home illustration's palette, built only from the study's registry fields. Reviewed with a
+  // patient persona (15 Dec 2026): pictures must not guess how a medicine is given, must not hint at odds or benefit,
+  // and must tell studies apart. So: one neutral medicine box (1, 2 or 3 boxes = how many medicines), a route only when
+  // a drug name says it, a machine only for beam radiotherapy, flat lines (no rising charts), no growth imagery.
+  // The picture is decorative (aria-hidden); the caption is real text.
+  const ART = { bg: "#e2e9e1", sun: "#f3e6d0", hill: "#c3d3c6", navy: "#344a73", ink: "#293a54", peach: "#dcb59c", clay: "#a8775f", cream: "#fffaf1", sage: "#8fa08a" };
+  const RADIOLIGAND = /psma|lutetium|\blu[- ]?177|177[- ]?lu|actinium|\bac[- ]?225|225[- ]?ac|radioligand|radiopharm|radium|\b[a-z]{2,4}[- ]?6\d\d\b|\baaa\d{3}\b/i;
+  const BEAM = /radiotherap|radiation therap|\bsbrt\b|\bsabr\b|\bimrt\b|stereotactic|brachytherap|proton|external beam/i;
+  function medRoute(names) {
+    if (/\b(tablets?|oral|capsules?|by mouth)\b/i.test(names)) return "taken by mouth";
+    if (/subcutaneous|\bsc\b|\bs\.c\.|hyaluronidase|berahyaluronidase/i.test(names)) return "given as an injection";
+    if (/infusion|intravenous|\biv\b/i.test(names)) return "given into a vein";
+    return "";
   }
-  const ART_LABEL = { tablet: "Medicine", drip: "Antibody or infused medicine", rad: "Radiation therapy", surg: "Surgery or a procedure", scan: "A test, scan or device", life: "Exercise, diet or support", observe: "Observation only: no treatment given" };
-  function motif(k, x, y, s, solo = true) {
-    const g = (inner) => `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`, A = ART;
-    switch (k) {
-      case "tablet": return g(`<g transform="rotate(-32)"><rect x="-26" y="-11" width="52" height="22" rx="11" fill="${A.cream}"/><path d="M0-11h15a11 11 0 0 1 0 22H0z" fill="${A.navy}"/><rect x="-26" y="-11" width="52" height="22" rx="11" fill="none" stroke="${A.ink}" stroke-width="2"/></g>${solo ? `<circle cx="24" cy="16" r="10" fill="${A.peach}" stroke="${A.clay}" stroke-width="2"/><path d="M17 16h14" stroke="${A.clay}" stroke-width="2" stroke-linecap="round"/>` : ""}`);
-      case "drip": return g(`<rect x="-16" y="-34" width="32" height="40" rx="8" fill="${A.cream}" stroke="${A.ink}" stroke-width="2"/><path d="M-14-12h28v12a6 6 0 0 1-6 6h-16a6 6 0 0 1-6-6z" fill="${A.sage}"/><path d="M-6-42h12" stroke="${A.ink}" stroke-width="3" stroke-linecap="round"/><path d="M0 6v10q0 12 14 14t12 14" fill="none" stroke="${A.navy}" stroke-width="2.5" stroke-linecap="round"/><path d="M26 46q-5 7 0 10q5-3 0-10z" fill="${A.navy}"/>`);
-      case "rad": return g(`<path d="M-30-22a30 30 0 0 1 60 0" fill="none" stroke="${A.navy}" stroke-width="9" stroke-linecap="round"/><path d="M-12-12L-4 14M0-10V14M12-12L4 14" stroke="${A.clay}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4"/><circle cy="24" r="12" fill="${A.peach}" stroke="${A.clay}" stroke-width="2"/><circle cy="24" r="4" fill="${A.clay}"/>`);
-      case "surg": return g(`<g transform="rotate(-24)"><rect x="-34" y="-12" width="68" height="24" rx="12" fill="${A.peach}" stroke="${A.clay}" stroke-width="2"/><rect x="-11" y="-9" width="22" height="18" rx="4" fill="${A.cream}"/><g fill="${A.clay}"><circle cx="-24" cy="-4" r="1.6"/><circle cx="-24" cy="4" r="1.6"/><circle cx="24" cy="-4" r="1.6"/><circle cx="24" cy="4" r="1.6"/></g></g>`);
-      case "scan": return g(`<rect x="-30" y="-26" width="44" height="34" rx="6" fill="${A.cream}" stroke="${A.ink}" stroke-width="2"/><path d="M-24-2l8-8 7 6 9-12" fill="none" stroke="${A.navy}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="13" fill="${A.sun}" fill-opacity=".7" stroke="${A.navy}" stroke-width="4"/><path d="M21 21l12 12" stroke="${A.navy}" stroke-width="6" stroke-linecap="round"/>`);
-      case "life": return g(`<path d="M0 22C-26 6-30-10-20-18c8-6 16-2 20 6 4-8 12-12 20-6 10 8 6 24-20 40z" fill="${A.peach}" stroke="${A.clay}" stroke-width="2"/><path d="M14-22q14-14 26-8-6 16-26 8z" fill="${A.leaf}"/><path d="M14-22q10-4 18-6" stroke="${A.cream}" stroke-width="1.5" fill="none"/>`);
-      case "observe": return g(`<rect x="-24" y="-30" width="48" height="60" rx="6" fill="${A.cream}" stroke="${A.ink}" stroke-width="2"/><rect x="-10" y="-35" width="20" height="10" rx="3" fill="${A.navy}"/><path d="M-14-12h28M-14-2h20M-14 8h24" stroke="${A.sage}" stroke-width="3" stroke-linecap="round"/><path d="M-14 22l7-6 6 3 9-9" fill="none" stroke="${A.clay}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`);
+  function artFor(t) {
+    const type = String(t.studyType || "").toUpperCase(), purpose = String(t.purpose || "").toUpperCase();
+    const ivs = (t.interventions || []).filter(i => i.name);
+    const names = ivs.map(i => i.name).join(" · ");
+    const placebo = /placebo|dummy/i.test(names);
+    const phase1 = (t.phases || []).some(x => /EARLY_PHASE1|PHASE1/.test(x));
+    const rand = t.allocation === "RANDOMIZED";
+    if (type === "OBSERVATIONAL") return { kinds: [{ k: "observe", cap: "Observation only: no treatment is given" }], rand: false, placebo: false, phase1: false };
+    const ap = approaches(t), kinds = [];
+    const radio = RADIOLIGAND.test(names);
+    if (ap.has("med")) {
+      const n = plainTreatment(t.interventions).n || 1, route = medRoute(names);
+      const many = n > 1 ? `${NUM[n] ? NUM[n][0].toUpperCase() + NUM[n].slice(1) : "Several"} medicines` : "";
+      // A route is named only for a single medicine whose listing says it (e.g. "tablets"); never guessed.
+      kinds.push(radio ? { k: "med", n: Math.min(n, 3), radio: true, cap: many ? `${many}, one of them radioactive` : "A radioactive medicine" }
+        : { k: "med", n: Math.min(n, 3), cap: many || ("A medicine" + (route ? `, ${route}` : "")) });
+    }
+    if (ap.has("rad") && (ivs.some(i => /RADIATION/i.test(i.type || "")) ? !radio || BEAM.test(names) : BEAM.test(names))) kinds.push({ k: "rad", cap: "Radiation therapy" });
+    if (ap.has("surg")) kinds.push({ k: "surg", cap: "Surgery or a procedure" });
+    if (ap.has("dev") || ["DIAGNOSTIC", "SCREENING"].includes(purpose)) kinds.push({ k: "scan", cap: "A test, scan or device" });
+    if (ap.has("life")) kinds.push({ k: "life", cap: "Exercise, diet or support" });
+    if (!kinds.length) kinds.push(purpose === "SUPPORTIVE_CARE" ? { k: "life", cap: "Support or care" } : { k: "med", n: 1, cap: "A treatment" });
+    return { kinds: kinds.slice(0, 2), rand, placebo, phase1 };
+  }
+  function motif(m, x, y, s) {
+    const g = inner => `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`, A = ART;
+    const box = (dx, dy, c) => `<g transform="translate(${dx} ${dy})"><rect x="-17" y="-22" width="34" height="44" rx="7" fill="${A.cream}" stroke="${A.ink}" stroke-width="2"/><rect x="-17" y="-22" width="34" height="13" rx="6" fill="${c}"/><path d="M-9 4h18M-9 12h12" stroke="${A.sage}" stroke-width="2.5" stroke-linecap="round"/></g>`;
+    switch (m.k) {
+      case "med": {
+        const n = m.n || 1, cols = [A.navy, A.peach, A.sage];
+        const pos = n === 1 ? [[0, 0]] : n === 2 ? [[-13, 3], [13, -3]] : [[-24, 5], [0, -3], [24, 5]];
+        return g(pos.map(([dx, dy], i) => box(dx, dy, cols[i])).join("") + (m.radio ? `<circle cx="0" cy="-2" r="5" fill="none" stroke="${A.clay}" stroke-width="2"/><circle cx="0" cy="-2" r="1.8" fill="${A.clay}"/>` : ""));
+      }
+      case "rad": return g(`<path d="M-30-22a30 30 0 0 1 60 0" fill="none" stroke="${A.navy}" stroke-width="9" stroke-linecap="round"/><path d="M-12-12L-4 14M0-10V14M12-12L4 14" stroke="${A.clay}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4"/><circle cy="24" r="11" fill="${A.peach}" stroke="${A.clay}" stroke-width="2"/>`);
+      case "surg": return g(`<g transform="rotate(-20)"><rect x="-34" y="-12" width="68" height="24" rx="12" fill="${A.cream}" stroke="${A.clay}" stroke-width="2"/><rect x="-11" y="-8" width="22" height="16" rx="4" fill="${A.peach}"/></g>`);
+      case "scan": return g(`<rect x="-30" y="-26" width="44" height="34" rx="6" fill="${A.cream}" stroke="${A.ink}" stroke-width="2"/><path d="M-23-14h30M-23-6h22M-23 2h26" stroke="${A.sage}" stroke-width="2.5" stroke-linecap="round"/><circle cx="12" cy="12" r="13" fill="${A.cream}" fill-opacity=".7" stroke="${A.navy}" stroke-width="4"/><path d="M21 21l12 12" stroke="${A.navy}" stroke-width="6" stroke-linecap="round"/>`);
+      case "life": return g(`<path d="M0 22C-26 6-30-10-20-18c8-6 16-2 20 6 4-8 12-12 20-6 10 8 6 24-20 40z" fill="${A.cream}" stroke="${A.clay}" stroke-width="2.5"/><path d="M-10-2h20M0-12v20" stroke="${A.sage}" stroke-width="3" stroke-linecap="round"/>`);
+      case "observe": return g(`<rect x="-24" y="-30" width="48" height="60" rx="6" fill="${A.cream}" stroke="${A.ink}" stroke-width="2"/><rect x="-10" y="-35" width="20" height="10" rx="3" fill="${A.navy}"/><path d="M-14-12h28M-14-2h20M-14 8h24M-14 18h16" stroke="${A.sage}" stroke-width="3" stroke-linecap="round"/>`);
     }
     return "";
   }
-  const person = (x, y, c) => `<circle cx="${x}" cy="${y - 9}" r="5" fill="${ART.peach}"/><path d="M${x - 8} ${y + 8}a8 9 0 0 1 16 0z" fill="${c}"/>`;
+  // Two identical people: same colour, no divider. Being randomised says nothing about who gets what.
+  const person = (x, y) => `<circle cx="${x}" cy="${y - 9}" r="5" fill="${ART.peach}"/><path d="M${x - 8} ${y + 8}a8 9 0 0 1 16 0z" fill="${ART.navy}"/>`;
   function studyArt(t) {
-    const kinds = artKinds(t);
+    const a = artFor(t);
     let h = 0; for (const ch of String(t.id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-    const sunX = 70 + (h % 40), flip = h & 1;
-    const rand = t.allocation === "RANDOMIZED";
-    const main = kinds.length > 1 ? motif(kinds[0], 56, 52, 0.85, false) + motif(kinds[1], 118, 66, 0.68, false) : motif(kinds[0], 80, 58, 1.05);
-    const groups = rand ? `<g><rect x="6" y="88" width="50" height="26" rx="13" fill="${ART.cream}" fill-opacity=".92"/>${person(20, 103, ART.navy)}${person(42, 103, ART.leaf)}<path d="M28 97h6" stroke="${ART.ink}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 2"/></g>` : "";
-    const sprig = `<g transform="translate(${flip ? 148 : 12} 112) scale(${flip ? -1 : 1} 1)"><path d="M0 0q2-22 10-34" stroke="${ART.leaf}" stroke-width="2.5" fill="none"/><path d="M4-14q-12-4-14-14 12 0 14 14zM8-24q10-8 16-4-6 10-16 4z" fill="${ART.leaf}"/></g>`;
-    const label = kinds.map(k => ART_LABEL[k]).join(" and ") + (rand ? ". People are put into groups by chance" : "");
-    return { label, caption: kinds.map(k => ART_LABEL[k].split(":")[0]).join(" · ") + (rand ? " · Groups by chance" : ""),
-      svg: `<svg viewBox="0 0 160 120" role="img" aria-label="Drawing: ${esc(label)}" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="120" fill="${ART.bg}"/><circle cx="${sunX}" cy="50" r="38" fill="${ART.sun}"/><path d="M0 98Q48 84 92 96T160 90V120H0Z" fill="${ART.hill}"/>${rand ? "" : sprig}${main}${groups}</svg>` };
+    const sunX = 64 + (h % 36);
+    const [m1, m2] = a.kinds;
+    const main = m2 ? motif(m1, 56, 54, 0.85) + motif(m2, 118, 64, 0.68) : motif(m1, 80, 56, 1.05);
+    const groups = a.rand ? `<g><rect x="8" y="90" width="44" height="24" rx="12" fill="${ART.cream}" fill-opacity=".95"/>${person(22, 104)}${person(38, 104)}</g>` : "";
+    const lines = a.kinds.map(k => k.cap);
+    if (a.rand) lines.push("You can't choose your group");
+    return { a, caption: lines.join(" · "),
+      svg: `<svg viewBox="0 0 160 120" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="120" fill="${ART.bg}"/><circle cx="${sunX}" cy="50" r="38" fill="${ART.sun}"/><path d="M0 98Q48 86 92 96T160 92V120H0Z" fill="${ART.hill}"/>${main}${groups}</svg>` };
+  }
+  // Facts patients asked to see that a picture shouldn't carry: plain text chips.
+  function studyChips(a) {
+    const c = [];
+    if (a.phase1) c.push(`<span class="tc-chip">Early safety study: one of the first in people</span>`);
+    if (a.placebo) c.push(`<span class="tc-chip">Some people get a placebo (a dummy treatment), often alongside usual treatment. Ask the study team.</span>`);
+    return c.length ? `<p class="tc-chips">${c.join("")}</p>` : "";
   }
 
   // ---------- hospital photos and site shuffler ----------
@@ -2134,10 +2170,10 @@ window.GLOSSARY = {
       <div class="tc-top"><span class="pill st-${sk}" title="${esc(sl)}"><span class="st-ic" aria-hidden="true">${sk === "rec" ? "&#10003;" : sk === "closed" ? "&#215;" : sk === "soon" ? "&#8987;" : "?"}</span>${esc(shortLabel)}</span>
         ${x ? "" : `<button class="tc-mark" type="button" data-save="${idAttr}" aria-pressed="${saved}" aria-label="${saved ? "On my shortlist" : "Save to my shortlist"}" title="${saved ? "On my shortlist" : "Save to my shortlist"}">${BOOKMARK}</button>`}</div>
       ${!x && session && session.prevVisit && session.prevVisit !== session.lastVisit && c.group === "local" && session.seen && !session.seen.includes(t.id) ? `<span class="tag new-tag">New since your last visit</span>` : ""}
-      ${(() => { const a = studyArt(t); return `<figure class="tc-art">${a.svg}<figcaption>${esc(a.caption)}</figcaption></figure>`; })()}
       <h3 class="tc-title" id="h-${idAttr}">${gloss(plainTitle(t))}</h3>
       <p class="tc-loc">${PIN}<span class="tc-site">${here[0] ? esc(here[0].city || here[0].state || "Australia") : "Location not stated"}</span><span class="tc-count">· ${plural(nSites, "site")}</span>${(() => { const d = nearestSite(t); return d ? `<span class="tc-dist">· ${d.recruiting ? "nearest recruiting site" : "nearest listed site"} ${distText(d)} from ${esc(profile.postcode)}${d.site.city ? ` (${esc(d.site.city)})` : ""}</span>` : ""; })()}</p>
       <p class="tc-kind">${esc(studyKind(t))}</p>
+      ${(() => { const d = studyArt(t); return `<figure class="tc-art">${d.svg}<figcaption>${esc(d.caption)}</figcaption></figure>${studyChips(d.a)}`; })()}
       ${plainAim(t) || sentence ? `<p class="tc-purpose">${gloss(plainAim(t) || sentence)}</p>` : ""}
       ${x ? changesHTML(x) : ""}
       <div class="tc-why"><h4>Why this appeared</h4><ul class="why">${top.map(whyLi).join("")}</ul></div>

@@ -502,6 +502,9 @@ test("T50 My Trialwise: Discover inbox shows real updates, View study opens it o
 
 test("T51 US-tool gaps: treatment approach filter, travel and costs note, free nurse line", async () => {
   const reg = registry();
+  reg.extra.push(ctStudy({ id: "DEMO-A02", title: "DEMO A02 placebo early study", status: "RECRUITING", minAge: "18 Years", phases: ["PHASE1"], allocation: "RANDOMIZED",
+    interventions: [{ name: "DEMO-tinib Dose Level 1", type: "DRUG" }, { name: "DEMO-tinib Dose Level 2", type: "DRUG" }, { name: "Placebo", type: "DRUG" }],
+    locations: [loc("Example Hospital North", "Sydney", "New South Wales", "RECRUITING")] }));
   reg.extra.push(ctStudy({ id: "DEMO-A01", title: "DEMO A01 radiation approach study", status: "RECRUITING", minAge: "18 Years",
     interventions: [{ name: "Stereotactic body radiotherapy", type: "RADIATION" }],
     locations: [loc("Example Hospital North", "Sydney", "New South Wales", "RECRUITING")] }));
@@ -520,7 +523,11 @@ test("T51 US-tool gaps: treatment approach filter, travel and costs note, free n
   const card = p.locator('#list .tcard[data-id="DEMO-A01"]');
   // Generated drawing reflects the registry's intervention type, with a text caption and an accessible label.
   assert.equal((await card.locator(".tc-art figcaption").textContent()).trim(), "Radiation therapy");
-  assert.match(await card.locator(".tc-art svg").getAttribute("aria-label"), /^Drawing: Radiation therapy/);
+  assert.equal(await card.locator(".tc-art svg").getAttribute("aria-hidden"), "true", "drawing is decorative; the caption is the text");
+  // Patient review: dose levels are one medicine; randomisation is explained without odds; placebo and phase 1 are plain text.
+  const early = p.locator('#list .tcard[data-id="DEMO-A02"]');
+  assert.equal((await early.locator(".tc-art figcaption").textContent()).trim(), "A medicine · You can't choose your group");
+  assert.match(await early.locator(".tc-chips").textContent(), /Early safety study: one of the first in people.*Some people get a placebo/s);
   await card.locator("summary.tc-more").click();
   const travel = await card.locator(".tc-travel").textContent();
   assert.match(travel, /Travel and costs/);
