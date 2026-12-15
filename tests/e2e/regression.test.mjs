@@ -339,7 +339,7 @@ test("T46 a guest finishing the questions signs in with an email code and lands 
   assert.equal(await p.locator(".my-side .my-signout").count(), 0);
   await go(p, "#my?p=settings"); await p.click("#view-my .my-signout");
   assert.equal(await p.evaluate(() => localStorage.getItem("tw.session")), null);
-  assert.equal((await p.textContent("#navAccount .acct-label")).trim(), "Sign in");
+  assert.equal((await p.textContent("#navAccount .acct-label")).trim(), "Your dashboard");
   await p.click("#navAccount"); await codeSignIn(p, "sam@example.com");
   assert.match(await p.textContent("#navAccount"), /Your dashboard/);
   assert.equal(await p.getAttribute("#brandLink", "href"), "#home", "the logo always goes home");
@@ -374,7 +374,7 @@ test("T48 demo accounts switcher: top-centre menu switches guest, new patient, r
   assert.ok(+(await p.textContent("#shortCount")) > 0);
   await pick("research"); await p.waitForFunction(() => location.hash === "#research");
   await pick("guest"); await p.waitForFunction(() => location.hash === "#home");
-  assert.equal((await p.textContent("#navAccount .acct-label")).trim(), "Sign in");
+  assert.equal(await p.getAttribute("#navAccount", "data-signin"), "");
   assert.equal(await p.evaluate(() => localStorage.getItem("tw.session")), null);
   await clean(p);
 });
@@ -390,18 +390,16 @@ test("T49 resources: nav link, cancer and treatment pages, treatment links on tr
   const h1s = () => p.$$eval("#view-resources h1", els => els.map(e => e.textContent.trim()));
   const at = async h => { await p.waitForFunction(x => location.hash === x, h); await p.waitForTimeout(60); };
   // Nav: "Resources" replaces "Medical words" and is marked current on every Resources page.
-  const nav = p.locator('#navLinks a[data-nav="resources"]');
-  assert.equal((await nav.textContent()).trim(), "Resources");
-  assert.equal(await p.locator('#navLinks a[href="#words"]').count(), 0);
+  // The header is Home and Your dashboard only; Resources is in the footer.
+  assert.deepEqual(await p.$$eval("header.top .top-ctas a", els => els.map(e => e.querySelector(".acct-label")?.textContent.trim() || e.textContent.trim())), ["Home", "Your dashboard"]);
+  const nav = p.locator('footer a[href="#resources"]');
   await nav.click(); await at("#resources");
   assert.deepEqual(await h1s(), ["Resources"]);
-  assert.equal(await nav.getAttribute("aria-current"), "page");
   for (const h of ["Cancer types", "Types of treatment", "Medical words"]) assert.equal(await p.locator(`#view-resources h2:text-is("${h}")`).count(), 1, h);
   // Cancer page: one h1, quiz link pre-filled with the cancer type, Australian sources, doctor note.
   await p.click('#view-resources a[href="#resources/cancer/breast"]'); await at("#resources/cancer/breast");
   assert.deepEqual(await h1s(), ["Breast cancer"]);
   assert.equal(await p.evaluate(() => document.activeElement.textContent.trim()), "Breast cancer", "focus moves to the page heading");
-  assert.equal(await nav.getAttribute("aria-current"), "page");
   assert.equal(await p.getAttribute('#view-resources a:has-text("Find trials for breast cancer")', "href"), "#start?who=self&cancer=breast");
   assert.ok(await p.locator('#view-resources a[href^="https://www.cancer.org.au/"]').count() >= 1);
   assert.match(await p.textContent("#view-resources"), /Talk to your doctor/);

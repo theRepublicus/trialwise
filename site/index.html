@@ -910,6 +910,8 @@ a.tlink { color: var(--accent); }
 @media (max-width: 640px) { .res-crumbs li:last-child { display: none; } }
 
 /* ---------- Simplified header: text links + one account link + one button ---------- */
+.nav-home { color: var(--navy, #142454); font-weight: 600; text-decoration: none; padding: 8px 10px; border-radius: 10px; }
+.nav-home[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
 .nav-acct { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; }
 .nav-acct[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
 .nav-acct .count { font-size: 12px; background: var(--tw-navy, #1f2a5c); color: #fff; border-radius: 99px; padding: 1px 7px; }
@@ -1001,6 +1003,12 @@ body:not(.signed-in) #view-results .res-gated { display: none; }
 /* Audit 14 Dec 2026: one edit-search control on My matches (the page has its own) */
 body[data-view="results"] #topCta, body[data-view="my"] #topCta { display: none; }
 #rcWrap .res-tools { margin: 12px 0 4px; }
+/* Header: Home and Your dashboard only, right-aligned on one line at every width. */
+header.top .top-inner { flex-wrap: nowrap !important; }
+header.top .top-ctas { margin-left: auto !important; display: flex !important; flex-direction: row !important; gap: 6px; width: auto !important; border: 0 !important; padding: 0 !important; order: 0 !important; }
+header.top .top-ctas a { white-space: nowrap; }
+header.top .top-ctas .nav-home, header.top .top-ctas .nav-acct { font-size: 15px; font-weight: 600; color: var(--navy, #142454); padding: 0 8px; min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 360px) { header.top .top-inner { padding-left: 14px !important; padding-right: 10px !important; gap: 8px !important; } header.top .top-ctas { gap: 0; } header.top .top-ctas .nav-home, header.top .top-ctas .nav-acct { font-size: 14px; padding: 0 6px; } header.top .brand { font-size: 19px; } }
 </style>
 </head>
 <body>
@@ -1018,16 +1026,10 @@ body[data-view="results"] #topCta, body[data-view="my"] #topCta { display: none;
 <header class="top chrome">
   <div class="top-inner">
     <a class="brand" href="#home" id="brandLink">Trialwise</a>
-    <nav class="nav-links" id="navLinks" aria-label="Main">
-      <a href="#start" class="nav-find" id="navFind">Find my trials</a>
-      <a href="#resources" data-nav="resources">Resources</a>
-      <a href="#about" data-nav="about">About</a>
+    <nav class="top-ctas" aria-label="Main">
+      <a class="nav-home" href="#home" data-nav="home">Home</a>
+      <a class="nav-acct" href="#me" data-nav="my" id="navAccount" data-signin><span class="acct-label">Your dashboard</span> <span class="count" id="shortCount" aria-label="saved studies">0</span></a>
     </nav>
-    <div class="top-ctas">
-      <a class="nav-acct" href="#me" data-nav="my" id="navAccount" data-signin><span class="acct-label">Sign in</span> <span class="count" id="shortCount" aria-label="saved studies">0</span></a>
-      <a class="pill dark" href="#start" id="topCta">Find my trials</a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span aria-hidden="true"></span></button>
-    </div>
   </div>
 </header>
 <div class="demo-banner chrome hidden" id="demoBanner" role="note"><b>Preview</b> · Fictional people and studies only · Nothing here is saved, sent or shared, and no account is created. Please don't enter real information.</div>
@@ -3098,7 +3100,7 @@ window.GLOSSARY = {
   function renderMe() { location.replace("#my?p=settings"); }
   function syncAccount() {
     const a = $("#navAccount");
-    a.querySelector(".acct-label").textContent = session ? "Your dashboard" : "Sign in";
+    a.querySelector(".acct-label").textContent = "Your dashboard";
     a.href = session ? "#my" : "#me"; syncBell();
     const v = document.body.dataset.view;
     if (v !== "my") fillSide(v === "shortlist" ? "trials" : v === "results" ? "matches" : "", session ? unreadCount() : 0);
@@ -3202,8 +3204,7 @@ window.GLOSSARY = {
     VIEWS.forEach(x => $("#view-" + x).classList.toggle("hidden", x !== v));
     document.querySelectorAll(".chrome").forEach(el => el.classList.toggle("hidden", v === "start" || (el.id === "demoBanner" && !DEMO_VIEWS.has(v))));
     document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === v || (v === "my" || v === "me" || v === "shortlist" || v === "results") && a.dataset.nav === "my" || (v === "profile" || v === "updates" || v === "preferences" || v === "account" || v === "support") && a.dataset.nav === "dashboard") a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-    const findHref = profile ? "#start?edit=1" : "#start", findText = profile ? "Edit my search" : "Find my trials";
-    $("#topCta").href = findHref; $("#navFind").href = findHref; $("#navFind").textContent = findText; setMenu(false); $("#topCta").textContent = findText;
+    setMenu(false);
     document.body.dataset.view = v;
     if (v === "start") startQuiz(qs);
     if (v === "results") { search(refreshNext); refreshNext = false; }
