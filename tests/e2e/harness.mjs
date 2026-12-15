@@ -83,6 +83,8 @@ export async function openPage(browser, { reg = registry(), viewport = { width: 
     reg.external.push(url.toString());
     return route.abort();
   });
+  // The live site sends My pages to the dashboard app; tests keep the old pages on until they're deleted.
+  await context.addInitScript(() => { try { localStorage.setItem("tw.legacyMy", "1"); } catch {} });
   // Saving needs an account, so tests start signed in (a fictional preview account) unless signedIn: false.
   // Seeded before the storage recorder below, so it never counts as a write by the page.
   if (signedIn) await context.addInitScript(() => {

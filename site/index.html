@@ -1016,6 +1016,39 @@ header.top .top-ctas { margin-left: auto !important; display: flex !important; f
 header.top .top-ctas a { white-space: nowrap; }
 header.top .top-ctas .nav-home, header.top .top-ctas .nav-acct { font-size: 15px; font-weight: 600; color: var(--navy, #142454); padding: 0 8px; min-height: 44px; display: inline-flex; align-items: center; }
 @media (max-width: 360px) { header.top .top-inner { padding-left: 14px !important; padding-right: 10px !important; gap: 8px !important; } header.top .top-ctas { gap: 0; } header.top .top-ctas .nav-home, header.top .top-ctas .nav-acct { font-size: 14px; padding: 0 6px; } header.top .brand { font-size: 19px; } }
+
+/* Shared top bar, same spec as the dashboard (15 Dec 2026): white, 68px (60px on phones), navy 800 logo, 15px/600 links, sage underline on the current page. */
+header.top.chrome { background: #fff !important; border-bottom: 1px solid #dde2de; }
+header.top .top-inner { min-height: 67px; padding: 0 24px; box-sizing: border-box; }
+header.top .brand { font-family: Inter, "Helvetica Neue", Arial, sans-serif; font-size: 24px; font-weight: 800; letter-spacing: -0.5px; color: #142454; }
+header.top .top-ctas { gap: 4px; }
+header.top .top-ctas a { font-family: Inter, "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 600; color: #142454; padding: 0 10px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; text-underline-offset: 6px; }
+header.top .top-ctas a:hover, header.top .top-ctas a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: #427568; }
+@media (max-width: 559px) { header.top .top-inner { min-height: 59px; padding: 0 16px; } header.top .brand { font-size: 22px; } header.top .top-ctas a { padding: 0 6px; } }
+/* Hero motion: pointer parallax (--px/--py set by script), gentle scene loops, floating chips. All off for reduced motion. */
+.tw-hero-bg { translate: calc(var(--px, 0) * -28px) calc(var(--py, 0) * -20px); transition: translate .6s cubic-bezier(.2,.7,.2,1); }
+.tw-art { transform: perspective(900px) rotateY(calc(var(--px, 0) * 5deg)) rotateX(calc(var(--py, 0) * -4deg)); transition: transform .5s cubic-bezier(.2,.7,.2,1); overflow: visible; }
+.tw-art svg { border-radius: inherit; }
+.tw-art > svg { overflow: hidden; }
+.tw-l-sun { translate: calc(var(--px, 0) * 14px) calc(var(--py, 0) * 10px); transition: translate .6s; animation: twSun 9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.tw-l-people { translate: calc(var(--px, 0) * -8px) 0; transition: translate .6s; animation: twBreathe 5s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+.tw-l-plant { transform-box: fill-box; transform-origin: bottom center; animation: twSway 6s ease-in-out infinite alternate; }
+.tw-l-pr { animation-duration: 7.5s; animation-direction: alternate-reverse; }
+@keyframes twSun { from { transform: translateY(6px) scale(.98); } to { transform: translateY(-10px) scale(1.03); } }
+@keyframes twBreathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.012); } }
+@keyframes twSway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.tw-chips { position: absolute; inset: 0; pointer-events: none; }
+.tw-chip { pointer-events: auto; position: absolute; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: rgba(255,255,255,.92); box-shadow: 0 8px 24px rgba(20,36,84,.14); color: #142454; font-weight: 700; font-size: 15px; text-decoration: none; backdrop-filter: blur(6px); animation: twBob 5s ease-in-out infinite; translate: calc(var(--px, 0) * var(--d, 18px)) calc(var(--py, 0) * var(--d, 18px)); transition: translate .5s cubic-bezier(.2,.7,.2,1), background .2s, color .2s, scale .2s; }
+.tw-chip::after { content: "\2192"; margin-left: 6px; opacity: 0; width: 0; transition: opacity .2s, width .2s; }
+.tw-chip:hover, .tw-chip:focus-visible { animation-play-state: paused; background: #142454; color: #fff; scale: 1.06; }
+.tw-chip:hover::after, .tw-chip:focus-visible::after { opacity: 1; width: 1em; }
+.tw-chip.c1 { left: -18px; top: 16%; --d: 26px; }
+.tw-chip.c2 { right: -14px; top: 30%; --d: -22px; animation-delay: -1.2s; }
+.tw-chip.c3 { left: 6%; bottom: 20%; --d: 16px; animation-delay: -2.4s; }
+.tw-chip.c4 { right: 4%; bottom: 8%; --d: -30px; animation-delay: -3.6s; }
+@keyframes twBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@media (max-width: 899px) { .tw-chip { font-size: 14px; padding: 0 14px; } .tw-chip.c1 { left: 4px; } .tw-chip.c2 { right: 4px; } .tw-chip.c3, .tw-chip.c4 { bottom: 64px; } .tw-chip.c3 { left: 4px; } .tw-chip.c4 { right: 4px; } }
+@media (prefers-reduced-motion: reduce) { .tw-art, .tw-hero-bg, .tw-l-sun, .tw-l-people, .tw-l-plant, .tw-chip { animation: none !important; transition: none !important; translate: none !important; transform: none !important; } }
 </style>
 </head>
 <body>
@@ -1035,7 +1068,7 @@ header.top .top-ctas .nav-home, header.top .top-ctas .nav-acct { font-size: 15px
     <a class="brand" href="#home" id="brandLink">Trialwise</a>
     <nav class="top-ctas" aria-label="Main">
       <a class="nav-home" href="#home" data-nav="home">Home</a>
-      <a class="nav-acct" href="#me" data-nav="my" id="navAccount" data-signin><span class="acct-label">Your dashboard</span> <span class="count" id="shortCount" aria-label="saved studies">0</span></a>
+      <a class="nav-acct" href="https://therepublicus.github.io/trialwise-dashboard/#overview" data-nav="my" id="navAccount"><span class="acct-label">Your dashboard</span> <span class="count" id="shortCount" aria-label="saved studies">0</span></a>
     </nav>
   </div>
 </header>
@@ -1057,8 +1090,14 @@ header.top .top-ctas .nav-home, header.top .top-ctas .nav-acct { font-size: 15px
         </div>
       </div>
       <div class="tw-art">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 580 530" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="580" height="530" fill="#dce7db"/><circle cx="305" cy="183" r="157" fill="#f5e6cd"/><path d="M0 413Q170 378 298 418T580 398V530H0Z" fill="#b4c9b8"/><path d="M70 530V418Q70 382 107 382H466Q505 382 505 421V530" fill="#9fae91"/><path d="M120 530V442H455V530" fill="#c7c4a6"/><path d="M49 387Q55 330 31 296M49 360Q89 319 93 288M48 366Q20 336 8 332" fill="none" stroke="#637f65" stroke-width="5" stroke-linecap="round"/><path d="M30 309Q-2 301 2 273Q28 277 30 309M75 321Q68 288 100 280Q103 304 75 321" fill="#839b7d"/><path d="M525 385V299M525 335Q486 314 486 289M525 346Q551 313 570 310" fill="none" stroke="#637f65" stroke-width="4"/><path d="M525 315Q496 277 526 252Q548 275 525 315M500 310Q469 311 473 282Q494 283 500 310M550 331Q552 301 580 300Q577 327 550 331" fill="#829b7d"/><!-- person left --><path d="M120 530L139 371Q145 316 182 296L250 281Q278 292 290 324L305 415L276 530Z" fill="#344a73"/><path d="M185 282L186 254L233 246L246 288Q222 315 185 282" fill="#c99b82"/><path d="M172 206Q161 172 187 145Q224 119 258 151Q284 172 267 225Q260 259 229 271Q199 274 182 244Z" fill="#d5a88c"/><path d="M172 225Q145 184 167 151Q188 114 235 130Q274 137 275 177Q253 162 222 168Q198 174 180 202L180 225Z" fill="#e6ddd0"/><path d="M173 181Q190 151 218 150M178 166Q203 134 234 141" stroke="#bfb3a6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M215 209Q221 206 227 209M248 208Q254 207 257 210M234 211L233 226L239 228M226 240Q238 245 247 238" stroke="#73584b" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M168 335Q154 371 176 417L264 446Q287 452 296 435L212 394L212 355" fill="#425984"/><path d="M263 430Q282 420 296 429L320 439Q330 449 315 454L285 448Z" fill="#d5a88c"/><!-- person right --><path d="M295 530L301 349Q307 303 342 287L409 279Q449 294 467 339L491 530Z" fill="#c69175"/><path d="M348 283L353 248L400 243L414 284Q391 311 348 283" fill="#ad765c"/><path d="M341 160Q369 132 406 149Q436 165 432 216Q428 246 404 263Q367 275 344 247Q331 227 333 204Z" fill="#b98266"/><path d="M331 214Q309 182 323 147Q345 112 390 121Q436 126 446 170L444 284Q424 294 408 268L419 209Q402 167 374 162Q353 183 339 204Z" fill="#493d39"/><path d="M335 180Q350 139 385 142M411 148Q435 171 430 215" fill="none" stroke="#66534a" stroke-width="3" stroke-linecap="round"/><path d="M354 211Q361 208 366 210M387 209Q393 207 397 209M376 212L373 227L379 229M366 240Q377 247 389 239" stroke="#623f35" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M429 333Q441 380 404 411L315 454Q293 460 284 445L359 396L382 350" fill="#d2a088"/><path d="M315 443Q295 430 281 433L261 442Q249 449 261 456L290 459Z" fill="#b98266"/><path d="M115 530L137 479Q191 472 239 499L270 530M302 530L330 484Q405 466 475 495L495 530" fill="#293a54"/><path d="M259 449Q275 454 290 451" fill="none" stroke="#805a48" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 580 530" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="580" height="530" fill="#dce7db"/><g class="tw-l-sun"><circle cx="305" cy="183" r="157" fill="#f5e6cd"/></g><path d="M0 413Q170 378 298 418T580 398V530H0Z" fill="#b4c9b8"/><path d="M70 530V418Q70 382 107 382H466Q505 382 505 421V530" fill="#9fae91"/><path d="M120 530V442H455V530" fill="#c7c4a6"/><g class="tw-l-plant tw-l-pl"><path d="M49 387Q55 330 31 296M49 360Q89 319 93 288M48 366Q20 336 8 332" fill="none" stroke="#637f65" stroke-width="5" stroke-linecap="round"/><path d="M30 309Q-2 301 2 273Q28 277 30 309M75 321Q68 288 100 280Q103 304 75 321" fill="#839b7d"/></g><g class="tw-l-plant tw-l-pr"><path d="M525 385V299M525 335Q486 314 486 289M525 346Q551 313 570 310" fill="none" stroke="#637f65" stroke-width="4"/><path d="M525 315Q496 277 526 252Q548 275 525 315M500 310Q469 311 473 282Q494 283 500 310M550 331Q552 301 580 300Q577 327 550 331" fill="#829b7d"/></g><g class="tw-l-people"><!-- person left --><path d="M120 530L139 371Q145 316 182 296L250 281Q278 292 290 324L305 415L276 530Z" fill="#344a73"/><path d="M185 282L186 254L233 246L246 288Q222 315 185 282" fill="#c99b82"/><path d="M172 206Q161 172 187 145Q224 119 258 151Q284 172 267 225Q260 259 229 271Q199 274 182 244Z" fill="#d5a88c"/><path d="M172 225Q145 184 167 151Q188 114 235 130Q274 137 275 177Q253 162 222 168Q198 174 180 202L180 225Z" fill="#e6ddd0"/><path d="M173 181Q190 151 218 150M178 166Q203 134 234 141" stroke="#bfb3a6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M215 209Q221 206 227 209M248 208Q254 207 257 210M234 211L233 226L239 228M226 240Q238 245 247 238" stroke="#73584b" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M168 335Q154 371 176 417L264 446Q287 452 296 435L212 394L212 355" fill="#425984"/><path d="M263 430Q282 420 296 429L320 439Q330 449 315 454L285 448Z" fill="#d5a88c"/><!-- person right --><path d="M295 530L301 349Q307 303 342 287L409 279Q449 294 467 339L491 530Z" fill="#c69175"/><path d="M348 283L353 248L400 243L414 284Q391 311 348 283" fill="#ad765c"/><path d="M341 160Q369 132 406 149Q436 165 432 216Q428 246 404 263Q367 275 344 247Q331 227 333 204Z" fill="#b98266"/><path d="M331 214Q309 182 323 147Q345 112 390 121Q436 126 446 170L444 284Q424 294 408 268L419 209Q402 167 374 162Q353 183 339 204Z" fill="#493d39"/><path d="M335 180Q350 139 385 142M411 148Q435 171 430 215" fill="none" stroke="#66534a" stroke-width="3" stroke-linecap="round"/><path d="M354 211Q361 208 366 210M387 209Q393 207 397 209M376 212L373 227L379 229M366 240Q377 247 389 239" stroke="#623f35" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M429 333Q441 380 404 411L315 454Q293 460 284 445L359 396L382 350" fill="#d2a088"/><path d="M315 443Q295 430 281 433L261 442Q249 449 261 456L290 459Z" fill="#b98266"/><path d="M115 530L137 479Q191 472 239 499L270 530M302 530L330 484Q405 466 475 495L495 530" fill="#293a54"/><path d="M259 449Q275 454 290 451" fill="none" stroke="#805a48" stroke-width="2" stroke-linecap="round"/></g></svg>
         <span class="tw-art-note">Made for people, not just patients.</span>
+        <nav class="tw-chips" aria-label="Start with a cancer type">
+          <a class="tw-chip c1" href="#start?who=self&amp;cancer=breast" data-find>Breast</a>
+          <a class="tw-chip c2" href="#start?who=self&amp;cancer=lung" data-find>Lung</a>
+          <a class="tw-chip c3" href="#start?who=self&amp;cancer=prostate" data-find>Prostate</a>
+          <a class="tw-chip c4" href="#start?who=self&amp;cancer=bowel" data-find>Bowel</a>
+        </nav>
       </div>
       <button class="tw-scroll" type="button" data-scroll-next><span>Scroll to learn more</span><i aria-hidden="true"></i></button>
     </div>
@@ -1293,7 +1332,7 @@ header.top .top-ctas .nav-home, header.top .top-ctas .nav-acct { font-size: 15px
 <footer class="chrome">
   <div class="foot">
     <div><a class="brand light" href="#home">Trialwise</a><p>Free, independent cancer trial search for Australians. For discussion with your treating team. Not medical advice.</p></div>
-    <div><h2>Find trials</h2><a href="#start" data-find>Find my trials</a><a href="#my">My Trialwise</a><a href="#resources">Cancer and treatment guides</a><a href="#resources/words">Medical words</a><a href="#about">How we stay neutral</a></div>
+    <div><h2>Find trials</h2><a href="#start" data-find>Find my trials</a><a href="https://therepublicus.github.io/trialwise-dashboard/">Your dashboard</a><a href="#resources">Cancer and treatment guides</a><a href="#resources/words">Medical words</a><a href="#about">How we stay neutral</a></div>
     <div><h2>Previews</h2><a href="#research">For researchers</a></div>
     <div><h2>Sources</h2><a href="#sources">Where our studies come from</a><a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a><a href="https://www.anzctr.org.au" target="_blank" rel="noopener">ANZCTR</a></div>
   </div>
@@ -3083,11 +3122,11 @@ window.GLOSSARY = {
   function syncAccount() {
     const a = $("#navAccount");
     a.querySelector(".acct-label").textContent = "Your dashboard";
-    a.href = session ? "#my" : "#me"; syncBell();
+    a.href = MY_OFF ? DASH + "#overview" : session ? "#my" : "#me"; syncBell();
     const v = document.body.dataset.view;
     if (v !== "my") fillSide(v === "shortlist" ? "trials" : v === "results" ? "matches" : "", session ? unreadCount() : 0);
     if (v === "results") { renderGate(); renderCheck(); renderSteps(); }
-    a.toggleAttribute("data-signin", !session);
+    a.toggleAttribute("data-signin", !session && !MY_OFF);
     document.body.classList.toggle("signed-in", !!session);
     $("#brandLink").href = "#home";
     demoSwitchLabel();
@@ -3171,6 +3210,20 @@ window.GLOSSARY = {
   });
   $("#menuBtn")?.addEventListener("click", () => setMenu($("#menuBtn").getAttribute("aria-expanded") !== "true"));
   document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setMenu(false); $("#menuBtn").focus(); } });
+  // My matches on this site is switched off (15 Dec 2026): the dashboard app is the account area now.
+  // Tests set tw.legacyMy to keep exercising the old pages until they're deleted.
+  const DASH = "https://therepublicus.github.io/trialwise-dashboard/";
+  const MY_OFF = (() => { try { return localStorage.getItem("tw.legacyMy") !== "1"; } catch { return true; } })();
+  (function heroMotion() {
+    const hero = document.querySelector(".tw-hero"); if (!hero || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0, tx = 0, ty = 0;
+    const set = () => { raf = 0; hero.style.setProperty("--px", tx.toFixed(3)); hero.style.setProperty("--py", ty.toFixed(3)); };
+    const aim = (x, y) => { tx = Math.max(-1, Math.min(1, x)); ty = Math.max(-1, Math.min(1, y)); if (!raf) raf = requestAnimationFrame(set); };
+    hero.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const r = hero.getBoundingClientRect(); aim((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); });
+    hero.addEventListener("pointerleave", () => aim(0, 0));
+    // Touch screens: drift with scroll instead of the pointer.
+    if (matchMedia("(hover: none)").matches) addEventListener("scroll", () => { const r = hero.getBoundingClientRect(); aim(0, Math.max(-1, Math.min(1, -r.top / r.height * 2))); }, { passive: true });
+  })();
   function route() {
     let [rawV, qs] = (location.hash || "#home").slice(1).split("?");
     if (rawV === "words") { rawV = "resources/words"; history.replaceState(null, "", "#resources/words"); }   // old Medical words link
@@ -3181,6 +3234,7 @@ window.GLOSSARY = {
     let v = baseV; if (!VIEWS.includes(v)) v = "home";
     const myP = new URLSearchParams(qs || "").get("p");
     if (v === "my" && (!myP || myP === "overview" || myP === "matches")) v = "results";   // #my is the matches page
+    if (MY_OFF && ["my", "results", "shortlist", "me"].includes(v)) { location.replace(DASH + (v === "shortlist" ? "#trials" : v === "me" ? "#overview" : "#matches")); return; }
     const vk = v === "resources" ? rawV : v;   // each Resources page counts as its own view for scroll and focus
     if (v === "results" && !profile) { location.hash = "#start"; return; }
     VIEWS.forEach(x => $("#view-" + x).classList.toggle("hidden", x !== v));
@@ -3255,7 +3309,7 @@ window.GLOSSARY = {
 
   shortlist = migrateShortlist(load(LS.short, {}));
   syncAccount();
-  if (session && (!location.hash || location.hash === "#")) history.replaceState(null, "", "#my");   // returning members land on My Trialwise
+  if (!MY_OFF && session && (!location.hash || location.hash === "#")) history.replaceState(null, "", "#my");   // returning members land on My Trialwise
   updateCount(); route();
 })();
 </script>
