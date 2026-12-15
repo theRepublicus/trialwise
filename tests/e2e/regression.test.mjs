@@ -518,6 +518,9 @@ test("T51 US-tool gaps: treatment approach filter, travel and costs note, free n
   assert.equal(await p.inputValue("#fApproach"), "");
   // Travel and costs: non-commercial study, NSW profile -> IPTAAS rule with its conditions.
   const card = p.locator('#list .tcard[data-id="DEMO-A01"]');
+  // Generated drawing reflects the registry's intervention type, with a text caption and an accessible label.
+  assert.equal((await card.locator(".tc-art figcaption").textContent()).trim(), "Radiation therapy");
+  assert.match(await card.locator(".tc-art svg").getAttribute("aria-label"), /^Drawing: Radiation therapy/);
   await card.locator("summary.tc-more").click();
   const travel = await card.locator(".tc-travel").textContent();
   assert.match(travel, /Travel and costs/);
