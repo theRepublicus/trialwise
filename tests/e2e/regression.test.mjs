@@ -592,6 +592,14 @@ test("T53 My next steps: history, one Now card, Up next, dismissible why, picked
   await p.reload(); await p.waitForSelector("#mySteps .step-now");
   assert.match(await p.textContent("#mySteps .step-now h3"), /Save the studies/);
   await clean(p);
+  // On a phone only the Now card shows: no history, Up next or picked resource.
+  const m = await openPage(browser, { viewport: { width: 390, height: 844 }, storage: { "tw.profile.v2": prof }, hash: "#my" });
+  await m.waitForSelector("#mySteps .step-now");
+  assert.ok(await m.isVisible("#mySteps .step-now"));
+  for (const sel of [".steps-hist", ".step-next", ".steps-pick"]) assert.equal(await m.isVisible("#mySteps " + sel), false, sel + " hidden on mobile");
+  const hgt = await m.$eval("#mySteps", el => el.getBoundingClientRect().height);
+  assert.ok(hgt < 520, "steps card is short on mobile: " + hgt);
+  await clean(m);
   const g = await openPage(browser, { storage: { "tw.profile.v2": prof }, hash: "#my", signedIn: false });
   await g.waitForTimeout(800);
   assert.equal(await g.locator("#mySteps .steps-card").count(), 0);
