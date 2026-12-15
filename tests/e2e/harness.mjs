@@ -58,6 +58,9 @@ export async function openPage(browser, { reg = registry(), viewport = { width: 
     const url = new URL(route.request().url());
     if (url.origin === ORIGIN && url.pathname.startsWith("/trialwise/")) {
       const rel = url.pathname.slice("/trialwise/".length) || "index.html";
+      if (rel === "data/postcodes.json" && reg.postcodes) {
+        return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ source: "test", p: reg.postcodes }) });
+      }
       if (rel === "data/anzctr.json") {
         return reg.anzFail ? route.fulfill({ status: 404, body: "" }) : route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(ANZ) });
       }

@@ -2,3 +2,4 @@ __pycache__/
 site/img/hospitals/
 site/data/hospital-photos.json
 .claude/worktrees/
+site/data/postcodes.json

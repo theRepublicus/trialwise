@@ -173,7 +173,7 @@ header.top { position: sticky; top: 0; background: #fff; border-bottom: 1px soli
 .pill:hover { filter: brightness(.95); }
 .pill:active { transform: scale(.97); }
 .pill.lg { font-size: 16px; padding: 12px 24px; }
-.pill.dark { background: #000; color: #fff; }
+.pill.dark { background: #142454; color: #fff; }
 .pill.outline { border-color: rgba(0,0,0,.19); color: #000; background: #fff; }
 .pill.white { background: #fff; color: #000; }
 .pill.glass { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.15); color: #fff; backdrop-filter: blur(8px); }
@@ -227,10 +227,11 @@ footer.chrome { background: #000; color: rgba(255,255,255,.5); border: 0; border
 .foot p { margin: 0; max-width: 32ch; }
 .tcard, .card { border-radius: var(--r-card); border-color: var(--line-soft); }
 .btn-big { border-radius: 9999px; }
-.btn-big.primary, .q-next { background: #000; border-color: #000; border-radius: 9999px; }
+.btn-big.primary, .q-next { background: #142454; border-color: #142454; border-radius: 9999px; }
 .q-opt { border-radius: 16px; }
 .res-head h1, .q-title { color: #000; font-weight: 400; }
-.btn.primary { background: #000; border-color: #000; border-radius: 9999px; }
+.btn.primary { background: #142454; border-color: #142454; border-radius: 9999px; }
+.btn.primary:hover, .pill.dark:hover, .q-next:hover { background: #0d1a40; }
 .btn { border-radius: 9999px; }
 @media (max-width: 900px) {
   .nav-links { display: none; }
@@ -659,9 +660,9 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
 .tc-mark svg path { fill: none; } .tc-mark:hover { background: #f2f4f9; }
 .tc-mark[aria-pressed="true"] svg path { fill: currentColor; }
 .tcard .tc-title { font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; color: var(--tw-navy, #1f2a5c); margin: 12px 0 12px; line-height: 1.22; letter-spacing: -.02em; }
-.tc-loc { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--ink); font-size: 15px; }
+.tc-loc { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin: 0; color: var(--ink); font-size: 15px; }
 .tc-loc svg { flex: none; color: var(--ink-2); }
-.tc-count { color: var(--ink); }
+.tc-count { color: var(--ink); } .tc-dist { color: var(--ink); }
 .tcard .tc-kind { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
 .tcard .tc-purpose { margin: 10px 0 0; color: var(--ink); font-size: 16px; }
 .tcard .tc-why { margin-top: 16px; background: #f4f4f2; border-radius: 12px; padding: 14px 16px; }
@@ -670,7 +671,8 @@ body.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg
 .tcard .why .ic { border: 0; background: none; color: var(--ink-2); }
 .tcard .tc-actions { margin-top: 14px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .tcard details.full { margin-top: 14px; }
-.tc-more { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 999px; background: #111827; color: #fff; font-weight: 500; font-size: 15px; }
+.tc-more { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border-radius: 999px; background: #fff; color: #142454; border: 1px solid #c9cfdc; font-weight: 500; font-size: 15px; }
+.tc-more:hover { background: #f2f4f9; border-color: #142454; }
 .tc-more::-webkit-details-marker { display: none; }
 .tc-more::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); }
 details.full[open] .tc-more::after { transform: rotate(-135deg) translateY(-1px); }
@@ -1155,7 +1157,7 @@ body[data-view="results"] #topCta, body[data-view="my"] #topCta { display: none;
     </fieldset>
     <div class="res-controls" role="group" aria-label="Sort and filter studies">
       <div class="rc-field"><label for="sortBy">Sort within each section</label>
-        <select id="sortBy"><option value="suggested">Suggested order</option><option value="updated">Most recently updated</option><option value="sites">Most recruiting sites in my area</option><option value="phaseLate">Later phase first</option><option value="phaseEarly">Earlier phase first</option></select></div>
+        <select id="sortBy"><option value="suggested">Suggested order</option><option value="updated">Most recently updated</option><option value="sites">Most recruiting sites in my area</option><option value="nearest">Nearest to my postcode</option><option value="phaseLate">Later phase first</option><option value="phaseEarly">Earlier phase first</option></select></div>
       <div class="rc-field"><label for="fType">Study type</label>
         <select id="fType"><option value="">All study types</option><option value="TREATMENT">Treatment</option><option value="SUPPORTIVE_CARE">Supportive care</option><option value="DIAGNOSTIC">Diagnosis or monitoring</option><option value="OBSERVATIONAL">Observational (no treatment assigned)</option><option value="OTHER">Other or not stated</option></select></div>
       <div class="rc-field"><label for="fApproach">What's being tested</label>
@@ -1406,7 +1408,7 @@ window.GLOSSARY = {
     "BriefSummary","Condition","InterventionName","InterventionType","EligibilityCriteria",
     "MinimumAge","MaximumAge","Sex","LeadSponsorName","LeadSponsorClass",
     "CentralContactName","CentralContactPhone","CentralContactEMail",
-    "LocationFacility","LocationCity","LocationState","LocationCountry","LocationStatus",
+    "LocationFacility","LocationCity","LocationState","LocationCountry","LocationStatus","LocationGeoPoint",
     "LocationContactName","LocationContactPhone","LocationContactEMail",
     "DesignAllocation","EnrollmentCount"
   ].join(",");
@@ -1595,6 +1597,7 @@ window.GLOSSARY = {
       central: (cl.centralContacts || []).filter(c => c.email || c.phone),
       au: (cl.locations || []).filter(l => l.country === "Australia").map(l => ({
         facility: l.facility, city: l.city, state: stateCode(l.state) || l.state || "", status: normStatus(l.status), statusSource: l.status ? "CTGOV" : null,
+        geo: l.geoPoint && isFinite(l.geoPoint.lat) && isFinite(l.geoPoint.lon) ? [+l.geoPoint.lat, +l.geoPoint.lon] : null,
         contacts: (l.contacts || []).filter(c => c.email || c.phone) })),
       provenance: [{ source: "CTGOV", id: id.nctId, updated: s.lastUpdatePostDateStruct?.date, retrievedAt }]
     };
@@ -1844,7 +1847,9 @@ window.GLOSSARY = {
     return { what, n: meds.length };
   }
   function plainConditions(conds) {
-    const raw = [...new Set((conds || []).filter(Boolean))];
+    // The person's own cancer is named first, so a multi-cancer study doesn't lead with someone else's.
+    const re = COND_RE[cancerKey(profile || {})];
+    const raw = [...new Set((conds || []).filter(Boolean))].sort((a, b) => (re ? (re.test(b) - re.test(a)) : 0));
     let plain = [...new Set(raw.map(plainCondition).filter(Boolean))];
     if (plain.length > 1) plain = plain.filter(x => x !== "cancer");
     if (!plain.length) return raw.length ? cut(sentenceCase(raw[0]), 60) : "";
@@ -1941,6 +1946,28 @@ window.GLOSSARY = {
       <span class="small">Contact details come from the registry and haven't been verified by Trialwise.</span></div>`;
     return `<div class="contact soon"><b>Contact through your doctor.</b> ${!ci.fresh ? "This listing may be out of date." : "This listing doesn't name an Australian contact for a recruiting site."}</div>`;
   }
+
+  // ---------- distance from the visitor's postcode ----------
+  // Postcode locations are built in CI from GeoNames (CC BY 4.0) and served from this site; the distance is
+  // worked out in the browser, so the postcode never leaves the device. Site locations are town-level
+  // coordinates from ClinicalTrials.gov (ANZCTR has none), so distances are approximate.
+  let PC = null, pcJob = null;
+  function loadPostcodes() {
+    if (!profile?.postcode) return;
+    pcJob = pcJob || fetch("data/postcodes.json").then(r => r.ok ? r.json() : null).catch(() => null)
+      .then(j => { PC = (j && j.p) || {}; if (cur && Object.keys(PC).length) applyFilters(); });
+  }
+  const km = (a, b) => { const r = x => x * Math.PI / 180, dLat = r(b[0] - a[0]), dLon = r(b[1] - a[1]);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(dLon / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
+  // Nearest Australian site with a location: recruiting sites first, then any listed site.
+  function nearestSite(t) {
+    const o = PC && profile?.postcode && PC[profile.postcode]; if (!o) return null;
+    const sites = (t.au || []).filter(l => l.geo);
+    const pick = list => list.reduce((best, l) => { const d = km(o, l.geo); return !best || d < best.km ? { km: d, site: l } : best; }, null);
+    const rec = pick(sites.filter(l => l.status === "RECRUITING"));
+    return rec ? Object.assign(rec, { recruiting: true }) : pick(sites);
+  }
+  const distText = d => d.km < 5 ? "under 5 km" : `about ${(d.km < 50 ? Math.round(d.km) : Math.round(d.km / 5) * 5).toLocaleString("en-AU")} km`;
 
   // ---------- hospital photos and site shuffler ----------
   // Photos are collected at build time (scripts/hospital_photos.py) and served from this site,
@@ -2055,7 +2082,7 @@ window.GLOSSARY = {
         ${x ? "" : `<button class="tc-mark" type="button" data-save="${idAttr}" aria-pressed="${saved}" aria-label="${saved ? "On my shortlist" : "Save to my shortlist"}" title="${saved ? "On my shortlist" : "Save to my shortlist"}">${BOOKMARK}</button>`}</div>
       ${!x && session && session.prevVisit && session.prevVisit !== session.lastVisit && c.group === "local" && session.seen && !session.seen.includes(t.id) ? `<span class="tag new-tag">New since your last visit</span>` : ""}
       <h3 class="tc-title" id="h-${idAttr}">${gloss(plainTitle(t))}</h3>
-      <p class="tc-loc">${PIN}<span class="tc-site">${here[0] ? esc(here[0].city || here[0].state || "Australia") : "Location not stated"}</span><span class="tc-count">· ${plural(nSites, "site")}</span></p>
+      <p class="tc-loc">${PIN}<span class="tc-site">${here[0] ? esc(here[0].city || here[0].state || "Australia") : "Location not stated"}</span><span class="tc-count">· ${plural(nSites, "site")}</span>${(() => { const d = nearestSite(t); return d ? `<span class="tc-dist">· ${d.recruiting ? "nearest recruiting site" : "nearest listed site"} ${distText(d)} from ${esc(profile.postcode)}${d.site.city ? ` (${esc(d.site.city)})` : ""}</span>` : ""; })()}</p>
       <p class="tc-kind">${esc(studyKind(t))}</p>
       ${plainAim(t) || sentence ? `<p class="tc-purpose">${gloss(plainAim(t) || sentence)}</p>` : ""}
       ${x ? changesHTML(x) : ""}
@@ -2140,15 +2167,21 @@ window.GLOSSARY = {
     const key = cancerKey(p);
     const fresh = t => { const d = toDate(t.updated || t.provenance?.[0]?.snapshot); return d && !isNaN(d) ? -d.getTime() : 0; };
     const maxPh = t => Math.max(0, ...phaseNums(t));
+    const dist = t => nearestSite(t)?.km ?? Infinity;
     const by = {
+      nearest: (a, b) => dist(a.t) - dist(b.t) || a.r - b.r,
       // Suggested: documented condition, then freshness, then stable ID.
-      suggested: (a, b) => a.r - b.r || fresh(a.t) - fresh(b.t),
+      suggested: (a, b) => a.r - b.r || b.f - a.f || fresh(a.t) - fresh(b.t),
       updated: (a, b) => fresh(a.t) - fresh(b.t),
       sites: (a, b) => b.c.recHere.length - a.c.recHere.length || a.r - b.r || fresh(a.t) - fresh(b.t),
       phaseLate: (a, b) => (maxPh(b.t) || -1) - (maxPh(a.t) || -1) || a.r - b.r,
       phaseEarly: (a, b) => (maxPh(a.t) || 9) - (maxPh(b.t) || 9) || a.r - b.r
     }[sort] || ((a, b) => a.r - b.r);
-    return studies.map(t => ({ t, c: classify(t, p.state), r: conditionEvidence(t, key).rank ?? 2 }))
+    // Focus: 1 when every listed condition is the person's cancer (a study about their cancer, not a basket of many).
+    const re = COND_RE[key];
+    const focus = t => { const cs = (t.conditions || []).filter(c => c && !/^(cancer|neoplasms?|tumou?rs?|solid tumou?rs?)$/i.test(c.trim()));
+      return re && cs.length && cs.every(c => re.test(c)) ? 1 : 0; };
+    return studies.map(t => ({ t, c: classify(t, p.state), r: conditionEvidence(t, key).rank ?? 2, f: focus(t) }))
       .sort((a, b) => by(a, b) || String(a.t.id).localeCompare(String(b.t.id)));
   }
   function applyFilters() {
@@ -2197,6 +2230,8 @@ window.GLOSSARY = {
     renderPromo("#resPromo", "results");
     const mb = $("#moreBtn"); if (mb) mb.onclick = () => { shown += 20; applyFilters(); };
     loadPhotos(); if (PHOTOS) document.querySelectorAll("#list .tc-media").forEach(m => paintSite(m));
+    loadPostcodes();
+    const near = $('#sortBy option[value="nearest"]'); if (near) near.hidden = !(PC && profile?.postcode && PC[profile.postcode]);
     if (document.body.dataset.view === "results") fillSide("matches", session ? unreadCount() : 0);
   }
   // Empty local results: say exactly what was and wasn't checked. Never "no trials".
@@ -2222,9 +2257,11 @@ window.GLOSSARY = {
     // ANZCTR is optional: no copy configured is normal and isn't flagged. Only a failed load is.
     if (!cur.anzOk && anzError !== "missing") n.push(`<div class="notice warn">We couldn't load our copy of the Australian registry (ANZCTR), so studies listed only on ANZCTR aren't in these results. That doesn't mean there are none. <a href="${anzSearchUrl()}" target="_blank" rel="noopener">Search ANZCTR for ${esc(anzTerm())}</a></div>`);
     $("#srcNotice").innerHTML = n.join("");
+    const geoNote = PC && profile?.postcode && PC[profile.postcode] ? ` Distances are approximate: they use postcode locations from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0) and town-level site locations, and are worked out on your device.` : "";
     $("#ctNote").innerHTML = cur.ctOk
       ? `<a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a> ${cur.cached ? `results retrieved at ${fmtStamp(cur.at)} (a saved copy from earlier in this visit). <button class="link-btn" data-retry>Refresh now</button>` : `checked at ${fmtStamp(cur.at)}.`} Each study also shows when its registry record was last updated.`
       : `ClinicalTrials.gov could not be reached.`;
+    if (geoNote) $("#ctNote").insertAdjacentHTML("beforeend", geoNote);
     $("#anzNote").innerHTML = anz
       ? `Includes studies from <a href="https://www.anzctr.org.au/" target="_blank" rel="noopener">ANZCTR</a>, the Australian registry, from our copy dated <b>${fmtDate(anz.snapshot)}</b>. ANZCTR has no live feed or site-level status, so confirm these studies' status with the study team. Studies on both registries are shown once, with both records.`
       : `Some Australian studies are only on the Australian registry, ANZCTR. <a href="${anzSearchUrl()}" target="_blank" rel="noopener">Search ANZCTR for ${esc(anzTerm())}</a>.`;

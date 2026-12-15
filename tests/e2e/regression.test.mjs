@@ -528,3 +528,32 @@ test("T51 US-tool gaps: treatment approach filter, travel and costs note, free n
   assert.ok(await p.locator("#view-results .res-help").isVisible());
   await clean(p);
 });
+
+test("T52 distance from postcode: nearest recruiting site on the card, nearest-first sort, attribution; no postcode, no distance", async () => {
+  const reg = registry();
+  reg.postcodes = { "2145": [-33.8, 150.97] };
+  const g = (facility, city, status, lat, lon) => ({ ...loc(facility, city, "New South Wales", status), geoPoint: { lat, lon } });
+  reg.extra.push(ctStudy({ id: "DEMO-D01", title: "DEMO D01 far study", status: "RECRUITING", minAge: "18 Years",
+    locations: [g("Example Hospital Far", "Newcastle", "RECRUITING", -32.93, 151.78)] }));
+  reg.extra.push(ctStudy({ id: "DEMO-D02", title: "DEMO D02 near study", status: "RECRUITING", minAge: "18 Years",
+    locations: [g("Example Hospital Near", "Westmead", "RECRUITING", -33.81, 150.99), g("Example Hospital Closed", "Parramatta", "COMPLETED", -33.8, 150.97)] }));
+  const p = await openPage(browser, { reg, storage: { "tw.profile.v2": { who: "self", cancer: "breast", spread: "unsure", treated: "unsure", state: "NSW", postcode: "2145" } }, hash: "#my" });
+  await p.waitForFunction(() => document.querySelector('#list .tcard[data-id="DEMO-D02"] .tc-dist'));
+  const near = await p.textContent('#list .tcard[data-id="DEMO-D02"] .tc-dist');
+  assert.match(near, /nearest recruiting site under 5 km from 2145 \(Westmead\)/);
+  assert.match(await p.textContent('#list .tcard[data-id="DEMO-D01"] .tc-dist'), /about 1\d\d km from 2145 \(Newcastle\)/);
+  assert.match(await p.textContent("#ctNote"), /GeoNames/);
+  await p.click("#rcWrap summary");
+  assert.equal(await p.locator('#sortBy option[value="nearest"]').evaluate(o => o.hidden), false);
+  await p.selectOption("#sortBy", "nearest"); await p.waitForTimeout(100);
+  const ids = await p.$$eval("#list .tcard", els => els.map(e => e.dataset.id));
+  assert.ok(ids.indexOf("DEMO-D02") < ids.indexOf("DEMO-D01"), "nearer study first");
+  assert.equal(ids[0], "DEMO-D02", "only studies with a site location get a distance; nearest is first");
+  await clean(p);
+  // Without a postcode: no distance, no nearest sort.
+  const q = await openPage(browser, { reg: Object.assign(registry(), { postcodes: reg.postcodes, extra: reg.extra }) });
+  await results(q);
+  assert.equal(await q.locator("#list .tc-dist").count(), 0);
+  assert.equal(await q.locator('#sortBy option[value="nearest"]').evaluate(o => o.hidden), true);
+  await clean(q);
+});

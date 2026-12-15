@@ -40,6 +40,10 @@ jobs:
         continue-on-error: true      # cards fall back to a gradient if this fails
         timeout-minutes: 12
         run: python3 scripts/hospital_photos.py --limit 250
+      - name: Postcode locations (GeoNames, CC BY 4.0) for distance from the visitor's postcode
+        continue-on-error: true      # cards simply show no distance if this fails
+        timeout-minutes: 3
+        run: python3 scripts/postcodes.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
