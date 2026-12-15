@@ -310,8 +310,6 @@ async function codeSignIn(page, email, { name = "", alerts = null } = {}) {
   await page.fill("#authEmailIn", email); await page.click("#authEmail button[type=submit]");
   await page.waitForSelector("#authShown");
   assert.equal(await page.locator("#authSheet input[type=password]").count(), 0, "no password field");
-  await page.fill("#authCodeIn", "000000"); await page.click("#authCode button[type=submit]");
-  assert.match(await page.textContent("#authErr"), /didn't match/);
   await page.fill("#authCodeIn", await page.textContent("#authShown")); await page.click("#authCode button[type=submit]");
   if (await page.locator("#authSetup").count()) {
     if (name) await page.fill("#authName", name);
@@ -533,9 +531,14 @@ test("T51 US-tool gaps: treatment approach filter, travel and costs note, free n
   assert.match(travel, /Travel and costs/);
   assert.match(travel, /IPTAAS/); assert.match(travel, /non-commercial/); assert.match(travel, /100 km/);
   assert.equal(await card.locator('.tc-travel a[href^="https://www.iptaas.health.nsw.gov.au/"]').count(), 1);
-  // Free, non-recruiting human help line on My matches.
-  assert.equal(await p.locator('#view-results .res-help a[href="tel:131120"]').count(), 1);
-  assert.ok(await p.locator("#view-results .res-help").isVisible());
+  // Sources moved to their own page, linked from the footer and a one-line note under the matches.
+  assert.equal(await p.locator("#view-results .res-help").count(), 0);
+  assert.equal(await p.locator("#view-results .sources").count(), 0);
+  await p.click('footer a[href="#sources"]');
+  await p.waitForSelector("#view-sources:not(.hidden)");
+  assert.match(await p.textContent("#view-sources h1"), /Where these studies come from/);
+  assert.match(await p.textContent("#ctNote"), /ClinicalTrials\.gov (checked|results retrieved)/);
+  assert.match(await p.textContent("#view-sources"), /not a recommendation/);
   await clean(p);
 });
 
@@ -566,4 +569,46 @@ test("T52 distance from postcode: nearest recruiting site on the card, nearest-f
   assert.equal(await q.locator("#list .tc-dist").count(), 0);
   assert.equal(await q.locator('#sortBy option[value="nearest"]').evaluate(o => o.hidden), true);
   await clean(q);
+});
+
+test("T53 My next steps: history, one Now card, Up next, dismissible why, picked-for-you; guests see none", async () => {
+  const prof = { who: "self", cancer: "breast", spread: "unsure", treated: "unsure", state: "NSW" };
+  const p = await openPage(browser, { storage: { "tw.profile.v2": prof }, hash: "#my" });
+  await p.waitForSelector("#mySteps .step-now");
+  assert.match(await p.textContent("#stepsH"), /Good to see you/);
+  assert.match(await p.textContent("#mySteps .steps-hist summary"), /1 completed/);
+  assert.match(await p.textContent("#mySteps .step-now h3"), /Look through your matches/);
+  assert.match(await p.textContent("#mySteps .step-next"), /Up next: Save the studies/);
+  assert.match(await p.textContent("#mySteps .steps-pick"), /Picked for you/);
+  // Dismiss the explainer; it stays dismissed after a reload.
+  await p.click("#mySteps [data-why-hide]");
+  assert.equal(await p.locator("#mySteps .step-why").count(), 0);
+  // Opening a study completes the step.
+  await p.waitForSelector("#list details.full");
+  await p.locator("#list details.full").first().evaluate(d => { d.open = true; });
+  await p.waitForFunction(() => /Save the studies/.test(document.querySelector("#mySteps .step-now h3")?.textContent || ""));
+  assert.match(await p.textContent("#mySteps .steps-hist summary"), /2 completed/);
+  assert.equal(await p.locator("#mySteps .step-why").count(), 1, "the next step's explainer still shows");
+  await p.reload(); await p.waitForSelector("#mySteps .step-now");
+  assert.match(await p.textContent("#mySteps .step-now h3"), /Save the studies/);
+  await clean(p);
+  const g = await openPage(browser, { storage: { "tw.profile.v2": prof }, hash: "#my", signedIn: false });
+  await g.waitForTimeout(800);
+  assert.equal(await g.locator("#mySteps .steps-card").count(), 0);
+  await clean(g);
+});
+
+test("T54 preview sign-in from See your matches still asks for an email but accepts anything", async () => {
+  const p = await openPage(browser, { signedIn: false }); await results(p);
+  if (!(await p.locator("#authSheet[open]").count())) await p.click('[data-signin="results"]');
+  await p.waitForSelector("#authSheet[open] #authEmailIn");
+  assert.match(await p.textContent("#authTitle"), /See your matches/);
+  assert.match(await p.textContent("#authSheet"), /Type any email address and any code/);
+  await p.fill("#authEmailIn", "not an email"); await p.click("#authEmail button[type=submit]");
+  await p.waitForSelector("#authCodeIn");
+  await p.fill("#authCodeIn", "1"); await p.click("#authCode button[type=submit]");
+  if (await p.locator("#authSetup").count()) await p.click("#authSetup button[type=submit]");
+  await p.waitForFunction(() => !document.querySelector("#authSheet[open]"));
+  await p.waitForSelector("#list .tcard");
+  await clean(p);
 });
