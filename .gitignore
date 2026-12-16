@@ -3,3 +3,4 @@ site/img/hospitals/
 site/data/hospital-photos.json
 .claude/worktrees/
 site/data/postcodes.json
+site/data/site-status.json

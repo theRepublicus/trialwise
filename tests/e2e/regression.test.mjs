@@ -650,3 +650,46 @@ test("T56 matching framework: spread sites aren't primary cancers, lung type isn
   assert.match((await card("DEMO-M01")).pill, /Recruiting in NSW/);
   await clean(p);
 });
+
+// ---------- Live site status: confirmations from data/site-status.json ----------
+test("T57 site confirmations: confirmed-open outranks registry, closed sites and studies hidden, old confirmations lapse", async () => {
+  const day = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+  const site = (city, status = "RECRUITING") => ({ facility: `Example ${city} Hospital`, city, state: "New South Wales", country: "Australia", status, contacts: [] });
+  const S = [
+    ctStudy({ id: "DEMO-C01", title: "DEMO C01 confirmed open", status: "RECRUITING", minAge: "18 Years", updated: "2026-01-10", locations: [site("Sydney")] }),
+    ctStudy({ id: "DEMO-C02", title: "DEMO C02 overall status unknown", status: "UNKNOWN", minAge: "18 Years", locations: [site("Penrith")] }),
+    ctStudy({ id: "DEMO-C03", title: "DEMO C03 one site closed", status: "RECRUITING", minAge: "18 Years", locations: [site("Newcastle"), site("Wollongong")] }),
+    ctStudy({ id: "DEMO-C04", title: "DEMO C04 closed everywhere", status: "RECRUITING", minAge: "18 Years", locations: [site("Dubbo")] }),
+    ctStudy({ id: "DEMO-C05", title: "DEMO C05 old confirmation", status: "RECRUITING", minAge: "18 Years", locations: [site("Orange")] }),
+    ctStudy({ id: "DEMO-C06", title: "DEMO C06 registry only", status: "RECRUITING", minAge: "18 Years", updated: "2026-12-10", locations: [site("Tamworth")] })
+  ];
+  const conf = (id, city, status, d, extra = {}) => Object.assign({ trialId: id, facility: `Example ${city} Hospital`, city, state: "NSW", status, source: "site", method: "phone", confirmedAt: day(d) }, extra);
+  const statusFile = { generated: day(0), maxAgeDays: 60, sites: [
+    conf("DEMO-C01", "Sydney", "recruiting", 5, { notes: "Referral from your oncologist needed" }),
+    conf("DEMO-C02", "Penrith", "recruiting", 3, { source: "sponsor", method: "sponsor_list" }),
+    conf("DEMO-C03", "Newcastle", "closed", 2),
+    conf("DEMO-C04", "Dubbo", "closed", 4),
+    conf("DEMO-C05", "Orange", "recruiting", 90)
+  ] };
+  const p = await openPage(browser, {});
+  await p.route("**/data/site-status.json", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(statusFile) }));
+  await p.route("https://clinicaltrials.gov/**", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ studies: new URL(r.request().url()).searchParams.get("countTotal") ? [] : S }) }));
+  await search(p, { cancer: "breast", state: "NSW" });
+  await p.waitForSelector('#list .tcard[data-id="DEMO-C06"]');
+  const ids = await p.$$eval("#list .tcard", els => els.map(e => e.dataset.id));
+  const card = id => p.$eval(`#list .tcard[data-id="${id}"]`, el => ({ pill: el.querySelector(".tc-top .pill").innerText, title: el.querySelector(".tc-top .pill").title, text: el.textContent }));
+  const c1 = await card("DEMO-C01");
+  assert.match(c1.pill, /Confirmed open in NSW · \d+ \w+/, c1.pill); assert.match(c1.title, /Open in NSW: confirmed with the site/);
+  assert.match(c1.text, /✓ Confirmed with the site/); assert.match(c1.text, /Referral from your oncologist needed/);
+  assert.ok(ids.indexOf("DEMO-C01") < ids.indexOf("DEMO-C06"), "confirmed-open ranks above a newer registry-only study: " + ids);
+  assert.match((await card("DEMO-C02")).title, /confirmed with the sponsor/, "a sponsor confirmation resolves an unknown overall status");
+  const c3 = await card("DEMO-C03");
+  assert.doesNotMatch(c3.text, /Example Newcastle Hospital/); assert.match(c3.text, /1 site confirmed closed is not shown/);
+  assert.ok(!ids.includes("DEMO-C04"), "closed at every site: hidden");
+  assert.match(await p.textContent("#closedNote"), /1 study confirmed closed at every Australian site is not shown/);
+  const c5 = await card("DEMO-C05");
+  assert.match(c5.pill, /^\W*Recruiting in NSW/); assert.match(c5.title, /Registry reports recruiting/); assert.match(c5.text, /over 60 days ago/);
+  assert.match((await card("DEMO-C06")).text, /not confirmed with the site/);
+  assert.deepEqual(p.errors, []);
+  await clean(p);
+});

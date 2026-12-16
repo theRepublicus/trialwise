@@ -1124,6 +1124,10 @@ header.top .top-ctas a:hover, header.top .top-ctas a[aria-current="page"] { text
   .mw-ex { padding: 16px; }
   .mw-lede { font-size: 17px; }
 }
+.site-table tr.conf td { background: #f3f8f4; }
+.conf-line { color: #186b41; font-weight: 700; display: inline-block; }
+.conf-note { display: block; color: #4b5563; }
+.conf-hidden { color: #4b5563; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -1345,6 +1349,14 @@ header.top .top-ctas a:hover, header.top .top-ctas a[aria-current="page"] { text
       <p>The largest public registry, run by the US National Library of Medicine. It includes many Australian studies. We check it live each time you search, and show each Australian site's recruiting status as the registry reports it. Each study shows when its record was last updated. <a href="https://clinicaltrials.gov" target="_blank" rel="noopener">Visit ClinicalTrials.gov</a></p>
       <h2>ANZCTR, the Australian registry</h2>
       <p>The Australian New Zealand Clinical Trials Registry. Some Australian studies are only listed here. ANZCTR has no live feed, so we use a copy and show the date it was taken. It doesn't give a status for each site, so confirm whether a study is open with the study team. Studies on both registries are shown once, with both records. <a href="https://www.anzctr.org.au/" target="_blank" rel="noopener">Visit ANZCTR</a></p>
+      <h2>Confirmed with the site</h2>
+      <p>Registries are often out of date, so we contact trial sites to check. Each site shows one of three levels:</p>
+      <ul>
+        <li><b>✓ Confirmed with the site</b> (or the sponsor), with the date. A confirmation counts for 60 days; after that we fall back to the registry.</li>
+        <li><b>Registry says</b>: the registry's wording, not yet confirmed with the site.</li>
+        <li><b>Status not stated</b>: neither tells us. Ask the study team.</li>
+      </ul>
+      <p>Sites confirmed closed are hidden, and so are studies confirmed closed at every Australian site.</p>
       <h2>Distances</h2>
       <p>If you give a postcode, distances use postcode locations from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0) and town-level site locations. They are approximate and worked out on your device.</p>
       <h2>What a listing doesn't tell you</h2>
@@ -1771,6 +1783,41 @@ window.GLOSSARY = {
     return ct.concat(extra);
   }
 
+  // ---------- Site confirmations: data/site-status.json, built in CI from data/site-status.csv ----------
+  // A confirmation from the site (or sponsor) overrides the registry's site status for 60 days, then lapses
+  // back to the registry wording. Confirmed-closed sites are hidden.
+  let confirms = { map: new Map(), maxAgeDays: 60 }, confirmsPromise = null;
+  const CONF_STATUS = { recruiting: "RECRUITING", not_yet: "NOT_YET_RECRUITING", paused: "SUSPENDED", closed: "COMPLETED" };
+  const CONF_LABEL = { recruiting: "Open", not_yet: "Not open yet", paused: "Paused", closed: "Closed" };
+  function loadConfirms() {
+    if (confirmsPromise) return confirmsPromise;
+    confirmsPromise = (async () => {
+      try {
+        const r = await fetch("data/site-status.json", { cache: "no-cache" });
+        if (!r.ok) { confirmsPromise = null; return confirms; }     // retry on the next search
+        const j = await r.json(), map = new Map();
+        (j.sites || []).forEach(x => map.set(clean(x.trialId) + "#" + siteKey(x), x));
+        confirms = { map, maxAgeDays: j.maxAgeDays || 60 };
+      } catch { confirmsPromise = null; /* no confirmations: registry wording only */ }
+      return confirms;
+    })();
+    return confirmsPromise;
+  }
+  const daysSince = iso => (Date.now() - new Date(String(iso) + "T00:00:00").getTime()) / 864e5;
+  function confirmSites(t) {
+    if (!confirms.map.size) return t.au || [];
+    const ids = [t.id, ...(t.secondaryIds || []), ...(t.provenance || []).map(x => x.id)].filter(Boolean).map(clean);
+    return (t.au || []).map(l => {
+      const x = ids.map(i => confirms.map.get(i + "#" + siteKey(l))).find(Boolean);
+      if (!x || !CONF_STATUS[x.status]) return l;
+      if (daysSince(x.confirmedAt) > confirms.maxAgeDays) return Object.assign({}, l, { confirmStale: x.confirmedAt });
+      return Object.assign({}, l, { status: CONF_STATUS[x.status], statusSource: x.source === "sponsor" ? "SPONSOR" : "SITE",
+        registryStatus: normStatus(l.status), confirmedAt: x.confirmedAt, confirmedStatus: x.status, confirmNote: x.notes || "" });
+    });
+  }
+  const confirmWho = l => l.statusSource === "SPONSOR" ? "the sponsor" : "the site";
+  const latestConfirm = ls => ls.map(l => l.confirmedAt).filter(Boolean).sort().pop();
+
   // ---------- classification (pure) ----------
   const BASKET = /solid tumou?r|neoplasm|multiple cancer|advanced cancer|various cancer|any cancer|basket/i;
   const GENERIC = /^(research site|local institution|investigational site|study site|site\b|clinical site|\s*$)/i;
@@ -1784,7 +1831,9 @@ window.GLOSSARY = {
   function classify(t, state) {
     const g = normStatus(t.status);
     const any = !state || state === "any";
-    const sites = dedupSites(t.au);
+    const allSites = dedupSites(confirmSites(t));
+    const sites = allSites.filter(l => l.confirmedStatus !== "closed");
+    const hiddenClosed = allSites.length - sites.length;
     const here = any ? sites : sites.filter(l => l.state === state);
     const away = any ? [] : sites.filter(l => l.state && l.state !== state);
     const unplaced = any ? [] : sites.filter(l => !l.state);          // site listed without a state: location unknown
@@ -1793,7 +1842,10 @@ window.GLOSSARY = {
     // "open" = the overall status doesn't rule recruitment out. UNKNOWN overall status is not treated as open or closed.
     const open = !CLOSED.has(g) && g !== "ACTIVE_NOT_RECRUITING" && g !== "ENROLLING_BY_INVITATION";
     let group, conflict = false, reason = null;
-    if (recHere.length && g === "RECRUITING") group = "local";
+    const confHere = recHere.filter(l => l.confirmedAt);
+    if (allSites.length && !sites.length) group = "hidden";                 // confirmed closed at every Australian site
+    else if (confHere.length) group = "local";                              // a site confirmation outranks registry wording
+    else if (recHere.length && g === "RECRUITING") group = "local";
     else if (recHere.length && g === "UNKNOWN") { group = "verify"; reason = "global"; }
     else if (recHere.length) { group = "verify"; conflict = true; reason = "conflict"; }
     else if (here.some(l => l.status === "NOT_YET_RECRUITING") && (g === "RECRUITING" || g === "NOT_YET_RECRUITING")) group = "soon";
@@ -1805,10 +1857,12 @@ window.GLOSSARY = {
     // cancer (e.g. a breast study listing lung metastases, for someone with lung cancer) moves to "needs checking".
     const ck = cancerKey(profile || {});
     if (group === "local" && ck !== "unsure" && conditionEvidence(t, ck).kind === "unknown") { group = "verify"; reason = "condition"; }
-    return { group, conflict, reason, global: g, any, state, sites, here, away, unplaced, recHere, recAway };
+    return { group, conflict, reason, global: g, any, state, sites, here, away, unplaced, recHere, recAway, confHere, hiddenClosed, allSites };
   }
   function localLabel(c) {
     const where = c.any ? "Australia" : c.state;
+    if (c.group === "hidden") return ["not", `Closed at every Australian site (confirmed ${fmtDate(latestConfirm(c.allSites))})`];
+    if (c.group === "local" && c.confHere.length) return ["rec", `Open in ${where}: confirmed with ${confirmWho(c.confHere[0])} ${fmtDate(latestConfirm(c.confHere))}`];
     if (c.group === "local") return ["rec", `Registry reports recruiting in ${where}`];
     if (c.group === "soon") return ["soon", `Not yet recruiting in ${where}`];
     if (c.group === "verify") return ["unk", { conflict: "Needs checking: registry information conflicts", global: "Needs checking: overall study status not stated",
@@ -1873,7 +1927,9 @@ window.GLOSSARY = {
     const out = [];
     const cond = conditionEvidence(t, cancerKey(p));
     out.push(cond);
-    const loc = { local: ["listed", `Registry reports recruiting at ${plural(c.recHere.length, "site")} in ${c.any ? "Australia" : c.state}`],
+    const loc = { local: ["listed", c.confHere.length ? `Confirmed open with ${confirmWho(c.confHere[0])} on ${fmtDate(latestConfirm(c.confHere))}, at ${plural(c.confHere.length, "site")} in ${c.any ? "Australia" : c.state}`
+        : `Registry reports recruiting at ${plural(c.recHere.length, "site")} in ${c.any ? "Australia" : c.state}`],
+      hidden: ["unknown", `Confirmed closed at every Australian site on ${fmtDate(latestConfirm(c.allSites))}`],
       soon: ["unknown", `A site in ${c.state} is listed as not yet recruiting`],
       verify: ["unknown", c.reason === "conflict" ? `A site is listed as recruiting, but the study's overall status is “${STATUS_LABEL[c.global]}”. Check with the study team.`
         : c.reason === "global" ? `A site is listed as recruiting, but the study's overall status isn't stated. Check with the study team.`
@@ -2216,9 +2272,13 @@ window.GLOSSARY = {
     const sorted = c.sites.slice().sort((a, b) => (b.state === c.state) - (a.state === c.state) || ["rec", "soon", "unk", "not", "closed"].indexOf(STATUS_KEY[a.status]) - ["rec", "soon", "unk", "not", "closed"].indexOf(STATUS_KEY[b.status]) || (a.state || "").localeCompare(b.state || ""));
     if (!sorted.length) return `<p>No Australian site is named in the listing. Ask the study team where it runs.</p>`;
     const src = l => l.statusSource === "CTGOV" ? "ClinicalTrials.gov" : isANZ(t) || !l.statusSource ? "not stated" : l.statusSource;
-    return `<table class="site-table"><thead><tr><th scope="col">Site</th><th scope="col">Place</th><th scope="col">Site status (registry wording)</th></tr></thead><tbody>${sorted.map(l => {
+    const cell = l => {
       const k = STATUS_KEY[l.status];
-      return `<tr><td>${esc(GENERIC.test(l.facility || "") ? "Site name not published" : l.facility)}</td><td>${esc([l.city, l.state].filter(Boolean).join(", ") || "Australia")}</td><td><span class="s-${k}"><i class="sdot ${k}" aria-hidden="true"></i> ${STATUS_LABEL[l.status]}</span>${l.status !== "UNKNOWN" ? ` <span class="small">(${esc(l.status)}, ${esc(src(l))})</span>` : ""}</td></tr>`; }).join("")}</tbody></table>`;
+      if (l.confirmedAt) return `<span class="s-${k}"><i class="sdot ${k}" aria-hidden="true"></i> ${CONF_LABEL[l.confirmedStatus]}</span> <span class="small conf-line">✓ Confirmed with ${confirmWho(l)}, ${fmtDate(l.confirmedAt)}</span>${l.confirmNote ? `<span class="small conf-note">${esc(l.confirmNote)}</span>` : ""}`;
+      return `<span class="s-${k}"><i class="sdot ${k}" aria-hidden="true"></i> ${STATUS_LABEL[l.status]}</span>${l.status !== "UNKNOWN" ? ` <span class="small">(${esc(l.status)}, ${esc(src(l))}, not confirmed with the site)</span>` : ""}${l.confirmStale ? ` <span class="small warn-text">Last confirmed ${fmtDate(l.confirmStale)}, over ${confirms.maxAgeDays} days ago</span>` : ""}`;
+    };
+    return `<table class="site-table"><thead><tr><th scope="col">Site</th><th scope="col">Place</th><th scope="col">Site status</th></tr></thead><tbody>${sorted.map(l =>
+      `<tr${l.confirmedAt ? ' class="conf"' : ""}><td>${esc(GENERIC.test(l.facility || "") ? "Site name not published" : l.facility)}</td><td>${esc([l.city, l.state].filter(Boolean).join(", ") || "Australia")}</td><td>${cell(l)}</td></tr>`).join("")}</tbody></table>${c.hiddenClosed ? `<p class="small conf-hidden">${plural(c.hiddenClosed, "site")} confirmed closed ${c.hiddenClosed === 1 ? "is" : "are"} not shown.</p>` : ""}`;
   }
   function changesHTML(x) {
     if (!x?.changes?.length) return "";
@@ -2265,7 +2325,7 @@ window.GLOSSARY = {
     const whyLi = e => `<li class="r-${e.kind}"><span class="ic" aria-hidden="true">${ICON[e.kind]}</span><span>${esc(e.text)}</span></li>`;
     const top = ev.slice(0, 3), rest = ev.slice(3, 8);
     const sentence = t.summary ? firstSentence(t.summary) : "";
-    const shortLabel = sl.replace(/^Registry reports recruiting/, "Recruiting");
+    const shortLabel = sl.replace(/^Registry reports recruiting/, "Recruiting").replace(/^Open in (.+): confirmed with the (?:site|sponsor) (\d+ \w+) \d{4}$/, "Confirmed open in $1 · $2");
     const here = c.recHere.length ? c.recHere : c.here.length ? c.here : c.sites;
     const nSites = c.recHere.length || c.here.length || c.sites.length;
     return `<article class="tcard st-${sk}" data-id="${idAttr}" aria-labelledby="h-${idAttr}">
@@ -2369,7 +2429,7 @@ window.GLOSSARY = {
     const by = {
       nearest: (a, b) => dist(a.t) - dist(b.t) || a.r - b.r,
       // Suggested: documented condition, then freshness, then stable ID.
-      suggested: (a, b) => a.r - b.r || b.f - a.f || fresh(a.t) - fresh(b.t),
+      suggested: (a, b) => (b.c.confHere.length > 0) - (a.c.confHere.length > 0) || a.r - b.r || b.f - a.f || fresh(a.t) - fresh(b.t),
       updated: (a, b) => fresh(a.t) - fresh(b.t),
       sites: (a, b) => b.c.recHere.length - a.c.recHere.length || a.r - b.r || fresh(a.t) - fresh(b.t),
       phaseLate: (a, b) => (maxPh(b.t) || -1) - (maxPh(a.t) || -1) || a.r - b.r,
@@ -2386,7 +2446,9 @@ window.GLOSSARY = {
     if (!cur) return;
     const p = profile || {}; const any = !p.state || p.state === "any"; const st = any ? "Australia" : p.state;
     const f = filterState();
-    const all = orderStudies(cur.studies, p, f.sort);
+    const ranked = orderStudies(cur.studies, p, f.sort);
+    const closedAll = ranked.filter(r => r.c.group === "hidden").length;
+    const all = ranked.filter(r => r.c.group !== "hidden");
     const rows = all.filter(r => passes(r.t, f));
     const hiddenByFilters = all.length - rows.length;
     const filtering = !!(f.type || f.phase || f.approach || f.text || f.fresh);
@@ -2415,6 +2477,7 @@ window.GLOSSARY = {
     if (!ordered.length && hiddenByFilters) {
       html = `<div class="empty card" id="noMatch"><h2>No studies match your filters.</h2><p>${plural(hiddenByFilters, "study is", "studies are")} hidden by the filters you chose. This isn't a finding that there are no trials.</p><button class="btn primary" data-clear-filters>Clear sort and filters</button></div>`;
     } else if (!groups.local.length) html = noLocalHTML(groups, any, st, filtering && localAll > 0) + html;
+    if (closedAll) html += `<p class="small conf-hidden" id="closedNote">${plural(closedAll, "study", "studies")} confirmed closed at every Australian site ${closedAll === 1 ? "is" : "are"} not shown.</p>`;
     $("#list").innerHTML = html;
     const sites = groups.local.reduce((n, r) => n + r.c.recHere.length, 0);
     const anzCount = cur.studies.filter(t => t.provenance.some(x => x.source === "ANZCTR")).length;
@@ -2494,7 +2557,7 @@ window.GLOSSARY = {
     $("#status").textContent = "Checking the registries…";
     const [ct] = await Promise.allSettled([
       fetchStudies({ "query.cond": key, "query.locn": "Australia", "filter.overallStatus": "RECRUITING,NOT_YET_RECRUITING,UNKNOWN", sort: "LastUpdatePostDate:desc" }, searchCtrl.signal),
-      loadAnz()
+      loadAnz(), loadConfirms()
     ]);
     if (gen !== searchGen || cancerQuery(profile || {}) !== key) return; // a newer search or changed answers: drop this response
     const ctOk = ct.status === "fulfilled";
@@ -3283,6 +3346,7 @@ window.GLOSSARY = {
     // Touch screens: drift with scroll instead of the pointer.
     if (matchMedia("(hover: none)").matches) addEventListener("scroll", () => { const r = hero.getBoundingClientRect(); aim(0, Math.max(-1, Math.min(1, -r.top / r.height * 2))); }, { passive: true });
   })();
+  loadConfirms().then(c => { if (c.map.size && ['shortlist', 'my', 'results'].includes(document.body.dataset.view)) route(); });
   function route() {
     let [rawV, qs] = (location.hash || "#home").slice(1).split("?");
     if (rawV === "words") { rawV = "resources/words"; history.replaceState(null, "", "#resources/words"); }   // old Medical words link

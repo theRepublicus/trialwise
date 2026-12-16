@@ -36,6 +36,8 @@ jobs:
           else
             echo "No ANZCTR export in data/raw; site will show ClinicalTrials.gov results only."
           fi
+      - name: Site confirmations (data/site-status.csv -> site/data/site-status.json; fails on any invalid row)
+        run: python3 scripts/site_status.py data/site-status.csv
       - name: Hospital photos (free-licence, served from this site so browsers never contact Wikipedia)
         continue-on-error: true      # cards fall back to a gradient if this fails
         timeout-minutes: 12
