@@ -677,9 +677,10 @@ test("T57 site confirmations: confirmed-open outranks registry, closed sites and
   await search(p, { cancer: "breast", state: "NSW" });
   await p.waitForSelector('#list .tcard[data-id="DEMO-C06"]');
   const ids = await p.$$eval("#list .tcard", els => els.map(e => e.dataset.id));
-  const card = id => p.$eval(`#list .tcard[data-id="${id}"]`, el => ({ pill: el.querySelector(".tc-top .pill").innerText, title: el.querySelector(".tc-top .pill").title, text: el.textContent }));
+  const card = id => p.$eval(`#list .tcard[data-id="${id}"]`, el => ({ pill: el.querySelector(".tc-top .pill").innerText, title: el.querySelector(".tc-top .pill").title, badge: el.querySelector(".tc-top .vbadge").className + "|" + el.querySelector(".tc-top .vbadge").innerText, text: el.textContent }));
   const c1 = await card("DEMO-C01");
-  assert.match(c1.pill, /Confirmed open in NSW · \d+ \w+/, c1.pill); assert.match(c1.title, /Open in NSW: confirmed with the site/);
+  assert.match(c1.pill, /Recruiting in NSW/, c1.pill); assert.match(c1.title, /Open in NSW: confirmed with the site/);
+  assert.match(c1.badge, /is-verified\|[\s\S]*Verified\s*· \d+ \w+/, c1.badge);
   assert.match(c1.text, /✓ Confirmed with the site/); assert.match(c1.text, /Referral from your oncologist needed/);
   assert.ok(ids.indexOf("DEMO-C01") < ids.indexOf("DEMO-C06"), "confirmed-open ranks above a newer registry-only study: " + ids);
   assert.match((await card("DEMO-C02")).title, /confirmed with the sponsor/, "a sponsor confirmation resolves an unknown overall status");
@@ -688,7 +689,9 @@ test("T57 site confirmations: confirmed-open outranks registry, closed sites and
   assert.ok(!ids.includes("DEMO-C04"), "closed at every site: hidden");
   assert.match(await p.textContent("#closedNote"), /1 study confirmed closed at every Australian site is not shown/);
   const c5 = await card("DEMO-C05");
-  assert.match(c5.pill, /^\W*Recruiting in NSW/); assert.match(c5.title, /Registry reports recruiting/); assert.match(c5.text, /over 60 days ago/);
+  assert.match(c5.pill, /^\W*Recruiting in NSW/); assert.match(c5.title, /Registry reports recruiting/);
+  assert.match(c5.badge, /is-unverified\|Unverified/, "a lapsed confirmation is unverified: " + c5.badge);
+  assert.match((await card("DEMO-C03")).badge, /is-unverified/, "only a closed confirmation: unverified"); assert.match(c5.text, /over 60 days ago/);
   assert.match((await card("DEMO-C06")).text, /not confirmed with the site/);
   assert.deepEqual(p.errors, []);
   await clean(p);

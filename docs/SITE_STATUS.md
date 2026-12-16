@@ -10,6 +10,8 @@ Registries lag. Trialwise shows a site as **confirmed** only when someone has ch
 3. To re-confirm a site, add a new row. The newest row for that site wins, and the older rows stay as history.
 
 ## What people see
+Each study card has a badge: **Verified** (dark blue, with the date) when a site or the sponsor confirmed an open site within 60 days, otherwise **Unverified** (grey).
+
 | Data | Shown as |
 |---|---|
 | Confirmed within 60 days | "✓ Confirmed with the site, 11 Dec 2026" (or "with the sponsor"), plus any note |

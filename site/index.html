@@ -1128,6 +1128,11 @@ header.top .top-ctas a:hover, header.top .top-ctas a[aria-current="page"] { text
 .conf-line { color: #186b41; font-weight: 700; display: inline-block; }
 .conf-note { display: block; color: #4b5563; }
 .conf-hidden { color: #4b5563; margin-top: 8px; }
+.tc-badges { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 0; min-width: 0; }
+.vbadge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.5; margin-right: 8px; white-space: nowrap; }
+.vbadge.is-verified { background: #142454; color: #fff; }
+.vbadge.is-unverified { background: #eceef1; color: #4b5563; }
+.vbadge .vb-date { font-weight: 400; }
 </style>
 </head>
 <body>
@@ -2325,7 +2330,12 @@ window.GLOSSARY = {
     const whyLi = e => `<li class="r-${e.kind}"><span class="ic" aria-hidden="true">${ICON[e.kind]}</span><span>${esc(e.text)}</span></li>`;
     const top = ev.slice(0, 3), rest = ev.slice(3, 8);
     const sentence = t.summary ? firstSentence(t.summary) : "";
-    const shortLabel = sl.replace(/^Registry reports recruiting/, "Recruiting").replace(/^Open in (.+): confirmed with the (?:site|sponsor) (\d+ \w+) \d{4}$/, "Confirmed open in $1 · $2");
+    const shortLabel = sl.replace(/^Registry reports recruiting/, "Recruiting").replace(/^Open in (.+): confirmed with .*$/, "Recruiting in $1");
+    // Verified = a site (or the sponsor) confirmed an open site for this study within the last 60 days.
+    const vSites = c.sites.filter(l => l.confirmedAt && (l.confirmedStatus === "recruiting" || l.confirmedStatus === "not_yet"));
+    const vDate = latestConfirm(vSites);
+    const vTip = vDate ? `Recruitment confirmed with ${confirmWho(vSites[0])} on ${fmtDate(vDate)}` : "Not yet confirmed with a site. Status is from the registry.";
+    const verifyBadge = `<span class="vbadge ${vDate ? "is-verified" : "is-unverified"}" title="${esc(vTip)}">${vDate ? `<span aria-hidden="true">&#10003;</span> Verified <span class="vb-date">· ${esc(fmtDate(vDate).replace(/ \d{4}$/, ""))}</span>` : "Unverified"}<span class="sr-only">. ${esc(vTip)}</span></span>`;
     const here = c.recHere.length ? c.recHere : c.here.length ? c.here : c.sites;
     const nSites = c.recHere.length || c.here.length || c.sites.length;
     return `<article class="tcard st-${sk}" data-id="${idAttr}" aria-labelledby="h-${idAttr}">
@@ -2335,7 +2345,7 @@ window.GLOSSARY = {
         <span class="tc-dots"></span>
       </div>
       <div class="tc-body">
-      <div class="tc-top"><span class="pill st-${sk}" title="${esc(sl)}"><span class="st-ic" aria-hidden="true">${sk === "rec" ? "&#10003;" : sk === "closed" ? "&#215;" : sk === "soon" ? "&#8987;" : "?"}</span>${esc(shortLabel)}</span>
+      <div class="tc-top"><span class="tc-badges">${verifyBadge}<span class="pill st-${sk}" title="${esc(sl)}"><span class="st-ic" aria-hidden="true">${sk === "rec" ? "&#10003;" : sk === "closed" ? "&#215;" : sk === "soon" ? "&#8987;" : "?"}</span>${esc(shortLabel)}</span></span>
         ${x ? "" : `<button class="tc-mark" type="button" data-save="${idAttr}" aria-pressed="${saved}" aria-label="${saved ? "On my shortlist" : "Save to my shortlist"}" title="${saved ? "On my shortlist" : "Save to my shortlist"}">${BOOKMARK}</button>`}</div>
       ${!x && session && session.prevVisit && session.prevVisit !== session.lastVisit && c.group === "local" && session.seen && !session.seen.includes(t.id) ? `<span class="tag new-tag">New since your last visit</span>` : ""}
       <h3 class="tc-title" id="h-${idAttr}">${gloss(plainTitle(t))}</h3>
