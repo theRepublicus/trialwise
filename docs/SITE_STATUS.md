@@ -10,7 +10,7 @@ Registries lag. Trialwise shows a site as **confirmed** only when someone has ch
 3. To re-confirm a site, add a new row. The newest row for that site wins, and the older rows stay as history.
 
 ## What people see
-Each study card has a badge: **Verified** (dark blue, with the date) when a site or the sponsor confirmed an open site within 60 days, otherwise **Unverified** (grey).
+Each study card has a badge: **Verified** (dark blue, with the date) when a site or the sponsor confirmed an open site within 60 days, otherwise **Unverified** (grey). The dashboard (Matches, My studies and each study page) reads the same file, so the two always agree. On a study page, each hospital also shows "✓ Confirmed with the site, date" or "Registry lists …, not confirmed with the site".
 
 | Data | Shown as |
 |---|---|
