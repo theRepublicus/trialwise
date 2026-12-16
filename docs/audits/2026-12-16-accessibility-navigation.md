@@ -40,3 +40,13 @@ Method: axe-core 4.x (WCAG 2.0/2.1/2.2 A and AA, plus best practice) in Chromium
 
 - The "Matches" badge shows unread research updates (3), because those now live under Matches. If that reads as "3 matches", move the badge to the Research updates tab only.
 - Inline text links under 24px tall are exempt from WCAG 2.5.8, so I left them alone.
+
+## Simplification pass 2 (same day)
+
+| Page | Before | After | Change |
+|---|---|---|---|
+| Home | 242 words · 4.4 screens · 6 sections | 206 words · 3.6 screens · 5 sections | Removed "More options to talk about" band; the mission section already covers why research matters |
+| About | 499 words · 2.3 screens | 262 words · 1.4 screens | Removed paragraphs repeated on Matching (result order) and Sources (recruiting status), now one linked line; removed the 7-step list that repeated the home page's 3 steps; removed the "messaging coming soon" note |
+| Footer | 3 groups · 10 links | 2 groups · 8 links | Groups are now "Find trials" and "How it works"; registry links live on the Sources page |
+
+axe: 0 violations after the change. e2e: 47/47.
