@@ -1,0 +1,199 @@
+{
+  "language": "en-AU",
+  "coverage": "Public information only. This is not a trial inventory or an eligibility service.",
+  "pages": [
+    {
+      "url": "https://therepublicus.github.io/trialwise/",
+      "title": "Find cancer clinical trials in Australia",
+      "summary": "Explore Australian cancer clinical trials by cancer type. Compare studies and prepare questions for your oncologist.",
+      "category": "home",
+      "sources": []
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/",
+      "title": "Bowel cancer clinical trials in Australia",
+      "summary": "Australian patients often see bowel cancer described as colorectal cancer in international registries. Narrow by colon or rectum if you know where the tumour started.",
+      "category": "cancer type",
+      "sources": []
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/",
+      "title": "Brain cancer clinical trials in Australia",
+      "summary": "Start with the tumour name and grade from your pathology report. For glioblastoma, check whether the study is for newly diagnosed disease or a tumour that has returned.",
+      "category": "cancer type",
+      "sources": []
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/",
+      "title": "Breast cancer clinical trials in Australia",
+      "summary": "Use the receptor results on your breast pathology report to narrow your search. You can also start with breast cancer if those results are still pending.",
+      "category": "cancer type",
+      "sources": []
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/cancer-clinical-trial-costs/",
+      "title": "What does a cancer clinical trial cost in Australia?",
+      "summary": "Australian citizens and residents should not be charged to join a trial. Travel, parking and time away from work can still cost money. Ask for the study’s written expense policy.",
+      "category": "guide",
+      "sources": [
+        "https://www.cancercouncil.com.au/cancer-information/cancer-treatment/clinical-trials/common-questions/",
+        "https://australianteletrialprogram.gov.au/patients/"
+      ]
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/cancer-clinical-trials/",
+      "title": "Cancer clinical trials in Australia by cancer type",
+      "summary": "Choose a cancer type to explore study questions, compare research options and start a personalised search for yourself or someone you care for.",
+      "category": "directory",
+      "sources": []
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/cancer-trial-eligibility/",
+      "title": "Who can join a cancer clinical trial in Australia?",
+      "summary": "Each trial has its own entry rules. Your diagnosis, previous treatment and general health may all matter. Only the study team can confirm whether you qualify.",
+      "category": "guide",
+      "sources": [
+        "https://www.cancercouncil.com.au/cancer-information/cancer-treatment/clinical-trials/joining-a-study/who-can-join-a-study/",
+        "https://www.cancercouncil.com.au/cancer-information/cancer-treatment/clinical-trials/common-questions/"
+      ]
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/",
+      "title": "Cervical cancer clinical trials in Australia",
+      "summary": "Look for trials that describe the type of cervical cancer on your biopsy and the treatment you have already received.",
+      "category": "cancer type",
+      "sources": []
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/concierge/",
+      "title": "Trialwise Concierge for cancer patients and carers",
+      "summary": "Preview Trialwise Concierge, a planned service to track cancer studies, explain new research and help Australian patients contact study teams.",
+      "category": "preview",
+      "sources": []
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/how-trialwise-works/",
+      "title": "How does Trialwise suggest studies?",
+      "summary": "Trialwise is an Australian cancer study finder for patients and carers. It uses a limited selection of public study records. It cannot confirm eligibility, hospital vacancies or a complete list of options.",
+      "category": "guide",
+      "sources": [
+        "https://www.anzctr.org.au/",
+        "https://www.cancercouncil.com.au/cancer-information/cancer-treatment/clinical-trials/joining-a-study/who-can-join-a-study/"
+      ]
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/interstate-cancer-trials/",
+      "title": "Can I join a cancer trial in another state?",
+      "summary": "It depends on the study and the hospital. Before travelling, ask whether the site accepts interstate referrals and which appointments must happen in person.",
+      "category": "guide",
+      "sources": [
+        "https://australianteletrialprogram.gov.au/patients/",
+        "https://www.cancercouncil.com.au/cancer-information/cancer-treatment/clinical-trials/common-questions/"
+      ]
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/",
+      "title": "Kidney cancer clinical trials in Australia",
+      "summary": "Many listings use renal cell carcinoma. Your report may also specify a subtype such as clear cell.",
+      "category": "cancer type",
+      "sources": []
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/leukaemia-clinical-trials/",
+      "title": "Leukaemia clinical trials in Australia",
+      "summary": "Use the exact name of your leukaemia from your specialist’s letter. International records may spell it leukemia.",
+      "category": "cancer type",
+      "sources": []
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/",
+      "title": "Liver cancer clinical trials in Australia",
+      "summary": "Start by checking whether the cancer began in the liver. If it spread there from another organ, search for the original cancer as well.",
+      "category": "cancer type",
+      "sources": []
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/",
+      "title": "Lung cancer clinical trials in Australia",
+      "summary": "Check whether your report says small cell or non-small cell lung cancer. If you have molecular test results, ask which findings to include.",
+      "category": "cancer type",
+      "sources": []
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/",
+      "title": "Lymphoma clinical trials in Australia",
+      "summary": "Use the full subtype from your biopsy where possible. A broad lymphoma search can include many different groups.",
+      "category": "cancer type",
+      "sources": []
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/",
+      "title": "Melanoma clinical trials in Australia",
+      "summary": "If your report says melanoma, start here. Your team can help you check the stage and whether the melanoma started in the skin or elsewhere.",
+      "category": "cancer type",
+      "sources": []
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/melanoma-or-skin-cancer-trials/",
+      "title": "Should I search for melanoma or other skin cancer trials?",
+      "summary": "Use the diagnosis on your pathology report. Search under melanoma if it says melanoma. For basal cell carcinoma or squamous cell carcinoma of the skin, start with other skin cancer trials.",
+      "category": "guide",
+      "sources": [
+        "https://www.cancer.org.au/types-of-cancer/skin-cancer/about-skin-cancer",
+        "https://www.cancercouncil.com.au/cancer-information/cancer-treatment/clinical-trials/joining-a-study/who-can-join-a-study/"
+      ]
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/",
+      "title": "Multiple myeloma clinical trials in Australia",
+      "summary": "Include whether myeloma is newly diagnosed or has returned. Prior therapies are often part of the screening discussion.",
+      "category": "cancer type",
+      "sources": []
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/",
+      "title": "Ovarian cancer clinical trials in Australia",
+      "summary": "Your tumour type and how long it has been since previous treatment can help the trial team identify which groups to discuss.",
+      "category": "cancer type",
+      "sources": []
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/pancreatic-cancer-clinical-trials/",
+      "title": "Pancreatic cancer clinical trials in Australia",
+      "summary": "Look for the tumour type in the biopsy report. Studies for pancreatic adenocarcinoma and neuroendocrine tumours can have different entry criteria.",
+      "category": "cancer type",
+      "sources": []
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/",
+      "title": "Prostate cancer clinical trials in Australia",
+      "summary": "The location of disease and your history of hormone treatment can help narrow the list. Ask your team which terminology applies to you.",
+      "category": "cancer type",
+      "sources": []
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/recurrent-glioblastoma-trials/",
+      "title": "How do I find recurrent glioblastoma trials in Australia?",
+      "summary": "Look for a study group that accepts glioblastoma that has returned. Confirm the hospital is screening that group, even if the overall trial says it is recruiting.",
+      "category": "guide",
+      "sources": [
+        "https://www.gcaresearch.org/research/gbm-agile-trials/",
+        "https://www.cancercouncil.com.au/cancer-information/cancer-treatment/clinical-trials/joining-a-study/who-can-join-a-study/"
+      ]
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/skin-cancer-clinical-trials/",
+      "title": "Skin cancer clinical trials in Australia",
+      "summary": "Look for the exact type on your pathology report. For non-melanoma skin cancer, common terms include basal cell carcinoma (BCC) and squamous cell carcinoma (SCC).",
+      "category": "cancer type",
+      "sources": []
+    },
+    {
+      "url": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/",
+      "title": "Stomach cancer clinical trials in Australia",
+      "summary": "Search gastric cancer as well as stomach cancer. If your tumour is near the junction with the oesophagus, ask which study group applies.",
+      "category": "cancer type",
+      "sources": []
+    }
+  ]
+}
