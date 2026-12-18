@@ -76,20 +76,26 @@ def hospitals(data,index):
     <body><header><div class="wrap row"><a class="brand" href="../">trialwise</a><a href="../cancer-clinical-trials/" class="resume">All cancers →</a></div></header>
     <main class="wrap twguide hospitals"><h1>Cancer trial hospitals in Australia</h1>
     <p>{scope}</p><div class="regions">{jump}</div>
-    <div hidden id="filter"><label for="find">Hospital, cancer or trial ID</label><input id="find" type="search" placeholder="Search listings" autocomplete="off">
+    <div hidden id="filter"><label for="find">State, hospital, cancer or trial ID</label><input id="find" type="search" placeholder="Search listings" autocomplete="off">
     <div role="status" id="count"></div></div>
     {body}<div class="twgo"><a class="resume" href="../cancer-clinical-trials/">Find your trial quiz →</a><a href="../how-trialwise-works/">How we select studies</a></div>
     <small>Trialwise · General information pending clinical review. <a href="../trial-sites.json">Study site data (JSON)</a></small></main>
     <script>
     const q=document.querySelector('#find'),count=document.querySelector('#count');
+    const normalise=value=>value.toLowerCase().replace(/[’']/g,'').replace(/,/g,' ').trim();
+    const groups=Array.from(document.querySelectorAll('main section'),section=>{{
+      const region=normalise(section.querySelector('h2').textContent);
+      const rows=Array.from(section.querySelectorAll('article'),a=>({{a,text:region+' '+normalise(a.textContent)}}));
+      return {{section,rows}};
+    }});
+    const codes=new Set(groups.map(group=>group.section.id));
     function filter(){{
-      const terms=q.value.trim().toLowerCase().split(/\\s+/);
+      const terms=normalise(q.value).split(/\\s+/);
       let n=0;
-      for(const section of document.querySelectorAll('main section')){{
+      for(const {{section,rows}} of groups){{
         let matches=0;
-        for(const a of section.querySelectorAll('article')){{
-          const text=(section.id+' '+section.querySelector('h2').textContent+' '+a.textContent).toLowerCase();
-          a.hidden=!terms.every(term=>text.includes(term));
+        for(const {{a,text}} of rows){{
+          a.hidden=!terms.every(term=>codes.has(term) ? section.id===term : text.includes(term));
           if(!a.hidden) matches++;
         }}
         section.hidden=!!q.value.trim()&&!matches;
