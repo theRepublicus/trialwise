@@ -329,7 +329,7 @@ test("T46 a guest finishing the questions signs in with an email code and lands 
   assert.equal(await p.getAttribute('[data-save="DEMO-T06"]', "aria-pressed"), "true");
   // Come back later: land on My matches, with a light check-in.
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("tw.session")); s.lastVisit = new Date(Date.now() - 5 * 864e5).toISOString(); localStorage.setItem("tw.session", JSON.stringify(s)); });
-  await p.goto(BASE + "index.html"); await p.waitForSelector("#view-results:not(.hidden) #list .tcard");
+  await p.goto(BASE + "registry.html"); await p.waitForSelector("#view-results:not(.hidden) #list .tcard");
   assert.equal(await p.evaluate(() => location.hash), "#my");
   assert.match(await p.textContent("#myCheck"), /Welcome back, Sam\. Has anything changed since we last spoke\?/);
   await p.click('[data-changed="none"]');

@@ -124,7 +124,7 @@ test("T10 a slow earlier search never overwrites a newer one", async () => {
   const reg = registry(); reg.delay = { "lung cancer": 2500 };
   const p = await openPage(browser, { reg, storage: { "tw.profile.v2": { cancer: "lung", spread: "unsure", treated: "unsure", state: "NSW" } }, hash: "#results" });
   await p.waitForTimeout(100);
-  await p.goto(BASE + "index.html#start?edit=1");
+  await p.goto(BASE + "registry.html#start?edit=1");
   await p.click('.q-opt[data-k="cancer"][data-v="breast"]');
   for (let i = 0; i < 3; i++) await p.click("#qNext");
   await p.waitForTimeout(3200);
@@ -365,7 +365,7 @@ test("T32 untrusted registry text and URL parameters are escaped", async () => {
   await c.locator("summary.tc-more").click(); await c.hover(); await p.waitForTimeout(200);
   assert.equal(await p.evaluate(() => window.__xss), undefined);
   assert.equal(await p.locator("#list img[src=x], #list script, #list svg[onload]").count(), 0);
-  await p.goto(BASE + `index.html#start?cancer=%3Cscript%3Ewindow.__xss%3D9%3C/script%3E&state=XX&postcode=abcd`);
+  await p.goto(BASE + `registry.html#start?cancer=%3Cscript%3Ewindow.__xss%3D9%3C/script%3E&state=XX&postcode=abcd`);
   assert.equal(await p.locator('.q-opt[aria-pressed="true"]').count(), 0);
   assert.equal(await p.evaluate(() => window.__xss), undefined);
   assert.ok(p.reg.calls.every(u => !/postcode|spread|treated|NSW/.test(u)), "only cancer type and Australia are sent");

@@ -48,7 +48,7 @@ export async function launch() {
   return chromium.launch({ channel: "chrome", headless: true });
 }
 
-export async function openPage(browser, { reg = registry(), viewport = { width: 1280, height: 900 }, reducedMotion = "no-preference", hash = "#home", storage = null, signedIn = true } = {}) {
+export async function openPage(browser, { reg = registry(), viewport = { width: 1280, height: 900 }, reducedMotion = "no-preference", entry = "registry.html", hash = "#home", storage = null, signedIn = true } = {}) {
   const context = await browser.newContext({ viewport, reducedMotion });
   context.setDefaultTimeout(Number(process.env.TW_TIMEOUT || 30000));
   const page = await context.newPage();
@@ -57,7 +57,7 @@ export async function openPage(browser, { reg = registry(), viewport = { width: 
   await context.route("**/*", async route => {
     const url = new URL(route.request().url());
     if (url.origin === ORIGIN && url.pathname.startsWith("/trialwise/")) {
-      const rel = url.pathname.slice("/trialwise/".length) || "index.html";
+      const rel = url.pathname.slice("/trialwise/".length) + (url.pathname.endsWith("/") ? "index.html" : "");
       if (rel === "data/postcodes.json" && reg.postcodes) {
         return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ source: "test", p: reg.postcodes }) });
       }
@@ -101,14 +101,14 @@ export async function openPage(browser, { reg = registry(), viewport = { width: 
     Storage.prototype.setItem = function (k, v) { window.__storageWrites.push(k); return orig.call(this, k, v); };
   });
   if (storage) await context.addInitScript(s => { for (const [k, v] of Object.entries(s)) localStorage.setItem(k, JSON.stringify(v)); }, storage);
-  await page.goto(BASE + "index.html" + hash);
+  await page.goto(BASE + entry + hash);
   page.reg = reg;
   return page;
 }
 
 // Fill the onboarding quiz: breast / any spread / any treatment / state.
 export async function search(page, { cancer = "breast", spread = "unsure", treated = "unsure", state = "NSW" } = {}) {
-  await page.goto(BASE + "index.html#start");
+  await page.goto(BASE + "registry.html#start");
   await page.click(`.q-opt[data-k="cancer"][data-v="${cancer}"]`);
   await page.click(`.q-opt[data-k="spread"][data-v="${spread}"]`);
   await page.click(`.q-opt[data-k="treated"][data-v="${treated}"]`);
