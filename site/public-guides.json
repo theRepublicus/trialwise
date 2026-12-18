@@ -1020,7 +1020,7 @@
     },
     {
       "url": "https://trialwise.com.au/australian-clinical-trials-report/",
-      "title": "Costs and next steps",
+      "title": "Australian cancer clinical trials access report and hospital map",
       "summary": "Explore 26 cancer studies across Australia. Search by hospital or postcode, check study sources and prepare for your next appointment.",
       "category": "report",
       "sources": [
@@ -1054,7 +1054,6 @@
       "updated": "2026-12-19",
       "sections": [
         "https://trialwise.com.au/australian-clinical-trials-report/#map",
-        "https://trialwise.com.au/australian-clinical-trials-report/#report",
         "https://trialwise.com.au/australian-clinical-trials-report/#postcode",
         "https://trialwise.com.au/australian-clinical-trials-report/#pipeline",
         "https://trialwise.com.au/australian-clinical-trials-report/#travel",
