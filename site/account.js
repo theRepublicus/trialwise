@@ -14,7 +14,7 @@ function accountPicker(){
 }
 function startAgain(){
  const options=Object.keys(topics).sort((a,b)=>topics[a][0].localeCompare(topics[b][0])).map(id=>'<option value="'+id+'" '+(slug===id&&requested===slug?'selected':'')+'>'+topics[id][0]+'</option>').join('')
- modal(`<h2>Start again</h2><p>Take the quiz from the beginning and create a separate account. Your old answers and saved studies will stay in your original account.</p><label for="cancerChoice">Cancer type</label><select id="cancerChoice"><option value="">Select cancer type</option>${options}</select><button onclick="restartQuiz()">Start quiz →</button>`)
+ modal(`<h2>${locked?'Start again':'Start trial quiz'}</h2><p>${locked?'Your existing account stays separate.':''}</p><label for="cancerChoice">Cancer type</label><select id="cancerChoice"><option value="">Select cancer type</option>${options}</select><button onclick="restartQuiz()">Start quiz →</button>`)
 }
 function restartQuiz(){
  const value=$('#cancerChoice').value
@@ -46,23 +46,27 @@ async function readVault(name){
 }
 function account(){
  const login=locked||resumeRoute()
+ const fresh=login&&!locked
  return `<div class="access"><section class="welcome">
  <img src="../consult.webp" alt="A patient and clinician reviewing information together">
  <div><span class="kicker">Trialwise Australia</span><h2>Your research,<br>in one place.</h2>
- <p>Save studies, track hospital replies and bring a shortlist to your next appointment.</p></div></section>
- <form class="quiz account" onsubmit="unlock(event)" autocomplete="off">
+ <p>Save studies. Track replies. Plan your visit.</p></div></section>
+ <form class="quiz account ${fresh?'firstVisit':''}" onsubmit="unlock(event)" autocomplete="off">
  <div class="kicker">${icon('user')} Patient & carer portal</div>
- <h1>${login?'Welcome back':'Save your progress'}</h1>
- <p>${login?'Sign in to pick up where you left off.':'Create a password to keep your answers and saved studies in this browser.'}</p>
+ <h1>${fresh?'Find studies':login?'Welcome back':'Save your progress'}</h1>
+ <p>${login?(fresh?'Returning? Use your original browser.':'This browser only.'):'Saved in this browser only. No password recovery.'}</p>
+ ${fresh?'<button class="newQuiz" type="button" onclick="startAgain()">Start trial quiz →</button>':''}
+ ${fresh?'<details class="demoPassword"><summary>Password · test</summary>':''}
  ${accountPicker()}
  <label for="secret">${login?'Password':'Create password'}</label>
  <div class="secret"><input id="secret" name="secret" type="password" required maxlength="180" autocomplete="${login?'current':'new'}-password" oninput="toggleTest(this)" placeholder="${login?'Enter your password':'At least 12 characters'}"><button type="button" class="reveal" onclick="reveal(this)">Show</button></div>
  ${login?'':'<label id="confirmField">Confirm password<input name="repeat" type="password" required autocomplete="new-password"></label>'}
  <p role="alert" id="problem"></p>
- <button type="submit">${login?'Sign in':'Create account & view studies'} →</button>
- <div class="alt">${login?'New to Trialwise? <button type="button" class="plain restart" onclick="startAgain()">Start again</button>':btn('← Change answers','quizMode=true;step=limit-1;draw()','plain').replace('<button','<button type="button"')}</div>
- <div class="sandbox"><div><b>Explore the demo</b><small>Password <strong>test</strong> · Changes are temporary</small></div><button type="button" onclick="openDemo()">Try demo</button></div>
- <details class="privacy"><summary>${icon('lock')} How your information is saved</summary><p>Your account is encrypted in this browser. Use the same device and browser to return. Clearing site data removes your account. We can’t recover a forgotten password. Use sample details in the demo.</p></details>
+ <button type="submit">${fresh?'Open demo':login?'Sign in':'Create account & view studies'} →</button>
+ ${fresh?'</details>':''}
+ <div class="alt">${fresh?'':login?'<button type="button" class="plain restart" onclick="startAgain()">'+(locked?'Start again':'Start trial quiz')+'</button>':btn('← Change answers','quizMode=true;step=limit-1;draw()','plain').replace('<button','<button type="button"')}</div>
+ <div class="sandbox"><div><small>Demo · Nothing saved</small></div><button type="button" onclick="openDemo()">Try demo</button></div>
+ <details class="privacy"><summary>${icon('lock')} Privacy</summary><p>Accounts are encrypted in this browser. Clearing site data deletes them. No password recovery. Use sample data for demos.</p></details>
  </form></div>`
 }
 function reveal(b){
@@ -92,7 +96,7 @@ async function unlock(event){
  event.preventDefault()
  const form=event.target,secret=form.elements.secret.value,problem=$('#problem'),button=form.querySelector('[type=submit]')
  if(secret==='test'){openDemo();return}
- if(!locked&&resumeRoute()){problem.textContent='Use test for the demo or choose Start again to create an account.';return}
+ if(!locked&&resumeRoute()){problem.textContent='No local account. Start the quiz or try the demo.';return}
  if(!locked&&secret.length<12){problem.textContent='Use 12 or more characters to save your account.';return}
  if(!locked&&secret!==form.elements.repeat.value){problem.textContent='The passwords don’t match. Please try again.';return}
  if(!crypto.subtle){problem.textContent='Open this page over HTTPS to save securely.';return}

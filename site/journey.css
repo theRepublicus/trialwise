@@ -164,3 +164,28 @@ body.journey:is(.gate,.portal){--ink:#183444;--nav:#183444;--slate:#506573;--str
 .portal #brief .kicker{display:block}
 @media(max-width:360px){.journey:is(.gate,.portal) header .brand{font-size:24px}.journey header .concierge span{padding:4px 5px}}
 @media print{body.portal>dialog[open]:has(#brief){display:block!important}}
+
+.access .newQuiz{width:100%;min-height:52px}
+.access .firstVisit button[type=submit]{background:#e4f3ef;color:#165d54}
+.access .firstVisit .alt{margin:0 0 14px}
+.workspace .study .why{border:0;padding:0;margin:6px 0}
+.workspace .study details.reason{padding:0;border:0;box-shadow:none;color:var(--slate);font-size:14px}
+.reason summary{padding:6px 0;color:#165d54;cursor:pointer;font-weight:600}
+.workspace .study label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.study input[type=date]{font:inherit;color:inherit;padding:9px;border:1px solid var(--stroke);border-radius:8px;background:white}
+.metrics:has(>:nth-child(2):last-child){grid-template-columns:1fr 1.4fr}
+#brief h3 label{cursor:pointer}
+#brief input{width:19px;height:19px;accent-color:#165d54}
+#brief section:has(input:not(:checked))>:not(h3){display:none}
+#printSelected:disabled{opacity:.55}
+#screen h1:focus{outline:none}
+#screen :is(button,summary,input,select,a):focus-visible{outline:3px solid #087d74;outline-offset:3px}
+@media print{#brief section:has(input:not(:checked)),#brief input{display:none!important}}
+.access .demoPassword{border:0;margin:10px 0}
+.access .demoPassword summary{color:#435f68;font-size:14px;padding:12px 0}
+.access .demoPassword label{display:block}
+.metrics:has(>:nth-child(2):last-child) button:last-child{grid-column:auto}
+.access .firstVisit .demoPassword{background:#edf5f5;border-radius:12px 12px 0 0;margin:20px 0 0;padding:0 16px}
+.access .firstVisit .demoPassword[open]{padding-bottom:8px}
+.access .firstVisit .alt{display:none}
+.access .firstVisit .sandbox{border-radius:0 0 12px 12px;padding-top:0}

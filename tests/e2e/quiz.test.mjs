@@ -91,6 +91,7 @@ test("Concierge preview, isolated test login and eligibility labels",async()=>{
  await p.locator('#thanks').waitFor();
  await p.locator('#undo').click();
  await p.locator('header a.resume').click();
+ await p.locator('.demoPassword summary').click();
  await p.locator('[name=secret]').fill('test');
  await p.locator('button[type=submit]').click();
  await p.getByRole('button',{name:'View study',exact:true}).first().click();
@@ -123,12 +124,15 @@ test("Cancer resume link, shortlist and appointment summary on mobile",async()=>
  try{
   const p=await openPage(browser,{entry:'',hash:'',signedIn:false,viewport:{width:390,height:844}});
   await p.goto(BASE+'my-trials/#brain-cancer:resume');
-  await p.getByRole('heading',{name:'Welcome back'}).waitFor();
+  await p.getByRole('heading',{name:'Find studies'}).waitFor();
   await p.getByRole('button',{name:'Try demo'}).click();
   await p.getByRole('button',{name:'Save',exact:true}).first().click();
   await p.getByRole('button',{name:/Prepare for a visit/}).click();
   await p.locator('dialog[open] #brief section').waitFor();
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await p.locator('#brief input').uncheck();
+  assert.ok(await p.locator('#printSelected').isDisabled());
+  await p.locator('#brief input').check();
   await p.emulateMedia({media:'print'});
   assert.ok(await p.locator('#brief').isVisible());
   assert.deepEqual(p.errors,[]);
