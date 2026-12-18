@@ -62,8 +62,8 @@ async function unlock(event){
 }
 function save(){
  if(!vaultKey)return
- const snapshot=JSON.stringify(db)
- pending=pending.then(()=>seal(vaultName+'.'+slug,snapshot)).catch(()=>{temporary=true;note('Could not save. Check browser storage.')})
+ const snapshot=JSON.stringify(db),destination=vaultName+"."+slug
+ pending=pending.then(()=>seal(destination,snapshot)).catch(()=>{temporary=true;note('Could not save. Check browser storage.')})
 }
 async function signOut(){await pending;location.reload()}
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})

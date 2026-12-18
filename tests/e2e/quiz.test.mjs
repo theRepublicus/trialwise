@@ -41,8 +41,21 @@ test("Pages homepage, all 16 trial quizzes and breast cancer dashboard", async (
  await p.getByRole('button',{name:/40–59/}).click();
  await p.getByRole('button',{name:/Cancer details/}).click();
  await p.getByRole('button',{name:/Cutaneous squamous/}).click();
+ await p.getByRole('button',{name:/Location/}).click();
+ await p.getByRole('button',{name:/^NT/}).click();
  await p.getByRole('button',{name:'Recommended',exact:true}).click();
  await p.getByText("Interstate studies",{exact:true}).waitFor();
+ await p.getByRole('button',{name:'View study',exact:true}).first().click();
+ for(const name of ['What are they testing?','Could I qualify?','Who do I contact?'])await p.getByRole('heading',{name,exact:true}).waitFor();
+ assert.equal(await p.locator('.studyPage .statusbar').count(),1);
+ await p.locator('.studyPage .locations summary').click();
+ await p.locator('.siteRow').first().waitFor();
+ await p.getByRole('button',{name:'Profile',exact:true}).click();
+ await p.getByRole('button',{name:/Cancer type/}).click();
+ await p.locator('#cancerChoice').selectOption('breast-cancer');
+ await p.getByRole('button',{name:'Update profile'}).click();
+ await p.getByText('Saved studies (1)',{exact:true}).waitFor();
+ await p.getByRole('button',{name:'Recommended',exact:true}).click();
  await p.getByRole("heading",{name:"Recommended"}).waitFor();
  assert.deepEqual(p.errors,[]);
  } finally {await browser.close()}

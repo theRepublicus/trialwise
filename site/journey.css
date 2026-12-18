@@ -12,3 +12,44 @@
 .account [type=submit]{width:100%}
 .account #problem{color:#943425}
 .account small{line-height:1.5}
+
+/* Keep the signed-in palette on the dashboard, study steps, profile and dialogs. */
+.journey.portal{--ink:var(--nav);--tint:#edf3f7;accent-color:var(--nav)}
+.portal .quiz,.portal dialog{background:white;color:var(--nav);border:1px solid var(--stroke);border-radius:15px}
+.portal .quiz h1{font-size:clamp(30px,3.6vw,40px);font-weight:650}
+.portal .quiz h2{font-size:clamp(23px,2.8vw,29px);font-weight:650}
+.portal .quiz h3{font-size:20px;font-weight:600}
+.portal .quiz p,.portal dialog p,.portal .workspace .why{color:var(--slate)}
+.portal .quiz progress,.portal .filters input[type=checkbox]{accent-color:var(--nav)}
+.portal .quiz aside,.portal .workspace aside,.portal .next{background:var(--tint);border-color:var(--stroke);color:var(--nav)}
+.portal .tools #help,.portal .quiz button,.portal dialog button,.portal #toast:not(:empty){background:var(--nav);color:white;border-radius:9px}
+.portal .tools #size,.portal .quiz .plain,.portal dialog .plain{background:transparent;color:var(--nav)}
+.portal .quiz .light,.portal .workspace .light{background:var(--tint);color:var(--nav)}
+.portal .quiz .options button,.portal .quiz .hospital,.portal .workspace .profileRow{background:white;color:var(--nav);border:1px solid var(--stroke);border-radius:10px}
+.portal .quiz .options button:hover,.portal .quiz .options button.chosen,.portal .quiz .hospital:hover,.portal .quiz .hospital.chosen,.portal .workspace .profileRow:hover,.portal .quiz .light:hover,.portal .quiz .plain:hover,.portal dialog .plain:hover{color:var(--nav);background:var(--tint);border-color:#7993a6}
+.portal #cancerChoice{display:block;width:100%;margin:8px 0 18px;color:var(--nav);border-color:#95aab9}
+.portal dialog details{border-color:var(--stroke)}
+
+.portal .statusbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 16px;font-size:14px;line-height:1.45;padding:10px 14px;border-radius:8px;border-left:4px solid currentColor}
+.statusbar.tag0{background:#e6f5ec;color:#13593c}
+.statusbar strong:before{content:'';display:inline-block;width:8px;height:8px;background:currentColor;border-radius:50%;margin-right:8px}
+.workspace .studyPage{border:1px solid var(--stroke);border-radius:16px;background:white;padding:clamp(17px,2vw,30px);overflow-wrap:anywhere}
+.studyPage h1{margin:16px 0 18px}
+.studyPage h2,.studyPage h3{font-size:20px;line-height:1.25;font-weight:600;margin:20px 0 7px}
+.studyPage .overview{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start;margin:24px 0}
+.overview h2:first-child{margin-top:0}
+.overview p{margin:6px 0 12px;line-height:1.52}
+.studyPage .contactBox{padding:19px;background:#f1f5f8;border-radius:12px}
+.studyPage .contactBox p{color:var(--nav)}
+.contactBox small,.siteRow small{display:block}
+.contactBox a{color:#174d75;text-decoration:underline;text-underline-offset:3px}
+.contactBox .contactLink{display:block;margin:13px 0;font-size:15px}
+.workspace details.locations,.workspace details.visitInfo{box-shadow:none;border-radius:10px;margin:14px 0 0;padding:0 15px}
+.workspace .locations summary,.workspace .visitInfo summary{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:15px;font-weight:500;letter-spacing:0;line-height:1.45;padding:14px 0;list-style:none}
+.locations summary::-webkit-details-marker,.visitInfo summary::-webkit-details-marker{display:none}
+.workspace .locations summary b{color:var(--slate);font-size:14px;font-weight:500;margin-left:auto;white-space:nowrap}
+.workspace details:is(.locations,.visitInfo) summary:after{content:"⌄";font-size:19px;margin-left:3px;line-height:1}
+.workspace details:is(.locations,.visitInfo)[open] summary:after{transform:rotate(180deg)}
+.workspace .siteRow{border-top:1px solid var(--stroke);display:flex;justify-content:space-between;align-items:center;padding:12px 0;gap:12px;flex-wrap:wrap;font-size:15px}
+.locations>small{display:block;padding-bottom:12px}
+@media(max-width:950px){.studyPage .overview{grid-template-columns:1fr;gap:18px}.workspace .locations summary{flex-wrap:wrap}.workspace .locations summary span{flex:1 1 160px}.workspace .studyPage h1{font-size:29px}}

@@ -28,7 +28,14 @@ fields.push(...deeper[slug].map(([q,options],i)=>['specific'+i,q,options]))
 if(!brain){
 let [name,id,h,state,summary,question,open]=examples[slug]
 hospitals.local=[h,state]
-studies.splice(0,studies.length,{i:0,name,id,sites:['local'],summary,question,status:open?0:2,kind:'Clinical study',type:topic,marker:'',setting:'Check study criteria',visits:'The study coordinator can explain the screening tests, visit schedule and possible treatment groups. Ask for the current participant information sheet before deciding.',url:''})
+const locations=['local']
+for(const [index,site] of (extraSites[id]||[]).entries()){
+ if(index===0)continue
+ const code='loc'+index
+ hospitals[code]=site
+ locations.push(code)
+}
+studies.splice(0,studies.length,{i:0,name,id,sites:locations,summary,question,status:open?0:2,kind:'Clinical study',type:topic,marker:'',setting:'Check study criteria',visits:'The study coordinator can explain the screening tests, visit schedule and possible treatment groups. Ask for the current participant information sheet before deciding.',url:''})
 }
 if(!brain)fields[3]=["type","Which description fits best?",[...subtypes,"Another subtype",uns]]
 initPathways()
@@ -59,7 +66,7 @@ $('#help').onclick=()=>modal('<h2>Ask Trialwise</h2><p>Choose a question for thi
 ['How do I contact a team?','Choose a hospital in the study and ask your care team to contact its research coordinator.']
 ].map(([q,a])=>'<details><summary>'+q+'</summary>'+a+'</details>').join(''))
 function btn(t,fn,c=''){return '<button class="'+c+'" onclick="'+fn+'">'+t+'</button>'}
-function go(n){tab=n;detail=field=null;backField=null;draw()}
+function go(n){phase=0;tab=n;detail=field=null;backField=null;draw()}
 function ask(i){field=i;backField=detail;draw()}
 function choose(i,j){let [k,,opts]=fields[i],v=opts[j];if(i===7&&j<3){let a=Array.isArray(p.prior)?p.prior:[];p.prior=a.includes(v)?a.filter(x=>x!==v):[...a,v];save();draw(false);return}
 p[k]=v;if(quizMode){if(i===limit-1){db.step=0;quizMode=false;db.done=true;history.replaceState(null,'','#'+slug+':resume');db.started=Date.now()}else db.step=++step}field=null;save();draw()}
@@ -69,7 +76,7 @@ function sites(d){return [...new Set([...nearby(d),...d.sites])]}
 function compatible(d){if(!brain)return p.age!=='Under 18';
  if(p.age==='Under 18'||p.type==='Another brain tumour')return false
  if(d.type==='Glioblastoma'&&![uns,'Glioblastoma'].includes(p.type))return false
- if(d.i===2&&(p.type==='Glioblastoma'||['Grade 1','Grade 4'].includes(p.grade)))return false
+ if(d.i===2&&(p.stage==='Newly diagnosed'||p.prior==='No treatment yet'||p.type==='Glioblastoma'||['Grade 1','Grade 4'].includes(p.grade)))return false
  if(d.marker&&p.idh&&p.idh!==uns&&d.marker!==p.idh)return false
  if(p.stage==='Newly diagnosed'&&d.i===1||p.stage==='Cancer has returned'&&d.i===3)return false
  if([1,7].includes(d.i)&&p.prior==='No treatment yet')return false
@@ -81,27 +88,47 @@ function badge(d){return '<span class="badge tag'+d.status+'">'+statuses[d.statu
 const stages=['Saved','Not contacted','Waiting for reply','Reply received','No open sites'],next=['Choose a hospital','Contact the study team','Follow up if needed','Review the team’s instructions','Find another study']
 function toggle(i){if(S[i]){if(S[i].site&&!confirm('Remove this saved hospital and its follow-up status?'))return;delete S[i];note('Removed from saved studies')}else{S[i]={state:studies[i].status===3?4:0};note('Study saved on this device')}save();refresh()}
 function card(d,mode=tab){let v=S[d.i],track=mode===2
-return `<article class=study><div class=between>${badge(d)}<small>${d.id} · ${d.kind}${d.i===7?' · USA':''}</small></div><h2>${d.name}</h2><p>${d.summary}</p>${mode===0?'<div class=why>Why it appeared · '+why(d)+'</div>':''}<p class=location>${v?.site?hospitals[v.site].join(' · '):sites(d).slice(0,2).map(x=>hospitals[x].join(' · ')).join(' · ')+(d.sites.length>2?' + '+(d.sites.length-2)+' more':'')}</p>
+return `<article class=study>${bar(d)}<h2>${d.name}</h2><p>${d.summary}</p>${mode===0?'<div class=why>Why it appeared · '+why(d)+'</div>':''}${locations(d)}
 ${track?`<label>Contact status <select onchange="track(${d.i},+this.value)">${stages.map((x,j)=>'<option value="'+j+'" '+(v.state===j?'selected ':'')+((!v.site&&j>0&&j<4)||d.status===3&&j!==4?'disabled':'')+'>'+x+'</option>').join('')}</select></label>`:''}
 <div class=actions>${track?btn(next[v.state],v.state===4?'go(1)':'openStudy('+d.i+','+(v.state===0?1:3)+')'):btn(v?'✓ Saved':'Save','toggle('+d.i+')',v?'light':'')}${btn('View study','openStudy('+d.i+')','plain')}${track?btn('Remove','toggle('+d.i+')','plain'):''}</div></article>`}
 function openStudy(i,k=0){returnY=scrollY;detail=i;phase=k;draw()}
-function leave(){detail=null;draw();window.scrollTo(0,returnY)}
+function leave(){detail=null;phase=0;draw();window.scrollTo(0,returnY)}
 function track(i,n){if(n===0)delete S[i].site;S[i].state=n;save();refresh();note('Contact status updated')}
-function pick(s){let v=S[detail];if(v?.site&&v.site!==s&&v.state>=2&&!confirm('Switch hospitals and reset the contact status for this study?'))return;if(!v||v.site!==s)S[detail]={site:s,state:1};save();draw(false);note('Hospital saved')}
-function jump(k){phase=k;draw()}
-function source(d){return "Ask your care team about "+d.id}
+function bar(d){
+ return `<div class="statusbar tag${d.status}"><strong>${d.id==='NCT05521412'?'On hold':statuses[d.status]}</strong><span>${d.kind} · ${d.id}</span></div>`
+}
+function locations(d,expanded=false){
+ const v=S[d.i],ordered=sites(d),first=v?.site||ordered[0]
+ const note=d.id==='NCT05521412'?'Recruitment on hold':d.status===3?'Not recruiting':d.status===1?'Opening date unconfirmed':'Places unconfirmed'
+ return `<details class="locations" ${expanded?'open':''}><summary><span>${v?.site?'Selected · ':''}${hospitals[first].join(' · ')}</span><b>${ordered.length>1?ordered.length+' locations':'Site details'}</b></summary>
+ ${ordered.map(x=>`<div class="siteRow"><div><strong>${hospitals[x].join(' · ')}</strong><small>${note}</small></div>${d.status===3?'':btn(v?.site===x?'✓ Selected':'Choose',"chooseSite("+d.i+",'"+x+"')","light")}</div>`).join('')}
+ <small>Choosing a location saves this study. Confirm availability with the team.</small></details>`
+}
+function chooseSite(i,s){
+ const v=S[i]
+ if(v?.site===s)return
+ if(v?.site&&v.state>=2&&!confirm('Switch locations and reset your follow-up status?'))return
+ S[i]={site:s,state:1};save();draw(false);note('Location saved')
+}
+function safeText(value){return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
 function study(){
-let d=studies[detail],v=S[detail],s=v?.site,steps=['Understand the study','Find a hospital','Check eligibility','Get involved']
-let checklist=[1,3,...optional().filter(i=>![8,9].includes(i))],missing=checklist.find(i=>!p[fields[i][0]]||!p[fields[i][0]].length)
-let content=[
-`<h3>What is being studied?</h3><p>${d.summary}</p><h3>What would I do?</h3><p>${d.visits}</p><aside>${d.question}</aside>`,
-`<p>Study status and hospital openings can differ. Choose one hospital to save it with this study.</p>${sites(d).map(x=>`<button class="hospital ${s===x?'chosen':''}" onclick="pick('${x}')">${s===x?'✓ ':''}${hospitals[x].join(' · ')}<small>${d.status===0?'Check with team':statuses[d.status]}</small></button>`).join('')}<small>Selected locations from the registry. Choosing a different site restarts contact tracking.</small>`,
-`<p>For discussion with the study team. These answers cannot confirm eligibility.</p><aside>${d.type} · ${d.setting} ${d.marker?' · '+d.marker:''}</aside>${checklist.filter(i=>p[fields[i][0]]).map(i=>profileRow(i)).join('')}${missing!==undefined?'<p>Optional question</p>'+btn(fields[missing][1],'ask('+missing+')','light'):''}`,
-`<p>${s?hospitals[s].join(' · '):'Choose a hospital first or check the central study contact.'}</p>${!s?btn('Choose a hospital','jump(1)','light'):''}<h3>Contact the study coordinator</h3><p>Ask your care team to contact the hospital’s research office and quote the study ID. Ask your oncologist if a referral is needed. Have your pathology report, recent scans and treatment dates ready. Ask how to share them securely.</p><aside>Hello, I’m asking about ${d.name}${s?' at '+hospitals[s][0]:''}. Is my group open for screening? ${d.question}</aside><p>The team can review your information, explain screening and discuss risks and alternatives. Asking does not enrol you.</p>${s?btn(v.state===2?'I received a reply':v.state===3?'View saved studies':'I contacted the team',v.state===3?'go(2)':'track('+detail+','+(v.state===2?3:2)+')'):''}`][phase]
-return `<div class=quiz><div class=between>${btn('← Results','leave()','plain')}${btn(v?'✓ Saved':'Save','toggle('+detail+')','light')}</div><h1>${d.name}</h1>${badge(d)} <small>${d.id}</small>${d.status===3?'<p>'+d.summary+'</p><p>'+d.visits+'</p>'+btn('Explore more studies','go(1)'):`<progress max=4 value=${phase+1}></progress><small>Step ${phase+1} of 4</small><h2>${steps[phase]}</h2>${content}<div class=actions>${phase<3?btn('Next · '+steps[phase+1],'jump('+(phase+1)+')'):''}${phase?btn('Back','jump('+(phase-1)+')','plain'):''}</div>`}</div>`}
+ const d=studies[detail],v=S[detail],s=v?.site,r=routes[d.id]
+ const contact=safeText(d.id==='NCT07082803'&&(s||sites(d)[0])==='loc1'?'Princess Alexandra Hospital · 07 3176 6827. Ask about TLN-121.':r.contact).replace(/[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}/g,m=>'<a href="mailto:'+m+'">'+m+'</a>').replace(/(?:\(0[2378]\)|0[2378]|1800) [0-9]{3,4} [0-9]{3,4}/g,m=>'<a href="tel:'+m.replace(/\D/g,'')+'">'+m+'</a>')
+ const link=r.url&&/^https:\/\//.test(r.url)&&!r.url.includes("clinicaltrials.gov")?'<a class="contactLink" target="_blank" rel="noopener noreferrer" href="'+safeText(r.url)+'">Source & enquiries ↗</a>':''
+ const message=s?btn(v.state===2?'I received a reply':v.state===3?'View saved studies':'I contacted the team',v.state===3?'go(2)':'track('+detail+','+(v.state===2?3:2)+')','light'):''
+ return `<div class="studyPage">
+ <div class="between">${btn('← Results','leave()','plain')}${btn(v?'✓ Saved':'Save','toggle('+detail+')',v?'light':'')}</div>
+ <h1>${d.name}</h1>${bar(d)}
+ <div class="overview"><div>
+ <h2>What are they testing?</h2><p>${d.summary}</p>
+ <h2>Could I qualify?</h2><p>${safeText(r.criteria)}</p><small>${d.status===3?'This study is closed.':'The study team checks the full criteria and confirms eligibility.'}</small>
+ </div><div class="contactBox"><h2>Who do I contact?</h2><p>${contact}</p><small>Quote ${d.id} when you ask about ${d.status===3?'the results':'this study'}.</small>${d.sites.length>1?'<small>Ask for the coordinator at your preferred hospital.</small>':''}${link}${message}</div></div>
+ <h3>Locations and available places</h3>${locations(d,phase===1)}
+ <details class="visitInfo"><summary>What would taking part involve?</summary><p>${d.visits}</p><aside>Ask your team · ${d.question}</aside></details></div>`
+}
 function profileRow(i){return btn(labels[i]+'<b>'+([p[fields[i][0]]].flat().join(', ')||'Add')+' ›</b>','ask('+i+')','profileRow')}
 async function reset(){await pending;localStorage.removeItem(vaultName+'.'+slug);localStorage.removeItem(key);location.reload()}
-function profile(){return `<h1>Profile</h1><p>Update answers for ${p.who==='Someone I care for'?'the person you care for':'your search'}. Medical details are optional.</p><div class=panel>${[0,1,2,3,...optional()].map(i=>profileRow(i)).join('')}</div><h3>Privacy on this device</h3><p>This account saves progress in this browser only. Sign out on shared devices.</p>${btn('Sign out','signOut()','light')} ${btn('Clear this profile','if(confirm(\'Delete this cancer profile and its saved studies on this browser?\'))reset()','light')}`}
+function profile(){return `<h1>Profile</h1><p>Update answers for ${p.who==='Someone I care for'?'the person you care for':'your search'}. Medical details are optional.</p><div class=panel><button class="profileRow" onclick="editCancer()">Cancer type<b>${topic} ›</b></button>${[0,1,2,3,...optional()].map(i=>profileRow(i)).join('')}</div><h3>Privacy on this device</h3><p>This account saves progress in this browser only. Sign out on shared devices.</p>${btn('Sign out','signOut()','light')} ${btn('Clear this profile','if(confirm(\'Delete this cancer profile and its saved studies on this browser?\'))reset()','light')}`}
 function list(){return `<h1>List of studies</h1><p>Selected studies for this cancer type. Recruitment labels reflect registry records. Ask each hospital about places.</p><div class=filters><input type=search aria-label="Search by study or hospital" placeholder="Study or hospital" oninput="query=this.value;$('#list').innerHTML=results()"><select aria-label="Location" onchange="loc=this.value;if(loc==='USA')all=true;draw(false)"><option value="">All locations</option>${[...new Set(studies.filter(candidate).flatMap(d=>d.sites.map(x=>hospitals[x][1])))].sort().map(x=>'<option '+(x===loc?'selected':'')+'>'+x+'</option>').join('')}</select><label><input type=checkbox ${all?'checked':''} onchange="all=this.checked;draw(false)"> Show all studies</label></div><div id=list>${results()}</div>`}
 function tracker(){return '<h1>Saved studies</h1>'+(db.paper?'<aside>Saved paper · <a class=source target=_blank href="https://www.nejm.org/doi/full/10.1056/NEJMoa2314390">CAR-T cells for recurrent glioblastoma ↗</a></aside>':'')+'<p>Keep track of your next conversation. Contact updates are yours to record.</p>'+(Object.keys(S).filter(i=>candidate(studies[i])).map(i=>card(studies[i])).join('')||'<aside>Choose Save on a study to keep it here.</aside>'+suggestions(0))}
 function updates(){
@@ -110,9 +137,36 @@ let html=w.map(i=>'<div class=update>Have you heard back about '+studies[i].name
 if(brain&&!db.muted.includes('paper')&&p.stage!=='Newly diagnosed'&&p.type==='Glioblastoma'&&p.age!=='Under 18')html+=`<details><summary>Research · CAR-T cells for recurrent glioblastoma</summary><p>In 2024, researchers reported on three people who received modified immune cells. Scans showed rapid tumour shrinkage, but the effect was temporary in two people. This small study cannot establish lasting benefit.</p><p>Ask your oncologist what larger studies have found.</p><a class=source href="https://www.nejm.org/doi/full/10.1056/NEJMoa2314390" target=_blank>Read paper ↗</a><div class=actions>${btn(db.paper?'✓ Paper saved':'Save paper','db.paper=!db.paper;save();draw(false)','light')}${btn('Dismiss',"db.muted.push('paper');db.paper=false;save();draw(false)",'plain')}</div></details>`
 return html?'<h2>Updates</h2>'+html:''}
 function refresh(){draw(false)}
-function draw(top=true){let html=locked?account():quizMode?question(step):!vaultKey?account():field!==null?question(field):detail!==null?study():`<div class=workspace><div class=side><div class=identity><b>${topic}</b><small>${p.state} · ${p.who==='Myself'?'My research':'Carer view'}</small></div><div class=tabs>${tabs.map((t,i)=>btn(t+(i===2?' ('+Object.keys(S).length+')':''),'go('+i+')',tab===i?'active':'')).join('')}</div><a class=swap href="../#types">Change cancer type ↗</a><button class=plain onclick="signOut()">Sign out</button></div><div class=content>${[recommendations,list,tracker,profile][tab]()}</div></div>`
+function draw(top=true){let html=locked?account():quizMode?question(step):!vaultKey?account():field!==null?question(field):`<div class=workspace><div class=side><div class=identity><b>${topic}</b><small>${p.state} · ${p.who==='Myself'?'My research':'Carer view'}</small></div><div class=tabs>${tabs.map((t,i)=>btn(t+(i===2?' ('+Object.keys(S).filter(i=>candidate(studies[i])).length+')':''),'go('+i+')',tab===i?'active':'')).join('')}</div><button class=plain onclick="signOut()">Sign out</button></div><div class=content>${detail!==null?study():[recommendations,list,tracker,profile][tab]()}</div></div>`
 main.innerHTML=html+(temporary?'<p>Storage unavailable. Changes may disappear on reload.</p>':'')
 if($('#list'))$('input[type=search]').value=query
-document.body.classList.toggle('portal',!!$('.workspace'));if(top)window.scrollTo(0,0)}
+document.body.classList.toggle('portal',!!vaultKey&&!locked);if(top)window.scrollTo(0,0)}
 draw()
 
+
+function editCancer(){
+ const options=Object.keys(topics).sort((a,b)=>topics[a][0].localeCompare(topics[b][0])).map(id=>`<option value="${id}" ${id===slug?'selected':''}>${topics[id][0]}</option>`).join('')
+ modal(`<h2>Change cancer type</h2><label for="cancerChoice">Cancer type</label><select id="cancerChoice">${options}</select><p>Your saved studies and medical answers stay with each cancer type. New searches use your current age range and location.</p><button id="switchCancer" onclick="switchCancer()">Update profile</button><p role="alert" id="switchError"></p>`)
+}
+async function switchCancer(){
+ const value=$('#cancerChoice').value
+ if(value===slug||!Object.hasOwn(topics,value))return dialog.close()
+ const button=$('#switchCancer')
+ button.disabled=true
+ try{
+ await pending
+ const target=vaultName+'.'+value
+ const stored=localStorage.getItem(target)?JSON.parse(await readVault(target)):null
+ const nextProfile={saved:{},muted:[],...stored,large:db.large,done:true,step:0}
+ nextProfile.p={who:p.who,age:p.age,state:p.state,type:uns,...stored?.p}
+ await seal(vaultName+'.'+slug,JSON.stringify(db))
+ await seal(target,JSON.stringify(nextProfile))
+ await seal(vaultName,value)
+ db=nextProfile;p=db.p;S=db.saved;preset=undefined;requested=value
+ selectCancer(value)
+ labels.splice(10,2,...deeper[value].map(r=>r[0]))
+ history.replaceState(null,'','#'+value+':resume')
+ all=false;loc=query='';phase=step=0
+ dialog.close();go(3);note('Profile updated · '+topic)
+ }catch(e){button.disabled=false;$('#switchError').textContent='Could not update this profile. Check browser storage and try again.'}
+}

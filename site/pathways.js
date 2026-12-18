@@ -10,18 +10,21 @@ function pathway(id,name,sites,summary,visits,question,kind='Observational study
 zero=pathway('ZERO','Zero Childhood Cancer',['z1','z2','z3','z4','z5','z6','z7','z8','z9'],'This national study looks at changes in a child’s cancer to help doctors explore treatment options. Ask whether the group for this diagnosis and age is open.','A paediatric oncologist can discuss testing a tumour sample and whether an existing sample can be used.','Can the paediatric oncology team check this diagnosis with ZERO before the next biopsy or surgery?','Paediatric research')
 casp=pathway('CaSP','Omico Cancer Screening Program',['national'],'For people with advanced, incurable or poor-prognosis solid cancers. Researchers study tumour test results to look for possible treatment trials.','Your oncologist can check referral criteria and discuss tumour samples and follow-up. This study does not offer treatment itself.','Does my diagnosis meet the criteria for tumour testing through CaSP?')
 lardr=pathway('LaRDR','Lymphoma and Related Diseases Registry',['national'],'This research follows care for adults newly diagnosed with lymphoma or chronic lymphocytic leukaemia.','Participating hospitals collect information about diagnosis, treatment and outcomes.','Does this hospital take part and is my diagnosis included?')
-nbcr=pathway('NBCR','National Blood Cancer Registry',['blood'],'This Australian research registry studies blood cancer outcomes, including acute leukaemia and myeloma.','Ask how the research team collects information about care and follow-up.','Is my blood cancer included, and can my hospital participate?')
+nbcr=pathway('NBCR','National Blood Cancer Registry',['blood'],'This Australian research registry studies blood cancer outcomes, including acute leukaemia.','Ask how the research team collects information about care and follow-up.','Is my blood cancer included, and can my hospital participate?')
+mrdr=pathway('MRDR','Myeloma and Related Diseases Registry',['national'],'Researchers follow care and outcomes for adults with myeloma.','Participating hospitals record diagnoses, treatment and follow-up.','Does my hospital participate?')
 }
-let zero,casp,lardr,nbcr
+let zero,casp,lardr,nbcr,mrdr
 function general(){
  if(p.age==='Under 18')return zero
  if(slug==='lymphoma'||slug==='leukaemia'&&p.type===subtypes[2])return lardr
- return ['leukaemia','multiple-myeloma'].includes(slug)?nbcr:casp
+ if(slug==='multiple-myeloma')return mrdr
+ return slug==='leukaemia'?nbcr:casp
 }
 function candidate(d){
  if(d.broader)return d===general()
  if(p.age==='Under 18')return false
  if(brain)return compatible(d)
+ if(slug==='liver-cancer'&&p.age==='75 or older')return false
  const allowed={'skin-cancer':[1],leukaemia:[0],lymphoma:[1,2],'prostate-cancer':[1,2],'liver-cancer':[0,2],'pancreatic-cancer':[0],'lung-cancer':[0,2],'multiple-myeloma':[1,2]}
  return !allowed[slug]||p.type===uns||allowed[slug].includes(subtypes.indexOf(p.type))
 }
