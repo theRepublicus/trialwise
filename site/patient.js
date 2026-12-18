@@ -30,6 +30,7 @@ let [name,id,h,state,summary,question,open]=examples[slug]
 hospitals.local=[h,state]
 studies.splice(0,studies.length,{i:0,name,id,sites:['local'],summary,question,status:open?0:2,kind:'Clinical study',type:topic,marker:'',setting:'Check study criteria',visits:'The study coordinator can explain the screening tests, visit schedule and possible treatment groups. Ask for the current participant information sheet before deciding.',url:''})
 }
+if(!brain)fields[3]=["type","Which description fits best?",[...subtypes,"Another subtype",uns]]
 initPathways()
 }
 selectCancer(slug)
@@ -42,7 +43,6 @@ if((slug==='bowel-cancer'&&['Colon cancer','Rectal cancer'].includes(p.type))||(
 return [...pair,...(brain?[4,5,...(p.type==='Another brain tumour'?[]:[6]),7]:[]),8,9]
 }
 
-if(!brain)fields[3]=['type','Which description fits best?',[...subtypes,'Another subtype',uns]]
 if(!locked)applyPreset()
 function applyPreset(){if(preselected){let v=subtypes[+preset];p.type=brain?(+preset===2?'Astrocytoma':'Glioblastoma'):v;if(brain&&+preset===1)p.stage='Cancer has returned'}}
 const labels=['Looking for','Age range','Location','Tumour type','Diagnosis','Original grade','IDH result','Past treatments','Travel','Research interests']
@@ -63,7 +63,7 @@ function go(n){tab=n;detail=field=null;backField=null;draw()}
 function ask(i){field=i;backField=detail;draw()}
 function choose(i,j){let [k,,opts]=fields[i],v=opts[j];if(i===7&&j<3){let a=Array.isArray(p.prior)?p.prior:[];p.prior=a.includes(v)?a.filter(x=>x!==v):[...a,v];save();draw(false);return}
 p[k]=v;if(quizMode){if(i===limit-1){db.step=0;quizMode=false;db.done=true;history.replaceState(null,'','#'+slug+':resume');db.started=Date.now()}else db.step=++step}field=null;save();draw()}
-function question(i){let [k,q,opts]=fields[i];if(i===1&&p.who==='Someone I care for')q='How old is the person you care for?';if(p.who==='Myself')q=q.replace('How old is the patient?', 'How old are you?').replace('do they','do you');return `<div class="quiz"><div class=between>${btn('← Back',!quizMode?'field=null;draw()':i?'db.step=--step;save();draw()':"location.href='"+page+"'",'plain')}<small>${!quizMode?'Profile':'Question '+(i+1)+' of '+limit}</small></div>${!quizMode?'':'<progress max='+limit+' value='+ (i+1)+'></progress>'}<small>${preselected&&quizMode?subtypes[+preset]:topic} · ${quizMode?'Trial quiz':'Edit profile'}</small><h1>${q}</h1>${i===1?'<p>An age range is enough.</p>':i===7?'<p>Select all that apply.</p>':''}<div class="options ${[1,2].includes(i)?'two':''}">${opts.map((v,j)=>btn(v,'choose('+i+','+j+')',(p[k]===v||Array.isArray(p[k])&&p[k].includes(v))?'chosen':'')).join('')}</div>${i===7?btn('Done','field=null;draw()'):''}<small>Create a browser account before viewing studies.</small></div>`}
+function question(i){let [k,q,opts]=fields[i];if(i===1&&p.who==='Someone I care for')q='How old is the person you care for?';if(p.who==='Myself')q=q.replace('How old is the patient?', 'How old are you?').replace('do they','do you');return `<div class="quiz"><div class=between>${btn('← Back',!quizMode?'field=null;draw()':i?'db.step=--step;save();draw()':"location.href='"+page+"'",'plain')}<small>${!quizMode?'Profile':'Question '+(i+1)+' of '+limit}</small></div>${!quizMode?'':'<progress max='+limit+' value='+ (i+1)+'></progress>'}<small>${preselected&&quizMode?subtypes[+preset]:topic} · ${quizMode?'Trial quiz':'Edit profile'}</small><h1>${q}</h1>${i===1?'<p>An age range is enough.</p>':i===7?'<p>Select all that apply.</p>':''}<div class="options ${[1,2].includes(i)?'two':''}">${opts.map((v,j)=>btn(v,'choose('+i+','+j+')',(p[k]===v||Array.isArray(p[k])&&p[k].includes(v))?'chosen':'')).join('')}</div>${i===7?btn('Done','field=null;draw()'):''}<small>${vaultKey?"Your progress saves in this browser.":"Create a browser account before viewing studies."}</small></div>`}
 function nearby(d){return d.sites.filter(x=>hospitals[x][1]===p.state)}
 function sites(d){return [...new Set([...nearby(d),...d.sites])]}
 function compatible(d){if(!brain)return p.age!=='Under 18';
