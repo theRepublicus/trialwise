@@ -2,7 +2,7 @@ let [requested,preset]=location.hash.slice(1).split(':'),slug=Object.hasOwn(topi
 let page='../'+slug+'-clinical-trials/'
 const $=s=>document.querySelector(s),main=$('#screen'),dialog=$('dialog');let key=brain?'tw.patient.1':'tw.patient.1.'+slug,uns='I’m not sure'
 let db={p:{},saved:{},muted:[],done:false},temporary=false
-try{if(!locked)Object.assign(db,JSON.parse(localStorage.getItem(key)||'{}'))}catch{temporary=true}
+try{if(!locked&&requested!=="resume")Object.assign(db,JSON.parse(localStorage.getItem(key)||'{}'))}catch{temporary=true}
 let p=db.p,S=db.saved,step=0,tab=0,detail=null,phase=0,field=null,all=false,loc='',query='',returnY=0,backField=null,international=false,toastTimer
 let fields,preselected,limit,quizMode
 const originalStudies=studies.slice()
@@ -55,8 +55,6 @@ function applyPreset(){if(preselected){let v=subtypes[+preset];p.type=brain?(+pr
 const labels=['Looking for','Age range','Location','Tumour type','Diagnosis','Original grade','IDH result','Past treatments','Travel','Research interests']
 labels[3]='Cancer details';labels.push(...deeper[slug].map(r=>r[0]));const tabs=['Recommended','List of studies','Saved studies','Profile']
 function note(t){$('#toast').textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').textContent='',2600)}
-function size(){document.body.classList.toggle('large',!!db.large);$('#size').textContent=db.large?'A−':'A+'}
-size();$('#size').onclick=()=>{db.large=!db.large;size();save()}
 function modal(x){dialog.innerHTML='<button class="plain cross" onclick="dialog.close()">Close ×</button>'+x;dialog.showModal()}
 
 function btn(t,fn,c=''){return '<button class="'+c+'" onclick="'+fn+'">'+t+'</button>'}
@@ -64,7 +62,7 @@ function go(n){phase=0;tab=n;detail=field=null;backField=null;draw()}
 function ask(i){field=i;backField=detail;draw()}
 function choose(i,j){let [k,,opts]=fields[i],v=opts[j];if(i===7&&j<3){let a=Array.isArray(p.prior)?p.prior:[];p.prior=a.includes(v)?a.filter(x=>x!==v):[...a,v];save();draw(false);return}
 p[k]=v;if(quizMode){if(i===limit-1){db.step=0;quizMode=false;db.done=true;history.replaceState(null,'','#'+slug+':resume');db.started=Date.now()}else db.step=++step}field=null;save();draw()}
-function question(i){let [k,q,opts]=fields[i];if(i===1&&p.who==='Someone I care for')q='How old is the person you care for?';if(p.who==='Myself')q=q.replace('How old is the patient?', 'How old are you?').replace('do they','do you');return `<div class="quiz"><div class=between>${btn('← Back',!quizMode?'field=null;draw()':i?'db.step=--step;save();draw()':"location.href='"+page+"'",'plain')}<small>${!quizMode?'Profile':'Question '+(i+1)+' of '+limit}</small></div>${!quizMode?'':'<progress max='+limit+' value='+ (i+1)+'></progress>'}<small>${preselected&&quizMode?subtypes[+preset]:topic} · ${quizMode?'Trial quiz':'Edit profile'}</small><h1>${q}</h1>${i===1?'<p>An age range is enough.</p>':i===7?'<p>Select all that apply.</p>':''}<div class="options ${[1,2].includes(i)?'two':''}">${opts.map((v,j)=>btn(v,'choose('+i+','+j+')',(p[k]===v||Array.isArray(p[k])&&p[k].includes(v))?'chosen':'')).join('')}</div>${i===7?btn('Done','field=null;draw()'):''}<small>${vaultKey?"Your progress saves in this browser.":"Create a browser account before viewing studies."}</small></div>`}
+function question(i){let [k,q,opts]=fields[i];if(i===1&&p.who==='Someone I care for')q='How old is the person you care for?';if(p.who==='Myself')q=q.replace('How old is the patient?', 'How old are you?').replace('do they','do you');return `<div class="quiz"><div class=between>${btn('← Back',!quizMode?'field=null;draw()':i?'db.step=--step;save();draw()':"location.href='"+page+"'",'plain')}<small>${!quizMode?'Profile':'Question '+(i+1)+' of '+limit}</small></div>${!quizMode?'':'<progress max='+limit+' value='+ (i+1)+'></progress>'}<small>${preselected&&quizMode?subtypes[+preset]:topic} · ${quizMode?'Trial quiz':'Edit profile'}</small><h1>${q}</h1>${i===1?'<p>An age range is enough.</p>':i===7?'<p>Select all that apply.</p>':''}<div class="options ${[1,2].includes(i)?'two':''}">${opts.map((v,j)=>btn(v,'choose('+i+','+j+')',(p[k]===v||Array.isArray(p[k])&&p[k].includes(v))?'chosen':'')).join('')}</div>${i===7?btn('Done','field=null;draw()'):''}</div>`}
 function nearby(d){return d.sites.filter(x=>hospitals[x][1]===p.state)}
 function sites(d){return [...new Set([...nearby(d),...d.sites])]}
 function compatible(d){if(!brain)return p.age!=='Under 18';
@@ -80,7 +78,7 @@ function compatible(d){if(!brain)return p.age!=='Under 18';
 function why(d){if(d.broader)return d===zero?"Childhood cancer research · check the diagnosis with the team":"Broader research · check the criteria with your team";if(!brain)return topic+' research'+(nearby(d).length?' · site in '+p.state:'')+' · confirm subtype with team';return [d.type==='Glioblastoma'&&p.type==='Glioblastoma'?'Glioblastoma research':d.type==='Glioma'?'Glioma research':'Brain cancer research',nearby(d).length?'site listed in '+p.state:'',p.kind===d.kind?'matches your interest':'',p.idh===d.marker&&d.marker?p.idh:''].filter(Boolean).join(' · ')}
 function badge(d){return '<span class="badge tag'+d.status+'">'+statuses[d.status]+'</span>'}
 const stages=['Saved','Not contacted','Waiting for reply','Reply received','No open sites'],next=['Choose a hospital','Contact the study team','Follow up if needed','Review the team’s instructions','Find another study']
-function toggle(i){if(S[i]){if(S[i].site&&!confirm('Remove this saved hospital and its follow-up status?'))return;delete S[i];note('Removed from saved studies')}else{S[i]={state:studies[i].status===3?4:0};note('Study saved on this device')}save();refresh()}
+function toggle(i){if(S[i]){if(S[i].site&&!confirm('Remove this saved hospital and its follow-up status?'))return;delete S[i];note('Removed from saved studies')}else{S[i]={state:studies[i].status===3?4:0};note(demoMode?'Saved for this demo':'Study saved on this device')}save();refresh()}
 function card(d,mode=tab){let v=S[d.i],track=mode===2
 return `<article class=study>${bar(d)}<h2>${d.name}</h2><p>${d.summary}</p>${mode===0?'<div class=why>Why it appeared · '+why(d)+'</div>':''}${locations(d)}
 ${track?`<label>Contact status <select onchange="track(${d.i},+this.value)">${stages.map((x,j)=>'<option value="'+j+'" '+(v.state===j?'selected ':'')+((!v.site&&j>0&&j<4)||d.status===3&&j!==4?'disabled':'')+'>'+x+'</option>').join('')}</select></label>`:''}
@@ -115,14 +113,14 @@ function study(){
  <h1>${d.name}</h1>${bar(d)}
  <div class="overview"><div>
  <h2>What are they testing?</h2><p>${d.summary}</p>
- <h2>Could I qualify?</h2><p>${safeText(r.criteria)}</p><small>${d.status===3?'This study is closed.':'The study team checks the full criteria and confirms eligibility.'}</small>
+ <h2>Could I qualify?</h2>${eligibilityBars(d)}<p>${safeText(r.criteria)}</p><small>${d.status===3?'This study is closed.':'The study team checks the full criteria and confirms eligibility.'}</small>
  </div><div class="contactBox"><h2>Who do I contact?</h2><p>${contact}</p><small>Quote ${d.id} when you ask about ${d.status===3?'the results':'this study'}.</small>${d.sites.length>1?'<small>Ask for the coordinator at your preferred hospital.</small>':''}${link}${message}</div></div>
  <h3>Locations and available places</h3>${locations(d,phase===1)}
  <details class="visitInfo"><summary>What would taking part involve?</summary><p>${d.visits}</p><aside>Ask your team · ${d.question}</aside></details></div>`
 }
 function profileRow(i){return btn(labels[i]+'<b>'+([p[fields[i][0]]].flat().join(', ')||'Add')+' ›</b>','ask('+i+')','profileRow')}
-async function reset(){await pending;localStorage.removeItem(vaultName+'.'+slug);if(vaultName===originalVault)localStorage.removeItem(key);location.reload()}
-function profile(){return `<h1>Profile</h1><p>Update answers for ${p.who==='Someone I care for'?'the person you care for':'your search'}. Medical details are optional.</p><div class=panel><button class="profileRow" onclick="editCancer()">Cancer type<b>${topic} ›</b></button>${[0,1,2,3,...optional()].map(i=>profileRow(i)).join('')}</div><h3>Privacy on this device</h3><p>This account saves progress in this browser only. Sign out on shared devices.</p>${btn('Sign out','signOut()','light')} ${btn('Clear this profile','if(confirm(\'Delete this cancer profile and its saved studies on this browser?\'))reset()','light')}`}
+async function reset(){if(demoMode){location.reload();return}await pending;localStorage.removeItem(vaultName+'.'+slug);if(vaultName===originalVault)localStorage.removeItem(key);location.reload()}
+function profile(){return `<h1>Profile</h1><p>Update answers for ${p.who==='Someone I care for'?'the person you care for':'your search'}. Medical details are optional.</p><div class=panel><button class="profileRow" onclick="editCancer()">Cancer type<b>${topic} ›</b></button>${[0,1,2,3,...optional()].map(i=>profileRow(i)).join('')}</div><h3>Privacy on this device</h3><p>${demoMode?'This demo resets when you leave. Use sample answers only.':'This account saves progress in this browser only. Sign out on shared devices.'}</p>${btn('Sign out','signOut()','light')} ${btn('Clear this profile','if(confirm(\'Delete this cancer profile and its saved studies on this browser?\'))reset()','light')}`}
 function list(){return `<h1>List of studies</h1><p>Selected studies for this cancer type. Recruitment labels reflect registry records. Ask each hospital about places.</p><div class=filters><input type=search aria-label="Search by study or hospital" placeholder="Study or hospital" oninput="query=this.value;$('#list').innerHTML=results()"><select aria-label="Location" onchange="loc=this.value;if(loc==='USA')all=true;draw(false)"><option value="">All locations</option>${[...new Set(studies.filter(candidate).flatMap(d=>d.sites.map(x=>hospitals[x][1])))].sort().map(x=>'<option '+(x===loc?'selected':'')+'>'+x+'</option>').join('')}</select><label><input type=checkbox ${all?'checked':''} onchange="all=this.checked;draw(false)"> Show all studies</label></div><div id=list>${results()}</div>`}
 function tracker(){return '<h1>Saved studies</h1>'+(db.paper?'<aside>Saved paper · <a class=source target=_blank href="https://www.nejm.org/doi/full/10.1056/NEJMoa2314390">CAR-T cells for recurrent glioblastoma ↗</a></aside>':'')+'<p>Keep track of your next conversation. Contact updates are yours to record.</p>'+(Object.keys(S).filter(i=>candidate(studies[i])).map(i=>card(studies[i])).join('')||'<aside>Choose Save on a study to keep it here.</aside>'+suggestions(0))}
 function updates(){
@@ -131,10 +129,10 @@ let html=w.map(i=>'<div class=update>Have you heard back about '+studies[i].name
 if(brain&&!db.muted.includes('paper')&&p.stage!=='Newly diagnosed'&&p.type==='Glioblastoma'&&p.age!=='Under 18')html+=`<details><summary>Research · CAR-T cells for recurrent glioblastoma</summary><p>In 2024, researchers reported on three people who received modified immune cells. Scans showed rapid tumour shrinkage, but the effect was temporary in two people. This small study cannot establish lasting benefit.</p><p>Ask your oncologist what larger studies have found.</p><a class=source href="https://www.nejm.org/doi/full/10.1056/NEJMoa2314390" target=_blank>Read paper ↗</a><div class=actions>${btn(db.paper?'✓ Paper saved':'Save paper','db.paper=!db.paper;save();draw(false)','light')}${btn('Dismiss',"db.muted.push('paper');db.paper=false;save();draw(false)",'plain')}</div></details>`
 return html?'<h2>Updates</h2>'+html:''}
 function refresh(){draw(false)}
-function draw(top=true){let html=locked?account():quizMode?question(step):!vaultKey?account():field!==null?question(field):`<div class=workspace><div class=side><div class=identity><b>${topic}</b><small>${p.state} · ${p.who==='Myself'?'My research':'Carer view'}</small></div><div class=tabs>${tabs.map((t,i)=>btn(t+(i===2?' ('+Object.keys(S).filter(i=>candidate(studies[i])).length+')':''),'go('+i+')',tab===i?'active':'')).join('')}</div><button class=plain onclick="signOut()">Sign out</button></div><div class=content>${detail!==null?study():[recommendations,list,tracker,profile][tab]()}</div></div>`
+function draw(top=true){let html=locked||(!demoMode&&!vaultKey&&requested==='resume')?account():quizMode?question(step):!vaultKey&&!demoMode?account():field!==null?question(field):`<div class=workspace><div class=side><div class=identity>${demoMode?"<small>Demo · Changes are temporary</small>":""}<b>${topic}</b><small>${p.state} · ${p.who==='Myself'?'My research':'Carer view'}</small></div><div class=tabs>${tabs.map((t,i)=>btn(t+(i===2?' ('+Object.keys(S).filter(i=>candidate(studies[i])).length+')':''),'go('+i+')',tab===i?'active':'')).join('')}</div><button class=plain onclick="signOut()">Sign out</button></div><div class=content>${detail!==null?study():[recommendations,list,tracker,profile][tab]()}</div></div>`
 main.innerHTML=html+(temporary?'<p>Storage unavailable. Changes may disappear on reload.</p>':'')
 if($('#list'))$('input[type=search]').value=query
-document.body.classList.toggle('portal',!!vaultKey&&!locked);if(top)window.scrollTo(0,0)}
+document.body.classList.toggle('portal',(demoMode||!!vaultKey)&&!locked);if(top)window.scrollTo(0,0)}
 draw()
 
 
@@ -150,12 +148,13 @@ async function switchCancer(){
  try{
  await pending
  const target=vaultName+'.'+value
- const stored=localStorage.getItem(target)?JSON.parse(await readVault(target)):null
+ const stored=demoMode?demoRecords[value]:localStorage.getItem(target)?JSON.parse(await readVault(target)):null
  const nextProfile={saved:{},muted:[],...stored,large:db.large,done:true,step:0}
  nextProfile.p={who:p.who,age:p.age,state:p.state,type:uns,...stored?.p}
+ if(demoMode){demoRecords[slug]=db}else{
  await seal(vaultName+'.'+slug,JSON.stringify(db))
  await seal(target,JSON.stringify(nextProfile))
- await seal(vaultName,value)
+ await seal(vaultName,value)}
  db=nextProfile;p=db.p;S=db.saved;preset=undefined;requested=value
  selectCancer(value)
  labels.splice(10,2,...deeper[value].map(r=>r[0]))
@@ -163,4 +162,14 @@ async function switchCancer(){
  all=false;loc=query='';phase=step=0
  dialog.close();go(3);note('Profile updated · '+topic)
  }catch(e){button.disabled=false;$('#switchError').textContent='Could not update this profile. Check browser storage and try again.'}
+}
+
+function eligibilityBars(d){
+ const known=p.type&&p.type!==uns&&!/^(Another|Other)/.test(p.type)
+ const ageUnknown=!p.age||(d.id==='NCT06401304'&&p.age==='18–39')||(d.id==='NCT07623369'&&p.age==='75 or older')
+ const row=(label,value,status,tone)=>`<div class="criterion ${tone}"><div><b>${label}</b> · ${safeText(value)}</div><span>${status}</span></div>`
+ return '<div class="checks" aria-label="Eligibility checks">'+
+ row('Age',p.age||'Unknown',ageUnknown?'Check exact age':'Range provided',ageUnknown?'review':'provided')+
+ row('Diagnosis',known?p.type:topic,known?'Details provided':'Check subtype',known?'provided':'review')+
+ row('Study criteria','Clinical review',d.status===3?'Closed':'Team to confirm','review')+'</div>'
 }

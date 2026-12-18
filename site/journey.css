@@ -56,3 +56,10 @@
 
 .account button.restart{display:flex;margin:8px auto 0}
 .account #accounts,.journey dialog #cancerChoice{display:block;width:100%;margin:9px 0 20px}
+
+.checks{margin:12px 0 16px;display:grid;gap:7px}
+.criterion{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;padding:10px 12px;border-left:4px solid;border-radius:7px;font-size:14px;line-height:1.4}
+.criterion.provided{background:#ecf3f9;border-color:#49789a;color:#204864}
+.criterion.review{background:#fff3e3;border-color:#c18433;color:#734409}
+.criterion span{font-weight:600;font-size:13px}
+.account>small{display:block;margin:12px 0;line-height:1.5}

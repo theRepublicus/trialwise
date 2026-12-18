@@ -81,3 +81,22 @@ test("Pages homepage, all 16 trial quizzes and breast cancer dashboard", async (
  assert.deepEqual(p.errors,[]);
  } finally {await browser.close()}
 });
+test("Concierge preview, isolated test login and eligibility labels",async()=>{
+ const browser=await launch();
+ try{
+ const p=await openPage(browser,{entry:"",hash:"",signedIn:false});
+ await p.locator('header a.concierge').click();
+ await p.locator('#email').fill('sample@example.com');
+ await p.locator('#wait button').click();
+ await p.locator('#thanks').waitFor();
+ await p.locator('#undo').click();
+ await p.locator('header a.resume').click();
+ await p.locator('[name=secret]').fill('test');
+ await p.locator('button[type=submit]').click();
+ await p.getByRole('button',{name:'View study',exact:true}).first().click();
+ assert.equal(await p.locator('.criterion').count(),3);
+ assert.equal(await p.locator('#size').count(),0);
+ assert.equal(await p.evaluate(()=>localStorage.getItem('tw.account.v1')),null);
+ assert.deepEqual(p.errors,[]);
+ }finally{await browser.close()}
+});
