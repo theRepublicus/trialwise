@@ -64,6 +64,27 @@ class Discovery(unittest.TestCase):
             seen |= set().union(*(graph[u] for u in seen))
         self.assertEqual(seen,urls)
         self.assertIn("noindex",(SITE/"my-trials/index.html").read_text())
+    def test_hospital_directory(self):
+        from html import unescape
+        directory=json.loads((SITE/'trial-sites.json').read_text())
+        source=(SITE/'cancer-trial-hospitals/index.html').read_text()
+        html=unescape(source.split('<body>')[1].split('<script>')[0])
+        doc=Document(source)
+        records=directory['records']
+        self.assertEqual(len(records),len({x['link'] for x in records}))
+        self.assertEqual([x['url'] for x in doc.schemas[0]['mainEntity']['itemListElement']],[r['link'] for r in records])
+        groups=json.loads((SITE/'cancer-research.json').read_text())['pages']
+        self.assertCountEqual([(t['id'],site) for g in groups.values() for t in g['trials'] for site in t['sites']],
+            [(r['trialId'],site+', '+r['state']) for r in records for site in r['sites']])
+        for r in records:
+            page,frag=urldefrag(r['study'])
+            self.assertIn('id="'+frag+'"',(SITE/page[len(ROOT):]/'index.html').read_text())
+            row=html.split('id="'+urldefrag(r['link'])[1]+'"')[1].split('</article>')[0]
+            for value in [r['name'],r['studyStatus'],r['trialId'],r['source'],'../'+r['study'][len(ROOT):],*r['sites']]:
+                self.assertIn(value,row)
+            self.assertEqual(r['siteAvailability'],'Unconfirmed')
+            self.assertNotIn('clinicaltrials.gov',r['source'].lower())
+
     def test_cancer_research_pages(self):
         from html import unescape
         groups = json.loads((SITE/'cancer-research.json').read_text())['pages']

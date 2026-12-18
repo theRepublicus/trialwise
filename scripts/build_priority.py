@@ -24,6 +24,96 @@ def marker(m):
 def paper(r):
     lines=''.join(f'<h4>{label}</h4><p>{h(r[key])}</p>' for label,key in [('What did researchers test?','experiment'),('What did they find?','result'),('What could this mean for my care?','meaning')])
     return f"""<div class="record paper" id="paper-{anchor(r['name'])}"><span class="eyeline">Published {int(r['year'])}</span><h3>{h(r['name'])}</h3>{lines}{ref(r,'Read the paper')}</div>"""
+def hospitals(data,index):
+    directory='cancer-trial-hospitals/'
+    url=BASE+directory
+    title='Cancer clinical trial hospitals in Australia by state'
+    desc='Search Australian hospitals and cancer centres by state, cancer type or trial ID. See listed studies, recruitment status and the source for each trial.'
+    states={'NSW':'New South Wales','VIC':'Victoria','QLD':'Queensland','WA':'Western Australia','SA':'South Australia','TAS':'Tasmania','ACT':'Australian Capital Territory','NT':'Northern Territory'}
+    rows=[]
+    for slug,d in data.items():
+        guide=BASE+slug+'-clinical-trials/'
+        for trial in d['trials']:
+            for code in sorted({x.rsplit(', ',1)[1] for x in trial['sites']}):
+                sites=[x.rsplit(', ',1)[0] for x in trial['sites'] if x.endswith(', '+code)]
+                rows.append(dict(state=code,region=states[code],sites=sites,cancer=slug.replace('-',' ').capitalize(),
+                    trialId=trial['id'],name=trial['name'],studyStatus=trial['status'],siteAvailability='Unconfirmed',
+                    listingChecked=d['checked'],source=trial['url'],study=guide+'#'+anchor(trial['id']),
+                    link=url+'#'+code.lower()+'-'+anchor(trial['id'])))
+    rows.sort(key=lambda x:(list(states).index(x['state']),x['cancer'],x['name']))
+    refs=list(dict.fromkeys(x['source'] for x in rows))
+    entry=dict(url=url,title=title,summary=desc,category='directory',sources=refs,locations=BASE+'trial-sites.json',
+               sections=[url+'#'+code.lower() for code in states])
+    index['pages']=[x for x in index['pages'] if x['url']!=url]+[entry]
+    scope='Selected studies only. Status applies to the whole study. Confirm places and eligibility with the hospital.'
+    (ROOT/'trial-sites.json').write_text(json.dumps(dict(coverage=scope,directory=url,records=rows),ensure_ascii=False,indent=2))
+    schema={'@context':'https://schema.org','@type':'CollectionPage','inLanguage':'en-AU','url':url,'name':title,
+        'description':desc,'citation':refs,'mainEntity':{'@type':'ItemList','itemListElement':[
+        {'@type':'ListItem','position':n,'url':x['link'],'name':x['cancer']+' · '+x['name']+' · '+x['state']} for n,x in enumerate(rows,1)]}}
+    jump=''.join(f'<a href="#{code.lower()}">{code}</a>' for code in states)
+    body=''
+    for code,state in states.items():
+        items=[r for r in rows if r['state']==code]
+        body+=f'<section id="{code.lower()}"><h2>{state} cancer trials</h2>'
+        if not items:
+            body+='<p>Our sample has no sites here. Ask your care team about local trials or <a href="../interstate-cancer-trials/">explore interstate options</a>.</p>'
+        for x in items:
+            when=date.fromisoformat(x['listingChecked']).strftime('%d %b %Y')
+            names=' · '.join(map(h,x['sites']))
+            body+=f"""<article id="{x['link'].split('#')[1]}">
+            <div class="meta"><b>{h(x['cancer'])}</b><span>{h(x['studyStatus'])}</span></div>
+            <h3><a href="{h('../'+x['study'][len(BASE):])}">{h(x['name'])} →</a></h3>
+            <p>{names}</p><small>{h(x['trialId'])} · <a href="{h(x['source'])}" rel="noreferrer">Source</a> · Checked {when}</small></article>"""
+        body+='</section>'
+    folder=ROOT/directory
+    folder.mkdir(exist_ok=True)
+    page=f"""<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{title} | Trialwise</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
+    <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}consult.webp">
+    <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../journey.css"><link rel="stylesheet" href="../discovery.css">
+    <link rel="alternate" type="application/json" title="Australian cancer study sites" href="../trial-sites.json">
+    <script type="application/ld+json">{dump(schema)}</script>
+    <body><header><div class="wrap row"><a class="brand" href="../">trialwise</a><a href="../cancer-clinical-trials/" class="resume">All cancers →</a></div></header>
+    <main class="wrap twguide hospitals"><h1>Cancer trial hospitals in Australia</h1>
+    <p>{scope}</p><div class="regions">{jump}</div>
+    <div hidden id="filter"><label for="find">Hospital, cancer or trial ID</label><input id="find" type="search" placeholder="Search listings" autocomplete="off">
+    <div role="status" id="count"></div></div>
+    {body}<div class="twgo"><a class="resume" href="../cancer-clinical-trials/">Find your trial quiz →</a><a href="../how-trialwise-works/">How we select studies</a></div>
+    <small>Trialwise · General information pending clinical review. <a href="../trial-sites.json">Study site data (JSON)</a></small></main>
+    <script>
+    const q=document.querySelector('#find'),count=document.querySelector('#count');
+    function filter(){{
+      const terms=q.value.trim().toLowerCase().split(/\\s+/);
+      let n=0;
+      for(const section of document.querySelectorAll('main section')){{
+        let matches=0;
+        for(const a of section.querySelectorAll('article')){{
+          const text=(section.id+' '+section.querySelector('h2').textContent+' '+a.textContent).toLowerCase();
+          a.hidden=!terms.every(term=>text.includes(term));
+          if(!a.hidden) matches++;
+        }}
+        section.hidden=!!q.value.trim()&&!matches;
+        n+=matches;
+      }}
+      count.textContent=!q.value.trim()?'':n?n+' study and state listings':'Try another spelling or clear the search. This directory is a sample.';
+    }}
+    q.oninput=filter;
+    function resetSearch(){{q.value='';filter()}}
+    document.querySelector('.regions').onclick=resetSearch;
+    addEventListener('hashchange',resetSearch);
+    document.querySelector('#filter').hidden=false;
+    </script></body></html>"""
+    (folder/'index.html').write_text(page)
+    sitemap=ROOT/'sitemap.xml'
+    xml=sitemap.read_text()
+    if url not in xml:sitemap.write_text(xml.replace('</urlset>',f'<url><loc>{url}</loc></url>\n</urlset>'))
+    for name,prefix in [('index.html','./'),('cancer-clinical-trials/index.html','../')]:
+        f=ROOT/name
+        html=f.read_text()
+        if prefix+directory not in html:
+            html=html.replace('<div class="twlinks">',f'<div class="twlinks"><a href="{prefix}{directory}">Cancer trial hospitals by state</a>',1)
+            f.write_text(html)
+
 def build():
     data=json.loads((ROOT/'cancer-research.json').read_text())['pages']
     file=ROOT/'public-guides.json'
@@ -55,7 +145,7 @@ def build():
         <div class="hub" id="studies"><h2>Australian {name} trials and hospitals</h2>
         <p>These are examples. Recruitment labels apply to the study overall. Check your hospital’s availability before arranging travel.</p>
         <div class="duo">{''.join(map(trial,d['trials']))}</div>
-        <small class="scope">Listings checked {checked} · Hospital places unconfirmed</small></div>
+        <small class="scope">Listings checked {checked} · Hospital places unconfirmed · <a href="../cancer-trial-hospitals/">Hospitals by state</a></small></div>
         <div class="hub" id="biomarkers"><h2>Biomarkers in {name}</h2>
         <p>A biomarker is a feature that can be measured in a test. You can start the quiz without these results.</p>
         <div class="duo">{''.join(map(marker,d['markers']))}</div></div>
@@ -78,6 +168,7 @@ def build():
         'mentions':[{'@type':'DefinedTerm','@id':url+'#marker-'+anchor(x['name']),'name':x['name'],'description':x['text']} for x in d['markers']]+[{'@type':'ScholarlyArticle','@id':url+'#paper-'+anchor(x['name']),'name':x['name'],'url':x['url'],'description':x['result']} for x in d['papers']]+[{'@type':'Hospital','name':site.rsplit(', ',1)[0],'address':{'@type':'PostalAddress','addressRegion':site.split(', ')[-1],'addressCountry':'AU'}} for site in sorted({site for t in d['trials'] for site in t['sites']})]})
         s=re.sub(r'<script type="application/ld\+json">.*?</script>',lambda m:'<script type="application/ld+json">'+dump(schema)+'</script>',s,count=1)
         page.write_text(s)
+    hospitals(data,index)
     file.write_text(json.dumps(index,ensure_ascii=False,indent=2))
 if __name__=='__main__':
     build()

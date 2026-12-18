@@ -1,0 +1,1374 @@
+{
+  "coverage": "Selected studies only. Status applies to the whole study. Confirm places and eligibility with the hospital.",
+  "directory": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/",
+  "records": [
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Chris O’Brien Lifehouse",
+        "Liverpool Hospital",
+        "Westmead Hospital"
+      ],
+      "cancer": "Bowel cancer",
+      "trialId": "NCT07221357",
+      "name": "ROSETTA CRC-203 · First treatment for advanced bowel cancer",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24365&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#nct07221357",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct07221357"
+    },
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Macquarie University Hospital",
+        "Calvary Mater Newcastle"
+      ],
+      "cancer": "Bowel cancer",
+      "trialId": "NCT07659795",
+      "name": "VS-7375 for bowel cancer with KRAS G12D",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25142&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#nct07659795",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct07659795"
+    },
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Liverpool Hospital"
+      ],
+      "cancer": "Brain cancer",
+      "trialId": "ACTRN12619001735145",
+      "name": "FIG · FET-PET imaging for glioblastoma",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=12619001735145",
+      "study": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12619001735145",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-actrn12619001735145"
+    },
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Royal North Shore Hospital"
+      ],
+      "cancer": "Brain cancer",
+      "trialId": "ACTRN12623000096651",
+      "name": "LUMOS2 · Treatment for recurrent glioma",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=384830",
+      "study": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12623000096651",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-actrn12623000096651"
+    },
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Liverpool Hospital",
+        "Westmead Hospital"
+      ],
+      "cancer": "Breast cancer",
+      "trialId": "NCT05866458",
+      "name": "ROSALIE",
+      "studyStatus": "Check with team",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.breastcancertrials.org.au/trials/rosalie/",
+      "study": "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#nct05866458",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct05866458"
+    },
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Blacktown Hospital"
+      ],
+      "cancer": "Cervical cancer",
+      "trialId": "NCT06330064",
+      "name": "IDeate-PanTumor02 · Cancer that has returned or spread",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=22773&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#nct06330064",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct06330064"
+    },
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Royal North Shore Hospital"
+      ],
+      "cancer": "Cervical cancer",
+      "trialId": "NCT03635567",
+      "name": "KEYNOTE-826 · Immunotherapy with chemotherapy",
+      "studyStatus": "Completed",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=17938&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#nct03635567",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct03635567"
+    },
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Concord Repatriation General Hospital"
+      ],
+      "cancer": "Kidney cancer",
+      "trialId": "ANZUP 1606",
+      "name": "RAMPART · Immunotherapy after kidney cancer surgery",
+      "studyStatus": "In follow-up, not recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzup.org.au/clinical-trial/rampart/",
+      "study": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#anzup-1606",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-anzup-1606"
+    },
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Nepean Hospital"
+      ],
+      "cancer": "Liver cancer",
+      "trialId": "ACTRN12621001444875",
+      "name": "SOCRATES HCC · Focused radiotherapy for early liver cancer",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=381818",
+      "study": "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#actrn12621001444875",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-actrn12621001444875"
+    },
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Blacktown Hospital",
+        "Wollongong Hospital"
+      ],
+      "cancer": "Lung cancer",
+      "trialId": "NCT07135882",
+      "name": "PRIME-Lung",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25153&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#nct07135882",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct07135882"
+    },
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Royal North Shore Hospital"
+      ],
+      "cancer": "Lung cancer",
+      "trialId": "NCT07222566",
+      "name": "Symbiotic-Lung-01",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24621&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#nct07222566",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct07222566"
+    },
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Calvary Mater Newcastle"
+      ],
+      "cancer": "Lymphoma",
+      "trialId": "NCT05421663",
+      "name": "JNJ-90014496 · CAR T-cell therapy for B-cell lymphoma",
+      "studyStatus": "Active, not recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=22144&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#nct05421663",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct05421663"
+    },
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Macquarie University Hospital"
+      ],
+      "cancer": "Lymphoma",
+      "trialId": "NCT07082803",
+      "name": "TLN-121 for relapsed or refractory non-Hodgkin lymphoma",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24106&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#nct07082803",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct07082803"
+    },
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Blacktown Hospital",
+        "St Vincent’s Hospital Sydney"
+      ],
+      "cancer": "Melanoma",
+      "trialId": "NCT07070232",
+      "name": "BNT326-01",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24418&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#nct07070232",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct07070232"
+    },
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Royal Prince Alfred Hospital"
+      ],
+      "cancer": "Multiple myeloma",
+      "trialId": "NCT06297226",
+      "name": "QUINTESSENTIAL · CAR T-cell therapy for myeloma",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=23693&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#nct06297226",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct06297226"
+    },
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Royal North Shore Hospital"
+      ],
+      "cancer": "Ovarian cancer",
+      "trialId": "NCT07213804",
+      "name": "FRAmework-01 · Treatment after platinum chemotherapy",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24426&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#nct07213804",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct07213804"
+    },
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Blacktown Hospital"
+      ],
+      "cancer": "Ovarian cancer",
+      "trialId": "NCT06682988",
+      "name": "Mirvetuximab · Comparing dose schedules",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=23979&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#nct06682988",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct06682988"
+    },
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Chris O’Brien Lifehouse",
+        "Calvary Mater Newcastle",
+        "Westmead Hospital"
+      ],
+      "cancer": "Prostate cancer",
+      "trialId": "ANZUP 2205",
+      "name": "DARO-LIPID",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzup.org.au/clinical-trial/daro-lipid/",
+      "study": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#anzup-2205",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-anzup-2205"
+    },
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Chris O’Brien Lifehouse"
+      ],
+      "cancer": "Skin cancer",
+      "trialId": "ACTRN12621000901808",
+      "name": "Pembrolizumab before skin cancer surgery",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=366819",
+      "study": "https://therepublicus.github.io/trialwise/skin-cancer-clinical-trials/#actrn12621000901808",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-actrn12621000901808"
+    },
+    {
+      "state": "NSW",
+      "region": "New South Wales",
+      "sites": [
+        "Wollongong Hospital"
+      ],
+      "cancer": "Stomach cancer",
+      "trialId": "NCT06731478",
+      "name": "DESTINY-Gastric05",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24067&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#nct06731478",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct06731478"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "Austin Hospital"
+      ],
+      "cancer": "Brain cancer",
+      "trialId": "ACTRN12619001735145",
+      "name": "FIG · FET-PET imaging for glioblastoma",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=12619001735145",
+      "study": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12619001735145",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-actrn12619001735145"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "Peter MacCallum Cancer Centre"
+      ],
+      "cancer": "Brain cancer",
+      "trialId": "ACTRN12623000096651",
+      "name": "LUMOS2 · Treatment for recurrent glioma",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=384830",
+      "study": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12623000096651",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-actrn12623000096651"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "Peter MacCallum Cancer Centre"
+      ],
+      "cancer": "Breast cancer",
+      "trialId": "NCT07413939",
+      "name": "BREnnA",
+      "studyStatus": "Check with team",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials",
+      "study": "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#nct07413939",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct07413939"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "St Vincent’s Hospital Melbourne"
+      ],
+      "cancer": "Breast cancer",
+      "trialId": "NCT05866458",
+      "name": "ROSALIE",
+      "studyStatus": "Check with team",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.breastcancertrials.org.au/trials/rosalie/",
+      "study": "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#nct05866458",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct05866458"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "Peter MacCallum Cancer Centre"
+      ],
+      "cancer": "Kidney cancer",
+      "trialId": "NCT07489495",
+      "name": "LITESPARK-034 · A medicine combination for advanced kidney cancer",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24885&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#nct07489495",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct07489495"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "Box Hill Hospital"
+      ],
+      "cancer": "Kidney cancer",
+      "trialId": "ANZUP 1606",
+      "name": "RAMPART · Immunotherapy after kidney cancer surgery",
+      "studyStatus": "In follow-up, not recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzup.org.au/clinical-trial/rampart/",
+      "study": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#anzup-1606",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-anzup-1606"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "Peter MacCallum Cancer Centre",
+        "Monash Medical Centre, Clayton",
+        "Austin Hospital"
+      ],
+      "cancer": "Leukaemia",
+      "trialId": "ACTRN12623000900617",
+      "name": "ADAPT · First treatment for acute myeloid leukaemia",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=385534&isReview=true",
+      "study": "https://therepublicus.github.io/trialwise/leukaemia-clinical-trials/#actrn12623000900617",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-actrn12623000900617"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "Peter MacCallum Cancer Centre",
+        "Royal Melbourne Hospital",
+        "Monash Medical Centre, Clayton",
+        "University Hospital Geelong"
+      ],
+      "cancer": "Leukaemia",
+      "trialId": "ACTRN12625000824460",
+      "name": "INTERCEPT · PHI-101 for AML with an FLT3 gene change",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=ACTRN12625000824460",
+      "study": "https://therepublicus.github.io/trialwise/leukaemia-clinical-trials/#actrn12625000824460",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-actrn12625000824460"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "Austin Hospital"
+      ],
+      "cancer": "Liver cancer",
+      "trialId": "ACTRN12623000762651",
+      "name": "Austin Health · Blood tests after liver cancer treatment",
+      "studyStatus": "Active, not recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=385607",
+      "study": "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#actrn12623000762651",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-actrn12623000762651"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "St Vincent’s Hospital Melbourne",
+        "The Alfred"
+      ],
+      "cancer": "Lymphoma",
+      "trialId": "NCT05421663",
+      "name": "JNJ-90014496 · CAR T-cell therapy for B-cell lymphoma",
+      "studyStatus": "Active, not recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=22144&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#nct05421663",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct05421663"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "Cabrini Malvern",
+        "Peter MacCallum Cancer Centre"
+      ],
+      "cancer": "Lymphoma",
+      "trialId": "NCT07082803",
+      "name": "TLN-121 for relapsed or refractory non-Hodgkin lymphoma",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24106&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#nct07082803",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct07082803"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "The Alfred Hospital"
+      ],
+      "cancer": "Melanoma",
+      "trialId": "NCT06163820",
+      "name": "BETTER",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.masc.org.au/better/",
+      "study": "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#nct06163820",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct06163820"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "Austin Health",
+        "The Alfred Hospital"
+      ],
+      "cancer": "Melanoma",
+      "trialId": "NCT07070232",
+      "name": "BNT326-01",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24418&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#nct07070232",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct07070232"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "The Alfred Hospital",
+        "St Vincent’s Hospital Melbourne"
+      ],
+      "cancer": "Multiple myeloma",
+      "trialId": "NCT06297226",
+      "name": "QUINTESSENTIAL · CAR T-cell therapy for myeloma",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=23693&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#nct06297226",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct06297226"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "Austin Hospital",
+        "Monash Medical Centre"
+      ],
+      "cancer": "Multiple myeloma",
+      "trialId": "ACTRN12620000291987",
+      "name": "SeaLAND · Maintenance treatment after transplant",
+      "studyStatus": "Stopped early",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=379290",
+      "study": "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#actrn12620000291987",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-actrn12620000291987"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "Cabrini Hospital Malvern"
+      ],
+      "cancer": "Ovarian cancer",
+      "trialId": "NCT07213804",
+      "name": "FRAmework-01 · Treatment after platinum chemotherapy",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24426&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#nct07213804",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct07213804"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "Ballarat Base Hospital"
+      ],
+      "cancer": "Ovarian cancer",
+      "trialId": "NCT06682988",
+      "name": "Mirvetuximab · Comparing dose schedules",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=23979&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#nct06682988",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct06682988"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "The Alfred"
+      ],
+      "cancer": "Pancreatic cancer",
+      "trialId": "NCT06673017",
+      "name": "PTM-101 with chemotherapy",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.alfredhealth.org.au/research/clinical-trials/find-clinical-trials/a-phase-ib-dose-escalation-dose-expansion-study-of-ptm-101-as-an-adjunct-to-neoadjuvant-therapy-for-treatment-naive-borderline-resectable-and-locally-advanced-pancreatic-ductal-adenocarcinoma-pdac",
+      "study": "https://therepublicus.github.io/trialwise/pancreatic-cancer-clinical-trials/#nct06673017",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct06673017"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "Box Hill Hospital"
+      ],
+      "cancer": "Prostate cancer",
+      "trialId": "ANZUP 2205",
+      "name": "DARO-LIPID",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzup.org.au/clinical-trial/daro-lipid/",
+      "study": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#anzup-2205",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-anzup-2205"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "Royal Melbourne Hospital",
+        "Footscray Hospital"
+      ],
+      "cancer": "Prostate cancer",
+      "trialId": "ANZUP 2102",
+      "name": "GenI-AIRSPACE",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzup.org.au/clinical-trial/geni-airspace/",
+      "study": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#anzup-2102",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-anzup-2102"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "Peter MacCallum Cancer Centre"
+      ],
+      "cancer": "Stomach cancer",
+      "trialId": "NCT06921837",
+      "name": "BBI-4182-101",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.petermac.org/component/content/article/upper-gastrointestinal-cancer-clinical-trials",
+      "study": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#nct06921837",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct06921837"
+    },
+    {
+      "state": "VIC",
+      "region": "Victoria",
+      "sites": [
+        "Monash Medical Centre",
+        "Peter MacCallum Cancer Centre"
+      ],
+      "cancer": "Stomach cancer",
+      "trialId": "NCT06731478",
+      "name": "DESTINY-Gastric05",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24067&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#nct06731478",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct06731478"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Sunshine Coast University Hospital",
+        "Royal Brisbane and Women’s Hospital"
+      ],
+      "cancer": "Bowel cancer",
+      "trialId": "NCT07221357",
+      "name": "ROSETTA CRC-203 · First treatment for advanced bowel cancer",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24365&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#nct07221357",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct07221357"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Icon Cancer Centre Townsville"
+      ],
+      "cancer": "Bowel cancer",
+      "trialId": "NCT07659795",
+      "name": "VS-7375 for bowel cancer with KRAS G12D",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25142&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#nct07659795",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct07659795"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Princess Alexandra Hospital"
+      ],
+      "cancer": "Brain cancer",
+      "trialId": "ACTRN12623000096651",
+      "name": "LUMOS2 · Treatment for recurrent glioma",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=384830",
+      "study": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12623000096651",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-actrn12623000096651"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Princess Alexandra Hospital"
+      ],
+      "cancer": "Breast cancer",
+      "trialId": "NCT05866458",
+      "name": "ROSALIE",
+      "studyStatus": "Check with team",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.breastcancertrials.org.au/trials/rosalie/",
+      "study": "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#nct05866458",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct05866458"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Princess Alexandra Hospital"
+      ],
+      "cancer": "Cervical cancer",
+      "trialId": "NCT06330064",
+      "name": "IDeate-PanTumor02 · Cancer that has returned or spread",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=22773&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#nct06330064",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct06330064"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Mater Cancer Care Centre"
+      ],
+      "cancer": "Cervical cancer",
+      "trialId": "NCT03635567",
+      "name": "KEYNOTE-826 · Immunotherapy with chemotherapy",
+      "studyStatus": "Completed",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=17938&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#nct03635567",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct03635567"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Princess Alexandra Hospital"
+      ],
+      "cancer": "Kidney cancer",
+      "trialId": "NCT07489495",
+      "name": "LITESPARK-034 · A medicine combination for advanced kidney cancer",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24885&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#nct07489495",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct07489495"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Sunshine Coast University Hospital"
+      ],
+      "cancer": "Kidney cancer",
+      "trialId": "ANZUP 1606",
+      "name": "RAMPART · Immunotherapy after kidney cancer surgery",
+      "studyStatus": "In follow-up, not recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzup.org.au/clinical-trial/rampart/",
+      "study": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#anzup-1606",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-anzup-1606"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Princess Alexandra Hospital"
+      ],
+      "cancer": "Liver cancer",
+      "trialId": "ACTRN12621001444875",
+      "name": "SOCRATES HCC · Focused radiotherapy for early liver cancer",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=381818",
+      "study": "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#actrn12621001444875",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-actrn12621001444875"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Sunshine Coast University Hospital"
+      ],
+      "cancer": "Lung cancer",
+      "trialId": "NCT07135882",
+      "name": "PRIME-Lung",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25153&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#nct07135882",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct07135882"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Princess Alexandra Hospital"
+      ],
+      "cancer": "Lymphoma",
+      "trialId": "NCT07082803",
+      "name": "TLN-121 for relapsed or refractory non-Hodgkin lymphoma",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24106&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#nct07082803",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct07082803"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Royal Brisbane and Women’s Hospital"
+      ],
+      "cancer": "Multiple myeloma",
+      "trialId": "NCT06297226",
+      "name": "QUINTESSENTIAL · CAR T-cell therapy for myeloma",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=23693&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#nct06297226",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct06297226"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Princess Alexandra Hospital",
+        "Townsville University Hospital"
+      ],
+      "cancer": "Multiple myeloma",
+      "trialId": "ACTRN12620000291987",
+      "name": "SeaLAND · Maintenance treatment after transplant",
+      "studyStatus": "Stopped early",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=379290",
+      "study": "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#actrn12620000291987",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-actrn12620000291987"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Gold Coast University Hospital"
+      ],
+      "cancer": "Ovarian cancer",
+      "trialId": "NCT07213804",
+      "name": "FRAmework-01 · Treatment after platinum chemotherapy",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24426&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#nct07213804",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct07213804"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Royal Brisbane and Women’s Hospital"
+      ],
+      "cancer": "Ovarian cancer",
+      "trialId": "NCT06682988",
+      "name": "Mirvetuximab · Comparing dose schedules",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=23979&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#nct06682988",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct06682988"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Princess Alexandra Hospital"
+      ],
+      "cancer": "Prostate cancer",
+      "trialId": "ANZUP 2205",
+      "name": "DARO-LIPID",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzup.org.au/clinical-trial/daro-lipid/",
+      "study": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#anzup-2205",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-anzup-2205"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Princess Alexandra Hospital"
+      ],
+      "cancer": "Prostate cancer",
+      "trialId": "ANZUP 2102",
+      "name": "GenI-AIRSPACE",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzup.org.au/clinical-trial/geni-airspace/",
+      "study": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#anzup-2102",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-anzup-2102"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Princess Alexandra Hospital",
+        "Royal Brisbane and Women’s Hospital"
+      ],
+      "cancer": "Skin cancer",
+      "trialId": "ACTRN12625000197437",
+      "name": "Cemiplimab for skin cancer spreading along large nerves",
+      "studyStatus": "Not yet recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=389088",
+      "study": "https://therepublicus.github.io/trialwise/skin-cancer-clinical-trials/#actrn12625000197437",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-actrn12625000197437"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Princess Alexandra Hospital",
+        "Royal Brisbane and Women’s Hospital"
+      ],
+      "cancer": "Skin cancer",
+      "trialId": "ACTRN12621000901808",
+      "name": "Pembrolizumab before skin cancer surgery",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=366819",
+      "study": "https://therepublicus.github.io/trialwise/skin-cancer-clinical-trials/#actrn12621000901808",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-actrn12621000901808"
+    },
+    {
+      "state": "QLD",
+      "region": "Queensland",
+      "sites": [
+        "Townsville University Hospital"
+      ],
+      "cancer": "Stomach cancer",
+      "trialId": "NCT06731478",
+      "name": "DESTINY-Gastric05",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24067&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#nct06731478",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct06731478"
+    },
+    {
+      "state": "WA",
+      "region": "Western Australia",
+      "sites": [
+        "Sir Charles Gairdner Hospital"
+      ],
+      "cancer": "Brain cancer",
+      "trialId": "ACTRN12623000096651",
+      "name": "LUMOS2 · Treatment for recurrent glioma",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=384830",
+      "study": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12623000096651",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-actrn12623000096651"
+    },
+    {
+      "state": "WA",
+      "region": "Western Australia",
+      "sites": [
+        "Royal Perth Hospital"
+      ],
+      "cancer": "Breast cancer",
+      "trialId": "NCT05866458",
+      "name": "ROSALIE",
+      "studyStatus": "Check with team",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.breastcancertrials.org.au/trials/rosalie/",
+      "study": "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#nct05866458",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-nct05866458"
+    },
+    {
+      "state": "WA",
+      "region": "Western Australia",
+      "sites": [
+        "St John of God Subiaco Hospital"
+      ],
+      "cancer": "Cervical cancer",
+      "trialId": "NCT06330064",
+      "name": "IDeate-PanTumor02 · Cancer that has returned or spread",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=22773&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#nct06330064",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-nct06330064"
+    },
+    {
+      "state": "WA",
+      "region": "Western Australia",
+      "sites": [
+        "St John of God Subiaco Hospital"
+      ],
+      "cancer": "Cervical cancer",
+      "trialId": "NCT03635567",
+      "name": "KEYNOTE-826 · Immunotherapy with chemotherapy",
+      "studyStatus": "Completed",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=17938&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#nct03635567",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-nct03635567"
+    },
+    {
+      "state": "WA",
+      "region": "Western Australia",
+      "sites": [
+        "Fiona Stanley Hospital"
+      ],
+      "cancer": "Kidney cancer",
+      "trialId": "NCT07489495",
+      "name": "LITESPARK-034 · A medicine combination for advanced kidney cancer",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24885&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#nct07489495",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-nct07489495"
+    },
+    {
+      "state": "WA",
+      "region": "Western Australia",
+      "sites": [
+        "Fiona Stanley Hospital"
+      ],
+      "cancer": "Liver cancer",
+      "trialId": "ACTRN12621001444875",
+      "name": "SOCRATES HCC · Focused radiotherapy for early liver cancer",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=381818",
+      "study": "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#actrn12621001444875",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-actrn12621001444875"
+    },
+    {
+      "state": "WA",
+      "region": "Western Australia",
+      "sites": [
+        "Sir Charles Gairdner Hospital"
+      ],
+      "cancer": "Lung cancer",
+      "trialId": "NCT07222566",
+      "name": "Symbiotic-Lung-01",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24621&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#nct07222566",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-nct07222566"
+    },
+    {
+      "state": "WA",
+      "region": "Western Australia",
+      "sites": [
+        "Fiona Stanley Hospital"
+      ],
+      "cancer": "Lymphoma",
+      "trialId": "NCT05421663",
+      "name": "JNJ-90014496 · CAR T-cell therapy for B-cell lymphoma",
+      "studyStatus": "Active, not recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=22144&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#nct05421663",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-nct05421663"
+    },
+    {
+      "state": "WA",
+      "region": "Western Australia",
+      "sites": [
+        "Sir Charles Gairdner Hospital"
+      ],
+      "cancer": "Prostate cancer",
+      "trialId": "ANZUP 2205",
+      "name": "DARO-LIPID",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzup.org.au/clinical-trial/daro-lipid/",
+      "study": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#anzup-2205",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-anzup-2205"
+    },
+    {
+      "state": "WA",
+      "region": "Western Australia",
+      "sites": [
+        "St John of God Subiaco Hospital"
+      ],
+      "cancer": "Stomach cancer",
+      "trialId": "NCT06731478",
+      "name": "DESTINY-Gastric05",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24067&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#nct06731478",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-nct06731478"
+    },
+    {
+      "state": "SA",
+      "region": "South Australia",
+      "sites": [
+        "Icon Cancer Centre Adelaide"
+      ],
+      "cancer": "Bowel cancer",
+      "trialId": "NCT07659795",
+      "name": "VS-7375 for bowel cancer with KRAS G12D",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25142&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#nct07659795",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#sa-nct07659795"
+    },
+    {
+      "state": "SA",
+      "region": "South Australia",
+      "sites": [
+        "Royal Adelaide Hospital"
+      ],
+      "cancer": "Brain cancer",
+      "trialId": "ACTRN12619001735145",
+      "name": "FIG · FET-PET imaging for glioblastoma",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=12619001735145",
+      "study": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12619001735145",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#sa-actrn12619001735145"
+    },
+    {
+      "state": "SA",
+      "region": "South Australia",
+      "sites": [
+        "Flinders Medical Centre"
+      ],
+      "cancer": "Cervical cancer",
+      "trialId": "NCT03635567",
+      "name": "KEYNOTE-826 · Immunotherapy with chemotherapy",
+      "studyStatus": "Completed",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=17938&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#nct03635567",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#sa-nct03635567"
+    },
+    {
+      "state": "SA",
+      "region": "South Australia",
+      "sites": [
+        "Royal Adelaide Hospital"
+      ],
+      "cancer": "Kidney cancer",
+      "trialId": "ANZUP 1606",
+      "name": "RAMPART · Immunotherapy after kidney cancer surgery",
+      "studyStatus": "In follow-up, not recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzup.org.au/clinical-trial/rampart/",
+      "study": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#anzup-1606",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#sa-anzup-1606"
+    },
+    {
+      "state": "SA",
+      "region": "South Australia",
+      "sites": [
+        "Royal Adelaide Hospital"
+      ],
+      "cancer": "Liver cancer",
+      "trialId": "ACTRN12621001444875",
+      "name": "SOCRATES HCC · Focused radiotherapy for early liver cancer",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=381818",
+      "study": "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#actrn12621001444875",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#sa-actrn12621001444875"
+    },
+    {
+      "state": "SA",
+      "region": "South Australia",
+      "sites": [
+        "Royal Adelaide Hospital"
+      ],
+      "cancer": "Pancreatic cancer",
+      "trialId": "NCT07555587",
+      "name": "NRT6008 for locally advanced pancreatic cancer",
+      "studyStatus": "Not yet recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24899&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/pancreatic-cancer-clinical-trials/#nct07555587",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#sa-nct07555587"
+    },
+    {
+      "state": "SA",
+      "region": "South Australia",
+      "sites": [
+        "Flinders Medical Centre"
+      ],
+      "cancer": "Stomach cancer",
+      "trialId": "NCT06731478",
+      "name": "DESTINY-Gastric05",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24067&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#nct06731478",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#sa-nct06731478"
+    },
+    {
+      "state": "TAS",
+      "region": "Tasmania",
+      "sites": [
+        "Icon Cancer Centre Hobart"
+      ],
+      "cancer": "Bowel cancer",
+      "trialId": "NCT07659795",
+      "name": "VS-7375 for bowel cancer with KRAS G12D",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25142&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#nct07659795",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#tas-nct07659795"
+    },
+    {
+      "state": "TAS",
+      "region": "Tasmania",
+      "sites": [
+        "Royal Hobart Hospital"
+      ],
+      "cancer": "Brain cancer",
+      "trialId": "ACTRN12623000096651",
+      "name": "LUMOS2 · Treatment for recurrent glioma",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=384830",
+      "study": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12623000096651",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#tas-actrn12623000096651"
+    },
+    {
+      "state": "TAS",
+      "region": "Tasmania",
+      "sites": [
+        "Launceston General Hospital"
+      ],
+      "cancer": "Ovarian cancer",
+      "trialId": "NCT07213804",
+      "name": "FRAmework-01 · Treatment after platinum chemotherapy",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24426&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#nct07213804",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#tas-nct07213804"
+    },
+    {
+      "state": "ACT",
+      "region": "Australian Capital Territory",
+      "sites": [
+        "Canberra Hospital"
+      ],
+      "cancer": "Brain cancer",
+      "trialId": "ACTRN12619001735145",
+      "name": "FIG · FET-PET imaging for glioblastoma",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=12619001735145",
+      "study": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12619001735145",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#act-actrn12619001735145"
+    },
+    {
+      "state": "ACT",
+      "region": "Australian Capital Territory",
+      "sites": [
+        "Canberra Hospital"
+      ],
+      "cancer": "Lung cancer",
+      "trialId": "NCT07222566",
+      "name": "Symbiotic-Lung-01",
+      "studyStatus": "Listed as recruiting",
+      "siteAvailability": "Unconfirmed",
+      "listingChecked": "2026-12-18",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24621&isClinicalTrial=True",
+      "study": "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#nct07222566",
+      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#act-nct07222566"
+    }
+  ]
+}

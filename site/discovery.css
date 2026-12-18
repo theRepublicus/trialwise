@@ -18,3 +18,16 @@
 .twprepare h2{margin-top:0}.twprepare ul{padding-left:20px}
 .twread{margin:48px auto}.twfoot .brand{margin-right:auto}.twfoot{padding:40px 0}
 @media(max-width:760px){.twprepare,.twgrid{grid-template-columns:1fr;gap:0}.twprepare h3{margin-top:16px}.twfoot .wrap{align-items:flex-start;flex-direction:column}.twguide p,.twprepare li,.twlinks a{font-size:17px}}
+
+.hospitals{overflow-wrap:anywhere}
+.hospitals a:not(.resume){text-decoration:underline;text-underline-offset:4px}
+.hospitals .regions,.hospitals .meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.hospitals .regions a{flex:1;text-decoration:none;background:#f4e8de;min-width:65px;text-align:center;padding:12px;border-radius:10px}
+.hospitals #filter{margin:24px 0}
+.hospitals input{display:block;width:100%;border:1px solid #a39186;padding:15px;font:inherit;border-radius:12px;margin:6px 0}
+.hospitals article{padding:22px;background:white;border:1px solid #e4d8ce;border-radius:16px;margin:14px 0}
+.hospitals .meta,.hospitals small{font-size:15px;color:#574a42}
+.hospitals article h3{font-size:23px;letter-spacing:-.025em;line-height:1.35;margin:12px 0}
+.hospitals article a{display:inline}
+.hospitals article:target,.hospitals .regions a:hover{outline:2px solid #804b37}
+.hospitals [hidden]{display:none}
