@@ -117,3 +117,20 @@ test("All 16 cancer guides work on mobile and open the correct quiz",async()=>{
   assert.deepEqual(p.errors,[]);
  }finally{await browser.close()}
 });
+
+test("Cancer resume link, shortlist and appointment summary on mobile",async()=>{
+ const browser=await launch();
+ try{
+  const p=await openPage(browser,{entry:'',hash:'',signedIn:false,viewport:{width:390,height:844}});
+  await p.goto(BASE+'my-trials/#brain-cancer:resume');
+  await p.getByRole('heading',{name:'Welcome back'}).waitFor();
+  await p.getByRole('button',{name:'Try demo'}).click();
+  await p.getByRole('button',{name:'Save',exact:true}).first().click();
+  await p.getByRole('button',{name:/Prepare for a visit/}).click();
+  await p.locator('dialog[open] #brief section').waitFor();
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await p.emulateMedia({media:'print'});
+  assert.ok(await p.locator('#brief').isVisible());
+  assert.deepEqual(p.errors,[]);
+ }finally{await browser.close()}
+});

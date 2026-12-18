@@ -53,5 +53,5 @@ function results(){
 function recommendations(){
  const follow=Object.keys(S).find(i=>S[i].state===2&&candidate(studies[i]))
  const more=optional().find(i=>!p[fields[i][0]])
- return '<h1>Recommended</h1><p>Selected research to discuss with your care team. Each hospital confirms eligibility and available places.</p>'+updates()+suggestions()+(more!==undefined&&p.age!=='Under 18'?'<aside><small>Optional · Prepare for screening</small>'+btn(fields[more][1]+' →','ask('+more+')','plain')+'</aside>':'')
+ return '<h1>Recommended</h1><p>Selected research to discuss with your care team. Each hospital confirms eligibility and available places.</p>'+overview()+updates()+suggestions()+(more!==undefined&&p.age!=='Under 18'?'<aside><small>Optional · Prepare for screening</small>'+btn(fields[more][1]+' →','ask('+more+')','plain')+'</aside>':'')
 }

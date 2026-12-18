@@ -63,3 +63,104 @@
 .criterion.review{background:#fff3e3;border-color:#c18433;color:#734409}
 .criterion span{font-weight:600;font-size:13px}
 .account>small{display:block;margin:12px 0;line-height:1.5}
+
+/* Patient access and research workspace */
+body.journey:is(.gate,.portal){--ink:#183444;--nav:#183444;--slate:#506573;--stroke:#d8e3e7;color:var(--nav);background:#f3f7f8}
+.journey:is(.gate,.portal) header{background:white;border-color:var(--stroke)}
+.journey:is(.gate,.portal) header .row{width:min(92%,1190px);height:76px;padding:0}
+.journey:is(.gate,.portal) header a.concierge{text-decoration:none}
+.journey:is(.gate,.portal) .concierge span{background:#e4f3ef;color:#165d54}
+.journey.gate #screen{width:min(92%,1100px);padding:clamp(24px,6vh,76px) 0}
+.access{display:grid;grid-template-columns:1fr 1.05fr;border-radius:24px;overflow:hidden;background:white;border:1px solid var(--stroke);box-shadow:0 16px 58px #122f4010}
+.welcome{isolation:isolate;position:relative;display:flex;align-items:end;background:#153547;color:white;padding:9%}
+.welcome img,.welcome:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.welcome:after{content:'';background:linear-gradient(0deg,#102c3dfa 2%,#102c3dcb 28%,transparent 67%);z-index:-1}
+.welcome h2{font-size:clamp(38px,4vw,55px);line-height:1.03;letter-spacing:-.052em;color:white;margin:18px 0}
+.welcome p{color:#f2f7fa;max-width:35ch;margin:0}
+.kicker{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.105em;text-transform:uppercase;color:#196b64}
+.welcome .kicker{color:#c0eee4}
+.access .account{width:100%;max-width:none;margin:auto;padding:clamp(32px,5vw,72px);border:none;border-radius:0;min-width:0}
+.access h1{font-size:clamp(34px,3.3vw,46px);font-weight:650;letter-spacing:-.055em;margin:18px 0 8px}
+.access .account p{color:var(--slate);font-size:16px;margin:0 0 26px}
+.access .account label{margin:16px 0 6px;font-size:15px}
+.access input,.access select{margin:6px 0;border-radius:9px;font-size:16px;font-weight:400;border-color:#a8bbc3;color:var(--nav)}
+.secret{position:relative}
+.access .secret input{padding-right:78px}
+.access button,.gate dialog button:not(.plain){background:var(--nav);border-radius:9px;font-weight:600}
+.access button:hover{background:#27546a}
+.access button.reveal,.access .alt button.plain{background:transparent;color:#17645f;padding:0 10px}
+.access button.reveal{position:absolute;right:4px;top:50%;transform:translateY(-50%)}
+.access .alt{text-align:center;margin:6px 0 18px;font-size:15px;color:var(--slate)}
+.access .alt button.plain{display:inline-flex;margin:0;text-decoration:underline;text-underline-offset:3px}
+.access #problem:empty{display:none}
+.access .account [type=submit]{margin-top:12px;min-height:52px;font-size:16px}
+.sandbox,.privacy summary{display:flex;align-items:center;gap:10px}
+.sandbox{justify-content:space-between;background:#edf5f5;border-radius:12px;padding:16px;font-size:15px}
+.access .sandbox small{display:block;margin:2px 0 0;font-size:13px;color:#435f68}
+.access .sandbox button{background:white;border:1px solid #b6cecf;color:#165652;padding:10px 14px;white-space:nowrap}
+.access .sandbox button:hover{border-color:#186059}
+.access details.privacy{margin:20px 0 0;border:0;padding:0}
+.privacy summary{font-weight:500;justify-content:center;color:var(--slate);font-size:14px;letter-spacing:0;padding:0;cursor:pointer}
+.privacy summary:after{content:'+'}.privacy[open] summary:after{content:'−'}
+.access .privacy p{font-size:14px;margin:12px 0 0}
+.workspace{gap:30px;grid-template-columns:252px minmax(0,1fr)}
+.workspace .side .tabs{gap:4px}
+.workspace .side .tabs button{border-radius:9px}
+.identity .kicker{font-size:11px;margin-bottom:8px}
+.workspace .identity small{display:block;overflow-wrap:anywhere}
+.accessInfo{border-top:1px solid var(--stroke);padding:16px 10px 4px;margin-top:16px;color:var(--slate);font-size:13px}
+.workspace button{gap:9px}
+.metrics{display:grid;grid-template-columns:1fr 1.25fr 1.4fr;gap:12px;margin:22px 0}
+.portal .workspace .metrics button:not(.plain){background:white;justify-content:flex-start;color:var(--nav);border:1px solid var(--stroke);border-radius:13px;text-align:left;min-height:76px;font-size:15px}
+.metrics b{font-size:22px;margin-right:4px;vertical-align:middle}
+.metrics svg{color:#176e64;flex-shrink:0}
+.portal .workspace .metrics button:last-child:not(.plain){background:#dff1ec;color:#125850;border-color:#cde6df}
+.portal .workspace .metrics button:not(.plain):hover{border-color:#327974}
+.workspace .study .why{border-left:3px solid #559e91;padding-left:10px;margin-top:16px}
+.workspace .study details.visitInfo{margin-bottom:-6px}
+.workspace .visit{margin-top:18px}
+.portal dialog:has(#brief){width:min(92vw,720px);padding:28px;overflow-wrap:anywhere}
+#brief section{border-top:1px solid var(--stroke);padding:10px 0}
+#brief h3{margin:8px 0}
+#brief p{font-size:16px;margin:5px 0 14px}
+@media(max-width:1000px){.metrics{gap:7px}.metrics svg{display:none}.portal .workspace .metrics button:not(.plain){padding:10px}.access .account{padding:32px}}
+@media(max-width:860px){
+ .workspace .side{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px}
+ .side .tabs{grid-column:1/-1;grid-row:3}
+ .workspace .side .identity{margin:0}
+ .side .kicker{display:none}
+ .workspace .side .accessInfo{grid-row:2;grid-column:1/-1;padding:0 0 8px;margin:0;border:none}
+ .workspace .side .plain{grid-column:2;grid-row:1}
+ .workspace .side .tabs button{gap:6px}
+ .workspace .study{padding:17px}
+ .access{grid-template-columns:1fr}
+ .journey.gate #screen{max-width:540px}
+ .welcome{display:none}
+}
+@media(max-width:600px){
+ .journey:is(.gate,.portal) header .row{height:64px}
+ .journey.gate #screen{padding:18px 0}
+ .access .account{padding:26px 19px}
+ .sandbox{padding:12px}
+ .access .sandbox button{padding:8px}
+ .metrics{grid-template-columns:1fr 1fr;margin:16px 0}
+ .portal .workspace .metrics button:not(.plain){min-height:48px;justify-content:center;font-size:14px}
+ .metrics button:last-child{grid-column:1/-1}
+ .metrics b{font-size:18px}
+ .workspace .tabs svg{display:none}
+ .workspace .side .tabs button{font-size:14px;padding:12px 3px}
+}
+@media print{
+ body:has(dialog[open] #brief)>:not(dialog),dialog:has(#brief) button{display:none!important}
+ body.portal:has(#brief),.portal dialog[open]:has(#brief){position:static;width:100%;height:auto;max-width:none;max-height:none;overflow:visible;background:white;border:none;padding:0;margin:0}
+ dialog::backdrop{background:none}
+ #brief section{break-inside:avoid}
+}
+.journey:is(.gate,.portal) header .row{justify-content:space-between;flex-wrap:nowrap}
+.workspace .study .why{border-radius:0}
+.journey dialog .cross{float:none;display:flex;width:auto;margin:0 0 12px auto}
+.portal #brief,.portal #brief section{background:white;padding-inline:0}
+.portal #brief{padding:0}
+.portal #brief .kicker{display:block}
+@media(max-width:360px){.journey:is(.gate,.portal) header .brand{font-size:24px}.journey header .concierge span{padding:4px 5px}}
+@media print{body.portal>dialog[open]:has(#brief){display:block!important}}

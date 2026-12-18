@@ -45,19 +45,32 @@ async function readVault(name){
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(item.iv),additionalData:enc.encode(name)},vaultKey,new Uint8Array(item.data)))
 }
 function account(){
- const login=locked||requested==='resume'
- return `<form class="quiz account" onsubmit="unlock(event)" autocomplete="off">
+ const login=locked||resumeRoute()
+ return `<div class="access"><section class="welcome">
+ <img src="../consult.webp" alt="A patient and clinician reviewing information together">
+ <div><span class="kicker">Trialwise Australia</span><h2>Your research,<br>in one place.</h2>
+ <p>Save studies, track hospital replies and bring a shortlist to your next appointment.</p></div></section>
+ <form class="quiz account" onsubmit="unlock(event)" autocomplete="off">
+ <div class="kicker">${icon('user')} Patient & carer portal</div>
  <h1>${login?'Welcome back':'Save your progress'}</h1>
- <p>Use <b>test</b> for a temporary demo with sample details.</p>
+ <p>${login?'Sign in to pick up where you left off.':'Create a password to keep your answers and saved studies in this browser.'}</p>
  ${accountPicker()}
- <label>Password<input name="secret" type="password" required maxlength="180" autocomplete="${login?'current':'new'}-password" oninput="toggleTest(this)" placeholder="Enter password"></label>
+ <label for="secret">${login?'Password':'Create password'}</label>
+ <div class="secret"><input id="secret" name="secret" type="password" required maxlength="180" autocomplete="${login?'current':'new'}-password" oninput="toggleTest(this)" placeholder="${login?'Enter your password':'At least 12 characters'}"><button type="button" class="reveal" onclick="reveal(this)">Show</button></div>
  ${login?'':'<label id="confirmField">Confirm password<input name="repeat" type="password" required autocomplete="new-password"></label>'}
  <p role="alert" id="problem"></p>
  <button type="submit">${login?'Sign in':'Create account & view studies'} →</button>
- <small>${login?'Saved accounts work in this browser only.':'For a saved account use 12 or more characters. Browser only, no password recovery.'}</small>
- ${login?'<button type="button" class="plain restart" onclick="startAgain()">Start again</button>':btn('← Change answers','quizMode=true;step=limit-1;draw()','plain').replace('<button','<button type="button"')}
- </form>`
+ <div class="alt">${login?'New to Trialwise? <button type="button" class="plain restart" onclick="startAgain()">Start again</button>':btn('← Change answers','quizMode=true;step=limit-1;draw()','plain').replace('<button','<button type="button"')}</div>
+ <div class="sandbox"><div><b>Explore the demo</b><small>Password <strong>test</strong> · Changes are temporary</small></div><button type="button" onclick="openDemo()">Try demo</button></div>
+ <details class="privacy"><summary>${icon('lock')} How your information is saved</summary><p>Your account is encrypted in this browser. Use the same device and browser to return. Clearing site data removes your account. We can’t recover a forgotten password. Use sample details in the demo.</p></details>
+ </form></div>`
 }
+function reveal(b){
+ const input=b.form.elements.secret
+ input.type=input.type==='password'?'text':'password'
+ b.textContent=input.type==='password'?'Show':'Hide'
+}
+function resumeRoute(){return requested==='resume'||preset==='resume'}
 function toggleTest(input){
  const field=$('#confirmField')
  if(!field)return
@@ -67,7 +80,7 @@ function toggleTest(input){
  input.form.querySelector('[type=submit]').textContent=demo?'View demo →':'Create account & view studies →'
 }
 function openDemo(){
- const fresh=!locked&&requested!=='resume'&&db.done
+ const fresh=!locked&&!resumeRoute()&&db.done
  const answers=fresh?{...p}:{who:'Myself',age:'40–59',state:'NSW',type:brain?'Glioblastoma':uns}
  db={p:answers,saved:{},muted:[],done:true};p=db.p;S=db.saved
  if(!fresh)applyPreset()
@@ -79,11 +92,11 @@ async function unlock(event){
  event.preventDefault()
  const form=event.target,secret=form.elements.secret.value,problem=$('#problem'),button=form.querySelector('[type=submit]')
  if(secret==='test'){openDemo();return}
- if(!locked&&requested==='resume'){problem.textContent='Use test for the demo or choose Start again to create an account.';return}
+ if(!locked&&resumeRoute()){problem.textContent='Use test for the demo or choose Start again to create an account.';return}
  if(!locked&&secret.length<12){problem.textContent='Use 12 or more characters to save your account.';return}
  if(!locked&&secret!==form.elements.repeat.value){problem.textContent='The passwords don’t match. Please try again.';return}
  if(!crypto.subtle){problem.textContent='Open this page over HTTPS to save securely.';return}
- button.disabled=true;form.querySelectorAll('select,button').forEach(el=>el.disabled=true)
+ button.disabled=true;form.querySelectorAll('select,button,input').forEach(el=>el.disabled=true)
  try{
  const existing=localStorage.getItem(vaultName)
  if(!!existing!==locked)throw Error('changed')
@@ -109,7 +122,7 @@ async function unlock(event){
  await seal(vaultName,slug);localStorage.setItem('tw.active',vaultName);if(vaultName===originalVault)localStorage.removeItem(key);localStorage.removeItem('tw.last')
  locked=false
  draw()
- }catch(err){vaultKey=null;locked=!!localStorage.getItem(vaultName);form.querySelectorAll('select,button').forEach(el=>el.disabled=false);problem.textContent=err.name==='OperationError'?'Incorrect password. Try again.':'Could not save. Check browser storage and reload.'}
+ }catch(err){vaultKey=null;locked=!!localStorage.getItem(vaultName);form.querySelectorAll('select,button,input').forEach(el=>el.disabled=false);problem.textContent=err.name==='OperationError'?'Incorrect password. Try again.':'Could not save. Check browser storage and reload.'}
 }
 function save(){
  if(demoMode||!vaultKey)return
