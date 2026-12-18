@@ -64,10 +64,14 @@ class Discovery(unittest.TestCase):
             seen |= set().union(*(graph[u] for u in seen))
         self.assertEqual(seen,urls)
         self.assertIn("noindex",(SITE/"my-trials/index.html").read_text())
-    def test_priority_pages(self):
+    def test_cancer_research_pages(self):
         from html import unescape
         groups = json.loads((SITE/'cancer-research.json').read_text())['pages']
-        self.assertEqual(set(groups), {'brain-cancer','breast-cancer','lung-cancer','melanoma','prostate-cancer'})
+        directory=json.loads((SITE/'public-guides.json').read_text())['pages']
+        topics={item['url'][len(ROOT):].removesuffix('-clinical-trials/'):item for item in directory if item['category']=='cancer type'}
+        self.assertEqual(set(groups),set(topics))
+        self.assertEqual(len(groups),16)
+        self.assertEqual(len(set(d['description'] for d in groups.values())),16)
         for slug,data in groups.items():
             path=SITE/(slug+'-clinical-trials')/'index.html'
             source=path.read_text()
@@ -77,6 +81,18 @@ class Discovery(unittest.TestCase):
             content=unescape(source.split('<body>',1)[1])
             ids=[a['id'] for _,a in doc.tags if 'id' in a]
             self.assertEqual(len(ids),len(set(ids)))
+            self.assertEqual(doc.schemas[0]['@type'],'MedicalWebPage')
+            self.assertEqual(doc.schemas[0]['description'],data['description'])
+            self.assertEqual(doc.schemas[0]['dateModified'],data['checked'])
+            self.assertEqual(set(topics[slug]['sources']),set(doc.schemas[0]['citation']))
+            self.assertEqual([a.get('content') for tag,a in doc.tags if tag=='meta' and a.get('name')=='description'],[data['description']])
+            for section,records in topics[slug]['topics'].items():
+                expected=data['markers' if section=='biomarkers' else section]
+                self.assertEqual([record['name'] for record in records],[item['name'] for item in expected])
+                for record in records:
+                    page,fragment=urldefrag(record['link'])
+                    self.assertEqual(page,topics[slug]['url'])
+                    self.assertIn(fragment,ids)
             for href in doc.links:
                 if href.startswith('#'):
                     self.assertIn(href[1:],ids)

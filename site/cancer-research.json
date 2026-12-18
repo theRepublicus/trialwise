@@ -321,6 +321,706 @@
       ],
       "description": "Compare Australian prostate cancer trials for active surveillance and advanced disease. Find hospitals, PSMA and BRCA information and recent research.",
       "checked": "2026-12-18"
+    },
+    "bowel-cancer": {
+      "intro": "Bowel cancer is also called colorectal cancer. Trial teams may ask whether it started in the colon or rectum, where it has spread and which treatments you have already tried.",
+      "question": "Why would a bowel cancer trial ask for my tumour test results?",
+      "answer": "Some trials focus on one specific gene change. Others exclude that same change. Ask your team for a copy of your tumour testing report and check the exact letters and numbers with the study coordinator.",
+      "trials": [
+        {
+          "name": "VS-7375 for bowel cancer with KRAS G12D",
+          "id": "NCT07659795",
+          "summary": "Researchers are testing a tablet that targets KRAS G12D in adults whose bowel cancer has spread. Some groups also receive an antibody treatment or chemotherapy. Previous treatment affects which group the team can consider.",
+          "sites": [
+            "Macquarie University Hospital, NSW",
+            "Calvary Mater Newcastle, NSW",
+            "Icon Cancer Centre Townsville, QLD",
+            "Icon Cancer Centre Adelaide, SA",
+            "Icon Cancer Centre Hobart, TAS"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25142&isClinicalTrial=True"
+        },
+        {
+          "name": "ROSETTA CRC-203 · First treatment for advanced bowel cancer",
+          "id": "NCT07221357",
+          "summary": "This trial compares pumitamig with bevacizumab, each given with chemotherapy, for bowel cancer that has returned or spread and cannot be cured with surgery. The study excludes known BRAF V600E, dMMR or MSI-high tumours.",
+          "sites": [
+            "Chris O’Brien Lifehouse, NSW",
+            "Liverpool Hospital, NSW",
+            "Westmead Hospital, NSW",
+            "Sunshine Coast University Hospital, QLD",
+            "Royal Brisbane and Women’s Hospital, QLD"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24365&isClinicalTrial=True"
+        }
+      ],
+      "markers": [
+        {
+          "name": "KRAS G12D",
+          "text": "G12D is one specific change in the KRAS gene. The VS-7375 study requires this exact result and tumour tissue for confirmation. If your report only says KRAS mutation, ask which change was found.",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25142&isClinicalTrial=True"
+        },
+        {
+          "name": "BRAF V600E",
+          "text": "This change in the BRAF gene helps distinguish one group of bowel cancers. Researchers in BREAKWATER selected people with this result to test a combination of targeted medicines and chemotherapy.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39863775/"
+        }
+      ],
+      "papers": [
+        {
+          "name": "DYNAMIC-III · Blood testing after colon cancer surgery",
+          "year": 2025,
+          "experiment": "Researchers compared standard chemotherapy decisions with decisions guided by tumour DNA in blood after surgery. They analysed 968 people with stage 3 colon cancer.",
+          "result": "At three years, 87% of people with a negative blood test were alive without recurrence compared with 49% of those with a positive test. More intensive chemotherapy did not improve outcomes in the positive group.",
+          "meaning": "The test helped estimate risk. The trial could not confirm that less treatment was equally effective after a negative result. Ask how a result would affect your care plan.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41115959/"
+        },
+        {
+          "name": "BREAKWATER · Targeting BRAF V600E in advanced bowel cancer",
+          "year": 2025,
+          "experiment": "Researchers compared encorafenib, cetuximab and chemotherapy with standard treatment in people starting treatment for metastatic bowel cancer with BRAF V600E.",
+          "result": "Tumours shrank enough to meet the study’s response criteria in about 61% of people on the combination and 40% on standard treatment.",
+          "meaning": "Ask whether your tumour has this exact gene change. These early results measured tumour shrinkage and cannot tell you how long a response would last for you.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39863775/"
+        }
+      ],
+      "description": "Find Australian bowel cancer trials and hospital sites. Learn how KRAS G12D, BRAF V600E and blood tests after colon cancer surgery relate to research.",
+      "checked": "2026-12-18"
+    },
+    "cervical-cancer": {
+      "intro": "Cervical cancer trials often focus on different stages of treatment. A study for cancer that has spread nearby may have different entry rules from one for cancer that has returned after treatment.",
+      "question": "Can I join a cervical cancer trial after radiotherapy?",
+      "answer": "Some studies include people whose cancer has returned after treatment. Others start before the first course of radiotherapy. Ask your team for the treatment dates, areas treated and latest scan report so a coordinator can check the study rules.",
+      "trials": [
+        {
+          "name": "IDeate-PanTumor02 · Cancer that has returned or spread",
+          "id": "NCT06330064",
+          "summary": "Researchers are testing ifinatamab deruxtecan in several cancers, including cervical cancer. They are checking tumour response and side effects. Ask whether the cervical cancer group is open at your hospital.",
+          "sites": [
+            "Blacktown Hospital, NSW",
+            "Princess Alexandra Hospital, QLD",
+            "St John of God Subiaco Hospital, WA"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=22773&isClinicalTrial=True"
+        },
+        {
+          "name": "KEYNOTE-826 · Immunotherapy with chemotherapy",
+          "id": "NCT03635567",
+          "summary": "This completed study compared pembrolizumab with placebo alongside chemotherapy for cervical cancer that persisted, returned or spread. It has finished enrolling participants.",
+          "sites": [
+            "Royal North Shore Hospital, NSW",
+            "Mater Cancer Care Centre, QLD",
+            "Flinders Medical Centre, SA",
+            "St John of God Subiaco Hospital, WA"
+          ],
+          "status": "Completed",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=17938&isClinicalTrial=True"
+        }
+      ],
+      "markers": [
+        {
+          "name": "PD-L1 combined positive score (CPS)",
+          "text": "This score measures PD-L1 staining in cancer and immune cells. Some cervical cancer immunotherapy studies group results by this score. Ask whether your tumour has been tested.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37910822/"
+        },
+        {
+          "name": "HER2 protein",
+          "text": "A lab can stain a tumour sample to see how much HER2 is present. Researchers have studied HER2-targeted treatment in some cervical cancers. Each trial sets its own test requirements.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42135959/"
+        }
+      ],
+      "papers": [
+        {
+          "name": "KEYNOTE-A18 · Immunotherapy during and after chemoradiotherapy",
+          "year": 2024,
+          "experiment": "Researchers randomly assigned 1,060 people with newly diagnosed, high-risk, locally advanced cervical cancer to pembrolizumab or placebo during and after combined chemotherapy and radiotherapy.",
+          "result": "Estimated survival at three years was 82.6% with pembrolizumab and 74.8% with placebo. Severe or worse adverse events were more common with pembrolizumab.",
+          "meaning": "The study focused on a high-risk group. Ask your oncologist whether your stage and lymph node findings fit that group.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39288779/"
+        },
+        {
+          "name": "INTERLACE · Chemotherapy before combined treatment",
+          "year": 2024,
+          "experiment": "In a randomised study of 500 people with locally advanced cervical cancer, one group had extra chemotherapy before combined chemotherapy and radiotherapy. The other group began combined treatment straight away.",
+          "result": "Estimated five-year survival was 80% with extra chemotherapy and 72% without it. Severe or worse adverse events occurred in 59% and 48%, respectively.",
+          "meaning": "Most participants had stage IIB disease. Ask how your stage and ability to tolerate extra chemotherapy affect the choice of treatment.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39419054/"
+        }
+      ],
+      "description": "Find Australian cervical cancer clinical trials and hospitals. Learn about PD-L1 and HER2 tests and research on chemotherapy, radiotherapy and immunotherapy.",
+      "checked": "2026-12-18"
+    },
+    "kidney-cancer": {
+      "intro": "Kidney cancer trials often depend on whether your pathology report says clear cell renal cell carcinoma (RCC). Studies after surgery ask different questions from those for cancer that has spread or grown during treatment.",
+      "question": "What should I bring to a kidney cancer trial appointment?",
+      "answer": "Bring your pathology report, latest scan results and a list of treatments with dates. If you had surgery, ask about the chance of cancer returning. If the cancer has spread, ask which previous medicines count towards the trial’s entry rules.",
+      "trials": [
+        {
+          "name": "LITESPARK-034 · A medicine combination for advanced kidney cancer",
+          "id": "NCT07489495",
+          "summary": "For people with previously treated advanced RCC with a clear cell component, researchers are testing whether adding zanzalintinib to belzutifan controls the cancer for longer than belzutifan alone.",
+          "sites": [
+            "Princess Alexandra Hospital, QLD",
+            "Peter MacCallum Cancer Centre, VIC",
+            "Fiona Stanley Hospital, WA"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24885&isClinicalTrial=True"
+        },
+        {
+          "name": "RAMPART · Immunotherapy after kidney cancer surgery",
+          "id": "ANZUP 1606",
+          "summary": "Researchers are following people at intermediate or high risk of cancer returning after surgery. They compared monitoring alone with durvalumab given alone or with tremelimumab. Australian enrolment has closed.",
+          "sites": [
+            "Concord Repatriation General Hospital, NSW",
+            "Box Hill Hospital, VIC",
+            "Sunshine Coast University Hospital, QLD",
+            "Royal Adelaide Hospital, SA"
+          ],
+          "status": "In follow-up, not recruiting",
+          "url": "https://anzup.org.au/clinical-trial/rampart/"
+        }
+      ],
+      "markers": [
+        {
+          "name": "VHL gene",
+          "text": "An inherited change in VHL can increase the chance of kidney cancer. A result from the tumour alone does not establish an inherited condition. Ask whether genetic counselling would help interpret your report.",
+          "url": "https://www.cancer.gov/types/kidney/patient/kidney-genetics-pdq"
+        },
+        {
+          "name": "Haemoglobin",
+          "text": "This blood protein carries oxygen. In advanced kidney cancer, doctors use low haemoglobin alongside other factors to estimate risk. Ask what your risk group means if a study mentions the IMDC score.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37150513/"
+        }
+      ],
+      "papers": [
+        {
+          "name": "KEYNOTE-564 · Five years after kidney cancer surgery",
+          "year": 2026,
+          "experiment": "Researchers randomly assigned 994 people with clear cell RCC at increased risk of returning after surgery to pembrolizumab or a placebo.",
+          "result": "At five years, an estimated 87.7% of people who received pembrolizumab were alive, compared with 82.3% who received a placebo.",
+          "meaning": "Ask about your risk of recurrence and the possible side effects of immunotherapy. These estimates do not apply to everyone with a small, low-risk kidney tumour.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42648402/"
+        },
+        {
+          "name": "LITESPARK-005 · Comparing tablets after earlier treatments",
+          "year": 2024,
+          "experiment": "Researchers compared belzutifan with everolimus in 746 people with advanced clear cell kidney cancer who had already received immunotherapy and targeted treatment.",
+          "result": "At 18 months, 24% taking belzutifan and 8.3% taking everolimus were alive without cancer worsening. The median time to worsening or death was 5.6 months in both groups.",
+          "meaning": "The later difference does not predict how long either tablet will work for one person. Ask whether your previous medicines match those used before this study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39167807/"
+        }
+      ],
+      "description": "Find Australian kidney cancer clinical trials, hospitals studying renal cell carcinoma, VHL and blood markers, and research on immunotherapy after surgery.",
+      "checked": "2026-12-18"
+    },
+    "leukaemia": {
+      "intro": "The first step is to check the exact type of leukaemia. The Australian studies below focus on acute myeloid leukaemia (AML). Research for acute lymphoblastic leukaemia (ALL) asks different questions.",
+      "question": "Can I ask about an AML trial while I am in remission?",
+      "answer": "Yes. Sensitive tests can sometimes detect small amounts of leukaemia during remission. This is called measurable residual disease (MRD). Ask your haematologist what your latest result means and whether a study accepts people at this stage.",
+      "trials": [
+        {
+          "name": "ADAPT · First treatment for acute myeloid leukaemia",
+          "id": "ACTRN12623000900617",
+          "summary": "Researchers are studying how to adapt treatment for people starting venetoclax and azacitidine for newly diagnosed AML. The aim is to help remission last longer.",
+          "sites": [
+            "Peter MacCallum Cancer Centre, VIC",
+            "Monash Medical Centre, Clayton, VIC",
+            "Austin Hospital, VIC"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=385534&isReview=true"
+        },
+        {
+          "name": "INTERCEPT · PHI-101 for AML with an FLT3 gene change",
+          "id": "ACTRN12625000824460",
+          "summary": "This part of INTERCEPT tests the safety and effects of PHI-101 when sensitive tests show signs of leukaemia after treatment. The team checks the FLT3 result and changes in MRD over time.",
+          "sites": [
+            "Peter MacCallum Cancer Centre, VIC",
+            "Royal Melbourne Hospital, VIC",
+            "Monash Medical Centre, Clayton, VIC",
+            "University Hospital Geelong, VIC"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=ACTRN12625000824460"
+        }
+      ],
+      "markers": [
+        {
+          "name": "FLT3",
+          "text": "A change in the FLT3 gene is one of the entry requirements for the PHI-101 study. Ask which FLT3 change was found and whether the team needs a recent test.",
+          "url": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=ACTRN12625000824460"
+        },
+        {
+          "name": "IDH1",
+          "text": "An IDH1 gene change can help identify which AML studies to discuss. For example, the AGILE trial tested a medicine called ivosidenib in people with this change.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40706052/"
+        }
+      ],
+      "papers": [
+        {
+          "name": "AGILE · Long-term results for IDH1-mutated AML",
+          "year": 2025,
+          "experiment": "Researchers followed 148 people with newly diagnosed AML and an IDH1 change who could not have intensive chemotherapy. They were randomly assigned to azacitidine with either ivosidenib or a placebo.",
+          "result": "Median survival was 29.3 months with ivosidenib and 7.9 months with placebo.",
+          "meaning": "Ask whether your IDH1 result makes this research relevant. The trial did not compare this combination with venetoclax plus azacitidine.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40706052/"
+        },
+        {
+          "name": "AALL1731 · Adding blinatumomab for childhood B-cell ALL",
+          "year": 2025,
+          "experiment": "Researchers compared chemotherapy alone with chemotherapy plus blinatumomab in 1,440 children with standard-risk B-cell ALL and an average or higher chance of relapse.",
+          "result": "At three years, an estimated 96% were alive without disease in the combination group, compared with 87.9% with chemotherapy alone.",
+          "meaning": "Ask how your child’s relapse risk was assessed. In the average-risk group, some serious infections were more common with the added medicine.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39651791/"
+        }
+      ],
+      "description": "Find Australian leukaemia clinical trials and hospitals. Explore AML studies, FLT3 and IDH1 testing, remission monitoring and childhood B-cell ALL research.",
+      "checked": "2026-12-18"
+    },
+    "liver-cancer": {
+      "intro": "For primary liver cancer, start with the exact name on your report. These studies focus on hepatocellular carcinoma (HCC). Your team will also check how well your liver works and whether scans show one tumour or several.",
+      "question": "Can I join a liver cancer trial if surgery is not an option?",
+      "answer": "Some trials study treatments that target a tumour directly, such as focused radiotherapy. Others study medicines that travel through the body. Ask which approach fits your scans, liver function and previous treatment. If another cancer spread to your liver, search under the cancer where it started.",
+      "trials": [
+        {
+          "name": "SOCRATES HCC · Focused radiotherapy for early liver cancer",
+          "id": "ACTRN12621001444875",
+          "summary": "For people with a single early HCC, researchers are comparing precise beams of radiation with usual treatments such as destroying the tumour with heat or treating it through an artery.",
+          "sites": [
+            "Princess Alexandra Hospital, QLD",
+            "Nepean Hospital, NSW",
+            "Royal Adelaide Hospital, SA",
+            "Fiona Stanley Hospital, WA"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=381818"
+        },
+        {
+          "name": "Austin Health · Blood tests after liver cancer treatment",
+          "id": "ACTRN12623000762651",
+          "summary": "This observational study follows changes in blood samples before and after HCC treatment. Researchers are checking whether those changes could help predict when cancer might return.",
+          "sites": [
+            "Austin Hospital, VIC"
+          ],
+          "status": "Active, not recruiting",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=385607"
+        }
+      ],
+      "markers": [
+        {
+          "name": "Alpha-fetoprotein (AFP)",
+          "text": "AFP is a protein measured in blood. Some studies track how it changes after treatment. Ask whether your team needs a series of results from different dates.",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=385607"
+        },
+        {
+          "name": "Des-gamma-carboxy prothrombin (DCP)",
+          "text": "Researchers are studying this blood protein as a possible signal of HCC. If a study mentions DCP, ask whether the research team will arrange the test.",
+          "url": "https://edrn.cancer.gov/data-and-resources/biomarkers/dcp/"
+        }
+      ],
+      "papers": [
+        {
+          "name": "CheckMate 9DW · Two immunotherapy medicines for HCC",
+          "year": 2025,
+          "experiment": "Researchers randomly assigned 668 people with HCC that surgery could not remove to nivolumab plus ipilimumab or to one of two tablets, lenvatinib or sorafenib.",
+          "result": "Median survival was 23.7 months with the immunotherapy combination and 20.6 months with tablets. More people died in the immunotherapy group during the first six months.",
+          "meaning": "Ask about early risks as well as possible longer-term benefits. Participants had relatively well-preserved liver function, so results may differ if your liver is more damaged.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40349714/"
+        },
+        {
+          "name": "LEAP-012 · Adding medicines to treatment through a liver artery",
+          "year": 2025,
+          "experiment": "All 480 participants had chemotherapy delivered into an artery feeding the tumour, followed by blocking its blood supply. Researchers randomly added lenvatinib and pembrolizumab or placebos.",
+          "result": "The median time before cancer worsened or a participant died was 14.6 months with added medicines and 10 months with placebos.",
+          "meaning": "This analysis did not establish whether people lived longer overall. Ask how the added side effects might affect daily life. The study involved HCC that had not spread outside the liver.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39798578/"
+        }
+      ],
+      "description": "Explore Australian liver cancer clinical trials for hepatocellular carcinoma (HCC), participating hospitals, AFP blood tests and recent immunotherapy research.",
+      "checked": "2026-12-18"
+    },
+    "lymphoma": {
+      "intro": "Start with the exact name on your biopsy report. Hodgkin lymphoma and non-Hodgkin lymphoma have different trials. For B-cell lymphomas, the team may also ask which treatments you have tried and how long they worked.",
+      "question": "Can I join a lymphoma trial if my first treatment stopped working?",
+      "answer": "Some trials include people whose lymphoma returned after improving (relapsed) or did not respond to treatment (refractory). Ask the trial team whether they include your subtype and how many previous treatments they require.",
+      "trials": [
+        {
+          "name": "TLN-121 for relapsed or refractory non-Hodgkin lymphoma",
+          "id": "NCT07082803",
+          "summary": "This early trial tests the safety of TLN-121 alone or with other medicines. Researchers also check whether the lymphoma shrinks.",
+          "sites": [
+            "Macquarie University Hospital, NSW",
+            "Princess Alexandra Hospital, QLD",
+            "Cabrini Malvern, VIC",
+            "Peter MacCallum Cancer Centre, VIC"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24106&isClinicalTrial=True"
+        },
+        {
+          "name": "JNJ-90014496 · CAR T-cell therapy for B-cell lymphoma",
+          "id": "NCT05421663",
+          "summary": "Researchers change a person’s own immune cells to recognise two targets on lymphoma cells. The study includes adults with certain B-cell lymphomas, including high-risk diffuse large B-cell lymphoma.",
+          "sites": [
+            "St Vincent’s Hospital Melbourne, VIC",
+            "The Alfred, VIC",
+            "Fiona Stanley Hospital, WA",
+            "Calvary Mater Newcastle, NSW"
+          ],
+          "status": "Active, not recruiting",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=22144&isClinicalTrial=True"
+        }
+      ],
+      "markers": [
+        {
+          "name": "CD19",
+          "text": "CD19 is a protein on the surface of many B cells. Some CAR T-cell therapies train immune cells to find this protein. Ask whether your biopsy showed CD19.",
+          "url": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/cd20-cd19-compound-car-t-cells"
+        },
+        {
+          "name": "CD20",
+          "text": "Some B-cell lymphomas carry a second target called CD20. The JNJ-90014496 study targets both CD20 and CD19. Ask whether your pathology report lists both.",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=22144&isClinicalTrial=True"
+        }
+      ],
+      "papers": [
+        {
+          "name": "S1826 · Immunotherapy for advanced Hodgkin lymphoma",
+          "year": 2024,
+          "experiment": "Researchers randomly assigned 994 people with stage III or IV classic Hodgkin lymphoma to nivolumab or brentuximab vedotin, each with the same chemotherapy.",
+          "result": "At two years, an estimated 92% in the nivolumab group were alive without their lymphoma worsening, compared with 83% in the other group.",
+          "meaning": "Ask how the side effects differ between these treatments. The study did not assess early-stage Hodgkin lymphoma.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39413375/"
+        },
+        {
+          "name": "STARGLO · Treatment after diffuse large B-cell lymphoma returns",
+          "year": 2024,
+          "experiment": "In a randomised trial, 274 adults whose lymphoma returned or resisted treatment received chemotherapy with either glofitamab or rituximab. They could not have a stem cell transplant.",
+          "result": "In the updated analysis, median survival was 25.5 months with glofitamab and 12.9 months with rituximab.",
+          "meaning": "Ask about monitoring for an immune reaction called cytokine release syndrome. It affected 44% of people given glofitamab. The trial did not compare treatment with a transplant.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39550172/"
+        }
+      ],
+      "description": "Explore lymphoma clinical trials in Australia, participating hospitals, CD19 and CD20 testing, and research on Hodgkin and non-Hodgkin lymphoma.",
+      "checked": "2026-12-18"
+    },
+    "multiple-myeloma": {
+      "intro": "Multiple myeloma trials in Australia often depend on which treatments you’ve had and how long they worked. Start with whether your myeloma is newly diagnosed, has come back or has stopped responding to treatment.",
+      "question": "Can I join a multiple myeloma trial after a stem cell transplant?",
+      "answer": "Some studies look at keeping myeloma under control after a transplant. Others are for people whose myeloma has returned. Ask your haematologist for your transplant date, a list of previous treatments and your latest blood test results. A study team can use these to check the entry criteria.",
+      "trials": [
+        {
+          "name": "QUINTESSENTIAL · CAR T-cell therapy for myeloma",
+          "id": "NCT06297226",
+          "summary": "Researchers are testing a treatment that changes a person’s immune cells to recognise myeloma cells. They’re checking side effects and how often myeloma responds in people whose disease has returned or stopped responding to treatment.",
+          "sites": [
+            "Royal Prince Alfred Hospital, NSW",
+            "Royal Brisbane and Women’s Hospital, QLD",
+            "The Alfred Hospital, VIC",
+            "St Vincent’s Hospital Melbourne, VIC"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=23693&isClinicalTrial=True"
+        },
+        {
+          "name": "SeaLAND · Maintenance treatment after transplant",
+          "id": "ACTRN12620000291987",
+          "summary": "This study compared lenalidomide alone with lenalidomide plus selinexor to keep myeloma under control after a transplant using the patient’s own stem cells. It stopped early and is closed to new participants.",
+          "sites": [
+            "Austin Hospital, VIC",
+            "Princess Alexandra Hospital, QLD",
+            "Townsville University Hospital, QLD",
+            "Monash Medical Centre, VIC"
+          ],
+          "status": "Stopped early",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=379290"
+        }
+      ],
+      "markers": [
+        {
+          "name": "Paraprotein (M-protein)",
+          "text": "Many myeloma cells make an abnormal antibody called paraprotein. Changes in its level over time can help your team track how the myeloma is responding to treatment.",
+          "url": "https://myeloma.org.au/wp-content/uploads/2026/04/Understanding-paraprotein-in-myeloma.pdf"
+        },
+        {
+          "name": "Serum free light chains",
+          "text": "These are small parts of antibodies. A blood test measures two types, kappa and lambda, and compares their levels. It can help track myeloma when there is little or no whole antibody to measure.",
+          "url": "https://myeloma.org.au/webinars/interpreting-tests-and-investigations/"
+        }
+      ],
+      "papers": [
+        {
+          "name": "AQUILA · Early treatment for high-risk smouldering myeloma",
+          "year": 2025,
+          "experiment": "Researchers randomly assigned 390 people with high-risk smouldering myeloma to daratumumab injections or regular monitoring alone.",
+          "result": "After five years, an estimated 63.1% of the daratumumab group and 40.8% of the monitoring group were alive without developing active myeloma.",
+          "meaning": "The study focused on people at high risk of progression. If you have smouldering myeloma, ask your haematologist how your results compare with the study’s high-risk criteria.",
+          "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2409029"
+        },
+        {
+          "name": "PERSEUS · Adding daratumumab to first treatment",
+          "year": 2024,
+          "experiment": "Researchers randomly assigned 709 people with newly diagnosed myeloma who could have a transplant to a treatment programme with or without daratumumab, including during maintenance.",
+          "result": "At four years, an estimated 84.3% of people given daratumumab were alive without their myeloma worsening, compared with 67.7% in the other group. Serious medical events were more common with daratumumab.",
+          "meaning": "If a transplant is an option for you, ask how the potential benefit of adding daratumumab compares with the risks in your circumstances.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38084760/"
+        }
+      ],
+      "description": "Explore multiple myeloma clinical trials in Australia, CAR T-cell research, hospitals, paraprotein and light chain tests, and questions for your haematologist.",
+      "checked": "2026-12-18"
+    },
+    "ovarian-cancer": {
+      "intro": "If ovarian cancer has returned, the time since your last platinum chemotherapy can help narrow down trials. Your team may also check a tumour sample for a protein called FRα.",
+      "question": "What does platinum-resistant mean for ovarian cancer trials?",
+      "answer": "Many studies use this term when cancer grows again within six months of platinum chemotherapy. Bring the date of your last dose and your scan reports. Ask the team which time limit applies to the study you are considering.",
+      "trials": [
+        {
+          "name": "FRAmework-01 · Treatment after platinum chemotherapy",
+          "id": "NCT07213804",
+          "summary": "Researchers are testing sofetabart mipitecan. The comparison treatment depends on how soon the cancer returned after platinum chemotherapy. Ask which part of the study is open locally.",
+          "sites": [
+            "Royal North Shore Hospital, NSW",
+            "Gold Coast University Hospital, QLD",
+            "Launceston General Hospital, TAS",
+            "Cabrini Hospital Malvern, VIC"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24426&isClinicalTrial=True"
+        },
+        {
+          "name": "Mirvetuximab · Comparing dose schedules",
+          "id": "NCT06682988",
+          "summary": "This trial compares a standard dose every three weeks with smaller doses every two weeks for advanced, platinum-resistant ovarian cancer with high FRα levels. Researchers are checking side effects and how well each schedule controls the cancer.",
+          "sites": [
+            "Blacktown Hospital, NSW",
+            "Royal Brisbane and Women’s Hospital, QLD",
+            "Ballarat Base Hospital, VIC"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=23979&isClinicalTrial=True"
+        }
+      ],
+      "markers": [
+        {
+          "name": "Folate receptor alpha (FRα)",
+          "text": "A lab can check how much of this protein appears on tumour cells. Some mirvetuximab trials require high levels. Ask whether a stored sample can be tested.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38055253/"
+        },
+        {
+          "name": "PD-L1 combined positive score (CPS)",
+          "text": "This score reflects PD-L1 staining in tumour and immune cells. KEYNOTE-B96 studied the full group and separately analysed people with a score of 1 or higher.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41974150/"
+        }
+      ],
+      "papers": [
+        {
+          "name": "KEYNOTE-B96 · Adding immunotherapy to weekly chemotherapy",
+          "year": 2026,
+          "experiment": "Researchers randomly assigned 643 people with recurrent, platinum-resistant ovarian cancer to weekly paclitaxel with either pembrolizumab or a placebo. Both groups could also receive bevacizumab.",
+          "result": "Median survival was 17.7 months with pembrolizumab and 14 months with placebo. Severe or worse treatment-related side effects affected 68% and 55%, respectively.",
+          "meaning": "Participants had received one or two previous courses of systemic treatment. Ask how your treatment history and risk of side effects affect your options.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41974150/"
+        },
+        {
+          "name": "MIRASOL · Targeting high levels of FRα",
+          "year": 2023,
+          "experiment": "Researchers randomly assigned 453 people with platinum-resistant ovarian cancer and high FRα levels to mirvetuximab or chemotherapy.",
+          "result": "Tumours shrank enough to meet the study’s response criteria in 42% of people on mirvetuximab and 16% on chemotherapy.",
+          "meaning": "The trial cannot tell us if people with low FRα levels would see the same benefit. Ask whether your pathology report includes an FRα result.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38055253/"
+        }
+      ],
+      "description": "Explore ovarian cancer clinical trials in Australia, participating hospitals, platinum resistance, FRα testing and new research on immunotherapy.",
+      "checked": "2026-12-18"
+    },
+    "pancreatic-cancer": {
+      "intro": "For pancreatic ductal adenocarcinoma (PDAC), the most useful starting point is whether surgery is possible. Trials may also depend on whether treatment has started and whether the cancer has spread.",
+      "question": "Can I ask about pancreatic cancer trials before chemotherapy?",
+      "answer": "Yes. Ask your team whether the tumour can be removed now, might be removable after treatment or is too close to major blood vessels for surgery. Some trials only accept people before their first treatment. If your report says neuroendocrine tumour, ask about a separate group of studies.",
+      "trials": [
+        {
+          "name": "PTM-101 with chemotherapy",
+          "id": "NCT06673017",
+          "summary": "This early trial tests what dose of PTM-101 can be given safely with chemotherapy. It is for people with untreated PDAC that is difficult to remove or has grown into nearby tissues.",
+          "sites": [
+            "The Alfred, VIC"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://www.alfredhealth.org.au/research/clinical-trials/find-clinical-trials/a-phase-ib-dose-escalation-dose-expansion-study-of-ptm-101-as-an-adjunct-to-neoadjuvant-therapy-for-treatment-naive-borderline-resectable-and-locally-advanced-pancreatic-ductal-adenocarcinoma-pdac"
+        },
+        {
+          "name": "NRT6008 for locally advanced pancreatic cancer",
+          "id": "NCT07555587",
+          "summary": "Researchers plan to test the safety and effects of adding NRT6008 to standard chemotherapy when nearby spread means the pancreatic tumour cannot be removed by surgery.",
+          "sites": [
+            "Royal Adelaide Hospital, SA"
+          ],
+          "status": "Not yet recruiting",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24899&isClinicalTrial=True"
+        }
+      ],
+      "markers": [
+        {
+          "name": "RAS mutations",
+          "text": "A tumour test can identify a change in a RAS gene. Ask whether the report names a specific change, such as G12, as some studies analyse these groups separately.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42223072/"
+        },
+        {
+          "name": "Inherited BRCA1 or BRCA2 changes",
+          "text": "Some studies look for inherited changes in genes that help repair DNA. Ask whether you have had an inherited gene test, particularly if platinum chemotherapy has controlled cancer that has spread.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35834777/"
+        }
+      ],
+      "papers": [
+        {
+          "name": "Daraxonrasib after earlier treatment",
+          "year": 2026,
+          "experiment": "Researchers randomly assigned 500 people with previously treated pancreatic cancer that had spread to receive daraxonrasib or chemotherapy.",
+          "result": "Across all participants, median survival was 13.2 months with daraxonrasib and 6.7 months with chemotherapy. Most participants had a RAS G12 change.",
+          "meaning": "Ask how your tumour test compares with the study group. These results do not tell us how well the drug works as a first treatment.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42223072/"
+        },
+        {
+          "name": "PREOPANC-2 · Treatment before surgery",
+          "year": 2025,
+          "experiment": "A Dutch trial compared FOLFIRINOX chemotherapy before surgery with gemcitabine plus radiotherapy before surgery and more gemcitabine afterwards.",
+          "result": "Median survival was 21.9 and 21.3 months respectively. The difference was not statistically significant.",
+          "meaning": "If surgery is possible or borderline, ask how side effects and timing differ. The study did not address cancer that had spread to distant organs.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40945523/"
+        }
+      ],
+      "description": "Explore pancreatic cancer clinical trials in Melbourne and Adelaide, RAS and BRCA testing, and research on treatment before surgery or after cancer spreads.",
+      "checked": "2026-12-18"
+    },
+    "skin-cancer": {
+      "intro": "Start with the exact name on your skin biopsy report. The Australian trials below focus on cutaneous squamous cell carcinoma (cSCC). Merkel cell carcinoma, basal cell carcinoma and melanoma have different research options.",
+      "question": "What does spread along a nerve mean for a skin cancer trial?",
+      "answer": "Some head and neck studies look specifically for cancer growing along a large nerve. A mention of small nerves in a biopsy report may mean something different. Ask your specialist which nerve is involved and whether the study team needs your MRI scans.",
+      "trials": [
+        {
+          "name": "Pembrolizumab before skin cancer surgery",
+          "id": "ACTRN12621000901808",
+          "summary": "For people with locally advanced cSCC that can be removed, researchers are testing whether immunotherapy before surgery could reduce the amount of surgery or radiotherapy needed.",
+          "sites": [
+            "Princess Alexandra Hospital, QLD",
+            "Royal Brisbane and Women’s Hospital, QLD",
+            "Chris O’Brien Lifehouse, NSW"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=366819"
+        },
+        {
+          "name": "Cemiplimab for skin cancer spreading along large nerves",
+          "id": "ACTRN12625000197437",
+          "summary": "This study plans to give adults with stage 3 or 4 head and neck cSCC immunotherapy every three weeks. Scans will check how cancer along large nerves responds.",
+          "sites": [
+            "Princess Alexandra Hospital, QLD",
+            "Royal Brisbane and Women’s Hospital, QLD"
+          ],
+          "status": "Not yet recruiting",
+          "url": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=389088"
+        }
+      ],
+      "markers": [
+        {
+          "name": "PD-L1 in cutaneous squamous cell carcinoma",
+          "text": "Researchers can stain a tumour sample to measure how many cancer cells carry this protein. Studies are exploring whether that tells us how well immunotherapy might work. Ask whether your trial needs a PD-L1 score.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9844515/"
+        },
+        {
+          "name": "Merkel cell polyomavirus antibodies",
+          "text": "Some people with Merkel cell carcinoma make antibodies to proteins from this virus. Researchers track changes in the blood over time. Only about half the patients in one study had detectable antibodies to track.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40928768/"
+        }
+      ],
+      "papers": [
+        {
+          "name": "C-POST · Preventing high-risk cSCC from returning",
+          "year": 2025,
+          "experiment": "After surgery and radiotherapy, 415 people at high risk of the cancer returning were randomly assigned to cemiplimab or a placebo.",
+          "result": "At two years, an estimated 87% on cemiplimab and 64% on placebo were alive without the cancer returning. Severe or worse side effects occurred in 24% and 14% respectively.",
+          "meaning": "Ask which high-risk features were found at surgery and how the possible benefits compare with side effects. The study focused on people at high risk after radiotherapy.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40454639/"
+        },
+        {
+          "name": "Tracking Merkel cell carcinoma with a blood test",
+          "year": 2024,
+          "experiment": "Researchers studied 319 people with Merkel cell carcinoma. They looked for fragments of tumour DNA in blood and compared results with scans and clinical findings.",
+          "result": "Among people tested within four months after treatment, the cancer returned within a year in 74% with detectable tumour DNA and 21% with a negative test.",
+          "meaning": "Ask whether this blood test is being studied alongside follow-up scans. A negative result could miss a recurrence, and the study did not show that testing helps people live longer.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39052958/"
+        }
+      ],
+      "description": "Explore Australian non-melanoma skin cancer trials, hospitals studying cutaneous squamous cell carcinoma, and new research on Merkel cell carcinoma.",
+      "checked": "2026-12-18"
+    },
+    "stomach-cancer": {
+      "intro": "Stomach cancer is also called gastric cancer. Australian studies may include tumours where the food pipe meets the stomach, called the gastro-oesophageal junction. Ask your team which location is on your report.",
+      "question": "What biopsy results should I bring to a stomach cancer trial appointment?",
+      "answer": "Bring the pathology report showing the type of cancer and any HER2 or CLDN18.2 results. Ask whether the hospital can use your existing sample if a test is missing. The team will also check whether surgery is possible and which treatments you have had.",
+      "trials": [
+        {
+          "name": "DESTINY-Gastric05",
+          "id": "NCT06731478",
+          "summary": "For advanced HER2-positive cancer that cannot be removed by surgery, this trial compares two first treatments. Chemotherapy is paired with either trastuzumab deruxtecan or trastuzumab. Both groups may also receive pembrolizumab.",
+          "sites": [
+            "Flinders Medical Centre, SA",
+            "Monash Medical Centre, VIC",
+            "Peter MacCallum Cancer Centre, VIC",
+            "Townsville University Hospital, QLD",
+            "St John of God Subiaco Hospital, WA",
+            "Wollongong Hospital, NSW"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24067&isClinicalTrial=True"
+        },
+        {
+          "name": "BBI-4182-101",
+          "id": "NCT06921837",
+          "summary": "This early study tests BDC-4182 on its own in people with advanced stomach or gastro-oesophageal cancer. Researchers are checking side effects and looking for a dose to study further.",
+          "sites": [
+            "Peter MacCallum Cancer Centre, VIC"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://www.petermac.org/component/content/article/upper-gastrointestinal-cancer-clinical-trials"
+        }
+      ],
+      "markers": [
+        {
+          "name": "HER2",
+          "text": "A biopsy can show whether cancer cells have high levels of this protein. Some studies require a fresh HER2 test after earlier treatment, so ask which result the team needs.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40454632/"
+        },
+        {
+          "name": "Claudin 18.2 (CLDN18.2)",
+          "text": "A laboratory can stain tumour tissue to see how many cells carry this protein. Some trials require strong enough staining in a specific proportion of cells and a negative HER2 test.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37068504/"
+        }
+      ],
+      "papers": [
+        {
+          "name": "DESTINY-Gastric04 · After trastuzumab",
+          "year": 2025,
+          "experiment": "Researchers compared trastuzumab deruxtecan with ramucirumab plus paclitaxel in 494 people with advanced HER2-positive stomach or junction cancer after earlier trastuzumab treatment.",
+          "result": "Median survival was 14.7 months with trastuzumab deruxtecan and 11.4 months with the comparison treatment.",
+          "meaning": "Ask whether HER2 is still positive and how the team monitors for lung inflammation. This was a later treatment study. DESTINY-Gastric05 asks a different question about first treatment.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40454632/"
+        },
+        {
+          "name": "MATTERHORN · Immunotherapy around surgery",
+          "year": 2025,
+          "experiment": "People with stomach or junction cancer that could be removed by surgery received chemotherapy around surgery with either durvalumab or a placebo.",
+          "result": "At two years, an estimated 67.4% in the durvalumab group and 58.5% in the placebo group were alive without the cancer getting worse or coming back.",
+          "meaning": "If surgery is planned, ask when immunotherapy might be considered. The trial studied people whose tumours could be removed, so it cannot answer the same question for inoperable disease.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40454643/"
+        }
+      ],
+      "description": "Find Australian stomach cancer clinical trials and hospitals. Learn about HER2 and CLDN18.2 testing and new gastric cancer research before and after surgery.",
+      "checked": "2026-12-18"
     }
   }
 }

@@ -36,3 +36,4 @@
 .focus .scope{display:block;line-height:1.5;color:var(--muted);margin-top:18px;font-size:14px}
 @media(max-width:780px){.duo{grid-template-columns:1fr;gap:14px}.jump{display:grid;grid-template-columns:1fr 1fr;gap:16px 8px;font-size:14px}.focus .detail h1{font-size:clamp(37px,9.5vw,55px)}.hub p{font-size:16px}.record .flag{line-height:1.45}}
 .focus .detail>*,.focus .record,.focus .twprepare>*,.focus .actionline>*{min-width:0;overflow-wrap:anywhere}.focus .actionline a{max-width:100%;white-space:normal;text-align:center}
+.record .flag.closed{background:#edf0f3;color:#414c57}.record .flag.future{background:#e5effc;color:#234c7b}
