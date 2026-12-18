@@ -1,0 +1,71 @@
+const areas={"Sydney":["NSW",567.3,382.9],"Orange":["NSW",539.1,374.2],"Albury":["NSW",509.8,416.2],"Wollongong":["NSW",563.1,391.4],"Newcastle":["NSW",575.1,368.9],"Lismore":["NSW",595.2,307.1],"Canberra":["ACT",539.5,404.2],"Darwin":["NT",294.5,61.9],"Melbourne":["VIC",483.7,442.2],"Ballarat":["VIC",468.8,438.4],"Geelong":["VIC",475.6,447.2],"Shepparton":["VIC",489.6,420.7],"Traralgon":["VIC",504.8,447.8],"Townsville":["QLD",508.5,163.9],"Brisbane":["QLD",591.8,287.0],"Gold Coast":["QLD",596.8,295.0],"Sunshine Coast":["QLD",592.6,274.8],"Gympie":["QLD",586.8,267.9],"Adelaide":["SA",398.4,398.9],"Perth":["WA",93.7,354.2],"Launceston":["TAS",512.9,496.6],"Hobart":["TAS",515.4,518.2]};
+const el=id=>document.getElementById(id),{studies,locations}=JSON.parse(el('dataset').textContent)
+const distinct=rows=>new Set(rows.map(r=>r[0])).size
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
+const city=el('city'),state=el('state'),query=el('query'),cancer=el('cancer'),recruit=el('recruit')
+const labels={
+ Darwin:[303,29],Perth:[95,393],Adelaide:[319,429],Townsville:[616,93],Gympie:[699,139],'Sunshine Coast':[699,171],Brisbane:[699,203],'Gold Coast':[699,235],Lismore:[699,267],Newcastle:[699,299],Sydney:[699,331],Wollongong:[699,363],Canberra:[699,395],Albury:[699,427],Traralgon:[699,459],Launceston:[699,499],Hobart:[699,532],Melbourne:[409,533],Geelong:[323,494],Ballarat:[298,458],Shepparton:[414,375],Orange:[503,303]}
+function drawMap(rows){
+ el('pins').innerHTML=Object.entries(areas).map(([name,[st,x,y]])=>{
+  const n=distinct(rows.filter(r=>r[2]===name))
+  if(!n)return ''
+  const [tx,ty]=labels[name],w=name.length*9+43
+  return '<g class="pin" data-area="'+name+'" tabindex="0" role="button" aria-label="'+name+', '+n+' studies" aria-pressed="'+(city.value===name)+'"><path d="M'+x+' '+y+'L'+tx+' '+ty+'"/><circle cx="'+x+'" cy="'+y+'" r="5"/><rect x="'+(tx-w/2)+'" y="'+(ty-13)+'" width="'+w+'" height="26" rx="13"/><text x="'+tx+'" y="'+(ty+5)+'">'+name+' · '+n+'</text></g>'
+ }).join('')
+}
+function update(){
+ for(const opt of city.options)opt.disabled=!!(opt.value&&state.value&&areas[opt.value][0]!==state.value)
+ if(city.selectedOptions[0]?.disabled)city.value=''
+ const q=norm(query.value)
+ const all=locations.filter(([id,st,area,sub,pc,site])=>
+ (!state.value||st===state.value)&&(!cancer.value||studies[id].cancer===cancer.value)&&(!recruit.checked||studies[id].status==='Recruiting')&&
+ (!q||(/^\d{4}$/.test(q)?pc===q:[id,area,sub,pc,site,studies[id].agent].some(v=>norm(v).includes(q)))))
+ drawMap(all)
+ const list=all.filter(r=>!city.value||city.value===r[2])
+ const ids=[...new Set(list.map(r=>r[0]))].sort((a,b)=>(studies[b].status==='Recruiting')-(studies[a].status==='Recruiting')||studies[a].cancer.localeCompare(studies[b].cancer))
+ el('count').textContent=(city.value||state.value||'Australia')+' · '+ids.length+(ids.length===1?' study':' studies')+' · '+list.length+(list.length===1?' entry':' entries')
+ el('results').innerHTML=ids.map((id,i)=>{
+ const t=studies[id],sites=list.filter(r=>r[0]===id).sort((a,b)=>a[1].localeCompare(b[1])||a[3].localeCompare(b[3]))
+ return '<details '+(i===0||ids.length<4?'open':'')+'><summary><small>'+t.cancer+' · '+t.status+'</small>'+esc(t.agent)+' ('+sites.length+')</summary><ul>'+sites.map(([,st,area,sub,pc,site])=>'<li><strong>'+esc(site)+'</strong><br>'+esc(sub)+' · '+st+' '+pc+'</li>').join('')+'</ul><a href="'+esc(t.source)+'">'+id+' · Registry & contacts ↗</a></details>'
+ }).join('')||'<p>No matches in this sample. Clear a filter or search for a nearby area.</p>'
+ el('results').scrollTop=0
+}
+function clearAll(){city.value=state.value=query.value=cancer.value='';recruit.checked=false}
+for(const input of [cancer,state,city,query,recruit])input.addEventListener('input',update)
+el('reset').onclick=()=>{clearAll();update()}
+function pick(event){
+ const pin=event.target.closest('[data-area]')
+ if(!pin)return
+ const name=pin.dataset.area
+ city.value=city.value===name?'':name
+ update()
+ el('pins').querySelector('[data-area="'+name+'"]')?.focus({preventScroll:true})
+ if(innerWidth<850)el('count').scrollIntoView({block:'center'})
+}
+el('pins').onclick=pick
+el('pins').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}}
+document.querySelectorAll('[data-pc],[data-id],[data-state]').forEach(a=>a.onclick=()=>{
+ clearAll();query.value=a.dataset.pc||a.dataset.id||'';state.value=a.dataset.state||'';update()
+})
+el('pc').oninput=()=>{
+ const q=el('pc').value.trim()
+ let n=0
+ for(const a of document.querySelectorAll('[data-pc]')){
+  a.hidden=!a.dataset.pc.startsWith(q);if(!a.hidden)n++
+ }
+ el('pcstatus').textContent=n?n+(n===1?' postcode.':' postcodes.')+' Select a result to see its sites on the map.':'No postcode match in this sample. Search an area on the map instead.'
+}
+function pipeline(){
+ let n=0
+ document.querySelectorAll('[data-type]').forEach(card=>{
+ card.hidden=!!((el('focus').value&&card.dataset.type!==el('focus').value)||(el('active').checked&&card.dataset.open!=='1'))
+ if(!card.hidden)n++
+ })
+ el('shown').textContent=n?n+(n===1?' study':' studies'):'No matching studies. Clear a filter to see more.'
+}
+el('focus').onchange=el('active').onchange=pipeline
+el('print').onclick=()=>{document.body.classList.add('only');window.print()}
+el('reportprint').onclick=()=>{document.body.classList.remove('only');window.print()}
+window.addEventListener('afterprint',()=>document.body.classList.remove('only'))
+update();pipeline()
