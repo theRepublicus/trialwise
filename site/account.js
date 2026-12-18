@@ -9,7 +9,7 @@ function accounts(){
 function accountPicker(){
  if(!locked)return ''
  const list=accounts()
- return list.length<2?'':'<label>Account on this browser<select id="accounts" onchange="vaultName=this.value;draw()">'+list.map((name,i)=>'<option value="'+name+'" '+(vaultName===name?'selected':'')+'>Account '+(i+1)+'</option>').join('')+'</select></label>'
+ return list.length<2?'':'<label>Account on this browser<select id="accounts" onchange="vaultName=this.value;requested=undefined;preset=undefined;draw()">'+list.map((name,i)=>'<option value="'+name+'" '+(vaultName===name?'selected':'')+'>Account '+(i+1)+'</option>').join('')+'</select></label>'
 }
 function startAgain(){
  const options=Object.keys(topics).sort((a,b)=>topics[a][0].localeCompare(topics[b][0])).map(id=>'<option value="'+id+'" '+(slug===id&&requested===slug?'selected':'')+'>'+topics[id][0]+'</option>').join('')
