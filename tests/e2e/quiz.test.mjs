@@ -46,7 +46,7 @@ test("Pages homepage, all 16 trial quizzes and breast cancer dashboard", async (
  await p.getByRole('button',{name:'Recommended',exact:true}).click();
  await p.getByText("Interstate studies",{exact:true}).waitFor();
  await p.getByRole('button',{name:'View study',exact:true}).first().click();
- for(const name of ['What are they testing?','Could I qualify?','Who do I contact?'])await p.getByRole('heading',{name,exact:true}).waitFor();
+ for(const name of ['What are they testing?','Who can take part?','Who do I contact?'])await p.getByRole('heading',{name,exact:true}).waitFor();
  assert.equal(await p.locator('.studyPage .statusbar').count(),1);
  await p.locator('.studyPage .locations summary').click();
  await p.locator('.siteRow').first().waitFor();
@@ -95,6 +95,7 @@ test("Concierge preview, isolated test login and eligibility labels",async()=>{
  await p.locator('[name=secret]').fill('test');
  await p.locator('button[type=submit]').click();
  await p.getByRole('button',{name:'View study',exact:true}).first().click();
+ await p.getByRole('heading',{name:'Could I qualify?',exact:true}).waitFor();
  assert.equal(await p.locator('.criterion').count(),3);
  assert.equal(await p.locator('#size').count(),0);
  assert.equal(await p.evaluate(()=>localStorage.getItem('tw.account.v1')),null);
