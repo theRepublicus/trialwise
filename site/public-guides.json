@@ -3,14 +3,14 @@
   "coverage": "Public information only. This is not a trial inventory or an eligibility service.",
   "pages": [
     {
-      "url": "https://therepublicus.github.io/trialwise/",
+      "url": "https://trialwise.com.au/",
       "title": "Find cancer clinical trials in Australia",
       "summary": "Explore Australian cancer clinical trials by cancer type. Compare studies and prepare questions for your oncologist.",
       "category": "home",
       "sources": []
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/",
+      "url": "https://trialwise.com.au/bowel-cancer-clinical-trials/",
       "title": "Bowel cancer clinical trials in Australia",
       "summary": "Find Australian bowel cancer trials and hospital sites. Learn how KRAS G12D, BRAF V600E and blood tests after colon cancer surgery relate to research.",
       "category": "cancer type",
@@ -21,50 +21,50 @@
         "https://pubmed.ncbi.nlm.nih.gov/41115959/"
       ],
       "updated": "2026-12-18",
-      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "research": "https://trialwise.com.au/cancer-research.json",
       "sections": [
-        "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#studies",
-        "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#biomarkers",
-        "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#research",
-        "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#questions"
+        "https://trialwise.com.au/bowel-cancer-clinical-trials/#studies",
+        "https://trialwise.com.au/bowel-cancer-clinical-trials/#biomarkers",
+        "https://trialwise.com.au/bowel-cancer-clinical-trials/#research",
+        "https://trialwise.com.au/bowel-cancer-clinical-trials/#questions"
       ],
       "topics": {
         "trials": [
           {
             "id": "NCT07659795",
             "name": "VS-7375 for bowel cancer with KRAS G12D",
-            "link": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#nct07659795"
+            "link": "https://trialwise.com.au/bowel-cancer-clinical-trials/#nct07659795"
           },
           {
             "id": "NCT07221357",
             "name": "ROSETTA CRC-203 · First treatment for advanced bowel cancer",
-            "link": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#nct07221357"
+            "link": "https://trialwise.com.au/bowel-cancer-clinical-trials/#nct07221357"
           }
         ],
         "biomarkers": [
           {
             "name": "KRAS G12D",
-            "link": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#marker-kras-g12d"
+            "link": "https://trialwise.com.au/bowel-cancer-clinical-trials/#marker-kras-g12d"
           },
           {
             "name": "BRAF V600E",
-            "link": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#marker-braf-v600e"
+            "link": "https://trialwise.com.au/bowel-cancer-clinical-trials/#marker-braf-v600e"
           }
         ],
         "papers": [
           {
             "name": "DYNAMIC-III · Blood testing after colon cancer surgery",
-            "link": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#paper-dynamic-iii-blood-testing-after-colon-cancer-surgery"
+            "link": "https://trialwise.com.au/bowel-cancer-clinical-trials/#paper-dynamic-iii-blood-testing-after-colon-cancer-surgery"
           },
           {
             "name": "BREAKWATER · Targeting BRAF V600E in advanced bowel cancer",
-            "link": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#paper-breakwater-targeting-braf-v600e-in-advanced-bowel-cancer"
+            "link": "https://trialwise.com.au/bowel-cancer-clinical-trials/#paper-breakwater-targeting-braf-v600e-in-advanced-bowel-cancer"
           }
         ]
       }
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/",
+      "url": "https://trialwise.com.au/brain-cancer-clinical-trials/",
       "title": "Brain cancer clinical trials in Australia",
       "summary": "Explore brain cancer clinical trials in Australia, including glioblastoma imaging and recurrent glioma studies. Find hospitals and understand IDH and MGMT.",
       "category": "cancer type",
@@ -77,50 +77,50 @@
         "https://pubmed.ncbi.nlm.nih.gov/40451950/"
       ],
       "updated": "2026-12-18",
-      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "research": "https://trialwise.com.au/cancer-research.json",
       "sections": [
-        "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#studies",
-        "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#biomarkers",
-        "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#research",
-        "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#questions"
+        "https://trialwise.com.au/brain-cancer-clinical-trials/#studies",
+        "https://trialwise.com.au/brain-cancer-clinical-trials/#biomarkers",
+        "https://trialwise.com.au/brain-cancer-clinical-trials/#research",
+        "https://trialwise.com.au/brain-cancer-clinical-trials/#questions"
       ],
       "topics": {
         "trials": [
           {
             "id": "ACTRN12619001735145",
             "name": "FIG · FET-PET imaging for glioblastoma",
-            "link": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12619001735145"
+            "link": "https://trialwise.com.au/brain-cancer-clinical-trials/#actrn12619001735145"
           },
           {
             "id": "ACTRN12623000096651",
             "name": "LUMOS2 · Treatment for recurrent glioma",
-            "link": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12623000096651"
+            "link": "https://trialwise.com.au/brain-cancer-clinical-trials/#actrn12623000096651"
           }
         ],
         "biomarkers": [
           {
             "name": "IDH1 and IDH2",
-            "link": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#marker-idh1-and-idh2"
+            "link": "https://trialwise.com.au/brain-cancer-clinical-trials/#marker-idh1-and-idh2"
           },
           {
             "name": "MGMT promoter methylation",
-            "link": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#marker-mgmt-promoter-methylation"
+            "link": "https://trialwise.com.au/brain-cancer-clinical-trials/#marker-mgmt-promoter-methylation"
           }
         ],
         "papers": [
           {
             "name": "INDIGO · Slowing growth in grade 2 glioma",
-            "link": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#paper-indigo-slowing-growth-in-grade-2-glioma"
+            "link": "https://trialwise.com.au/brain-cancer-clinical-trials/#paper-indigo-slowing-growth-in-grade-2-glioma"
           },
           {
             "name": "CAR T cells for recurrent glioblastoma",
-            "link": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#paper-car-t-cells-for-recurrent-glioblastoma"
+            "link": "https://trialwise.com.au/brain-cancer-clinical-trials/#paper-car-t-cells-for-recurrent-glioblastoma"
           }
         ]
       }
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/",
+      "url": "https://trialwise.com.au/breast-cancer-clinical-trials/",
       "title": "Breast cancer clinical trials in Australia",
       "summary": "Explore breast cancer clinical trials in Australia. Find participating hospitals, understand HER2 and hormone receptor results and read recent research.",
       "category": "cancer type",
@@ -133,50 +133,50 @@
         "https://pubmed.ncbi.nlm.nih.gov/40454637/"
       ],
       "updated": "2026-12-18",
-      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "research": "https://trialwise.com.au/cancer-research.json",
       "sections": [
-        "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#studies",
-        "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#biomarkers",
-        "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#research",
-        "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#questions"
+        "https://trialwise.com.au/breast-cancer-clinical-trials/#studies",
+        "https://trialwise.com.au/breast-cancer-clinical-trials/#biomarkers",
+        "https://trialwise.com.au/breast-cancer-clinical-trials/#research",
+        "https://trialwise.com.au/breast-cancer-clinical-trials/#questions"
       ],
       "topics": {
         "trials": [
           {
             "id": "NCT05866458",
             "name": "ROSALIE",
-            "link": "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#nct05866458"
+            "link": "https://trialwise.com.au/breast-cancer-clinical-trials/#nct05866458"
           },
           {
             "id": "NCT07413939",
             "name": "BREnnA",
-            "link": "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#nct07413939"
+            "link": "https://trialwise.com.au/breast-cancer-clinical-trials/#nct07413939"
           }
         ],
         "biomarkers": [
           {
             "name": "Hormone receptors (ER and PR)",
-            "link": "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#marker-hormone-receptors-er-and-pr"
+            "link": "https://trialwise.com.au/breast-cancer-clinical-trials/#marker-hormone-receptors-er-and-pr"
           },
           {
             "name": "HER2",
-            "link": "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#marker-her2"
+            "link": "https://trialwise.com.au/breast-cancer-clinical-trials/#marker-her2"
           }
         ],
         "papers": [
           {
             "name": "DESTINY-Breast09 · First treatment for advanced HER2-positive breast cancer",
-            "link": "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#paper-destiny-breast09-first-treatment-for-advanced-her2-positive-breast-cancer"
+            "link": "https://trialwise.com.au/breast-cancer-clinical-trials/#paper-destiny-breast09-first-treatment-for-advanced-her2-positive-breast-cancer"
           },
           {
             "name": "SERENA-6 · Using a blood test to spot treatment resistance",
-            "link": "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#paper-serena-6-using-a-blood-test-to-spot-treatment-resistance"
+            "link": "https://trialwise.com.au/breast-cancer-clinical-trials/#paper-serena-6-using-a-blood-test-to-spot-treatment-resistance"
           }
         ]
       }
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/cancer-clinical-trial-costs/",
+      "url": "https://trialwise.com.au/cancer-clinical-trial-costs/",
       "title": "What does a cancer clinical trial cost in Australia?",
       "summary": "Australian citizens and residents should not be charged to join a trial. Travel, parking and time away from work can still cost money. Ask for the study’s written expense policy.",
       "category": "guide",
@@ -186,14 +186,14 @@
       ]
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/cancer-clinical-trials/",
+      "url": "https://trialwise.com.au/cancer-clinical-trials/",
       "title": "Cancer clinical trials in Australia by cancer type",
       "summary": "Choose a cancer type to explore study questions, compare research options and start a personalised search for yourself or someone you care for.",
       "category": "directory",
       "sources": []
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/cancer-trial-eligibility/",
+      "url": "https://trialwise.com.au/cancer-trial-eligibility/",
       "title": "Who can join a cancer clinical trial in Australia?",
       "summary": "Each trial has its own entry rules. Your diagnosis, previous treatment and general health may all matter. Only the study team can confirm whether you qualify.",
       "category": "guide",
@@ -203,7 +203,7 @@
       ]
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/",
+      "url": "https://trialwise.com.au/cervical-cancer-clinical-trials/",
       "title": "Cervical cancer clinical trials in Australia",
       "summary": "Find Australian cervical cancer clinical trials and hospitals. Learn about PD-L1 and HER2 tests and research on chemotherapy, radiotherapy and immunotherapy.",
       "category": "cancer type",
@@ -216,57 +216,57 @@
         "https://pubmed.ncbi.nlm.nih.gov/39419054/"
       ],
       "updated": "2026-12-18",
-      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "research": "https://trialwise.com.au/cancer-research.json",
       "sections": [
-        "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#studies",
-        "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#biomarkers",
-        "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#research",
-        "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#questions"
+        "https://trialwise.com.au/cervical-cancer-clinical-trials/#studies",
+        "https://trialwise.com.au/cervical-cancer-clinical-trials/#biomarkers",
+        "https://trialwise.com.au/cervical-cancer-clinical-trials/#research",
+        "https://trialwise.com.au/cervical-cancer-clinical-trials/#questions"
       ],
       "topics": {
         "trials": [
           {
             "id": "NCT06330064",
             "name": "IDeate-PanTumor02 · Cancer that has returned or spread",
-            "link": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#nct06330064"
+            "link": "https://trialwise.com.au/cervical-cancer-clinical-trials/#nct06330064"
           },
           {
             "id": "NCT03635567",
             "name": "KEYNOTE-826 · Immunotherapy with chemotherapy",
-            "link": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#nct03635567"
+            "link": "https://trialwise.com.au/cervical-cancer-clinical-trials/#nct03635567"
           }
         ],
         "biomarkers": [
           {
             "name": "PD-L1 combined positive score (CPS)",
-            "link": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#marker-pd-l1-combined-positive-score-cps"
+            "link": "https://trialwise.com.au/cervical-cancer-clinical-trials/#marker-pd-l1-combined-positive-score-cps"
           },
           {
             "name": "HER2 protein",
-            "link": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#marker-her2-protein"
+            "link": "https://trialwise.com.au/cervical-cancer-clinical-trials/#marker-her2-protein"
           }
         ],
         "papers": [
           {
             "name": "KEYNOTE-A18 · Immunotherapy during and after chemoradiotherapy",
-            "link": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#paper-keynote-a18-immunotherapy-during-and-after-chemoradiotherapy"
+            "link": "https://trialwise.com.au/cervical-cancer-clinical-trials/#paper-keynote-a18-immunotherapy-during-and-after-chemoradiotherapy"
           },
           {
             "name": "INTERLACE · Chemotherapy before combined treatment",
-            "link": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#paper-interlace-chemotherapy-before-combined-treatment"
+            "link": "https://trialwise.com.au/cervical-cancer-clinical-trials/#paper-interlace-chemotherapy-before-combined-treatment"
           }
         ]
       }
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/concierge/",
+      "url": "https://trialwise.com.au/concierge/",
       "title": "Trialwise Concierge for cancer patients and carers",
       "summary": "Preview Trialwise Concierge, a planned service to track cancer studies, explain new research and help Australian patients contact study teams.",
       "category": "preview",
       "sources": []
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/how-trialwise-works/",
+      "url": "https://trialwise.com.au/how-trialwise-works/",
       "title": "How does Trialwise suggest studies?",
       "summary": "Trialwise is an Australian cancer study finder for patients and carers. It uses a limited selection of public study records. It cannot confirm eligibility, hospital vacancies or a complete list of options.",
       "category": "guide",
@@ -276,7 +276,7 @@
       ]
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/interstate-cancer-trials/",
+      "url": "https://trialwise.com.au/interstate-cancer-trials/",
       "title": "Can I join a cancer trial in another state?",
       "summary": "It depends on the study and the hospital. Before travelling, ask whether the site accepts interstate referrals and which appointments must happen in person.",
       "category": "guide",
@@ -286,7 +286,7 @@
       ]
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/",
+      "url": "https://trialwise.com.au/kidney-cancer-clinical-trials/",
       "title": "Kidney cancer clinical trials in Australia",
       "summary": "Find Australian kidney cancer clinical trials, hospitals studying renal cell carcinoma, VHL and blood markers, and research on immunotherapy after surgery.",
       "category": "cancer type",
@@ -299,50 +299,50 @@
         "https://pubmed.ncbi.nlm.nih.gov/39167807/"
       ],
       "updated": "2026-12-18",
-      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "research": "https://trialwise.com.au/cancer-research.json",
       "sections": [
-        "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#studies",
-        "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#biomarkers",
-        "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#research",
-        "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#questions"
+        "https://trialwise.com.au/kidney-cancer-clinical-trials/#studies",
+        "https://trialwise.com.au/kidney-cancer-clinical-trials/#biomarkers",
+        "https://trialwise.com.au/kidney-cancer-clinical-trials/#research",
+        "https://trialwise.com.au/kidney-cancer-clinical-trials/#questions"
       ],
       "topics": {
         "trials": [
           {
             "id": "NCT07489495",
             "name": "LITESPARK-034 · A medicine combination for advanced kidney cancer",
-            "link": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#nct07489495"
+            "link": "https://trialwise.com.au/kidney-cancer-clinical-trials/#nct07489495"
           },
           {
             "id": "ANZUP 1606",
             "name": "RAMPART · Immunotherapy after kidney cancer surgery",
-            "link": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#anzup-1606"
+            "link": "https://trialwise.com.au/kidney-cancer-clinical-trials/#anzup-1606"
           }
         ],
         "biomarkers": [
           {
             "name": "VHL gene",
-            "link": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#marker-vhl-gene"
+            "link": "https://trialwise.com.au/kidney-cancer-clinical-trials/#marker-vhl-gene"
           },
           {
             "name": "Haemoglobin",
-            "link": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#marker-haemoglobin"
+            "link": "https://trialwise.com.au/kidney-cancer-clinical-trials/#marker-haemoglobin"
           }
         ],
         "papers": [
           {
             "name": "KEYNOTE-564 · Five years after kidney cancer surgery",
-            "link": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#paper-keynote-564-five-years-after-kidney-cancer-surgery"
+            "link": "https://trialwise.com.au/kidney-cancer-clinical-trials/#paper-keynote-564-five-years-after-kidney-cancer-surgery"
           },
           {
             "name": "LITESPARK-005 · Comparing tablets after earlier treatments",
-            "link": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#paper-litespark-005-comparing-tablets-after-earlier-treatments"
+            "link": "https://trialwise.com.au/kidney-cancer-clinical-trials/#paper-litespark-005-comparing-tablets-after-earlier-treatments"
           }
         ]
       }
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/leukaemia-clinical-trials/",
+      "url": "https://trialwise.com.au/leukaemia-clinical-trials/",
       "title": "Leukaemia clinical trials in Australia",
       "summary": "Find Australian leukaemia clinical trials and hospitals. Explore AML studies, FLT3 and IDH1 testing, remission monitoring and childhood B-cell ALL research.",
       "category": "cancer type",
@@ -353,50 +353,50 @@
         "https://pubmed.ncbi.nlm.nih.gov/39651791/"
       ],
       "updated": "2026-12-18",
-      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "research": "https://trialwise.com.au/cancer-research.json",
       "sections": [
-        "https://therepublicus.github.io/trialwise/leukaemia-clinical-trials/#studies",
-        "https://therepublicus.github.io/trialwise/leukaemia-clinical-trials/#biomarkers",
-        "https://therepublicus.github.io/trialwise/leukaemia-clinical-trials/#research",
-        "https://therepublicus.github.io/trialwise/leukaemia-clinical-trials/#questions"
+        "https://trialwise.com.au/leukaemia-clinical-trials/#studies",
+        "https://trialwise.com.au/leukaemia-clinical-trials/#biomarkers",
+        "https://trialwise.com.au/leukaemia-clinical-trials/#research",
+        "https://trialwise.com.au/leukaemia-clinical-trials/#questions"
       ],
       "topics": {
         "trials": [
           {
             "id": "ACTRN12623000900617",
             "name": "ADAPT · First treatment for acute myeloid leukaemia",
-            "link": "https://therepublicus.github.io/trialwise/leukaemia-clinical-trials/#actrn12623000900617"
+            "link": "https://trialwise.com.au/leukaemia-clinical-trials/#actrn12623000900617"
           },
           {
             "id": "ACTRN12625000824460",
             "name": "INTERCEPT · PHI-101 for AML with an FLT3 gene change",
-            "link": "https://therepublicus.github.io/trialwise/leukaemia-clinical-trials/#actrn12625000824460"
+            "link": "https://trialwise.com.au/leukaemia-clinical-trials/#actrn12625000824460"
           }
         ],
         "biomarkers": [
           {
             "name": "FLT3",
-            "link": "https://therepublicus.github.io/trialwise/leukaemia-clinical-trials/#marker-flt3"
+            "link": "https://trialwise.com.au/leukaemia-clinical-trials/#marker-flt3"
           },
           {
             "name": "IDH1",
-            "link": "https://therepublicus.github.io/trialwise/leukaemia-clinical-trials/#marker-idh1"
+            "link": "https://trialwise.com.au/leukaemia-clinical-trials/#marker-idh1"
           }
         ],
         "papers": [
           {
             "name": "AGILE · Long-term results for IDH1-mutated AML",
-            "link": "https://therepublicus.github.io/trialwise/leukaemia-clinical-trials/#paper-agile-long-term-results-for-idh1-mutated-aml"
+            "link": "https://trialwise.com.au/leukaemia-clinical-trials/#paper-agile-long-term-results-for-idh1-mutated-aml"
           },
           {
             "name": "AALL1731 · Adding blinatumomab for childhood B-cell ALL",
-            "link": "https://therepublicus.github.io/trialwise/leukaemia-clinical-trials/#paper-aall1731-adding-blinatumomab-for-childhood-b-cell-all"
+            "link": "https://trialwise.com.au/leukaemia-clinical-trials/#paper-aall1731-adding-blinatumomab-for-childhood-b-cell-all"
           }
         ]
       }
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/",
+      "url": "https://trialwise.com.au/liver-cancer-clinical-trials/",
       "title": "Liver cancer clinical trials in Australia",
       "summary": "Explore Australian liver cancer clinical trials for hepatocellular carcinoma (HCC), participating hospitals, AFP blood tests and recent immunotherapy research.",
       "category": "cancer type",
@@ -408,50 +408,50 @@
         "https://pubmed.ncbi.nlm.nih.gov/39798578/"
       ],
       "updated": "2026-12-18",
-      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "research": "https://trialwise.com.au/cancer-research.json",
       "sections": [
-        "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#studies",
-        "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#biomarkers",
-        "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#research",
-        "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#questions"
+        "https://trialwise.com.au/liver-cancer-clinical-trials/#studies",
+        "https://trialwise.com.au/liver-cancer-clinical-trials/#biomarkers",
+        "https://trialwise.com.au/liver-cancer-clinical-trials/#research",
+        "https://trialwise.com.au/liver-cancer-clinical-trials/#questions"
       ],
       "topics": {
         "trials": [
           {
             "id": "ACTRN12621001444875",
             "name": "SOCRATES HCC · Focused radiotherapy for early liver cancer",
-            "link": "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#actrn12621001444875"
+            "link": "https://trialwise.com.au/liver-cancer-clinical-trials/#actrn12621001444875"
           },
           {
             "id": "ACTRN12623000762651",
             "name": "Austin Health · Blood tests after liver cancer treatment",
-            "link": "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#actrn12623000762651"
+            "link": "https://trialwise.com.au/liver-cancer-clinical-trials/#actrn12623000762651"
           }
         ],
         "biomarkers": [
           {
             "name": "Alpha-fetoprotein (AFP)",
-            "link": "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#marker-alpha-fetoprotein-afp"
+            "link": "https://trialwise.com.au/liver-cancer-clinical-trials/#marker-alpha-fetoprotein-afp"
           },
           {
             "name": "Des-gamma-carboxy prothrombin (DCP)",
-            "link": "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#marker-des-gamma-carboxy-prothrombin-dcp"
+            "link": "https://trialwise.com.au/liver-cancer-clinical-trials/#marker-des-gamma-carboxy-prothrombin-dcp"
           }
         ],
         "papers": [
           {
             "name": "CheckMate 9DW · Two immunotherapy medicines for HCC",
-            "link": "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#paper-checkmate-9dw-two-immunotherapy-medicines-for-hcc"
+            "link": "https://trialwise.com.au/liver-cancer-clinical-trials/#paper-checkmate-9dw-two-immunotherapy-medicines-for-hcc"
           },
           {
             "name": "LEAP-012 · Adding medicines to treatment through a liver artery",
-            "link": "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#paper-leap-012-adding-medicines-to-treatment-through-a-liver-artery"
+            "link": "https://trialwise.com.au/liver-cancer-clinical-trials/#paper-leap-012-adding-medicines-to-treatment-through-a-liver-artery"
           }
         ]
       }
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/",
+      "url": "https://trialwise.com.au/lung-cancer-clinical-trials/",
       "title": "Lung cancer clinical trials in Australia",
       "summary": "Explore Australian lung cancer clinical trials, participating hospitals and research on EGFR and ALK changes in non-small cell lung cancer.",
       "category": "cancer type",
@@ -463,50 +463,50 @@
         "https://pubmed.ncbi.nlm.nih.gov/38598794/"
       ],
       "updated": "2026-12-18",
-      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "research": "https://trialwise.com.au/cancer-research.json",
       "sections": [
-        "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#studies",
-        "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#biomarkers",
-        "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#research",
-        "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#questions"
+        "https://trialwise.com.au/lung-cancer-clinical-trials/#studies",
+        "https://trialwise.com.au/lung-cancer-clinical-trials/#biomarkers",
+        "https://trialwise.com.au/lung-cancer-clinical-trials/#research",
+        "https://trialwise.com.au/lung-cancer-clinical-trials/#questions"
       ],
       "topics": {
         "trials": [
           {
             "id": "NCT07135882",
             "name": "PRIME-Lung",
-            "link": "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#nct07135882"
+            "link": "https://trialwise.com.au/lung-cancer-clinical-trials/#nct07135882"
           },
           {
             "id": "NCT07222566",
             "name": "Symbiotic-Lung-01",
-            "link": "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#nct07222566"
+            "link": "https://trialwise.com.au/lung-cancer-clinical-trials/#nct07222566"
           }
         ],
         "biomarkers": [
           {
             "name": "EGFR",
-            "link": "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#marker-egfr"
+            "link": "https://trialwise.com.au/lung-cancer-clinical-trials/#marker-egfr"
           },
           {
             "name": "ALK",
-            "link": "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#marker-alk"
+            "link": "https://trialwise.com.au/lung-cancer-clinical-trials/#marker-alk"
           }
         ],
         "papers": [
           {
             "name": "FLAURA2 · Adding chemotherapy to osimertinib",
-            "link": "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#paper-flaura2-adding-chemotherapy-to-osimertinib"
+            "link": "https://trialwise.com.au/lung-cancer-clinical-trials/#paper-flaura2-adding-chemotherapy-to-osimertinib"
           },
           {
             "name": "ALINA · Alectinib after lung cancer surgery",
-            "link": "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#paper-alina-alectinib-after-lung-cancer-surgery"
+            "link": "https://trialwise.com.au/lung-cancer-clinical-trials/#paper-alina-alectinib-after-lung-cancer-surgery"
           }
         ]
       }
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/",
+      "url": "https://trialwise.com.au/lymphoma-clinical-trials/",
       "title": "Lymphoma clinical trials in Australia",
       "summary": "Explore lymphoma clinical trials in Australia, participating hospitals, CD19 and CD20 testing, and research on Hodgkin and non-Hodgkin lymphoma.",
       "category": "cancer type",
@@ -518,50 +518,50 @@
         "https://pubmed.ncbi.nlm.nih.gov/39550172/"
       ],
       "updated": "2026-12-18",
-      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "research": "https://trialwise.com.au/cancer-research.json",
       "sections": [
-        "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#studies",
-        "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#biomarkers",
-        "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#research",
-        "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#questions"
+        "https://trialwise.com.au/lymphoma-clinical-trials/#studies",
+        "https://trialwise.com.au/lymphoma-clinical-trials/#biomarkers",
+        "https://trialwise.com.au/lymphoma-clinical-trials/#research",
+        "https://trialwise.com.au/lymphoma-clinical-trials/#questions"
       ],
       "topics": {
         "trials": [
           {
             "id": "NCT07082803",
             "name": "TLN-121 for relapsed or refractory non-Hodgkin lymphoma",
-            "link": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#nct07082803"
+            "link": "https://trialwise.com.au/lymphoma-clinical-trials/#nct07082803"
           },
           {
             "id": "NCT05421663",
             "name": "JNJ-90014496 · CAR T-cell therapy for B-cell lymphoma",
-            "link": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#nct05421663"
+            "link": "https://trialwise.com.au/lymphoma-clinical-trials/#nct05421663"
           }
         ],
         "biomarkers": [
           {
             "name": "CD19",
-            "link": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#marker-cd19"
+            "link": "https://trialwise.com.au/lymphoma-clinical-trials/#marker-cd19"
           },
           {
             "name": "CD20",
-            "link": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#marker-cd20"
+            "link": "https://trialwise.com.au/lymphoma-clinical-trials/#marker-cd20"
           }
         ],
         "papers": [
           {
             "name": "S1826 · Immunotherapy for advanced Hodgkin lymphoma",
-            "link": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#paper-s1826-immunotherapy-for-advanced-hodgkin-lymphoma"
+            "link": "https://trialwise.com.au/lymphoma-clinical-trials/#paper-s1826-immunotherapy-for-advanced-hodgkin-lymphoma"
           },
           {
             "name": "STARGLO · Treatment after diffuse large B-cell lymphoma returns",
-            "link": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#paper-starglo-treatment-after-diffuse-large-b-cell-lymphoma-returns"
+            "link": "https://trialwise.com.au/lymphoma-clinical-trials/#paper-starglo-treatment-after-diffuse-large-b-cell-lymphoma-returns"
           }
         ]
       }
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/",
+      "url": "https://trialwise.com.au/melanoma-clinical-trials/",
       "title": "Melanoma clinical trials in Australia",
       "summary": "Find Australian melanoma clinical trials and hospitals. Read about BRAF, NRAS, immunotherapy before surgery and studies of melanoma that has spread.",
       "category": "cancer type",
@@ -574,50 +574,50 @@
         "https://pubmed.ncbi.nlm.nih.gov/39978375/"
       ],
       "updated": "2026-12-18",
-      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "research": "https://trialwise.com.au/cancer-research.json",
       "sections": [
-        "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#studies",
-        "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#biomarkers",
-        "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#research",
-        "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#questions"
+        "https://trialwise.com.au/melanoma-clinical-trials/#studies",
+        "https://trialwise.com.au/melanoma-clinical-trials/#biomarkers",
+        "https://trialwise.com.au/melanoma-clinical-trials/#research",
+        "https://trialwise.com.au/melanoma-clinical-trials/#questions"
       ],
       "topics": {
         "trials": [
           {
             "id": "NCT06163820",
             "name": "BETTER",
-            "link": "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#nct06163820"
+            "link": "https://trialwise.com.au/melanoma-clinical-trials/#nct06163820"
           },
           {
             "id": "NCT07070232",
             "name": "BNT326-01",
-            "link": "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#nct07070232"
+            "link": "https://trialwise.com.au/melanoma-clinical-trials/#nct07070232"
           }
         ],
         "biomarkers": [
           {
             "name": "BRAF",
-            "link": "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#marker-braf"
+            "link": "https://trialwise.com.au/melanoma-clinical-trials/#marker-braf"
           },
           {
             "name": "NRAS",
-            "link": "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#marker-nras"
+            "link": "https://trialwise.com.au/melanoma-clinical-trials/#marker-nras"
           }
         ],
         "papers": [
           {
             "name": "NADINA · Immunotherapy before melanoma surgery",
-            "link": "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#paper-nadina-immunotherapy-before-melanoma-surgery"
+            "link": "https://trialwise.com.au/melanoma-clinical-trials/#paper-nadina-immunotherapy-before-melanoma-surgery"
           },
           {
             "name": "ABC · Seven years after immunotherapy for melanoma in the brain",
-            "link": "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#paper-abc-seven-years-after-immunotherapy-for-melanoma-in-the-brain"
+            "link": "https://trialwise.com.au/melanoma-clinical-trials/#paper-abc-seven-years-after-immunotherapy-for-melanoma-in-the-brain"
           }
         ]
       }
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/melanoma-or-skin-cancer-trials/",
+      "url": "https://trialwise.com.au/melanoma-or-skin-cancer-trials/",
       "title": "Should I search for melanoma or other skin cancer trials?",
       "summary": "Use the diagnosis on your pathology report. Search under melanoma if it says melanoma. For basal cell carcinoma or squamous cell carcinoma of the skin, start with other skin cancer trials.",
       "category": "guide",
@@ -627,7 +627,7 @@
       ]
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/",
+      "url": "https://trialwise.com.au/multiple-myeloma-clinical-trials/",
       "title": "Multiple myeloma clinical trials in Australia",
       "summary": "Explore multiple myeloma clinical trials in Australia, CAR T-cell research, hospitals, paraprotein and light chain tests, and questions for your haematologist.",
       "category": "cancer type",
@@ -640,50 +640,50 @@
         "https://pubmed.ncbi.nlm.nih.gov/38084760/"
       ],
       "updated": "2026-12-18",
-      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "research": "https://trialwise.com.au/cancer-research.json",
       "sections": [
-        "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#studies",
-        "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#biomarkers",
-        "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#research",
-        "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#questions"
+        "https://trialwise.com.au/multiple-myeloma-clinical-trials/#studies",
+        "https://trialwise.com.au/multiple-myeloma-clinical-trials/#biomarkers",
+        "https://trialwise.com.au/multiple-myeloma-clinical-trials/#research",
+        "https://trialwise.com.au/multiple-myeloma-clinical-trials/#questions"
       ],
       "topics": {
         "trials": [
           {
             "id": "NCT06297226",
             "name": "QUINTESSENTIAL · CAR T-cell therapy for myeloma",
-            "link": "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#nct06297226"
+            "link": "https://trialwise.com.au/multiple-myeloma-clinical-trials/#nct06297226"
           },
           {
             "id": "ACTRN12620000291987",
             "name": "SeaLAND · Maintenance treatment after transplant",
-            "link": "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#actrn12620000291987"
+            "link": "https://trialwise.com.au/multiple-myeloma-clinical-trials/#actrn12620000291987"
           }
         ],
         "biomarkers": [
           {
             "name": "Paraprotein (M-protein)",
-            "link": "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#marker-paraprotein-m-protein"
+            "link": "https://trialwise.com.au/multiple-myeloma-clinical-trials/#marker-paraprotein-m-protein"
           },
           {
             "name": "Serum free light chains",
-            "link": "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#marker-serum-free-light-chains"
+            "link": "https://trialwise.com.au/multiple-myeloma-clinical-trials/#marker-serum-free-light-chains"
           }
         ],
         "papers": [
           {
             "name": "AQUILA · Early treatment for high-risk smouldering myeloma",
-            "link": "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#paper-aquila-early-treatment-for-high-risk-smouldering-myeloma"
+            "link": "https://trialwise.com.au/multiple-myeloma-clinical-trials/#paper-aquila-early-treatment-for-high-risk-smouldering-myeloma"
           },
           {
             "name": "PERSEUS · Adding daratumumab to first treatment",
-            "link": "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#paper-perseus-adding-daratumumab-to-first-treatment"
+            "link": "https://trialwise.com.au/multiple-myeloma-clinical-trials/#paper-perseus-adding-daratumumab-to-first-treatment"
           }
         ]
       }
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/",
+      "url": "https://trialwise.com.au/ovarian-cancer-clinical-trials/",
       "title": "Ovarian cancer clinical trials in Australia",
       "summary": "Explore ovarian cancer clinical trials in Australia, participating hospitals, platinum resistance, FRα testing and new research on immunotherapy.",
       "category": "cancer type",
@@ -694,50 +694,50 @@
         "https://pubmed.ncbi.nlm.nih.gov/41974150/"
       ],
       "updated": "2026-12-18",
-      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "research": "https://trialwise.com.au/cancer-research.json",
       "sections": [
-        "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#studies",
-        "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#biomarkers",
-        "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#research",
-        "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#questions"
+        "https://trialwise.com.au/ovarian-cancer-clinical-trials/#studies",
+        "https://trialwise.com.au/ovarian-cancer-clinical-trials/#biomarkers",
+        "https://trialwise.com.au/ovarian-cancer-clinical-trials/#research",
+        "https://trialwise.com.au/ovarian-cancer-clinical-trials/#questions"
       ],
       "topics": {
         "trials": [
           {
             "id": "NCT07213804",
             "name": "FRAmework-01 · Treatment after platinum chemotherapy",
-            "link": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#nct07213804"
+            "link": "https://trialwise.com.au/ovarian-cancer-clinical-trials/#nct07213804"
           },
           {
             "id": "NCT06682988",
             "name": "Mirvetuximab · Comparing dose schedules",
-            "link": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#nct06682988"
+            "link": "https://trialwise.com.au/ovarian-cancer-clinical-trials/#nct06682988"
           }
         ],
         "biomarkers": [
           {
             "name": "Folate receptor alpha (FRα)",
-            "link": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#marker-folate-receptor-alpha-fr"
+            "link": "https://trialwise.com.au/ovarian-cancer-clinical-trials/#marker-folate-receptor-alpha-fr"
           },
           {
             "name": "PD-L1 combined positive score (CPS)",
-            "link": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#marker-pd-l1-combined-positive-score-cps"
+            "link": "https://trialwise.com.au/ovarian-cancer-clinical-trials/#marker-pd-l1-combined-positive-score-cps"
           }
         ],
         "papers": [
           {
             "name": "KEYNOTE-B96 · Adding immunotherapy to weekly chemotherapy",
-            "link": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#paper-keynote-b96-adding-immunotherapy-to-weekly-chemotherapy"
+            "link": "https://trialwise.com.au/ovarian-cancer-clinical-trials/#paper-keynote-b96-adding-immunotherapy-to-weekly-chemotherapy"
           },
           {
             "name": "MIRASOL · Targeting high levels of FRα",
-            "link": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#paper-mirasol-targeting-high-levels-of-fr"
+            "link": "https://trialwise.com.au/ovarian-cancer-clinical-trials/#paper-mirasol-targeting-high-levels-of-fr"
           }
         ]
       }
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/pancreatic-cancer-clinical-trials/",
+      "url": "https://trialwise.com.au/pancreatic-cancer-clinical-trials/",
       "title": "Pancreatic cancer clinical trials in Australia",
       "summary": "Explore pancreatic cancer clinical trials in Melbourne and Adelaide, RAS and BRCA testing, and research on treatment before surgery or after cancer spreads.",
       "category": "cancer type",
@@ -749,50 +749,50 @@
         "https://pubmed.ncbi.nlm.nih.gov/40945523/"
       ],
       "updated": "2026-12-18",
-      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "research": "https://trialwise.com.au/cancer-research.json",
       "sections": [
-        "https://therepublicus.github.io/trialwise/pancreatic-cancer-clinical-trials/#studies",
-        "https://therepublicus.github.io/trialwise/pancreatic-cancer-clinical-trials/#biomarkers",
-        "https://therepublicus.github.io/trialwise/pancreatic-cancer-clinical-trials/#research",
-        "https://therepublicus.github.io/trialwise/pancreatic-cancer-clinical-trials/#questions"
+        "https://trialwise.com.au/pancreatic-cancer-clinical-trials/#studies",
+        "https://trialwise.com.au/pancreatic-cancer-clinical-trials/#biomarkers",
+        "https://trialwise.com.au/pancreatic-cancer-clinical-trials/#research",
+        "https://trialwise.com.au/pancreatic-cancer-clinical-trials/#questions"
       ],
       "topics": {
         "trials": [
           {
             "id": "NCT06673017",
             "name": "PTM-101 with chemotherapy",
-            "link": "https://therepublicus.github.io/trialwise/pancreatic-cancer-clinical-trials/#nct06673017"
+            "link": "https://trialwise.com.au/pancreatic-cancer-clinical-trials/#nct06673017"
           },
           {
             "id": "NCT07555587",
             "name": "NRT6008 for locally advanced pancreatic cancer",
-            "link": "https://therepublicus.github.io/trialwise/pancreatic-cancer-clinical-trials/#nct07555587"
+            "link": "https://trialwise.com.au/pancreatic-cancer-clinical-trials/#nct07555587"
           }
         ],
         "biomarkers": [
           {
             "name": "RAS mutations",
-            "link": "https://therepublicus.github.io/trialwise/pancreatic-cancer-clinical-trials/#marker-ras-mutations"
+            "link": "https://trialwise.com.au/pancreatic-cancer-clinical-trials/#marker-ras-mutations"
           },
           {
             "name": "Inherited BRCA1 or BRCA2 changes",
-            "link": "https://therepublicus.github.io/trialwise/pancreatic-cancer-clinical-trials/#marker-inherited-brca1-or-brca2-changes"
+            "link": "https://trialwise.com.au/pancreatic-cancer-clinical-trials/#marker-inherited-brca1-or-brca2-changes"
           }
         ],
         "papers": [
           {
             "name": "Daraxonrasib after earlier treatment",
-            "link": "https://therepublicus.github.io/trialwise/pancreatic-cancer-clinical-trials/#paper-daraxonrasib-after-earlier-treatment"
+            "link": "https://trialwise.com.au/pancreatic-cancer-clinical-trials/#paper-daraxonrasib-after-earlier-treatment"
           },
           {
             "name": "PREOPANC-2 · Treatment before surgery",
-            "link": "https://therepublicus.github.io/trialwise/pancreatic-cancer-clinical-trials/#paper-preopanc-2-treatment-before-surgery"
+            "link": "https://trialwise.com.au/pancreatic-cancer-clinical-trials/#paper-preopanc-2-treatment-before-surgery"
           }
         ]
       }
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/",
+      "url": "https://trialwise.com.au/prostate-cancer-clinical-trials/",
       "title": "Prostate cancer clinical trials in Australia",
       "summary": "Compare Australian prostate cancer trials for active surveillance and advanced disease. Find hospitals, PSMA and BRCA information and recent research.",
       "category": "cancer type",
@@ -804,50 +804,50 @@
         "https://pubmed.ncbi.nlm.nih.gov/39956124/"
       ],
       "updated": "2026-12-18",
-      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "research": "https://trialwise.com.au/cancer-research.json",
       "sections": [
-        "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#studies",
-        "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#biomarkers",
-        "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#research",
-        "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#questions"
+        "https://trialwise.com.au/prostate-cancer-clinical-trials/#studies",
+        "https://trialwise.com.au/prostate-cancer-clinical-trials/#biomarkers",
+        "https://trialwise.com.au/prostate-cancer-clinical-trials/#research",
+        "https://trialwise.com.au/prostate-cancer-clinical-trials/#questions"
       ],
       "topics": {
         "trials": [
           {
             "id": "ANZUP 2102",
             "name": "GenI-AIRSPACE",
-            "link": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#anzup-2102"
+            "link": "https://trialwise.com.au/prostate-cancer-clinical-trials/#anzup-2102"
           },
           {
             "id": "ANZUP 2205",
             "name": "DARO-LIPID",
-            "link": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#anzup-2205"
+            "link": "https://trialwise.com.au/prostate-cancer-clinical-trials/#anzup-2205"
           }
         ],
         "biomarkers": [
           {
             "name": "PSMA",
-            "link": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#marker-psma"
+            "link": "https://trialwise.com.au/prostate-cancer-clinical-trials/#marker-psma"
           },
           {
             "name": "BRCA1 and BRCA2",
-            "link": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#marker-brca1-and-brca2"
+            "link": "https://trialwise.com.au/prostate-cancer-clinical-trials/#marker-brca1-and-brca2"
           }
         ],
         "papers": [
           {
             "name": "ENZA-p · Adding targeted radiation to hormone therapy",
-            "link": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#paper-enza-p-adding-targeted-radiation-to-hormone-therapy"
+            "link": "https://trialwise.com.au/prostate-cancer-clinical-trials/#paper-enza-p-adding-targeted-radiation-to-hormone-therapy"
           },
           {
             "name": "AMPLITUDE · Genetic testing and treatment for metastatic prostate cancer",
-            "link": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#paper-amplitude-genetic-testing-and-treatment-for-metastatic-prostate-cancer"
+            "link": "https://trialwise.com.au/prostate-cancer-clinical-trials/#paper-amplitude-genetic-testing-and-treatment-for-metastatic-prostate-cancer"
           }
         ]
       }
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/recurrent-glioblastoma-trials/",
+      "url": "https://trialwise.com.au/recurrent-glioblastoma-trials/",
       "title": "How do I find recurrent glioblastoma trials in Australia?",
       "summary": "Look for a study group that accepts glioblastoma that has returned. Confirm the hospital is screening that group, even if the overall trial says it is recruiting.",
       "category": "guide",
@@ -857,7 +857,7 @@
       ]
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/skin-cancer-clinical-trials/",
+      "url": "https://trialwise.com.au/skin-cancer-clinical-trials/",
       "title": "Skin cancer clinical trials in Australia",
       "summary": "Explore Australian non-melanoma skin cancer trials, hospitals studying cutaneous squamous cell carcinoma, and new research on Merkel cell carcinoma.",
       "category": "cancer type",
@@ -870,50 +870,50 @@
         "https://pubmed.ncbi.nlm.nih.gov/39052958/"
       ],
       "updated": "2026-12-18",
-      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "research": "https://trialwise.com.au/cancer-research.json",
       "sections": [
-        "https://therepublicus.github.io/trialwise/skin-cancer-clinical-trials/#studies",
-        "https://therepublicus.github.io/trialwise/skin-cancer-clinical-trials/#biomarkers",
-        "https://therepublicus.github.io/trialwise/skin-cancer-clinical-trials/#research",
-        "https://therepublicus.github.io/trialwise/skin-cancer-clinical-trials/#questions"
+        "https://trialwise.com.au/skin-cancer-clinical-trials/#studies",
+        "https://trialwise.com.au/skin-cancer-clinical-trials/#biomarkers",
+        "https://trialwise.com.au/skin-cancer-clinical-trials/#research",
+        "https://trialwise.com.au/skin-cancer-clinical-trials/#questions"
       ],
       "topics": {
         "trials": [
           {
             "id": "ACTRN12621000901808",
             "name": "Pembrolizumab before skin cancer surgery",
-            "link": "https://therepublicus.github.io/trialwise/skin-cancer-clinical-trials/#actrn12621000901808"
+            "link": "https://trialwise.com.au/skin-cancer-clinical-trials/#actrn12621000901808"
           },
           {
             "id": "ACTRN12625000197437",
             "name": "Cemiplimab for skin cancer spreading along large nerves",
-            "link": "https://therepublicus.github.io/trialwise/skin-cancer-clinical-trials/#actrn12625000197437"
+            "link": "https://trialwise.com.au/skin-cancer-clinical-trials/#actrn12625000197437"
           }
         ],
         "biomarkers": [
           {
             "name": "PD-L1 in cutaneous squamous cell carcinoma",
-            "link": "https://therepublicus.github.io/trialwise/skin-cancer-clinical-trials/#marker-pd-l1-in-cutaneous-squamous-cell-carcinoma"
+            "link": "https://trialwise.com.au/skin-cancer-clinical-trials/#marker-pd-l1-in-cutaneous-squamous-cell-carcinoma"
           },
           {
             "name": "Merkel cell polyomavirus antibodies",
-            "link": "https://therepublicus.github.io/trialwise/skin-cancer-clinical-trials/#marker-merkel-cell-polyomavirus-antibodies"
+            "link": "https://trialwise.com.au/skin-cancer-clinical-trials/#marker-merkel-cell-polyomavirus-antibodies"
           }
         ],
         "papers": [
           {
             "name": "C-POST · Preventing high-risk cSCC from returning",
-            "link": "https://therepublicus.github.io/trialwise/skin-cancer-clinical-trials/#paper-c-post-preventing-high-risk-cscc-from-returning"
+            "link": "https://trialwise.com.au/skin-cancer-clinical-trials/#paper-c-post-preventing-high-risk-cscc-from-returning"
           },
           {
             "name": "Tracking Merkel cell carcinoma with a blood test",
-            "link": "https://therepublicus.github.io/trialwise/skin-cancer-clinical-trials/#paper-tracking-merkel-cell-carcinoma-with-a-blood-test"
+            "link": "https://trialwise.com.au/skin-cancer-clinical-trials/#paper-tracking-merkel-cell-carcinoma-with-a-blood-test"
           }
         ]
       }
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/",
+      "url": "https://trialwise.com.au/stomach-cancer-clinical-trials/",
       "title": "Stomach cancer clinical trials in Australia",
       "summary": "Find Australian stomach cancer clinical trials and hospitals. Learn about HER2 and CLDN18.2 testing and new gastric cancer research before and after surgery.",
       "category": "cancer type",
@@ -925,50 +925,50 @@
         "https://pubmed.ncbi.nlm.nih.gov/40454643/"
       ],
       "updated": "2026-12-18",
-      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "research": "https://trialwise.com.au/cancer-research.json",
       "sections": [
-        "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#studies",
-        "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#biomarkers",
-        "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#research",
-        "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#questions"
+        "https://trialwise.com.au/stomach-cancer-clinical-trials/#studies",
+        "https://trialwise.com.au/stomach-cancer-clinical-trials/#biomarkers",
+        "https://trialwise.com.au/stomach-cancer-clinical-trials/#research",
+        "https://trialwise.com.au/stomach-cancer-clinical-trials/#questions"
       ],
       "topics": {
         "trials": [
           {
             "id": "NCT06731478",
             "name": "DESTINY-Gastric05",
-            "link": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#nct06731478"
+            "link": "https://trialwise.com.au/stomach-cancer-clinical-trials/#nct06731478"
           },
           {
             "id": "NCT06921837",
             "name": "BBI-4182-101",
-            "link": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#nct06921837"
+            "link": "https://trialwise.com.au/stomach-cancer-clinical-trials/#nct06921837"
           }
         ],
         "biomarkers": [
           {
             "name": "HER2",
-            "link": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#marker-her2"
+            "link": "https://trialwise.com.au/stomach-cancer-clinical-trials/#marker-her2"
           },
           {
             "name": "Claudin 18.2 (CLDN18.2)",
-            "link": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#marker-claudin-18-2-cldn18-2"
+            "link": "https://trialwise.com.au/stomach-cancer-clinical-trials/#marker-claudin-18-2-cldn18-2"
           }
         ],
         "papers": [
           {
             "name": "DESTINY-Gastric04 · After trastuzumab",
-            "link": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#paper-destiny-gastric04-after-trastuzumab"
+            "link": "https://trialwise.com.au/stomach-cancer-clinical-trials/#paper-destiny-gastric04-after-trastuzumab"
           },
           {
             "name": "MATTERHORN · Immunotherapy around surgery",
-            "link": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#paper-matterhorn-immunotherapy-around-surgery"
+            "link": "https://trialwise.com.au/stomach-cancer-clinical-trials/#paper-matterhorn-immunotherapy-around-surgery"
           }
         ]
       }
     },
     {
-      "url": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/",
+      "url": "https://trialwise.com.au/cancer-trial-hospitals/",
       "title": "Cancer clinical trial hospitals in Australia by state",
       "summary": "Search Australian hospitals and cancer centres by state, cancer type or trial ID. See listed studies, recruitment status and the source for each trial.",
       "category": "directory",
@@ -1006,16 +1006,16 @@
         "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=389088",
         "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24899&isClinicalTrial=True"
       ],
-      "locations": "https://therepublicus.github.io/trialwise/trial-sites.json",
+      "locations": "https://trialwise.com.au/trial-sites.json",
       "sections": [
-        "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw",
-        "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic",
-        "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld",
-        "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa",
-        "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#sa",
-        "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#tas",
-        "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#act",
-        "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nt"
+        "https://trialwise.com.au/cancer-trial-hospitals/#nsw",
+        "https://trialwise.com.au/cancer-trial-hospitals/#vic",
+        "https://trialwise.com.au/cancer-trial-hospitals/#qld",
+        "https://trialwise.com.au/cancer-trial-hospitals/#wa",
+        "https://trialwise.com.au/cancer-trial-hospitals/#sa",
+        "https://trialwise.com.au/cancer-trial-hospitals/#tas",
+        "https://trialwise.com.au/cancer-trial-hospitals/#act",
+        "https://trialwise.com.au/cancer-trial-hospitals/#nt"
       ]
     }
   ]

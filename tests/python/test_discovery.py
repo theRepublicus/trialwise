@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urldefrag
 
 SITE = Path(os.getenv("TW_SITE_DIR", Path(__file__).resolve().parents[2] / "site"))
-ROOT = "https://therepublicus.github.io/trialwise/"
+ROOT = "https://trialwise.com.au/"
 
 class Document(HTMLParser):
     def __init__(self, source):

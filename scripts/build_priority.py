@@ -4,7 +4,7 @@ from pathlib import Path
 import json, os, re
 from datetime import date
 ROOT=Path(os.getenv('TW_SITE_DIR',Path(__file__).resolve().parents[1]/'site'))
-BASE='https://therepublicus.github.io/trialwise/'
+BASE='https://trialwise.com.au/'
 def dump(data):
     return json.dumps(data,ensure_ascii=False).replace('<','\\u003c')
 def anchor(value):

@@ -1,6 +1,6 @@
 {
   "coverage": "Selected studies only. Status applies to the whole study. Confirm places and eligibility with the hospital.",
-  "directory": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/",
+  "directory": "https://trialwise.com.au/cancer-trial-hospitals/",
   "records": [
     {
       "state": "NSW",
@@ -17,8 +17,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24365&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#nct07221357",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct07221357"
+      "study": "https://trialwise.com.au/bowel-cancer-clinical-trials/#nct07221357",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-nct07221357"
     },
     {
       "state": "NSW",
@@ -34,8 +34,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25142&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#nct07659795",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct07659795"
+      "study": "https://trialwise.com.au/bowel-cancer-clinical-trials/#nct07659795",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-nct07659795"
     },
     {
       "state": "NSW",
@@ -50,8 +50,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=12619001735145",
-      "study": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12619001735145",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-actrn12619001735145"
+      "study": "https://trialwise.com.au/brain-cancer-clinical-trials/#actrn12619001735145",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-actrn12619001735145"
     },
     {
       "state": "NSW",
@@ -66,8 +66,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=384830",
-      "study": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12623000096651",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-actrn12623000096651"
+      "study": "https://trialwise.com.au/brain-cancer-clinical-trials/#actrn12623000096651",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-actrn12623000096651"
     },
     {
       "state": "NSW",
@@ -83,8 +83,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.breastcancertrials.org.au/trials/rosalie/",
-      "study": "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#nct05866458",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct05866458"
+      "study": "https://trialwise.com.au/breast-cancer-clinical-trials/#nct05866458",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-nct05866458"
     },
     {
       "state": "NSW",
@@ -99,8 +99,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=22773&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#nct06330064",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct06330064"
+      "study": "https://trialwise.com.au/cervical-cancer-clinical-trials/#nct06330064",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-nct06330064"
     },
     {
       "state": "NSW",
@@ -115,8 +115,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=17938&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#nct03635567",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct03635567"
+      "study": "https://trialwise.com.au/cervical-cancer-clinical-trials/#nct03635567",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-nct03635567"
     },
     {
       "state": "NSW",
@@ -131,8 +131,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzup.org.au/clinical-trial/rampart/",
-      "study": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#anzup-1606",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-anzup-1606"
+      "study": "https://trialwise.com.au/kidney-cancer-clinical-trials/#anzup-1606",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-anzup-1606"
     },
     {
       "state": "NSW",
@@ -147,8 +147,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=381818",
-      "study": "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#actrn12621001444875",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-actrn12621001444875"
+      "study": "https://trialwise.com.au/liver-cancer-clinical-trials/#actrn12621001444875",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-actrn12621001444875"
     },
     {
       "state": "NSW",
@@ -164,8 +164,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25153&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#nct07135882",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct07135882"
+      "study": "https://trialwise.com.au/lung-cancer-clinical-trials/#nct07135882",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-nct07135882"
     },
     {
       "state": "NSW",
@@ -180,8 +180,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24621&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#nct07222566",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct07222566"
+      "study": "https://trialwise.com.au/lung-cancer-clinical-trials/#nct07222566",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-nct07222566"
     },
     {
       "state": "NSW",
@@ -196,8 +196,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=22144&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#nct05421663",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct05421663"
+      "study": "https://trialwise.com.au/lymphoma-clinical-trials/#nct05421663",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-nct05421663"
     },
     {
       "state": "NSW",
@@ -212,8 +212,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24106&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#nct07082803",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct07082803"
+      "study": "https://trialwise.com.au/lymphoma-clinical-trials/#nct07082803",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-nct07082803"
     },
     {
       "state": "NSW",
@@ -229,8 +229,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24418&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#nct07070232",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct07070232"
+      "study": "https://trialwise.com.au/melanoma-clinical-trials/#nct07070232",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-nct07070232"
     },
     {
       "state": "NSW",
@@ -245,8 +245,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=23693&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#nct06297226",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct06297226"
+      "study": "https://trialwise.com.au/multiple-myeloma-clinical-trials/#nct06297226",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-nct06297226"
     },
     {
       "state": "NSW",
@@ -261,8 +261,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24426&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#nct07213804",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct07213804"
+      "study": "https://trialwise.com.au/ovarian-cancer-clinical-trials/#nct07213804",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-nct07213804"
     },
     {
       "state": "NSW",
@@ -277,8 +277,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=23979&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#nct06682988",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct06682988"
+      "study": "https://trialwise.com.au/ovarian-cancer-clinical-trials/#nct06682988",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-nct06682988"
     },
     {
       "state": "NSW",
@@ -295,8 +295,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzup.org.au/clinical-trial/daro-lipid/",
-      "study": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#anzup-2205",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-anzup-2205"
+      "study": "https://trialwise.com.au/prostate-cancer-clinical-trials/#anzup-2205",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-anzup-2205"
     },
     {
       "state": "NSW",
@@ -311,8 +311,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=366819",
-      "study": "https://therepublicus.github.io/trialwise/skin-cancer-clinical-trials/#actrn12621000901808",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-actrn12621000901808"
+      "study": "https://trialwise.com.au/skin-cancer-clinical-trials/#actrn12621000901808",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-actrn12621000901808"
     },
     {
       "state": "NSW",
@@ -327,8 +327,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24067&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#nct06731478",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#nsw-nct06731478"
+      "study": "https://trialwise.com.au/stomach-cancer-clinical-trials/#nct06731478",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#nsw-nct06731478"
     },
     {
       "state": "VIC",
@@ -343,8 +343,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=12619001735145",
-      "study": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12619001735145",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-actrn12619001735145"
+      "study": "https://trialwise.com.au/brain-cancer-clinical-trials/#actrn12619001735145",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-actrn12619001735145"
     },
     {
       "state": "VIC",
@@ -359,8 +359,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=384830",
-      "study": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12623000096651",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-actrn12623000096651"
+      "study": "https://trialwise.com.au/brain-cancer-clinical-trials/#actrn12623000096651",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-actrn12623000096651"
     },
     {
       "state": "VIC",
@@ -375,8 +375,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials",
-      "study": "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#nct07413939",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct07413939"
+      "study": "https://trialwise.com.au/breast-cancer-clinical-trials/#nct07413939",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-nct07413939"
     },
     {
       "state": "VIC",
@@ -391,8 +391,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.breastcancertrials.org.au/trials/rosalie/",
-      "study": "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#nct05866458",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct05866458"
+      "study": "https://trialwise.com.au/breast-cancer-clinical-trials/#nct05866458",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-nct05866458"
     },
     {
       "state": "VIC",
@@ -407,8 +407,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24885&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#nct07489495",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct07489495"
+      "study": "https://trialwise.com.au/kidney-cancer-clinical-trials/#nct07489495",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-nct07489495"
     },
     {
       "state": "VIC",
@@ -423,8 +423,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzup.org.au/clinical-trial/rampart/",
-      "study": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#anzup-1606",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-anzup-1606"
+      "study": "https://trialwise.com.au/kidney-cancer-clinical-trials/#anzup-1606",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-anzup-1606"
     },
     {
       "state": "VIC",
@@ -441,8 +441,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=385534&isReview=true",
-      "study": "https://therepublicus.github.io/trialwise/leukaemia-clinical-trials/#actrn12623000900617",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-actrn12623000900617"
+      "study": "https://trialwise.com.au/leukaemia-clinical-trials/#actrn12623000900617",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-actrn12623000900617"
     },
     {
       "state": "VIC",
@@ -460,8 +460,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=ACTRN12625000824460",
-      "study": "https://therepublicus.github.io/trialwise/leukaemia-clinical-trials/#actrn12625000824460",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-actrn12625000824460"
+      "study": "https://trialwise.com.au/leukaemia-clinical-trials/#actrn12625000824460",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-actrn12625000824460"
     },
     {
       "state": "VIC",
@@ -476,8 +476,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=385607",
-      "study": "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#actrn12623000762651",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-actrn12623000762651"
+      "study": "https://trialwise.com.au/liver-cancer-clinical-trials/#actrn12623000762651",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-actrn12623000762651"
     },
     {
       "state": "VIC",
@@ -493,8 +493,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=22144&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#nct05421663",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct05421663"
+      "study": "https://trialwise.com.au/lymphoma-clinical-trials/#nct05421663",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-nct05421663"
     },
     {
       "state": "VIC",
@@ -510,8 +510,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24106&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#nct07082803",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct07082803"
+      "study": "https://trialwise.com.au/lymphoma-clinical-trials/#nct07082803",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-nct07082803"
     },
     {
       "state": "VIC",
@@ -526,8 +526,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.masc.org.au/better/",
-      "study": "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#nct06163820",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct06163820"
+      "study": "https://trialwise.com.au/melanoma-clinical-trials/#nct06163820",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-nct06163820"
     },
     {
       "state": "VIC",
@@ -543,8 +543,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24418&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#nct07070232",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct07070232"
+      "study": "https://trialwise.com.au/melanoma-clinical-trials/#nct07070232",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-nct07070232"
     },
     {
       "state": "VIC",
@@ -560,8 +560,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=23693&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#nct06297226",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct06297226"
+      "study": "https://trialwise.com.au/multiple-myeloma-clinical-trials/#nct06297226",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-nct06297226"
     },
     {
       "state": "VIC",
@@ -577,8 +577,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=379290",
-      "study": "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#actrn12620000291987",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-actrn12620000291987"
+      "study": "https://trialwise.com.au/multiple-myeloma-clinical-trials/#actrn12620000291987",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-actrn12620000291987"
     },
     {
       "state": "VIC",
@@ -593,8 +593,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24426&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#nct07213804",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct07213804"
+      "study": "https://trialwise.com.au/ovarian-cancer-clinical-trials/#nct07213804",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-nct07213804"
     },
     {
       "state": "VIC",
@@ -609,8 +609,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=23979&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#nct06682988",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct06682988"
+      "study": "https://trialwise.com.au/ovarian-cancer-clinical-trials/#nct06682988",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-nct06682988"
     },
     {
       "state": "VIC",
@@ -625,8 +625,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.alfredhealth.org.au/research/clinical-trials/find-clinical-trials/a-phase-ib-dose-escalation-dose-expansion-study-of-ptm-101-as-an-adjunct-to-neoadjuvant-therapy-for-treatment-naive-borderline-resectable-and-locally-advanced-pancreatic-ductal-adenocarcinoma-pdac",
-      "study": "https://therepublicus.github.io/trialwise/pancreatic-cancer-clinical-trials/#nct06673017",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct06673017"
+      "study": "https://trialwise.com.au/pancreatic-cancer-clinical-trials/#nct06673017",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-nct06673017"
     },
     {
       "state": "VIC",
@@ -641,8 +641,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzup.org.au/clinical-trial/daro-lipid/",
-      "study": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#anzup-2205",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-anzup-2205"
+      "study": "https://trialwise.com.au/prostate-cancer-clinical-trials/#anzup-2205",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-anzup-2205"
     },
     {
       "state": "VIC",
@@ -658,8 +658,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzup.org.au/clinical-trial/geni-airspace/",
-      "study": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#anzup-2102",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-anzup-2102"
+      "study": "https://trialwise.com.au/prostate-cancer-clinical-trials/#anzup-2102",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-anzup-2102"
     },
     {
       "state": "VIC",
@@ -674,8 +674,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.petermac.org/component/content/article/upper-gastrointestinal-cancer-clinical-trials",
-      "study": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#nct06921837",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct06921837"
+      "study": "https://trialwise.com.au/stomach-cancer-clinical-trials/#nct06921837",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-nct06921837"
     },
     {
       "state": "VIC",
@@ -691,8 +691,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24067&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#nct06731478",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#vic-nct06731478"
+      "study": "https://trialwise.com.au/stomach-cancer-clinical-trials/#nct06731478",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#vic-nct06731478"
     },
     {
       "state": "QLD",
@@ -708,8 +708,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24365&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#nct07221357",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct07221357"
+      "study": "https://trialwise.com.au/bowel-cancer-clinical-trials/#nct07221357",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-nct07221357"
     },
     {
       "state": "QLD",
@@ -724,8 +724,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25142&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#nct07659795",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct07659795"
+      "study": "https://trialwise.com.au/bowel-cancer-clinical-trials/#nct07659795",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-nct07659795"
     },
     {
       "state": "QLD",
@@ -740,8 +740,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=384830",
-      "study": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12623000096651",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-actrn12623000096651"
+      "study": "https://trialwise.com.au/brain-cancer-clinical-trials/#actrn12623000096651",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-actrn12623000096651"
     },
     {
       "state": "QLD",
@@ -756,8 +756,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.breastcancertrials.org.au/trials/rosalie/",
-      "study": "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#nct05866458",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct05866458"
+      "study": "https://trialwise.com.au/breast-cancer-clinical-trials/#nct05866458",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-nct05866458"
     },
     {
       "state": "QLD",
@@ -772,8 +772,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=22773&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#nct06330064",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct06330064"
+      "study": "https://trialwise.com.au/cervical-cancer-clinical-trials/#nct06330064",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-nct06330064"
     },
     {
       "state": "QLD",
@@ -788,8 +788,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=17938&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#nct03635567",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct03635567"
+      "study": "https://trialwise.com.au/cervical-cancer-clinical-trials/#nct03635567",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-nct03635567"
     },
     {
       "state": "QLD",
@@ -804,8 +804,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24885&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#nct07489495",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct07489495"
+      "study": "https://trialwise.com.au/kidney-cancer-clinical-trials/#nct07489495",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-nct07489495"
     },
     {
       "state": "QLD",
@@ -820,8 +820,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzup.org.au/clinical-trial/rampart/",
-      "study": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#anzup-1606",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-anzup-1606"
+      "study": "https://trialwise.com.au/kidney-cancer-clinical-trials/#anzup-1606",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-anzup-1606"
     },
     {
       "state": "QLD",
@@ -836,8 +836,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=381818",
-      "study": "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#actrn12621001444875",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-actrn12621001444875"
+      "study": "https://trialwise.com.au/liver-cancer-clinical-trials/#actrn12621001444875",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-actrn12621001444875"
     },
     {
       "state": "QLD",
@@ -852,8 +852,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25153&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#nct07135882",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct07135882"
+      "study": "https://trialwise.com.au/lung-cancer-clinical-trials/#nct07135882",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-nct07135882"
     },
     {
       "state": "QLD",
@@ -868,8 +868,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24106&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#nct07082803",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct07082803"
+      "study": "https://trialwise.com.au/lymphoma-clinical-trials/#nct07082803",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-nct07082803"
     },
     {
       "state": "QLD",
@@ -884,8 +884,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=23693&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#nct06297226",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct06297226"
+      "study": "https://trialwise.com.au/multiple-myeloma-clinical-trials/#nct06297226",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-nct06297226"
     },
     {
       "state": "QLD",
@@ -901,8 +901,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=379290",
-      "study": "https://therepublicus.github.io/trialwise/multiple-myeloma-clinical-trials/#actrn12620000291987",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-actrn12620000291987"
+      "study": "https://trialwise.com.au/multiple-myeloma-clinical-trials/#actrn12620000291987",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-actrn12620000291987"
     },
     {
       "state": "QLD",
@@ -917,8 +917,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24426&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#nct07213804",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct07213804"
+      "study": "https://trialwise.com.au/ovarian-cancer-clinical-trials/#nct07213804",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-nct07213804"
     },
     {
       "state": "QLD",
@@ -933,8 +933,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=23979&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#nct06682988",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct06682988"
+      "study": "https://trialwise.com.au/ovarian-cancer-clinical-trials/#nct06682988",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-nct06682988"
     },
     {
       "state": "QLD",
@@ -949,8 +949,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzup.org.au/clinical-trial/daro-lipid/",
-      "study": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#anzup-2205",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-anzup-2205"
+      "study": "https://trialwise.com.au/prostate-cancer-clinical-trials/#anzup-2205",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-anzup-2205"
     },
     {
       "state": "QLD",
@@ -965,8 +965,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzup.org.au/clinical-trial/geni-airspace/",
-      "study": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#anzup-2102",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-anzup-2102"
+      "study": "https://trialwise.com.au/prostate-cancer-clinical-trials/#anzup-2102",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-anzup-2102"
     },
     {
       "state": "QLD",
@@ -982,8 +982,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=389088",
-      "study": "https://therepublicus.github.io/trialwise/skin-cancer-clinical-trials/#actrn12625000197437",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-actrn12625000197437"
+      "study": "https://trialwise.com.au/skin-cancer-clinical-trials/#actrn12625000197437",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-actrn12625000197437"
     },
     {
       "state": "QLD",
@@ -999,8 +999,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=366819",
-      "study": "https://therepublicus.github.io/trialwise/skin-cancer-clinical-trials/#actrn12621000901808",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-actrn12621000901808"
+      "study": "https://trialwise.com.au/skin-cancer-clinical-trials/#actrn12621000901808",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-actrn12621000901808"
     },
     {
       "state": "QLD",
@@ -1015,8 +1015,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24067&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#nct06731478",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#qld-nct06731478"
+      "study": "https://trialwise.com.au/stomach-cancer-clinical-trials/#nct06731478",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#qld-nct06731478"
     },
     {
       "state": "WA",
@@ -1031,8 +1031,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=384830",
-      "study": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12623000096651",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-actrn12623000096651"
+      "study": "https://trialwise.com.au/brain-cancer-clinical-trials/#actrn12623000096651",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#wa-actrn12623000096651"
     },
     {
       "state": "WA",
@@ -1047,8 +1047,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.breastcancertrials.org.au/trials/rosalie/",
-      "study": "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#nct05866458",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-nct05866458"
+      "study": "https://trialwise.com.au/breast-cancer-clinical-trials/#nct05866458",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#wa-nct05866458"
     },
     {
       "state": "WA",
@@ -1063,8 +1063,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=22773&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#nct06330064",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-nct06330064"
+      "study": "https://trialwise.com.au/cervical-cancer-clinical-trials/#nct06330064",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#wa-nct06330064"
     },
     {
       "state": "WA",
@@ -1079,8 +1079,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=17938&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#nct03635567",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-nct03635567"
+      "study": "https://trialwise.com.au/cervical-cancer-clinical-trials/#nct03635567",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#wa-nct03635567"
     },
     {
       "state": "WA",
@@ -1095,8 +1095,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24885&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#nct07489495",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-nct07489495"
+      "study": "https://trialwise.com.au/kidney-cancer-clinical-trials/#nct07489495",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#wa-nct07489495"
     },
     {
       "state": "WA",
@@ -1111,8 +1111,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=381818",
-      "study": "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#actrn12621001444875",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-actrn12621001444875"
+      "study": "https://trialwise.com.au/liver-cancer-clinical-trials/#actrn12621001444875",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#wa-actrn12621001444875"
     },
     {
       "state": "WA",
@@ -1127,8 +1127,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24621&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#nct07222566",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-nct07222566"
+      "study": "https://trialwise.com.au/lung-cancer-clinical-trials/#nct07222566",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#wa-nct07222566"
     },
     {
       "state": "WA",
@@ -1143,8 +1143,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=22144&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/#nct05421663",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-nct05421663"
+      "study": "https://trialwise.com.au/lymphoma-clinical-trials/#nct05421663",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#wa-nct05421663"
     },
     {
       "state": "WA",
@@ -1159,8 +1159,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzup.org.au/clinical-trial/daro-lipid/",
-      "study": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#anzup-2205",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-anzup-2205"
+      "study": "https://trialwise.com.au/prostate-cancer-clinical-trials/#anzup-2205",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#wa-anzup-2205"
     },
     {
       "state": "WA",
@@ -1175,8 +1175,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24067&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#nct06731478",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#wa-nct06731478"
+      "study": "https://trialwise.com.au/stomach-cancer-clinical-trials/#nct06731478",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#wa-nct06731478"
     },
     {
       "state": "SA",
@@ -1191,8 +1191,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25142&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#nct07659795",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#sa-nct07659795"
+      "study": "https://trialwise.com.au/bowel-cancer-clinical-trials/#nct07659795",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#sa-nct07659795"
     },
     {
       "state": "SA",
@@ -1207,8 +1207,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=12619001735145",
-      "study": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12619001735145",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#sa-actrn12619001735145"
+      "study": "https://trialwise.com.au/brain-cancer-clinical-trials/#actrn12619001735145",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#sa-actrn12619001735145"
     },
     {
       "state": "SA",
@@ -1223,8 +1223,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=17938&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/cervical-cancer-clinical-trials/#nct03635567",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#sa-nct03635567"
+      "study": "https://trialwise.com.au/cervical-cancer-clinical-trials/#nct03635567",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#sa-nct03635567"
     },
     {
       "state": "SA",
@@ -1239,8 +1239,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzup.org.au/clinical-trial/rampart/",
-      "study": "https://therepublicus.github.io/trialwise/kidney-cancer-clinical-trials/#anzup-1606",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#sa-anzup-1606"
+      "study": "https://trialwise.com.au/kidney-cancer-clinical-trials/#anzup-1606",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#sa-anzup-1606"
     },
     {
       "state": "SA",
@@ -1255,8 +1255,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=381818",
-      "study": "https://therepublicus.github.io/trialwise/liver-cancer-clinical-trials/#actrn12621001444875",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#sa-actrn12621001444875"
+      "study": "https://trialwise.com.au/liver-cancer-clinical-trials/#actrn12621001444875",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#sa-actrn12621001444875"
     },
     {
       "state": "SA",
@@ -1271,8 +1271,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24899&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/pancreatic-cancer-clinical-trials/#nct07555587",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#sa-nct07555587"
+      "study": "https://trialwise.com.au/pancreatic-cancer-clinical-trials/#nct07555587",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#sa-nct07555587"
     },
     {
       "state": "SA",
@@ -1287,8 +1287,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24067&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/stomach-cancer-clinical-trials/#nct06731478",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#sa-nct06731478"
+      "study": "https://trialwise.com.au/stomach-cancer-clinical-trials/#nct06731478",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#sa-nct06731478"
     },
     {
       "state": "TAS",
@@ -1303,8 +1303,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25142&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/bowel-cancer-clinical-trials/#nct07659795",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#tas-nct07659795"
+      "study": "https://trialwise.com.au/bowel-cancer-clinical-trials/#nct07659795",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#tas-nct07659795"
     },
     {
       "state": "TAS",
@@ -1319,8 +1319,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=384830",
-      "study": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12623000096651",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#tas-actrn12623000096651"
+      "study": "https://trialwise.com.au/brain-cancer-clinical-trials/#actrn12623000096651",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#tas-actrn12623000096651"
     },
     {
       "state": "TAS",
@@ -1335,8 +1335,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24426&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/ovarian-cancer-clinical-trials/#nct07213804",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#tas-nct07213804"
+      "study": "https://trialwise.com.au/ovarian-cancer-clinical-trials/#nct07213804",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#tas-nct07213804"
     },
     {
       "state": "ACT",
@@ -1351,8 +1351,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=12619001735145",
-      "study": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#actrn12619001735145",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#act-actrn12619001735145"
+      "study": "https://trialwise.com.au/brain-cancer-clinical-trials/#actrn12619001735145",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#act-actrn12619001735145"
     },
     {
       "state": "ACT",
@@ -1367,8 +1367,8 @@
       "siteAvailability": "Unconfirmed",
       "listingChecked": "2026-12-18",
       "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24621&isClinicalTrial=True",
-      "study": "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#nct07222566",
-      "link": "https://therepublicus.github.io/trialwise/cancer-trial-hospitals/#act-nct07222566"
+      "study": "https://trialwise.com.au/lung-cancer-clinical-trials/#nct07222566",
+      "link": "https://trialwise.com.au/cancer-trial-hospitals/#act-nct07222566"
     }
   ]
 }
