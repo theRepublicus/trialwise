@@ -59,12 +59,6 @@ function size(){document.body.classList.toggle('large',!!db.large);$('#size').te
 size();$('#size').onclick=()=>{db.large=!db.large;size();save()}
 function modal(x){dialog.innerHTML='<button class="plain cross" onclick="dialog.close()">Close ×</button>'+x;dialog.showModal()}
 
-$('#help').onclick=()=>modal('<h2>Ask Trialwise</h2><p>Choose a question for this guided demo.</p>'+[
-['What if I don’t know an answer?','For medical questions, choose “I’m not sure”. You can add details later from Profile.'],
-['What should I ask my doctor?', detail!==null?studies[detail].question:'Which studies should I discuss? Could joining affect my current care? What extra visits or costs would there be?'],
-['Who decides if I can join?','The study team checks eligibility and available places. You can ask questions before deciding.'],
-['How do I contact a team?','Choose a hospital in the study and ask your care team to contact its research coordinator.']
-].map(([q,a])=>'<details><summary>'+q+'</summary>'+a+'</details>').join(''))
 function btn(t,fn,c=''){return '<button class="'+c+'" onclick="'+fn+'">'+t+'</button>'}
 function go(n){phase=0;tab=n;detail=field=null;backField=null;draw()}
 function ask(i){field=i;backField=detail;draw()}
@@ -127,7 +121,7 @@ function study(){
  <details class="visitInfo"><summary>What would taking part involve?</summary><p>${d.visits}</p><aside>Ask your team · ${d.question}</aside></details></div>`
 }
 function profileRow(i){return btn(labels[i]+'<b>'+([p[fields[i][0]]].flat().join(', ')||'Add')+' ›</b>','ask('+i+')','profileRow')}
-async function reset(){await pending;localStorage.removeItem(vaultName+'.'+slug);localStorage.removeItem(key);location.reload()}
+async function reset(){await pending;localStorage.removeItem(vaultName+'.'+slug);if(vaultName===originalVault)localStorage.removeItem(key);location.reload()}
 function profile(){return `<h1>Profile</h1><p>Update answers for ${p.who==='Someone I care for'?'the person you care for':'your search'}. Medical details are optional.</p><div class=panel><button class="profileRow" onclick="editCancer()">Cancer type<b>${topic} ›</b></button>${[0,1,2,3,...optional()].map(i=>profileRow(i)).join('')}</div><h3>Privacy on this device</h3><p>This account saves progress in this browser only. Sign out on shared devices.</p>${btn('Sign out','signOut()','light')} ${btn('Clear this profile','if(confirm(\'Delete this cancer profile and its saved studies on this browser?\'))reset()','light')}`}
 function list(){return `<h1>List of studies</h1><p>Selected studies for this cancer type. Recruitment labels reflect registry records. Ask each hospital about places.</p><div class=filters><input type=search aria-label="Search by study or hospital" placeholder="Study or hospital" oninput="query=this.value;$('#list').innerHTML=results()"><select aria-label="Location" onchange="loc=this.value;if(loc==='USA')all=true;draw(false)"><option value="">All locations</option>${[...new Set(studies.filter(candidate).flatMap(d=>d.sites.map(x=>hospitals[x][1])))].sort().map(x=>'<option '+(x===loc?'selected':'')+'>'+x+'</option>').join('')}</select><label><input type=checkbox ${all?'checked':''} onchange="all=this.checked;draw(false)"> Show all studies</label></div><div id=list>${results()}</div>`}
 function tracker(){return '<h1>Saved studies</h1>'+(db.paper?'<aside>Saved paper · <a class=source target=_blank href="https://www.nejm.org/doi/full/10.1056/NEJMoa2314390">CAR-T cells for recurrent glioblastoma ↗</a></aside>':'')+'<p>Keep track of your next conversation. Contact updates are yours to record.</p>'+(Object.keys(S).filter(i=>candidate(studies[i])).map(i=>card(studies[i])).join('')||'<aside>Choose Save on a study to keep it here.</aside>'+suggestions(0))}

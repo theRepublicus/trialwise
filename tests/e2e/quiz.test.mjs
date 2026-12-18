@@ -56,6 +56,27 @@ test("Pages homepage, all 16 trial quizzes and breast cancer dashboard", async (
  await p.getByRole('button',{name:'Update profile'}).click();
  await p.getByText('Saved studies (1)',{exact:true}).waitFor();
  await p.getByRole('button',{name:'Recommended',exact:true}).click();
+ await p.getByRole('heading',{name:'Recommended'}).waitFor();
+ await p.getByText('Coming soon',{exact:true}).waitFor();
+ await p.getByRole('button',{name:'Sign out',exact:true}).click();
+ await p.getByRole('button',{name:'Start again',exact:true}).click();
+ await p.locator('#cancerChoice').selectOption('lung-cancer');
+ await p.getByRole('button',{name:/Start quiz/}).click();
+ for (const name of [/Myself/,/40–59/,/NSW/,/not sure/i]) await p.getByRole("button",{name}).first().click();
+ await p.locator('[name=secret]').fill(demo+'2');
+ await p.locator('[name=repeat]').fill(demo+'2');
+ await p.locator('button[type=submit]').click();
+ await p.getByText('Saved studies (0)',{exact:true}).waitFor();
+ await p.getByRole('button',{name:'Sign out',exact:true}).click();
+ await p.locator('#accounts').selectOption({label:'Account 1'});
+ await p.locator('[name=secret]').fill(demo);
+ await p.locator('button[type=submit]').click();
+ await p.getByRole('button',{name:'Profile',exact:true}).click();
+ await p.getByRole('button',{name:/Cancer type/}).click();
+ await p.locator('#cancerChoice').selectOption('breast-cancer');
+ await p.getByRole('button',{name:'Update profile'}).click();
+ await p.getByText('Saved studies (1)',{exact:true}).waitFor();
+ await p.getByRole('button',{name:'Recommended',exact:true}).click();
  await p.getByRole("heading",{name:"Recommended"}).waitFor();
  assert.deepEqual(p.errors,[]);
  } finally {await browser.close()}

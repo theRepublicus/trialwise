@@ -1,4 +1,33 @@
-const vaultName='tw.account.v1', enc=new TextEncoder()
+const originalVault='tw.account.v1',enc=new TextEncoder()
+let vaultName=originalVault
+function accounts(){
+ const list=[]
+ if(localStorage.getItem(originalVault))list.push(originalVault)
+ for(let i=2;localStorage.getItem(originalVault+'-'+i);i++)list.push(originalVault+'-'+i)
+ return list
+}
+function accountPicker(){
+ if(!locked)return ''
+ const list=accounts()
+ return list.length<2?'':'<label>Account on this browser<select id="accounts" onchange="vaultName=this.value;draw()">'+list.map((name,i)=>'<option value="'+name+'" '+(vaultName===name?'selected':'')+'>Account '+(i+1)+'</option>').join('')+'</select></label>'
+}
+function startAgain(){
+ const options=Object.keys(topics).sort((a,b)=>topics[a][0].localeCompare(topics[b][0])).map(id=>'<option value="'+id+'" '+(slug===id&&requested===slug?'selected':'')+'>'+topics[id][0]+'</option>').join('')
+ modal(`<h2>Start again</h2><p>Take the quiz from the beginning and create a separate account. Your old answers and saved studies will stay in your original account.</p><label for="cancerChoice">Cancer type</label><select id="cancerChoice"><option value="">Select cancer type</option>${options}</select><button onclick="restartQuiz()">Start quiz →</button>`)
+}
+function restartQuiz(){
+ const value=$('#cancerChoice').value
+ if(!Object.hasOwn(topics,value)){$('#cancerChoice').required=true;$('#cancerChoice').reportValidity();return}
+ const count=accounts().length
+ vaultName=originalVault+'-'+(count+1)
+ locked=false;vaultKey=null;vaultSalt=null
+ db={p:{},saved:{},muted:[],done:false};p=db.p;S=db.saved
+ step=tab=phase=0;detail=field=null;preset=undefined;requested=value
+ selectCancer(value);labels.splice(10,2,...deeper[value].map(r=>r[0]))
+ history.replaceState(null,'','#'+value)
+ dialog.close();size();draw()
+}
+try{const last=localStorage.getItem('tw.active');if(accounts().includes(last))vaultName=last}catch{}
 let vaultKey, vaultSalt, pending=Promise.resolve(),locked=false
 try{locked=!!localStorage.getItem(vaultName)}catch{}
 async function derive(secret,salt){
@@ -19,12 +48,13 @@ function account(){
  <small>Trialwise · This browser only</small>
  <h1>${locked?'Welcome back':'Save your progress'}</h1>
  <p>${locked?'Sign in to continue your search.':'Create an account to see your studies and save your answers.'}</p>
+ ${accountPicker()}
  <label>Password<input name="secret" type="password" required minlength="12" maxlength="180" autocomplete="${locked?'current':'new'}-password" placeholder="At least 12 characters"></label>
  ${locked?'':'<label>Confirm password<input name="repeat" type="password" required autocomplete="new-password"></label>'}
  <p role="alert" id="problem"></p>
  <button type="submit">${locked?'Sign in':'Create account & view studies'} →</button>
  <p><small>Your progress is encrypted in this browser. There is no device sync or password recovery. Clearing browser data deletes your account.</small></p>
- ${locked?'':btn('← Change answers','quizMode=true;step=limit-1;draw()','plain').replace('<button','<button type="button"')}
+ ${locked?'<button type="button" class="plain restart" onclick="startAgain()">Start again</button>':btn('← Change answers','quizMode=true;step=limit-1;draw()','plain').replace('<button','<button type="button"')}
  </form>`
 }
 async function unlock(event){
@@ -32,7 +62,7 @@ async function unlock(event){
  const form=event.target,secret=form.elements.secret.value,problem=$('#problem'),button=form.querySelector('[type=submit]')
  if(!locked&&secret!==form.elements.repeat.value){problem.textContent='The passwords don’t match. Please try again.';return}
  if(!crypto.subtle){problem.textContent='Open this page over HTTPS to save securely.';return}
- button.disabled=true
+ button.disabled=true;form.querySelectorAll('select,button').forEach(el=>el.disabled=true)
  try{
  const existing=localStorage.getItem(vaultName)
  if(!!existing!==locked)throw Error('changed')
@@ -55,10 +85,10 @@ async function unlock(event){
  await seal(vaultName,slug)
  }
  await seal(vaultName+'.'+slug,JSON.stringify(db))
- await seal(vaultName,slug);localStorage.removeItem(key);localStorage.removeItem('tw.last')
+ await seal(vaultName,slug);localStorage.setItem('tw.active',vaultName);if(vaultName===originalVault)localStorage.removeItem(key);localStorage.removeItem('tw.last')
  locked=false
  size();draw()
- }catch(err){vaultKey=null;locked=!!localStorage.getItem(vaultName);button.disabled=false;problem.textContent=err.name==='OperationError'?'Incorrect password. Try again.':'Could not save. Check browser storage and reload.'}
+ }catch(err){vaultKey=null;locked=!!localStorage.getItem(vaultName);form.querySelectorAll('select,button').forEach(el=>el.disabled=false);problem.textContent=err.name==='OperationError'?'Incorrect password. Try again.':'Could not save. Check browser storage and reload.'}
 }
 function save(){
  if(!vaultKey)return

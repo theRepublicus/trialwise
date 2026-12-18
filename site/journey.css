@@ -53,3 +53,6 @@
 .workspace .siteRow{border-top:1px solid var(--stroke);display:flex;justify-content:space-between;align-items:center;padding:12px 0;gap:12px;flex-wrap:wrap;font-size:15px}
 .locations>small{display:block;padding-bottom:12px}
 @media(max-width:950px){.studyPage .overview{grid-template-columns:1fr;gap:18px}.workspace .locations summary{flex-wrap:wrap}.workspace .locations summary span{flex:1 1 160px}.workspace .studyPage h1{font-size:29px}}
+
+.account button.restart{display:flex;margin:8px auto 0}
+.account #accounts,.journey dialog #cancerChoice{display:block;width:100%;margin:9px 0 20px}
