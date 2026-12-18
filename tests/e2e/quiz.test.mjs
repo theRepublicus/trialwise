@@ -100,3 +100,20 @@ test("Concierge preview, isolated test login and eligibility labels",async()=>{
  assert.deepEqual(p.errors,[]);
  }finally{await browser.close()}
 });
+test("Priority guides work on mobile and open the correct quiz",async()=>{
+ const browser=await launch();
+ try{
+  const p=await openPage(browser,{entry:'',hash:'',signedIn:false,viewport:{width:390,height:844}});
+  for (const slug of ['brain-cancer','breast-cancer','lung-cancer','melanoma','prostate-cancer']){
+   await p.goto(BASE+slug+'-clinical-trials/');
+   assert.equal(await p.locator('.exampleTrial').count(),2);
+   assert.equal(await p.locator('.paper').count(),2);
+   assert.equal(await p.locator('.marker').count(),2);
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),slug);
+   await p.locator('.actionline a').click();
+   await p.getByRole('button',{name:/Myself/}).waitFor();
+   assert.equal(new URL(p.url()).hash,'#'+slug);
+  }
+  assert.deepEqual(p.errors,[]);
+ }finally{await browser.close()}
+});

@@ -19,16 +19,46 @@
     {
       "url": "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/",
       "title": "Brain cancer clinical trials in Australia",
-      "summary": "Start with the tumour name and grade from your pathology report. For glioblastoma, check whether the study is for newly diagnosed disease or a tumour that has returned.",
+      "summary": "Explore brain cancer clinical trials in Australia, including glioblastoma imaging and recurrent glioma studies. Find hospitals and understand IDH and MGMT.",
       "category": "cancer type",
-      "sources": []
+      "sources": [
+        "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=12619001735145",
+        "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=384830",
+        "https://cogno.org/trials-research-list/lumos2/",
+        "https://www.cancer.gov/types/brain/hp/adult-brain-treatment-pdq",
+        "https://pubmed.ncbi.nlm.nih.gov/41175888/",
+        "https://pubmed.ncbi.nlm.nih.gov/40451950/"
+      ],
+      "updated": "2026-12-18",
+      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "sections": [
+        "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#studies",
+        "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#biomarkers",
+        "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#research",
+        "https://therepublicus.github.io/trialwise/brain-cancer-clinical-trials/#questions"
+      ]
     },
     {
       "url": "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/",
       "title": "Breast cancer clinical trials in Australia",
-      "summary": "Use the receptor results on your breast pathology report to narrow your search. You can also start with breast cancer if those results are still pending.",
+      "summary": "Explore breast cancer clinical trials in Australia. Find participating hospitals, understand HER2 and hormone receptor results and read recent research.",
       "category": "cancer type",
-      "sources": []
+      "sources": [
+        "https://www.breastcancertrials.org.au/trials/rosalie/",
+        "https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials",
+        "https://www.canceraustralia.gov.au/cancer-types/breast-cancer/what-are-symptoms-breast-cancer/stages-invasive-breast-cancer",
+        "https://www.canceraustralia.gov.au/cancer-types/breast-cancer/treatment-options/targeted-therapies/her2-receptors",
+        "https://pubmed.ncbi.nlm.nih.gov/41160818/",
+        "https://pubmed.ncbi.nlm.nih.gov/40454637/"
+      ],
+      "updated": "2026-12-18",
+      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "sections": [
+        "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#studies",
+        "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#biomarkers",
+        "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#research",
+        "https://therepublicus.github.io/trialwise/breast-cancer-clinical-trials/#questions"
+      ]
     },
     {
       "url": "https://therepublicus.github.io/trialwise/cancer-clinical-trial-costs/",
@@ -115,9 +145,23 @@
     {
       "url": "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/",
       "title": "Lung cancer clinical trials in Australia",
-      "summary": "Check whether your report says small cell or non-small cell lung cancer. If you have molecular test results, ask which findings to include.",
+      "summary": "Explore Australian lung cancer clinical trials, participating hospitals and research on EGFR and ALK changes in non-small cell lung cancer.",
       "category": "cancer type",
-      "sources": []
+      "sources": [
+        "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25153&isClinicalTrial=True",
+        "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24621&isClinicalTrial=True",
+        "https://pubmed.ncbi.nlm.nih.gov/41104938/",
+        "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=390256",
+        "https://pubmed.ncbi.nlm.nih.gov/38598794/"
+      ],
+      "updated": "2026-12-18",
+      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "sections": [
+        "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#studies",
+        "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#biomarkers",
+        "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#research",
+        "https://therepublicus.github.io/trialwise/lung-cancer-clinical-trials/#questions"
+      ]
     },
     {
       "url": "https://therepublicus.github.io/trialwise/lymphoma-clinical-trials/",
@@ -129,9 +173,24 @@
     {
       "url": "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/",
       "title": "Melanoma clinical trials in Australia",
-      "summary": "If your report says melanoma, start here. Your team can help you check the stage and whether the melanoma started in the skin or elsewhere.",
+      "summary": "Find Australian melanoma clinical trials and hospitals. Read about BRAF, NRAS, immunotherapy before surgery and studies of melanoma that has spread.",
       "category": "cancer type",
-      "sources": []
+      "sources": [
+        "https://www.masc.org.au/better/",
+        "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24418&isClinicalTrial=True",
+        "https://melanoma.org.au/wp-content/uploads/2025/06/MIA_Stage-IV-Melanoma-Guide-2025_Web.pdf#page=15",
+        "https://melanoma.org.au/research/clinical-trials/current-clinical-trials/",
+        "https://pubmed.ncbi.nlm.nih.gov/38828984/",
+        "https://pubmed.ncbi.nlm.nih.gov/39978375/"
+      ],
+      "updated": "2026-12-18",
+      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "sections": [
+        "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#studies",
+        "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#biomarkers",
+        "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#research",
+        "https://therepublicus.github.io/trialwise/melanoma-clinical-trials/#questions"
+      ]
     },
     {
       "url": "https://therepublicus.github.io/trialwise/melanoma-or-skin-cancer-trials/",
@@ -167,9 +226,23 @@
     {
       "url": "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/",
       "title": "Prostate cancer clinical trials in Australia",
-      "summary": "The location of disease and your history of hormone treatment can help narrow the list. Ask your team which terminology applies to you.",
+      "summary": "Compare Australian prostate cancer trials for active surveillance and advanced disease. Find hospitals, PSMA and BRCA information and recent research.",
       "category": "cancer type",
-      "sources": []
+      "sources": [
+        "https://anzup.org.au/clinical-trial/geni-airspace/",
+        "https://anzup.org.au/clinical-trial/daro-lipid/",
+        "https://anzup.org.au/clinical-trial/enza-p/",
+        "https://www.nature.com/articles/s41591-025-03961-8",
+        "https://pubmed.ncbi.nlm.nih.gov/39956124/"
+      ],
+      "updated": "2026-12-18",
+      "research": "https://therepublicus.github.io/trialwise/cancer-research.json",
+      "sections": [
+        "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#studies",
+        "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#biomarkers",
+        "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#research",
+        "https://therepublicus.github.io/trialwise/prostate-cancer-clinical-trials/#questions"
+      ]
     },
     {
       "url": "https://therepublicus.github.io/trialwise/recurrent-glioblastoma-trials/",

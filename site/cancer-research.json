@@ -1,0 +1,326 @@
+{
+  "scope": "Selected public research examples. Recruitment labels apply to the whole study. Hospital openings and individual eligibility are unconfirmed.",
+  "country": "AU",
+  "pages": {
+    "brain-cancer": {
+      "intro": "The tumour name, grade and whether it has returned can help narrow your search. A study for newly diagnosed glioblastoma may have different entry rules from one for recurrent glioma.",
+      "question": "Can I join a glioblastoma study if my tumour has come back?",
+      "answer": "Check whether the hospital is screening people with recurrent glioblastoma. Some studies only enrol people before their first course of radiotherapy. Ask which scans and treatment dates the team needs to assess your situation.",
+      "trials": [
+        {
+          "name": "FIG · FET-PET imaging for glioblastoma",
+          "id": "ACTRN12619001735145",
+          "summary": "Researchers are checking whether adding a specialised PET scan to MRI helps plan radiotherapy and distinguish tumour growth from changes caused by treatment.",
+          "sites": [
+            "Liverpool Hospital, NSW",
+            "Austin Hospital, VIC",
+            "Royal Adelaide Hospital, SA",
+            "Canberra Hospital, ACT"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=12619001735145"
+        },
+        {
+          "name": "LUMOS2 · Treatment for recurrent glioma",
+          "id": "ACTRN12623000096651",
+          "summary": "This trial uses tumour testing to guide treatment for people whose grade 2 or 3 IDH-mutant glioma has returned. Researchers check whether the tumour remains stable after six months.",
+          "sites": [
+            "Peter MacCallum Cancer Centre, VIC",
+            "Royal North Shore Hospital, NSW",
+            "Royal Hobart Hospital, TAS",
+            "Sir Charles Gairdner Hospital, WA",
+            "Princess Alexandra Hospital, QLD"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=384830"
+        }
+      ],
+      "markers": [
+        {
+          "name": "IDH1 and IDH2",
+          "text": "An IDH mutation is a change in a tumour gene. It helps doctors classify gliomas. Trials such as LUMOS2 require this change, so ask where the result appears in your pathology report.",
+          "url": "https://cogno.org/trials-research-list/lumos2/"
+        },
+        {
+          "name": "MGMT promoter methylation",
+          "text": "This test looks for a chemical change that can reduce a tumour’s ability to repair DNA. In glioblastoma, it can help your team discuss the likely benefit of temozolomide chemotherapy.",
+          "url": "https://www.cancer.gov/types/brain/hp/adult-brain-treatment-pdq"
+        }
+      ],
+      "papers": [
+        {
+          "name": "INDIGO · Slowing growth in grade 2 glioma",
+          "year": 2025,
+          "experiment": "Researchers randomly assigned 331 people with grade 2 IDH-mutant glioma to vorasidenib or a placebo. Their only prior treatment was surgery.",
+          "result": "People taking vorasidenib went longer before their tumour worsened or they needed another treatment.",
+          "meaning": "Ask whether your tumour grade, IDH result and treatment history match this study. These findings do not establish a benefit for glioblastoma.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41175888/"
+        },
+        {
+          "name": "CAR T cells for recurrent glioblastoma",
+          "year": 2025,
+          "experiment": "A phase 1 study tested modified immune cells in 18 people whose glioblastoma had returned and had extra copies of the EGFR gene.",
+          "result": "Eight of 13 measurable tumours shrank, but only one met the criteria for a confirmed partial response. Ten of 18 people had severe neurological side effects.",
+          "meaning": "This small safety study cannot show whether people live longer. Ask what tumour testing and safety monitoring an experimental cell therapy trial would require.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40451950/"
+        }
+      ],
+      "description": "Explore brain cancer clinical trials in Australia, including glioblastoma imaging and recurrent glioma studies. Find hospitals and understand IDH and MGMT.",
+      "checked": "2026-12-18"
+    },
+    "breast-cancer": {
+      "intro": "Search Australian breast cancer trials by the details on your pathology report. The study team may ask whether the cancer has spread, which treatments you’ve had and whether the tumour is HER2-positive or hormone receptor-positive.",
+      "question": "Can I ask about breast cancer trials after surgery?",
+      "answer": "Yes. Some studies, such as ROSALIE, use the surgery report to decide who can take part. Others need to start before surgery. Ask your team about timing before your next treatment decision.",
+      "trials": [
+        {
+          "name": "ROSALIE",
+          "id": "NCT05866458",
+          "summary": "Can some women safely avoid breast radiotherapy? Researchers are following women with early breast cancer whose surgery after chemotherapy found no remaining invasive cancer.",
+          "sites": [
+            "Liverpool Hospital, NSW",
+            "Westmead Hospital, NSW",
+            "Princess Alexandra Hospital, QLD",
+            "St Vincent’s Hospital Melbourne, VIC",
+            "Royal Perth Hospital, WA"
+          ],
+          "status": "Check with team",
+          "url": "https://www.breastcancertrials.org.au/trials/rosalie/"
+        },
+        {
+          "name": "BREnnA",
+          "id": "NCT07413939",
+          "summary": "For previously treated, advanced HER2-positive breast cancer, researchers are comparing a new medicine called RO7771950 with tucatinib. Both groups also receive trastuzumab and capecitabine.",
+          "sites": [
+            "Peter MacCallum Cancer Centre, VIC"
+          ],
+          "status": "Check with team",
+          "url": "https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials"
+        }
+      ],
+      "markers": [
+        {
+          "name": "Hormone receptors (ER and PR)",
+          "text": "ER and PR tell you whether the cancer cells have receptors for oestrogen or progesterone. Ask which of your results a hormone therapy study needs.",
+          "url": "https://www.canceraustralia.gov.au/cancer-types/breast-cancer/what-are-symptoms-breast-cancer/stages-invasive-breast-cancer"
+        },
+        {
+          "name": "HER2",
+          "text": "HER2 is a protein that helps cells grow. HER2-positive breast cancers have more of it than usual. Ask which HER2 result the trial requires.",
+          "url": "https://www.canceraustralia.gov.au/cancer-types/breast-cancer/treatment-options/targeted-therapies/her2-receptors"
+        }
+      ],
+      "papers": [
+        {
+          "name": "DESTINY-Breast09 · First treatment for advanced HER2-positive breast cancer",
+          "year": 2026,
+          "experiment": "Researchers compared trastuzumab deruxtecan plus pertuzumab with a taxane chemotherapy plus trastuzumab and pertuzumab.",
+          "result": "Median time before the cancer worsened or the person died was 40.7 versus 26.9 months. Drug-related lung inflammation was more common with the new combination.",
+          "meaning": "Ask how lung risks and treatment access affect your options. These interim results do not establish how long people live overall.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41160818/"
+        },
+        {
+          "name": "SERENA-6 · Using a blood test to spot treatment resistance",
+          "year": 2025,
+          "experiment": "In 315 people with advanced ER-positive, HER2-negative cancer, a blood test found an ESR1 gene change before scans showed worsening. Researchers tested switching hormone therapy early to camizestrant.",
+          "result": "Median time before the cancer worsened or the person died was 16 months after switching and 9.2 months with continued treatment.",
+          "meaning": "Ask whether ESR1 testing is relevant to your current treatment. The study looked at a specific group taking a CDK4/6 inhibitor alongside hormone therapy.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40454637/"
+        }
+      ],
+      "description": "Explore breast cancer clinical trials in Australia. Find participating hospitals, understand HER2 and hormone receptor results and read recent research.",
+      "checked": "2026-12-18"
+    },
+    "lung-cancer": {
+      "intro": "Explore Australian lung cancer trials by cancer type, stage and tumour test results. These examples focus on non-small cell lung cancer (NSCLC).",
+      "question": "Do I need an EGFR or ALK result to join a lung cancer trial?",
+      "answer": "It depends on the study. Some trials require a specific gene change. Others ask for a negative test result. Ask your oncologist which results are on your report and which ones the study team needs.",
+      "trials": [
+        {
+          "name": "PRIME-Lung",
+          "id": "NCT07135882",
+          "summary": "For adults with newly diagnosed stage IV NSCLC, researchers are testing whether adding radiotherapy to the original lung tumour before standard drug treatment helps more than drug treatment alone.",
+          "sites": [
+            "Blacktown Hospital, NSW",
+            "Wollongong Hospital, NSW",
+            "Sunshine Coast University Hospital, QLD"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25153&isClinicalTrial=True"
+        },
+        {
+          "name": "Symbiotic-Lung-01",
+          "id": "NCT07222566",
+          "summary": "This trial compares two initial treatments for advanced NSCLC. Both groups receive chemotherapy, alongside either the experimental medicine PF-08634404 or pembrolizumab. Some gene changes rule out participation.",
+          "sites": [
+            "Canberra Hospital, ACT",
+            "Royal North Shore Hospital, NSW",
+            "Sir Charles Gairdner Hospital, WA"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24621&isClinicalTrial=True"
+        }
+      ],
+      "markers": [
+        {
+          "name": "EGFR",
+          "text": "An EGFR gene change can help guide targeted treatment. Ask about the exact change, such as an exon 19 deletion or L858R. A study may specify which changes it accepts.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41104938/"
+        },
+        {
+          "name": "ALK",
+          "text": "An ALK fusion means part of the ALK gene has joined another gene. Ask whether your tumour was tested and how the result affects your treatment or trial options.",
+          "url": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=390256"
+        }
+      ],
+      "papers": [
+        {
+          "name": "FLAURA2 · Adding chemotherapy to osimertinib",
+          "year": 2026,
+          "experiment": "Researchers randomly assigned 557 people with advanced NSCLC and one of two EGFR changes to start osimertinib with or without chemotherapy.",
+          "result": "Median survival was 47.5 months with the combination and 37.6 months with osimertinib alone. Severe or worse health events occurred in 70% and 34%, respectively.",
+          "meaning": "Ask how the potential survival benefit and extra side effects apply to your EGFR result and general health. Group results cannot predict an individual outcome.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41104938/"
+        },
+        {
+          "name": "ALINA · Alectinib after lung cancer surgery",
+          "year": 2024,
+          "experiment": "Researchers randomly assigned 257 people with completely removed ALK-positive NSCLC to two years of alectinib tablets or four cycles of chemotherapy.",
+          "result": "At two years, 93.6% of the alectinib group and 63.7% of the chemotherapy group were alive without the cancer returning.",
+          "meaning": "Ask whether your cancer stage and ALK result fit this study. The report could not yet establish whether people lived longer overall.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38598794/"
+        }
+      ],
+      "description": "Explore Australian lung cancer clinical trials, participating hospitals and research on EGFR and ALK changes in non-small cell lung cancer.",
+      "checked": "2026-12-18"
+    },
+    "melanoma": {
+      "intro": "Australian melanoma trials study treatment before surgery and options for melanoma that has spread. Start with your melanoma stage, whether surgery is planned and any tumour test results you have.",
+      "question": "Do I need a BRAF result to explore melanoma trials?",
+      "answer": "You can start searching without it. Some trials require a specific gene change. Others focus on where the melanoma has spread or which treatments you’ve tried. Ask the coordinator which results your group needs.",
+      "trials": [
+        {
+          "name": "BETTER",
+          "id": "NCT06163820",
+          "summary": "This study is for selected adults whose melanoma has spread to the brain and causes symptoms or requires steroids. Researchers are checking the safety of combining two immunotherapies with bevacizumab and focused radiotherapy.",
+          "sites": [
+            "The Alfred Hospital, VIC"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://www.masc.org.au/better/"
+        },
+        {
+          "name": "BNT326-01",
+          "id": "NCT07070232",
+          "summary": "This early study tests the safety and possible benefits of BNT326 alone or with another medicine. It includes groups for advanced melanoma and other cancers. Prior treatment requirements vary by group.",
+          "sites": [
+            "Blacktown Hospital, NSW",
+            "St Vincent’s Hospital Sydney, NSW",
+            "Austin Health, VIC",
+            "The Alfred Hospital, VIC"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24418&isClinicalTrial=True"
+        }
+      ],
+      "markers": [
+        {
+          "name": "BRAF",
+          "text": "Certain changes in the BRAF gene can help melanoma cells grow. The exact change can affect which targeted medicines or studies your team considers.",
+          "url": "https://melanoma.org.au/wp-content/uploads/2025/06/MIA_Stage-IV-Melanoma-Guide-2025_Web.pdf#page=15"
+        },
+        {
+          "name": "NRAS",
+          "text": "Some melanoma studies look for an NRAS gene change in tumour cells. Ask if your report includes NRAS and whether a trial accepts that particular change.",
+          "url": "https://melanoma.org.au/research/clinical-trials/current-clinical-trials/"
+        }
+      ],
+      "papers": [
+        {
+          "name": "NADINA · Immunotherapy before melanoma surgery",
+          "year": 2024,
+          "experiment": "Researchers randomly assigned 423 people with operable stage III melanoma to two immunotherapies before surgery or one after surgery.",
+          "result": "At one year, an estimated 84% versus 57% were alive without progression or recurrence. Severe treatment-related side effects were more common in the first group (30% versus 15%).",
+          "meaning": "If surgery is planned for stage III melanoma, ask whether treatment beforehand is worth discussing. These early results cannot predict your personal outcome.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38828984/"
+        },
+        {
+          "name": "ABC · Seven years after immunotherapy for melanoma in the brain",
+          "year": 2025,
+          "experiment": "An Australian trial compared ipilimumab plus nivolumab with nivolumab alone in people whose melanoma had spread to the brain without causing symptoms.",
+          "result": "Estimated survival at seven years was 48% with the combination and 26% with nivolumab alone.",
+          "meaning": "Ask how symptoms and previous treatments affect your options. The comparison involved small groups and does not establish the same benefit for people with symptoms.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39978375/"
+        }
+      ],
+      "description": "Find Australian melanoma clinical trials and hospitals. Read about BRAF, NRAS, immunotherapy before surgery and studies of melanoma that has spread.",
+      "checked": "2026-12-18"
+    },
+    "prostate-cancer": {
+      "intro": "Australian prostate cancer trials include studies of active surveillance for cancer confined to the prostate and new treatments for cancer that has spread. Start with your latest scan and a list of hormone treatments you’ve had.",
+      "question": "Can I join a prostate cancer trial while on active surveillance?",
+      "answer": "Some trials study how to monitor localised prostate cancer. GenI-AIRSPACE is one example. Ask your urologist whether your risk group and the date you started surveillance fit the study’s rules.",
+      "trials": [
+        {
+          "name": "GenI-AIRSPACE",
+          "id": "ANZUP 2102",
+          "summary": "For people with favourable intermediate-risk prostate cancer considering active surveillance. Researchers are testing whether genetic information helps patients and doctors decide when to start treatment.",
+          "sites": [
+            "Royal Melbourne Hospital, VIC",
+            "Footscray Hospital, VIC",
+            "Princess Alexandra Hospital, QLD"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://anzup.org.au/clinical-trial/geni-airspace/"
+        },
+        {
+          "name": "DARO-LIPID",
+          "id": "ANZUP 2205",
+          "summary": "For prostate cancer that has spread and is growing despite low testosterone. A blood test looks for a specific pattern of fats. The study compares darolutamide plus opaganib with darolutamide plus a placebo in people with that pattern.",
+          "sites": [
+            "Chris O’Brien Lifehouse, NSW",
+            "Calvary Mater Newcastle, NSW",
+            "Westmead Hospital, NSW",
+            "Box Hill Hospital, VIC",
+            "Princess Alexandra Hospital, QLD",
+            "Sir Charles Gairdner Hospital, WA"
+          ],
+          "status": "Listed as recruiting",
+          "url": "https://anzup.org.au/clinical-trial/daro-lipid/"
+        }
+      ],
+      "markers": [
+        {
+          "name": "PSMA",
+          "text": "Many prostate cancer cells carry this protein on their surface. A PSMA PET scan can help a team check whether a trial of targeted radiation is worth discussing.",
+          "url": "https://anzup.org.au/clinical-trial/enza-p/"
+        },
+        {
+          "name": "BRCA1 and BRCA2",
+          "text": "These genes help repair DNA. Some advanced prostate cancer studies look for specific changes in these genes. Ask whether your genetic test report includes them.",
+          "url": "https://www.nature.com/articles/s41591-025-03961-8"
+        }
+      ],
+      "papers": [
+        {
+          "name": "ENZA-p · Adding targeted radiation to hormone therapy",
+          "year": 2025,
+          "experiment": "At 15 Australian hospitals, 162 people with advanced, PSMA-positive prostate cancer that resisted hormone therapy received enzalutamide alone or with lutetium-177 PSMA treatment.",
+          "result": "Median survival was 34 months with the combination and 26 months with enzalutamide alone.",
+          "meaning": "This phase 2 study involved a selected high-risk group. Ask whether your scan and past treatments resemble those of the participants. Group results cannot predict an individual outcome.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39956124/"
+        },
+        {
+          "name": "AMPLITUDE · Genetic testing and treatment for metastatic prostate cancer",
+          "year": 2025,
+          "experiment": "Researchers tested adding niraparib to abiraterone and prednisone in 696 people whose cancer had spread, still responded to hormone therapy and had DNA repair gene changes.",
+          "result": "The combination delayed worsening on scans. Severe side effects were more frequent with niraparib (75% versus 59%).",
+          "meaning": "Ask how a DNA repair gene result might affect your options and what side effects to expect. The study could not yet establish whether people lived longer.",
+          "url": "https://www.nature.com/articles/s41591-025-03961-8"
+        }
+      ],
+      "description": "Compare Australian prostate cancer trials for active surveillance and advanced disease. Find hospitals, PSMA and BRCA information and recent research.",
+      "checked": "2026-12-18"
+    }
+  }
+}

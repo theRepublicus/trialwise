@@ -64,5 +64,33 @@ class Discovery(unittest.TestCase):
             seen |= set().union(*(graph[u] for u in seen))
         self.assertEqual(seen,urls)
         self.assertIn("noindex",(SITE/"my-trials/index.html").read_text())
+    def test_priority_pages(self):
+        from html import unescape
+        groups = json.loads((SITE/'cancer-research.json').read_text())['pages']
+        self.assertEqual(set(groups), {'brain-cancer','breast-cancer','lung-cancer','melanoma','prostate-cancer'})
+        for slug,data in groups.items():
+            path=SITE/(slug+'-clinical-trials')/'index.html'
+            source=path.read_text()
+            doc=Document(source)
+            self.assertIn('../my-trials/#'+slug,doc.links)
+            self.assertFalse(any('clinicaltrials.gov' in href for href in doc.links))
+            content=unescape(source.split('<body>',1)[1])
+            ids=[a['id'] for _,a in doc.tags if 'id' in a]
+            self.assertEqual(len(ids),len(set(ids)))
+            for href in doc.links:
+                if href.startswith('#'):
+                    self.assertIn(href[1:],ids)
+            for group,fields in [('trials',['id','name','summary','status']),('markers',['name','text']),('papers',['name','experiment','result','meaning'])]:
+                self.assertGreaterEqual(len(data[group]),2)
+                for record in data[group]:
+                    self.assertIn(record['url'],doc.links)
+                    for field in fields:
+                        self.assertIn(record[field],content)
+            self.assertEqual([t['item']['identifier'] for t in doc.schemas[0]['mainEntity']['itemListElement']],[t['id'] for t in data['trials']])
+            for t in data['trials']:
+                self.assertTrue(t['sites'])
+                for site in t['sites']:
+                    self.assertIn(site,content)
+
 if __name__ == "__main__":
     unittest.main()
