@@ -65,7 +65,7 @@ export async function openPage(browser, { reg = registry(), viewport = { width: 
         return reg.anzFail ? route.fulfill({ status: 404, body: "" }) : route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(ANZ) });
       }
       try {
-        const body = await readFile(path.join(SITE_DIR, rel));
+        const body = await readFile(rel === "registry.html" ? path.join(here,"registry-fixture.html") : path.join(SITE_DIR, rel));
         return route.fulfill({ status: 200, contentType: TYPES[path.extname(rel)] || "application/octet-stream", body });
       } catch { return route.fulfill({ status: 404, body: "" }); }
     }
