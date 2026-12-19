@@ -122,3 +122,14 @@
 #area-lists strong,#area-scope{display:block;margin-top:14px}
 #area-lists ul{padding-left:20px}
 @media(max-width:800px){.area-fields,#area-lists{grid-template-columns:1fr}}
+
+#marker-evidence,.marker-cards article{scroll-margin-top:100px}
+#marker-evidence summary{color:#155c52;padding:12px 0}
+#marker-evidence p{max-width:70ch}
+#marker-evidence a,#markers a{font-size:inherit}
+#marker-evidence small{display:block;max-width:80ch}
+.marker-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.marker-cards article{background:#f6f3ec;border-radius:18px;padding:20px;overflow-wrap:anywhere}
+.marker-cards h3{margin-top:0;line-height:1.2}
+.marker-cards article:target{outline:2px solid #155c52}
+.marker-cards article>a,#marker-evidence>a{display:block;width:fit-content;padding:10px 0;min-height:44px}

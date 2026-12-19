@@ -1,0 +1,44 @@
+import csv
+import json
+import unittest
+from urllib.parse import urlsplit
+
+from test_discovery import Document, SITE, ROOT
+
+
+class MarkerEvidence(unittest.TestCase):
+    def test_examples_link_to_the_right_study_guide_and_section(self):
+        report = 'australian-clinical-trials-report/'
+        source = (SITE / report / 'index.html').read_text()
+        doc = Document(source)
+        self.assertIn('marker-evidence.csv', doc.links)
+        self.assertIn(ROOT + report + 'marker-evidence.csv', (SITE / 'llms.txt').read_text())
+        studies = {s['id']: s for s in json.loads((SITE / 'study-index.json').read_text())['studies']}
+        with (SITE / report / 'marker-evidence.csv').open(newline='') as f:
+            rows = list(csv.DictReader(f))
+        expected = {
+            ('NCT07413939', 'HER2'): ('25020', 'Key inclusion criteria'),
+            ('NCT07135882', 'EGFR'): ('25153', 'Key exclusion criteria'),
+            ('NCT07135882', 'ALK'): ('25153', 'Key exclusion criteria'),
+        }
+        self.assertCountEqual([(r['study_id'], r['term']) for r in rows], expected.keys())
+        for r in rows:
+            study, term = studies[r['study_id']], r['term']
+            number, section = expected[study['id'], term]
+            self.assertEqual(r['study_url'], study['citationURL'])
+            self.assertEqual(r['study_name'], study['name'])
+            self.assertEqual(r['cancer'], study['cancer'])
+            self.assertEqual(r['in_summary'], 'yes' if term.lower() in study['summary'].lower() else 'no')
+            self.assertEqual(r['registry_section'], section)
+            self.assertEqual(r['registry_url'], 'https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=' + number + '&isClinicalTrial=True')
+            anchor = 'marker-' + study['id'].lower()
+            self.assertEqual(r['example_url'], ROOT + report + '#' + anchor)
+            card = source.split('<article id="' + anchor + '"')[1].split('</article>')[0]
+            self.assertIn(section, card)
+            self.assertIn(r['sample_date'], source)
+            for key in ('study_url', 'term_guide', 'registry_url'):
+                self.assertIn(r[key], Document(card).links)
+                if key != 'registry_url':
+                    dest = urlsplit(r[key])
+                    guide = (SITE / dest.path.strip('/') / 'index.html').read_text()
+                    self.assertIn('id="' + dest.fragment + '"', guide)
