@@ -1,5 +1,7 @@
 """Build a private offline review page from a merged snapshot. Python 3.10+."""
 import json, re, sqlite3, sys
+from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from collections import defaultdict
 
@@ -52,13 +54,20 @@ def build(source,target):
     db = sqlite3.connect(source.resolve().as_uri()+'?mode=ro',uri=True)
     try:
         data = records(db)
-        date = db.execute('SELECT source_version FROM snapshot').fetchone()[0][:10]
+        source_version, built = db.execute('SELECT source_version,retrieved_utc FROM snapshot').fetchone()
+        snapshot = date.fromisoformat(source_version[:10])
+        imported = datetime.fromisoformat(built).replace(tzinfo=timezone.utc).astimezone(ZoneInfo('Australia/Sydney'))
+        export = db.execute('SELECT export_date FROM anz_import').fetchone()[0]
     finally:
         db.close()
     page = Path(__file__).with_name('au_explorer.html').read_text()
     content = json.dumps(data,separators=(',',':')).replace('<',r'\u003c')
     with target.open('x',encoding='utf8') as f:
-        f.write(page.replace('SNAPSHOT_DATE',date).replace('/*DATA*/',content))
+        f.write(page.replace('SNAPSHOT_DATE',snapshot.strftime('%d %b %Y'))
+                .replace('IMPORT_ISO',imported.isoformat())
+                .replace('IMPORT_TIME',imported.strftime('%d %b %Y · %H:%M %Z'))
+                .replace('ANZ_DATE',date.fromisoformat(export).strftime('%d %b %Y') if export else 'date unavailable')
+                .replace('/*DATA*/',content))
 
 if __name__=='__main__':
     build(*map(Path,sys.argv[1:]))
