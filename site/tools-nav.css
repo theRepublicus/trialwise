@@ -34,3 +34,5 @@ header.has-tools:has(> .tools-toggle){position:relative;z-index:45}
  header.has-tools:has(> .tools-toggle) .brand{font-size:24px}
  header.has-tools:has(> .tools-toggle) > a:last-child{max-width:10ch}
 }
+.brand > img{display:block;width:clamp(92px,26vw,158px);height:auto;max-width:100%}
+footer .brand > img{width:132px}

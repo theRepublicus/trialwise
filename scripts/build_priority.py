@@ -106,12 +106,12 @@ def hospitals(data,index):
     folder=ROOT/directory
     folder.mkdir(exist_ok=True)
     page=f"""<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>{title} | Trialwise</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
+    <link rel="icon" type="image/svg+xml" href="../trialwise-mark.svg"><title>{title} | Trialwise</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
     <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}consult.webp">
     <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../journey.css"><link rel="stylesheet" href="../discovery.css"><link rel="stylesheet" href="directory.css">
     <link rel="alternate" type="application/json" title="Australian cancer study sites" href="../trial-sites.json">
     <script type="application/ld+json">{dump(schema)}</script>
-    <body class="hospital-directory"><header><div class="wrap row"><a class="brand" href="../">trialwise</a><a href="../cancer-clinical-trials/" class="resume">All cancers →</a></div></header>
+    <body class="hospital-directory"><header><div class="wrap row"><a class="brand" href="../"><img src="../trialwise.svg" width="438" height="100" alt="Trialwise"></a><a href="../cancer-clinical-trials/" class="resume">All cancers →</a></div></header>
     <main class="wrap twguide hospitals"><h1>Cancer trial hospitals in Australia</h1>{checked_bar}
     <p>{scope}</p>
     <div hidden id="filter"><label for="find">State, hospital, cancer or trial ID</label><input id="find" type="search" placeholder="Search listings" autocomplete="off">
@@ -133,7 +133,7 @@ def hospitals(data,index):
     <div class="regions">{jump}</div>
     {body}<div class="twgo"><a class="resume" href="../#locations">Browse by state →</a><a href="../how-trialwise-works/">How we select studies</a><a href="../how-trialwise-works/#privacy">Privacy</a><a href="../how-trialwise-works/#corrections">Corrections</a></div>
     <small>Trialwise · General information pending clinical review. <a href="../trial-sites.json">Study site data (JSON)</a></small></main>
-    <script src="directory.js"></script></body></html>"""
+    <script src="../tools-nav.js"></script><script src="directory.js"></script></body></html>"""
     (folder/'index.html').write_text(page)
     sitemap=ROOT/'sitemap.xml'
     xml=sitemap.read_text()

@@ -41,3 +41,5 @@ footer{font-size:14px;gap:0 20px}
 #paper{display:none}
 @media(max-width:690px){form{grid-template-columns:1fr;gap:10px}.brand b{display:block;margin:0}.bar button,.actions button{padding:8px 15px}h2{font-size:23px}.hero{border-radius:18px}.top{gap:6px}article a{margin:0;display:block}}
 @media print{main{display:none}#paper{display:block;overflow-wrap:anywhere}body{background:white}}
+.brand > img{display:inline-block;vertical-align:middle;width:106px;height:auto;margin-left:5px}
+@media(max-width:690px){.brand > img{display:block;width:92px;margin:3px 0 0}}
