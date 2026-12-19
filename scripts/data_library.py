@@ -139,7 +139,10 @@ def catalogue(site):
     add(evidence, REPORT+'marker-evidence.csv', 'Biomarker examples', 'term references', None,
         'sample_date', 'Examples selected', {
             'study_id': 'A study may contain several terms.',
-            'registry_section': 'Check the full inclusion or exclusion wording.',
+            'registry_section': 'Heading in the registry. Read the full rule for the relevant study group.',
+            'reading_context': 'What to check in the record. A mention alone cannot establish eligibility.',
+            'team_question': 'Question to ask the study team.',
+            'example_url': 'Permanent link to the example.',
             'registry_url': 'Registry record.', 'in_summary': 'Term present in the short summary.'},
         'study_id')
     add(evidence, REPORT+'travel-support.csv', 'Travel assistance', 'home jurisdictions', None,

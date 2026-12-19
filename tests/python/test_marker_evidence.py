@@ -17,6 +17,8 @@ class MarkerEvidence(unittest.TestCase):
         with (SITE / report / 'marker-evidence.csv').open(newline='') as f:
             rows = list(csv.DictReader(f))
         expected = {
+            ('NCT07221357', 'BRAF V600E'): ('24365', 'Key inclusion criteria'),
+            ('NCT07070232', 'BRAF'): ('24418', 'Key inclusion criteria'),
             ('NCT07413939', 'HER2'): ('25020', 'Key inclusion criteria'),
             ('NCT07135882', 'EGFR'): ('25153', 'Key exclusion criteria'),
             ('NCT07135882', 'ALK'): ('25153', 'Key exclusion criteria'),
@@ -35,6 +37,14 @@ class MarkerEvidence(unittest.TestCase):
             self.assertEqual(r['example_url'], ROOT + report + '#' + anchor)
             card = source.split('<article id="' + anchor + '"')[1].split('</article>')[0]
             self.assertIn(section, card)
+            self.assertIn(r['team_question'], card)
+            if term.startswith('BRAF'):
+                self.assertIn(r['reading_context'], card)
+                self.assertIn(r['example_url'], (SITE / 'llms.txt').read_text())
+                self.assertEqual(r['sample_date'], '2026-12-20')
+                self.assertIn('no known BRAF V600E' if term == 'BRAF V600E' else 'Cohort 1A', card)
+            else:
+                self.assertEqual(r['sample_date'], '2026-12-19')
             self.assertIn(r['sample_date'], source)
             for key in ('study_url', 'term_guide', 'registry_url'):
                 self.assertIn(r[key], Document(card).links)

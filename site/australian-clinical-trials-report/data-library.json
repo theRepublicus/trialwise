@@ -181,23 +181,26 @@
       "url": "https://trialwise.com.au/australian-clinical-trials-report/marker-evidence.csv",
       "filename": "marker-evidence.csv",
       "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#data-library-marker-evidence-csv",
-      "sha256": "63c91bae9e890c3e63f6fb394f6da6628da37564a1233afbaf533bcb0f49bee3",
+      "sha256": "507843fedd9e9d3d1222c107d821ba1f643e12f2a84730675ad71a3011711268",
       "collection": "CSV rows excluding header",
-      "count": 3,
+      "count": 5,
       "unit": "term references",
       "dateField": "sample_date",
       "dateMeaning": "Examples selected",
       "firstDate": "2026-12-19",
-      "lastDate": "2026-12-19",
+      "lastDate": "2026-12-20",
       "undatedRows": 0,
       "fields": {
         "study_id": "A study may contain several terms.",
-        "registry_section": "Check the full inclusion or exclusion wording.",
+        "registry_section": "Heading in the registry. Read the full rule for the relevant study group.",
+        "reading_context": "What to check in the record. A mention alone cannot establish eligibility.",
+        "team_question": "Question to ask the study team.",
+        "example_url": "Permanent link to the example.",
         "registry_url": "Registry record.",
         "in_summary": "Term present in the short summary."
       },
       "studyKey": "study_id",
-      "distinctStudies": 2
+      "distinctStudies": 4
     },
     {
       "group": "Research and travel resources",

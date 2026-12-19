@@ -21,7 +21,7 @@
 </div>
 <details id="markers"><summary>Explore biomarker mentions</summary>
 <label>Term in the study summary<select id="marker"><option value="">Any term</option></select></label>
-<p>This filter searches short summaries only. It cannot determine eligibility. <a href="#marker-evidence">See how HER2, EGFR and ALK appear in full records</a>.</p></details>
+<p>This filter searches short summaries only. It cannot determine eligibility. <a href="#marker-evidence">See why a BRAF mention can be misleading and compare four examples</a>.</p></details>
 <div class="choice-bar"><strong id="matches" role="status"></strong><button id="compare" disabled>Compare (0/2)</button></div>
 <p class="limits">Selected studies only. Confirm local openings and eligibility with the team. Selections clear on reload.</p>
 <div id="choices"></div>
@@ -29,9 +29,23 @@
 <p>For a wider search, visit the <a href="https://www.anzctr.org.au/TrialSearch.aspx" rel="noreferrer">Australian New Zealand Clinical Trials Registry</a>.</p>
 </div>
 <details id="marker-evidence">
-<summary>How to read HER2, EGFR and ALK in a study record</summary>
-<p>A short summary can leave out a biomarker. In the full record, check whether it appears in the rules for joining or the reasons someone might be excluded.</p>
+<summary>How to read BRAF, HER2, EGFR and ALK in study records</summary>
+<p>Check the full sentence and the study group it applies to. Both BRAF examples appear under the same heading, but one describes a test result and the other discusses previous treatment.</p>
 <div class="marker-cards">
+<article id="marker-nct07221357" tabindex="-1">
+<h3>ROSETTA CRC-203 · bowel cancer</h3>
+<p><a href="https://trialwise.com.au/bowel-cancer-clinical-trials/#marker-braf-v600e">BRAF V600E</a> appears under <strong>Key inclusion criteria</strong>. The wording specifies no known BRAF V600E mutation on local testing. A search for the term still finds this summary.</p>
+<p>Ask the team “Which local test report would you need to check this rule?”</p>
+<a href="https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24365&amp;isClinicalTrial=True" rel="noreferrer">ANZCTR record ↗</a>
+<a href="https://trialwise.com.au/bowel-cancer-clinical-trials/#nct07221357">Study and hospitals · NCT07221357</a>
+</article>
+<article id="marker-nct07070232" tabindex="-1">
+<h3>BNT326-01 · melanoma</h3>
+<p><a href="https://trialwise.com.au/melanoma-clinical-trials/#marker-braf">BRAF</a> appears under <strong>Key inclusion criteria</strong>. Cohort 1A mentions BRAF in a prior treatment rule for melanoma. Check the qualifications about treatment availability and clinical need. The finder summary omits this term.</p>
+<p>Ask the team “Which study group are we discussing, and how does the prior treatment rule apply?”</p>
+<a href="https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24418&amp;isClinicalTrial=True" rel="noreferrer">ANZCTR record ↗</a>
+<a href="https://trialwise.com.au/melanoma-clinical-trials/#nct07070232">Study and hospitals · NCT07070232</a>
+</article>
 <article id="marker-nct07413939" tabindex="-1">
 <h3>BREnnA · breast cancer</h3>
 <p><a href="https://trialwise.com.au/breast-cancer-clinical-trials/#marker-her2">HER2</a> appears under <strong>Key inclusion criteria</strong>.</p>
@@ -48,7 +62,7 @@
 </article>
 </div>
 <p>Ask whether the study group is open at your hospital. A mention alone cannot confirm eligibility or a place.</p>
-<small>Two examples from the public finder, selected on <time datetime="2026-12-19">19 December 2026</time>. They stay the same when you filter. The separate 26-study map uses a different sample.</small>
+<small>Four examples from the public finder. Breast and lung cancer examples selected <time datetime="2026-12-19">19 December 2026</time>, bowel cancer and melanoma examples selected <time datetime="2026-12-20">20 December 2026</time>. These examples stay the same when you filter. The separate 26-study map uses a different sample.</small>
 <a href="marker-evidence.csv" download>Download sources and terms (CSV)</a>
 </details>
 <div class="jump-links"><a href="#map">26-study map</a><a href="#areas">Compare areas</a><a href="#checklist">Appointment checklist</a><a href="#coverage">Study coverage</a></div>
@@ -230,9 +244,9 @@
 <a href="../cancer-clinical-trials/research.csv" download="research.csv" aria-label="Download Research papers (CSV)">CSV ↓</a>
 <details><summary>Key fields<span> for Research papers</span></summary><dl><dt>journal_issue_month</dt><dd>Journal issue month. Online publication may differ.</dd><dt>pmid</dt><dd>PubMed identifier.</dd><dt>doi</dt><dd>Digital object identifier of the paper.</dd><dt>pubmed_epub_date</dt><dd>PubMed electronic publication date. Blank if absent.</dd><dt>pubmed_url</dt><dd>Source for identifiers and electronic publication date.</dd><dt>publication_url</dt><dd>Original paper.</dd><dt>date_source_url</dt><dd>Issue date evidence.</dd><dt>guide_url</dt><dd>Plain-language summary.</dd></dl></details></div>
 <div class="library-item" id="data-library-marker-evidence-csv"><div><strong>Biomarker examples</strong>
-<div>3 term references across 2 studies</div><small>Examples selected · 19 Dec 2026</small></div>
+<div>5 term references across 4 studies</div><small>Examples selected · 19 Dec 2026 to 20 Dec 2026</small></div>
 <a href="marker-evidence.csv" download="marker-evidence.csv" aria-label="Download Biomarker examples (CSV)">CSV ↓</a>
-<details><summary>Key fields<span> for Biomarker examples</span></summary><dl><dt>study_id</dt><dd>A study may contain several terms.</dd><dt>registry_section</dt><dd>Check the full inclusion or exclusion wording.</dd><dt>registry_url</dt><dd>Registry record.</dd><dt>in_summary</dt><dd>Term present in the short summary.</dd></dl></details></div>
+<details><summary>Key fields<span> for Biomarker examples</span></summary><dl><dt>study_id</dt><dd>A study may contain several terms.</dd><dt>registry_section</dt><dd>Heading in the registry. Read the full rule for the relevant study group.</dd><dt>reading_context</dt><dd>What to check in the record. A mention alone cannot establish eligibility.</dd><dt>team_question</dt><dd>Question to ask the study team.</dd><dt>example_url</dt><dd>Permanent link to the example.</dd><dt>registry_url</dt><dd>Registry record.</dd><dt>in_summary</dt><dd>Term present in the short summary.</dd></dl></details></div>
 <div class="library-item" id="data-library-travel-support-csv"><div><strong>Travel assistance</strong>
 <div>8 home jurisdictions</div><small>Routes checked · 19 Dec 2026</small></div>
 <a href="travel-support.csv" download="travel-support.csv" aria-label="Download Travel assistance (CSV)">CSV ↓</a>
