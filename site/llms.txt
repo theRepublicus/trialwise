@@ -4,6 +4,9 @@
 
 ## Search and citation
 
+- [Plain-text study catalogue](https://trialwise.com.au/llms-full.txt) — grouped by cancer and study ID, with dated study status, listed hospitals by state, original sources and permanent summary links. Use the study-specific source when citing a record.
+- [Browse by cancer type](https://trialwise.com.au/cancer-clinical-trials/) and [find a hospital](https://trialwise.com.au/cancer-trial-hospitals/).
+
 - [Study index v1](https://trialwise.com.au/study-index.json) — one record per study id. Filter by slug and sites[].state. Count distinct ids across locations. Quote studyStatus as recorded on listingChecked, with the date. Cite sourceURL as the underlying source and citationURL as the Trialwise explanation. Site availability is unconfirmed. Confirm with the study team.
 - [Hospital directory](https://trialwise.com.au/trial-sites.json) — one row per study and state. Join records[].trialId to studies[].id. Rows are neither hospital counts nor vacancies.
 - [Cancer guides](https://trialwise.com.au/cancer-research.json) — summaries, biomarkers, research papers and their sources by cancer. Research results do not predict individual benefit.

@@ -31,8 +31,28 @@ def make(site):
         'citationGuide':'Cite sourceURL for registry or investigator evidence and citationURL for the Trialwise summary. listingChecked is the date of the listing review, not the date of hospital confirmation.',
         'studyCount':len(studies),'studies':studies}
 
+def reader_text(data):
+    lines=['# Trialwise Australia | Selected cancer studies', '', data['scope'],
+           'Read each status as of its listing check. Confirm current openings with the study team.',
+           'Methods: '+data['methodology'], 'Corrections: '+data['corrections'],
+           'Structured records: '+data['indexURL']]
+    cancer=None
+    for row in sorted(data['studies'],key=lambda t:(t['cancer'],t['id'])):
+        if cancer!=row['cancer']:
+            cancer=row['cancer']
+            lines.extend(['', '## '+cancer, BASE+row['slug']+'-clinical-trials/#studies'])
+        lines.extend(['', '### '+row['id']+' | '+row['name'], row['summary'],
+                      'Study status: '+row['studyStatus']+' (listing checked '+row['listingChecked']+')',
+                      'Listed locations only. Hospital openings and eligibility are unconfirmed.'])
+        for state in sorted({s['state'] for s in row['sites']}):
+            sites=[s for s in row['sites'] if s['state']==state]
+            lines.append('- '+state+': '+' / '.join(s['name'] for s in sites))
+        lines.extend(['Source: '+row['sourceURL'], 'Trialwise summary: '+row['citationURL']])
+    return '\n'.join(lines)+'\n'
+
 def build_index(site):
     data=make(site)
+    (site/'llms-full.txt').write_text(reader_text(data),encoding='utf-8')
     (site/'study-index.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
 
 if __name__=='__main__':
