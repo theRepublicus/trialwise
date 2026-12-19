@@ -160,3 +160,20 @@
  .travel-only #travel-tools small{display:none}
  .travel-only #estimate:not(.incomplete):after{content:" AUD before assistance"}
 }
+
+#data-library{scroll-margin-top:105px}
+#data-library h3{margin-top:32px}
+#data-library p{max-width:74ch}
+.library-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:start;padding:16px 0 4px;border-bottom:1px solid #ded5cc;overflow-wrap:anywhere}
+.library-item>a{border:1px solid #155c52;border-radius:24px;min-height:44px;padding:10px 14px;font-size:15px;text-decoration:none;font-weight:600}
+.library-item>a:hover{background:#e6f1ed}
+.library-item details{grid-column:1/-1;padding:0;border:none}
+.library-item summary{padding:10px 0;min-height:44px;color:#155c52;font-size:16px}
+.library-item summary span{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.library-item dl{background:#f7f4ee;border-radius:14px;padding:16px;margin:0 0 12px}
+.library-item dt{font:600 15px monospace}
+.library-item dd{margin:4px 0 12px}
+.library-item dd:last-child{margin:4px 0 0}
+@media print{#data-library{display:none}}
+.library-item{scroll-margin-top:100px}
+.library-item:target{outline:2px solid #155c52;outline-offset:4px}

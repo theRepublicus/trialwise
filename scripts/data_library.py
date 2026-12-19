@@ -1,0 +1,172 @@
+"""Build the public download catalogue from an explicit list of published files."""
+import csv
+import hashlib
+import json
+import os
+from datetime import date
+from html import escape
+from pathlib import Path
+
+BASE = 'https://trialwise.com.au/'
+REPORT = 'australian-clinical-trials-report/'
+LIBRARY = BASE + REPORT + '#data-library'
+START = '<!-- library:start -->'
+END = '<!-- library:end -->'
+LIMIT = ('Selected Australian cancer research only. Do not add the finder and report totals. '
+         'Neither establishes eligibility, local openings or national totals.')
+REUSE = ('Cite the original source, file name and relevant date. Keep a copy of the file and '
+         'its checksum. Check each source’s reuse terms before redistributing material.')
+
+
+def catalogue(site):
+    files = []
+    snapshot_date = json.loads((site / REPORT / 'snapshot.json').read_text())['date']
+
+    def add(group, path, title, unit, collection, date_field, date_label, fields,
+            study_key=None, filename=None):
+        file = site / path
+        if file.suffix == '.csv':
+            with file.open(encoding='utf-8', newline='') as stream:
+                rows = list(csv.DictReader(stream))
+            collection = 'CSV rows excluding header'
+        else:
+            data = json.loads(file.read_text(encoding='utf-8'))
+            rows = data[collection]
+        values = list(rows.values()) if isinstance(rows, dict) else rows
+        if not values:
+            raise ValueError(f'Empty download: {path}')
+        if date_field == 'snapshot.json.date':
+            dates = [snapshot_date]
+            if 'study_status_' + snapshot_date.replace('-', '_') not in values[0]:
+                raise ValueError('Location CSV status date differs from the report')
+        elif date_field == 'date':
+            dates = [data['date']]
+        else:
+            dates = [r.get(date_field) for r in values]
+        present = sorted({date.fromisoformat(d).isoformat() for d in dates if d})
+        if not present or (None in dates and date_field != 'updated'):
+            raise ValueError(f'Missing dates in {path}')
+        name = filename or file.name
+        entry = dict(group=group, title=title, url=BASE+path, filename=name,
+                     citationURL=LIBRARY+'-'+name.replace('.', '-'),
+                     sha256=hashlib.sha256(file.read_bytes()).hexdigest(), collection=collection,
+                     count=len(rows), unit=unit, dateField=date_field, dateMeaning=date_label,
+                     firstDate=present[0], lastDate=present[-1], undatedRows=dates.count(None),
+                     fields=fields)
+        if study_key:
+            ids = set(rows) if study_key == 'object keys' else {r[study_key] for r in values}
+            if not all(ids):
+                raise ValueError(f'Empty study ID in {path}')
+            entry.update(studyKey=study_key, distinctStudies=len(ids))
+        files.append(entry)
+
+    finder = 'Public finder'
+    add(finder, 'study-index.json', 'Study summaries', 'study records', 'studies',
+        'listingChecked', 'Listings checked', {
+            'id': 'Study identifier used across finder files.',
+            'studyStatus': 'Study-wide label. Ask the team about local openings.',
+            'sourceURL': 'Original study source.', 'citationURL': 'Trialwise summary.',
+            'sites': 'Selected locations for the study.'}, 'id')
+    add(finder, 'cancer-trial-hospitals/locations.csv', 'Listed hospitals and sites',
+        'location entries', None, 'listingChecked', 'Listings checked', {
+            'listedName': 'Site label. The same facility may appear in several studies.',
+            'trialId': 'Count unique values to count studies.',
+            'source': 'Original listing.', 'link': 'Directory entry.'},
+        'trialId', 'finder-locations.csv')
+    add(finder, 'trial-sites.json', 'Studies by state or territory', 'study and jurisdiction pairs',
+        'records', 'listingChecked', 'Listings checked', {
+            'trialId': 'Join to id in the study index.',
+            'state': 'Jurisdiction code.', 'sites': 'Listed site names in this jurisdiction.',
+            'source': 'Original listing.'}, 'trialId')
+
+    report = 'Access report snapshot'
+    add(report, REPORT+'locations.csv', 'Map locations', 'location entries', None,
+        'snapshot.json.date', 'Snapshot', {
+            'study_id': 'Count once across the file for the study total.',
+            'reported_postcode': 'Keep leading zeros. Blank means missing or uncertain.',
+            'map_area': 'Group of localities used on the map.',
+            'source': 'Registry record.'}, 'study_id', 'report-locations.csv')
+    add(report, REPORT+'snapshot.json', 'Report studies and map data', 'study records', 'studies',
+        'date', 'Snapshot', {
+            'studies': 'Object keyed by study ID. Each entry includes its registry source.',
+            'columns': 'Field order for each location array.',
+            'locations': 'Each row starts with the study ID. Repeats are expected.'}, 'object keys')
+
+    evidence = 'Research and travel resources'
+    add(evidence, 'cancer-clinical-trials/research.csv', 'Research papers', 'papers', None,
+        'guide_prepared', 'Guides prepared', {
+            'journal_issue_month': 'Journal issue month. First online publication may differ.',
+            'publication_url': 'Original paper.', 'date_source_url': 'Issue date evidence.',
+            'guide_url': 'Plain-language summary.'})
+    add(evidence, REPORT+'marker-evidence.csv', 'Biomarker examples', 'term references', None,
+        'sample_date', 'Examples selected', {
+            'study_id': 'A study may contain several terms.',
+            'registry_section': 'Check the full inclusion or exclusion wording.',
+            'registry_url': 'Registry record.', 'in_summary': 'Term present in the short summary.'},
+        'study_id')
+    add(evidence, REPORT+'travel-support.csv', 'Travel assistance', 'home jurisdictions', None,
+        'source_review', 'Routes checked', {
+            'home': 'Where you live.', 'official_url': 'Government scheme page.',
+            'first_step': 'Starting point. Confirm coverage before booking.'})
+    add(evidence, 'cancer-research.json', 'Evidence behind the cancer guides', 'cancer guides',
+        'pages', 'checked', 'Guides checked', {
+            'trials': 'Selected study summaries.', 'markers': 'Biomarker explanations.',
+            'papers': 'Research summaries. Each of these three groups includes source URLs.'})
+    add(evidence, 'public-guides.json', 'Public page directory', 'pages', 'pages',
+        'updated', 'Page updates where supplied', {
+            'url': 'Canonical page.', 'sources': 'References listed for the page.',
+            'updated': 'Optional page date. Missing dates are unknown.'})
+    return dict(version=1, url=LIBRARY, scope=LIMIT, reuse=REUSE, files=files)
+
+
+def render(data):
+    out = ['<section id="data-library" aria-labelledby="library-title">',
+           '<h2 id="library-title">Open Trialwise Data Library</h2>',
+           '<p class="lead">Choose the finder for study listings or the dated report to reproduce the map. '
+           'The samples overlap.</p>',
+           '<p>'+LIMIT+'</p>']
+    current = None
+    for f in data['files']:
+        if current != f['group']:
+            current = f['group']
+            out.append('<h3>'+current+'</h3>')
+        dates = ' to '.join(dict.fromkeys(date.fromisoformat(f[k]).strftime('%d %b %Y')
+                                          for k in ('firstDate','lastDate')))
+        count = f"{f['count']} {f['unit']}"
+        if 'distinctStudies' in f and f['unit'] != 'study records':
+            count += f" across {f['distinctStudies']} studies"
+        if f['undatedRows']:
+            dates += f" · {f['undatedRows']} undated"
+        title = escape(f['title'])
+        fmt = f['filename'].split('.')[-1].upper()
+        href = f['url'].removeprefix(BASE)
+        href = href[len(REPORT):] if href.startswith(REPORT) else '../'+href
+        definitions = ''.join(f'<dt>{escape(k)}</dt><dd>{escape(v)}</dd>' for k,v in f['fields'].items())
+        anchor = f['citationURL'].split('#')[1]
+        out.append(f"""<div class="library-item" id="{anchor}"><div><strong>{title}</strong>
+<div>{count}</div><small>{f['dateMeaning']} · {dates}</small></div>
+<a href="{href}" download="{f['filename']}" aria-label="Download {title} ({fmt})">{fmt} ↓</a>
+<details><summary>Key fields<span> for {title}</span></summary><dl>{definitions}</dl></details></div>""")
+    out.extend(['<h3>How to check a count</h3>',
+                '<p>In the finder CSV, count distinct <code>trialId</code> values. In the map CSV, use '
+                '<code>study_id</code>. For a state total, filter by state first. A study can appear '
+                'in several states. Location rows do not count unique hospitals.</p>',
+                '<p>'+REUSE+'</p>',
+                '<a href="data-library.json" download>Download file list, counts and SHA-256 checksums (JSON)</a>',
+                '</section>'])
+    return '\n'.join(out)
+
+
+def build_library(site):
+    data = catalogue(site)
+    folder = site / REPORT
+    page = folder / 'index.html'
+    before, body = page.read_text(encoding='utf-8').split(START)
+    _, after = body.split(END)
+    page.write_text(before+START+'\n'+render(data)+'\n'+END+after, encoding='utf-8')
+    (folder/'data-library.json').write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n',
+                                           encoding='utf-8')
+
+
+if __name__ == '__main__':
+    build_library(Path(os.getenv('TW_SITE_DIR', Path(__file__).resolve().parents[1]/'site')))

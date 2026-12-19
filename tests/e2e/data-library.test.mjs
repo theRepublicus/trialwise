@@ -1,0 +1,37 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {launch,openPage} from './harness.mjs'
+
+test('Library works by keyboard, with no scripts, and links separate finder and report evidence',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#observatory',signedIn:false,viewport:{width:320,height:740}})
+  await p.waitForSelector('#chooser')
+  await p.press('.quick a[href="#data-library"]','Enter')
+  await p.waitForURL('**/#data-library')
+  const library=p.locator('#data-library')
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  for(const item of await library.locator('details').all()){
+   await item.locator('summary').press('Enter')
+   assert.ok(await item.locator('dl').isVisible())
+  }
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  assert.deepEqual(requests,[])
+  // Intercepted downloads are cancelled in Chromium. Read the linked bytes through the fixture instead.
+  const manifest=await library.locator('a[href="data-library.json"]').evaluate(async a=>(await fetch(a.href)).json())
+  for(const file of manifest.files){
+   const link=library.locator('a[download="'+file.filename+'"]')
+   await link.focus()
+   const bytes=await link.evaluate(async a=>Array.from(new Uint8Array(await (await fetch(a.href)).arrayBuffer())))
+   assert.equal(createHash('sha256').update(Buffer.from(bytes)).digest('hex'),file.sha256)
+  }
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+  await p.context().route('**/*.js',r=>r.abort())
+  await p.reload()
+  assert.equal(await library.locator('a[download]:visible').count(),manifest.files.length+1)
+  assert.deepEqual(p.reg.external,[])
+ }finally{await browser.close()}
+})

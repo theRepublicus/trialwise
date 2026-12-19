@@ -213,13 +213,16 @@ def build():
         from site_navigation import render
     render(ROOT / "cancer-trial-hospitals" / "index.html")
     if __package__:
+        from .data_library import build_library
         from .public_index import build_index
         from .research_tracker import build_tracker
     else:
+        from data_library import build_library
         from public_index import build_index
         from research_tracker import build_tracker
     build_index(ROOT)
     build_tracker(ROOT,index,data)
     file.write_text(json.dumps(index,ensure_ascii=False,indent=2))
+    build_library(ROOT)
 if __name__=='__main__':
     build()
