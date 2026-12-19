@@ -28,6 +28,23 @@
    }
  })
  const norm=v=>v.toLowerCase().replace(/[^a-z0-9]/g,'')
+ const dateFormat=new Intl.DateTimeFormat('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
+ const regions={NSW:'New South Wales',VIC:'Victoria',TAS:'Tasmania',QLD:'Queensland',WA:'Western Australia',SA:'South Australia',NT:'the Northern Territory',ACT:'the ACT'}
+ function emptyResults(list,selected,term,otherStates){
+   const panel=text(list,'div','','no-trials')
+   const where=region.value?' in '+regions[region.value]:''
+   const cancer=pick.value?' for '+selected.toLowerCase():''
+   text(panel,'h3','No matches'+cancer+where)
+   text(panel,'p','No studies in our selection match these filters. Other trials may be available.')
+   const actions=text(panel,'div','','recovery')
+   if(region.value)button(actions,otherStates?'Check all states ('+otherStates+')':'Check all states',()=>{region.value='';render(true)})
+   if(term)button(actions,'Remove search term',()=>{by('place').value='';render(true)})
+   if(by('recruiting').checked)button(actions,'Show all statuses',()=>{by('recruiting').checked=false;render(true)})
+   const registry=link(actions,'Search ANZCTR →','https://www.anzctr.org.au/TrialSearch.aspx')
+   registry.rel='noreferrer';registry.target='_blank'
+   text(panel,'p','The Australian New Zealand Clinical Trials Registry (ANZCTR) lists more trials. Enter your search there to check its records.')
+   text(panel,'blockquote','Try asking “Are there other trials near me, or could I do some visits locally?”')
+ }
  function render(scroll=false){
    if(history.state?.browse)history.replaceState(null,'')
    active=previous=null
@@ -48,16 +65,19 @@
    by('result-title').textContent=selected+' · '+(region.value||'Australia')
    by('result-count').textContent=results.length+' selected '+(results.length===1?'study':'studies')+(by('recruiting').checked?' · Listed as recruiting':' · All statuses')
    const list=by('browse-list');list.replaceChildren()
-   if(!results.length){
-     text(list,'p','No studies match these filters in this sample. Other trials may exist.')
-     if(region.value)button(list,'Check all states',()=>{region.value='';render()})
-   }
+   by('filter-note').hidden=!by('recruiting').checked
+   if(!results.length)emptyResults(list,selected,term,rows.length)
    for(const r of results.slice(0,limit)){
      const card=text(list,'article','','public-card')
-     text(card,'small',r.studyStatus+' · '+r.id)
+     const meta=text(card,'div','','listing-meta')
+     text(meta,'span',r.studyStatus,'listing-status')
+     const stamp=text(meta,'time','Reviewed '+dateFormat.format(new Date(r.listingChecked)))
+     stamp.dateTime=r.listingChecked
      text(card,'h3',r.name)
+     text(card,'p',r.summary,'plain-summary')
      const first=r.sites[0]
-     text(card,'p',first.name+' · '+first.state+(r.sites.length>1?'  + '+(r.sites.length-1)+' more':''))
+     text(card,'p',first.name+' · '+first.state+(r.sites.length>1?'  + '+(r.sites.length-1)+' more':''),'hospital-name')
+     text(card,'small','Hospital places and eligibility unconfirmed.')
      const actions=text(card,'div','','row-actions')
      const open=button(actions,'View study',()=>{
        const expanding=detail.hidden
@@ -72,24 +92,32 @@
      open.setAttribute('aria-expanded','false')
      button(actions,'Save',()=>bookmark(r),'secondary').setAttribute('aria-label','Save '+r.name)
      const detail=text(card,'div','','study-body');detail.hidden=true
-     text(detail,'p',r.summary)
+     text(detail,'p','Study ID · '+r.id)
      text(detail,'strong','Listed sites matching your filters')
      const ul=text(detail,'ul','')
      for(const site of r.sites)text(ul,'li',site.name+' · '+site.state)
-     text(detail,'small','Listing checked '+r.listingChecked+' · Hospital places unconfirmed')
-     const a=link(detail,'Original study source ↗',r.sourceURL);a.rel='noreferrer';a.target='_blank'
+     text(detail,'strong','Questions for the study team')
+     text(detail,'p','Is my hospital accepting participants? Which test results or previous treatments affect whether I can join?')
+     link(detail,'Questions to print','#visit-questions')
+     const a=link(detail,'Original study source →',r.sourceURL);a.rel='noreferrer';a.target='_blank'
      link(detail,'Cancer guide →','./'+r.slug+'-clinical-trials/#studies')
    }
    if(results.length>limit)button(list,'Show more studies',()=>{const last=limit;limit+=6;render();list.children[last]?.querySelector('button')?.focus()})
    by('guide-links').replaceChildren()
+   text(by('guide-links'),'h3','Helpful next steps')
    if(slug){
      link(by('guide-links'),'Explore the '+selected.toLowerCase()+' guide','./'+slug+'-clinical-trials/')
      button(by('guide-links'),'Find studies by state and status →',()=>openStudyFinder(slug,region.value))
    }
+   link(by("guide-links"),"Compare two studies →","./australian-clinical-trials-report/#observatory")
+   link(by('guide-links'),'Questions for your appointment','#visit-questions')
+   link(by('guide-links'),'Information sources','./how-trialwise-works/')
+   link(by('guide-links'),'Cancer support · 13 11 20','#patient-support')
    if(scroll){by('result-title').focus({preventScroll:true});box.scrollIntoView({block:'start'})}
  }
  async function browse(e){
    e.preventDefault();box.hidden=false;limit=6
+   by('information-from').hidden=true
    if(!data){
      try{
        const response=await fetch('./study-index.json')

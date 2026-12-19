@@ -42,7 +42,7 @@ if (sources) {
     cancelAnimationFrame(frame)
     previous = null
     toggle.setAttribute('aria-label', paused ? 'Start rotation' : 'Pause rotation')
-    if (!paused && !hovering && !document.hidden && !row.contains(document.activeElement))
+    if (!sources.hidden && !paused && !hovering && !document.hidden && !row.contains(document.activeElement))
       frame = requestAnimationFrame(scrollLogos)
   }
   function step(direction) {
@@ -71,6 +71,7 @@ if (sources) {
   row.onpointerleave = () => { hovering = false; update() }
   reduce.onchange = () => { paused = reduce.matches; update() }
   document.addEventListener('visibilitychange', update)
+  new MutationObserver(update).observe(sources,{attributes:true,attributeFilter:['hidden']})
   new ResizeObserver(layout).observe(row)
   layout()
   update()

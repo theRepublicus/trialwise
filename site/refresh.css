@@ -94,3 +94,61 @@
   .rotating .source-window:focus-within::after{display:none}
   .rotating .source-row{will-change:transform}
 }
+
+/* Patient guidance and public study cards */
+@media screen {
+  main .trial-finder h1{font-size:clamp(2.4rem,4.05vw,3.66rem)!important}
+  .check-note .help-link{margin:0 16px 0 0}
+  #information-from[hidden],#filter-note[hidden]{display:none}
+  main .patient-help{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 34px;margin-block:32px;background:#f5e6da;border-radius:20px;scroll-margin:20px}
+  main .patient-help h2{font-size:1.6rem!important;margin:0 0 8px}
+  .patient-help p{max-width:70ch;margin:0;font-size:1.0625rem;line-height:1.5}
+  .patient-help p a{text-decoration:underline;text-underline-offset:3px}
+  .patient-help .phone-link{display:inline-flex;gap:10px;align-items:center;background:#32231f;color:white;padding:14px 22px;border-radius:40px;white-space:nowrap;font-weight:600}
+  #browse-results .result-line{justify-content:space-between}
+  #browse-results .scope-note a{padding:0;margin:0}
+  #browse-results a{color:#80304e;font-weight:520}
+  #browse-results .scope-note,#filter-note{max-width:none;line-height:1.5;margin:6px 0 20px}
+  #filter-note{font-size:1rem;background:#f8ede5;padding:12px 16px;border-radius:12px}
+  #browse-list .public-card{padding:clamp(18px,2vw,30px)}
+  .listing-meta{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;font-size:.9rem;color:#604d46}
+  .listing-status{font-weight:600;color:#703b25;background:#f9ebde;padding:6px 10px;border-radius:8px}
+  #browse-list .public-card h3{margin:18px 0 8px}
+  #browse-list .plain-summary{font-size:1.0625rem;line-height:1.55;margin:0 0 18px;max-width:62ch}
+  .public-card .hospital-name{border-top:1px solid #eddfd6;padding-top:15px;margin:0 0 3px;font-weight:580}
+  .public-card .row-actions{margin-top:18px;gap:12px}
+  .public-card .study-body{padding-top:8px}
+  #browse-list .no-trials{grid-column:1/-1;border:1px solid #dfd2ca;background:white;padding:clamp(20px,3vw,40px);border-radius:18px}
+  .no-trials h3,.no-trials p{margin:0 0 10px;line-height:1.5}
+  .no-trials p{max-width:74ch}
+  .recovery{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin:18px 0}
+  .no-trials blockquote{margin:20px 0 0;padding-left:16px;border-left:3px solid #a24d64;max-width:65ch;font-weight:550}
+  #guide-links{gap:0 22px}
+  #visit-questions{scroll-margin-top:24px}
+  @media(max-width:800px){
+    main .trial-finder h1{font-size:clamp(1.9rem,8.9vw,3rem)!important}
+    .check-note .help-link{margin-bottom:8px}
+    main .patient-help{flex-direction:column;align-items:flex-start;padding:22px;gap:18px;margin-block:20px}
+    #browse-results .result-line h2{font-size:1.6rem!important}
+    #browse-results .result-line{gap:0 12px}
+    #browse-results .result-tools{gap:4px 14px}
+    .listing-meta{font-size:.875rem}
+    .recovery{gap:4px 14px}
+    .no-trials p,.no-trials blockquote{font-size:1rem}
+  }
+}
+@media screen {
+  #browse-results #guide-links{margin:20px 0 0;display:flex;gap:0 22px;align-items:flex-start;padding:22px 26px;background:#f6eee7;border-radius:18px}
+  #browse-results #guide-links:empty{display:none}
+  #browse-results #guide-links h3{font-size:1.2rem!important;width:100%;margin:0 0 6px}
+  #browse-results #guide-links a{margin:0;padding:11px 0;line-height:1.4}
+  @media(min-width:961px){
+    .result-layout:has(#browse-list>:only-child){display:grid;grid-template-columns:minmax(0,1.85fr) minmax(290px,1fr);gap:24px;align-items:start}
+    .result-layout #browse-list:has(>:only-child){grid-template-columns:1fr}
+    #browse-results #browse-list:has(>:only-child)+#guide-links{margin:0;flex-direction:column}
+    #browse-results #browse-list:has(>:only-child)+#guide-links a{width:100%;border-top:1px solid #e1d4cc}
+  }
+  @media(max-width:680px){
+    #browse-results #guide-links{padding:20px;flex-direction:column}
+  }
+}
