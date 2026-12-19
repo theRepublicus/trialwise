@@ -92,12 +92,12 @@ test("Concierge preview, isolated test login and eligibility labels",async()=>{
  const browser=await launch();
  try{
  const p=await openPage(browser,{entry:"",hash:"",signedIn:false});
- await p.locator('header summary').click();await p.locator('header a.concierge').click();
+ await p.locator('header nav').getByText('Concierge',{exact:true}).click();
  await p.locator('#email').fill('sample@example.com');
  await p.locator('#wait button').click();
  await p.locator('#thanks').waitFor();
  await p.locator('#undo').click();
- await p.locator('header a.resume').click();
+ await p.locator('footer').getByText('Saved trials',{exact:true}).click();
  assert.equal(await p.locator('.demoPassword').count(),0);
  await p.getByRole('button',{name:'Try demo'}).click();
  await p.getByRole('button',{name:'View study',exact:true}).first().click();

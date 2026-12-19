@@ -133,7 +133,7 @@ def hospitals(data,index):
     <div class="regions">{jump}</div>
     {body}<div class="twgo"><a class="resume" href="../#locations">Browse by state →</a><a href="../how-trialwise-works/">How we select studies</a><a href="../how-trialwise-works/#privacy">Privacy</a><a href="../how-trialwise-works/#corrections">Corrections</a></div>
     <small>Trialwise · General information pending clinical review. <a href="../trial-sites.json">Study site data (JSON)</a></small></main>
-    <script src="../tools-nav.js"></script><script src="directory.js"></script></body></html>"""
+    <script src="directory.js"></script></body></html>"""
     (folder/'index.html').write_text(page)
     sitemap=ROOT/'sitemap.xml'
     xml=sitemap.read_text()
@@ -207,6 +207,11 @@ def build():
         s=re.sub(r'<script type="application/ld\+json">.*?</script>',lambda m:'<script type="application/ld+json">'+dump(schema)+'</script>',s,count=1)
         page.write_text(public_entry(s,slug))
     hospitals(data,index)
+    if __package__:
+        from .site_navigation import render
+    else:
+        from site_navigation import render
+    render(ROOT / "cancer-trial-hospitals" / "index.html")
     if __package__:
         from .public_index import build_index
         from .research_tracker import build_tracker
