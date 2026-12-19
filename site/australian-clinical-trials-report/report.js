@@ -132,3 +132,65 @@ layout();pipeline()
  compare()
  el('obs-tools').hidden=false
 })()
+
+// Compare areas within this snapshot only. Do not combine the wider public index.
+;(()=>{
+ const first=el('area-one'),second=el('area-two'),category=el('area-cancer')
+ const available=Object.keys(areas).filter(a=>locations.some(r=>r[2]===a)).sort()
+ for(const select of [first,second]){
+   for(const a of available)select.add(new Option(a+' · '+areas[a][0],a))
+ }
+ first.value='Sydney'
+ second.value='Melbourne'
+ for(const label of [...new Set(Object.values(studies).map(s=>s.cancer))].sort())
+   category.add(new Option(label,label))
+ function item(parent,tag,content){
+   const node=document.createElement(tag)
+   node.textContent=content
+   parent.append(node)
+   return node
+ }
+ function compareAreas(){
+   const a=first.value,b=second.value
+   const holder=el('area-lists')
+   holder.replaceChildren()
+   const rows=locations.filter(r=>!category.value||studies[r[0]].cancer===category.value)
+   const unmapped=rows.filter(r=>!available.includes(r[2])).length
+   const noPostcode=rows.filter(r=>!r[4]).length
+   el('area-scope').textContent=unmapped+' of '+rows.length+' location rows lack a map area. '+noPostcode+' of '+rows.length+' lack a reliable postcode. Area counts include rows with a known area even when the postcode is missing.'
+   if(a===b){
+     el('area-summary').textContent='Choose two different areas.'
+     return
+   }
+   const idsFor=area=>new Set(rows.filter(r=>r[2]===area).map(r=>r[0]))
+   const left=idsFor(a),right=idsFor(b)
+   const shared=[...left].filter(id=>right.has(id))
+   const count=left.size+right.size-shared.length
+   el('area-summary').textContent=count+' distinct '+(count===1?'study':'studies')+' across these areas · '+a+' '+left.size+' · '+b+' '+right.size
+   function group(title,ids,places){
+     const box=item(holder,'div','')
+     item(box,'h3',title+' ('+ids.length+')')
+     if(!ids.length)item(box,'p','No listings in this sample.')
+     for(const id of ids){
+       const study=studies[id]
+       const detail=item(box,'details','')
+       item(detail,'summary',study.title)
+       for(const place of places){
+         item(detail,'strong',place)
+         const list=item(detail,'ul','')
+         for(const site of new Set(rows.filter(r=>r[0]===id&&r[2]===place).map(r=>r[5])))
+           item(list,'li',site)
+       }
+       const link=item(detail,'a',id+' · Registry source ↗')
+       link.href=study.source
+       link.rel='noreferrer'
+     }
+   }
+   group('Both areas',shared,[a,b])
+   group(a+' only',[...left].filter(id=>!right.has(id)),[a])
+   group(b+' only',[...right].filter(id=>!left.has(id)),[b])
+ }
+ for(const select of [first,second,category])select.onchange=compareAreas
+ compareAreas()
+ el('area-picker').hidden=false
+})()

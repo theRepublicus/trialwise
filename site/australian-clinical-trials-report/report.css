@@ -113,3 +113,12 @@
 .ask,.ask details{scroll-margin-top:155px}
 #estimate{font-size:17px}
 @media print{#trip{display:block}#trip form,#trip summary{display:none}}
+
+.area-fields,#area-lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#area-summary{font-weight:600;color:#155c52}
+#area-lists>div{padding:18px;border:1px solid #dfcfc4;border-radius:16px;overflow-wrap:anywhere}
+#area-lists h3{margin:0 0 10px;line-height:1.2}
+#area-lists summary{min-height:44px}
+#area-lists strong,#area-scope{display:block;margin-top:14px}
+#area-lists ul{padding-left:20px}
+@media(max-width:800px){.area-fields,#area-lists{grid-template-columns:1fr}}

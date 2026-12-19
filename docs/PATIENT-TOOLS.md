@@ -21,3 +21,9 @@ Review secondary IDs and duplicate registrations across ANZCTR, NCT and cooperat
 - Enquiries are local drafts. Patients can look up contacts at the study source. No personal information is required.
 - The calculator uses return trips times cost per trip plus total nights times nightly cost. It links to the home jurisdiction scheme. It makes no reimbursement or eligibility calculation.
 - Research assistant topics return existing source-linked text. Where a browser reports a locally available LanguageModel, an optional English question is routed to one of four topics. Generated text is never displayed. Unsupported browsers keep topic selection. No hosted AI provider or patient profile is used.
+
+## Registry screening after import
+
+Run `python3 scripts/screen_registry.py /tmp/trialwise-review-NEW.json /tmp/trialwise-screen-NEW.json` using a fresh destination outside the repository. The screen fetches primary registry fields for all candidate and public NCT IDs and fails on an incomplete response. It compares primary, organisation and secondary identifiers after normalisation (six or more alphanumeric characters including a digit). An overlap needs investigation. Short codes, aliases and registrations without shared identifiers still need manual review.
+
+The first queue contains records with a cancer-related term in the title or conditions, recruiting study status, a named Australian site labelled recruiting, no detected identifier collision and a registry update posted within 90 days. This window is a prioritisation choice only. It does not date a site's last confirmation. Review each candidate against the Australian register, site or sponsor and available protocol information before any publication. Keep raw candidates and draft decisions outside the public site.
