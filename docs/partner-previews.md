@@ -16,3 +16,14 @@ Use the logos only for the approved previews. Keep the Trialwise attribution, pr
 ## Testing
 
 Run node --test partners.test.mjs from tests/e2e with its dependencies and browser installed. Check the live standalone pages and the embedded previews on a narrow screen. Test that saved items clear on reload and that an empty result offers a broader search.
+
+## Review before publishing
+
+Use the [printable checklist](https://trialwise.com.au/partners/#review) on the proposed host page. The supplied block puts a plain breast cancer guide link outside and before the frame. Keep that link when editing the block. If the host strips the frame or its content security policy disallows it, use a standalone link instead of weakening site protections.
+
+- Test with a fictional selection. Check the visible Trialwise attribution, initial study focus and access to the original source, privacy and corrections. Filters and saves are temporary. A separate page opens a fresh finder.
+- Use a labelled frame and test keyboard entry and exit in both directions. See [W3C H64](https://www.w3.org/WAI/WCAG22/Techniques/html/H64) and [No Keyboard Trap](https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html).
+- The [iframe referrer policy](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#referrerpolicy) controls what the host sends when loading the frame. Static files and the public index still load from Trialwise. Confirm that the host adds no tracking parameters, event listeners that capture member choices or session replay.
+- For a deployment review record only the public URL, date, browser, viewport, check that failed and any public study ID involved. Do not capture member sessions. A test frame is not evidence of an external installation, referral or endorsement.
+
+Run both partner suites from tests/e2e with `node --test partners.test.mjs partner-install.test.mjs`. The second suite mounts the copied HTML on a separate fixture origin and tests a blocked frame. It never publishes to another site.
