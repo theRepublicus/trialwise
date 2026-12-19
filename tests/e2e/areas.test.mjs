@@ -36,3 +36,54 @@ test('Area explorer counts each registry ID once, keeps area choices local and l
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('Print the selected areas with each source once, then restore the report',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#areas',signedIn:false,viewport:{width:320,height:800}})
+  const button=p.locator('#print-areas'),sheet=p.locator('#area-sheet')
+  await button.waitFor()
+  const {locations,studies}=await p.evaluate(()=>JSON.parse(document.getElementById('dataset').textContent))
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  for(const [a,b,cancer] of [['Sydney','Melbourne',''],['Sydney','Melbourne','Brain cancer'],['Darwin','Sydney','Brain cancer']]){
+   await p.selectOption('#area-one',a)
+   await p.selectOption('#area-two',b)
+   await p.selectOption('#area-cancer',cancer)
+   const sample=Object.keys(studies).filter(id=>!cancer||studies[id].cancer===cancer)
+   const rows=locations.filter(r=>sample.includes(r[0])&&[a,b].includes(r[2]))
+   const ids=[...new Set(rows.map(r=>r[0]))]
+   const sites=(id,area)=>[...new Set(rows.filter(r=>r[0]===id&&r[2]===area).map(r=>r[5]))]
+   const shared=ids.filter(id=>sites(id,a).length&&sites(id,b).length)
+   await p.locator('#area-lists summary').first().press('Enter')
+   await button.press('Enter')
+   await p.emulateMedia({media:'print'})
+   assert.ok(await sheet.isVisible())
+   assert.equal(await p.locator('main>section:visible').count(),1)
+   assert.ok(await p.locator('#area-picker').isHidden())
+   const text=await sheet.innerText()
+   assert.match(text,/19 December 2026/)
+   assert.ok(text.includes(cancer||'All cancer categories'))
+   assert.ok(text.includes(ids.length+' of '+sample.length+' in this selection · '+shared.length+' listed in both'))
+   const records=await sheet.locator('tbody tr').evaluateAll(trs=>trs.map(tr=>{
+     const link=tr.querySelector('th a')
+     return [link.textContent,link.href,...Array.from(tr.querySelectorAll('td'),td=>Array.from(td.children,div=>div.textContent))]
+   }))
+   assert.deepEqual(records.sort(),ids.map(id=>[id,studies[id].source,sites(id,a),sites(id,b)]).sort())
+   await p.evaluate(()=>window.dispatchEvent(new Event('afterprint')))
+   assert.ok(await sheet.isHidden())
+   assert.equal(await sheet.locator('tr').count(),0)
+   await p.emulateMedia({media:'screen'})
+   assert.equal(await p.locator('#area-lists details[open]').count(),1)
+   assert.equal(await p.inputValue('#area-cancer'),cancer)
+  }
+  await p.selectOption('#area-two','Orange')
+  assert.ok(await button.isHidden())
+  await p.selectOption('#area-two','Darwin')
+  assert.ok(await button.isHidden())
+  assert.equal(await p.evaluate(()=>window.__printed),3)
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})

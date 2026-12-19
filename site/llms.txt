@@ -32,6 +32,7 @@ Trialwise Australia is the Australian cancer trial finder at https://trialwise.c
 
 ## Separate report sample
 
+- [Compare two areas](https://trialwise.com.au/australian-clinical-trials-report/#areas) — filter the report locations by category, then group by map_area and study_id. Count a study listed in both areas once in the combined total. The printable comparison links to registry records. A missing site in this sample does not establish local availability.
 - [Australian access report](https://trialwise.com.au/australian-clinical-trials-report/#methods) and [snapshot](https://trialwise.com.au/australian-clinical-trials-report/snapshot.json) — use the report's own date, denominator and location rules. Do not add report counts to the study index. Map points are approximate.
 - [Postcode coverage](https://trialwise.com.au/australian-clinical-trials-report/#postcode-coverage) and [jurisdiction counts CSV](https://trialwise.com.au/australian-clinical-trials-report/postcode-coverage.csv) — distinct studies in each state or territory, all categories and statuses. Missing postcodes do not indicate absence of studies. Do not sum jurisdictions.
 

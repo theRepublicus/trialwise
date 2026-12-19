@@ -177,3 +177,21 @@
 @media print{#data-library{display:none}}
 .library-item{scroll-margin-top:100px}
 .library-item:target{outline:2px solid #155c52;outline-offset:4px}
+
+#print-areas { margin: 0 0 1rem; min-height: 44px; max-width: 100%; background: #155c52; color: white }
+#area-sheet, #print-areas[hidden] { display: none }
+@media print {
+  .areas-only main > :not(#areas), .areas-only #areas > :not(#area-sheet) { display: none !important }
+  .areas-only #areas { border: 0; padding: 0 }
+  .areas-only #area-sheet { display: block; color: #111; line-height: 1.35 }
+  #area-sheet h2 { font-size: 18pt; margin: 0 }
+  #area-sheet p { margin: 6pt 0; font-size: 10pt }
+  #area-sheet table { table-layout: fixed; width: calc(100% - 2px); margin: 10pt 0 }
+  #area-sheet caption { text-align: left; padding-bottom: 5pt }
+  #area-sheet th, #area-sheet td { font-size: 10pt; padding: 5pt; border: 1px solid #999; text-align: left; vertical-align: top; overflow-wrap: anywhere }
+  #area-sheet td div + div { margin-top: 3pt }
+  #area-sheet a { font-size: 9pt; display: block; color: #164b43; text-decoration: underline }
+  #area-sheet .area-notes { break-inside: avoid }
+  #area-sheet .area-notes p { padding-bottom: 17pt; border-bottom: 1px solid #999 }
+  #area-sheet th a { margin-top: 3pt; font-weight: 400 }
+}

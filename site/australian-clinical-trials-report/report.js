@@ -1,5 +1,5 @@
 const areas={"Sydney":["NSW",567.3,382.9],"Orange":["NSW",539.1,374.2],"Albury":["NSW",509.8,416.2],"Wollongong":["NSW",563.1,391.4],"Newcastle":["NSW",575.1,368.9],"Lismore":["NSW",595.2,307.1],"Canberra":["ACT",539.5,404.2],"Darwin":["NT",294.5,61.9],"Melbourne":["VIC",483.7,442.2],"Ballarat":["VIC",468.8,438.4],"Geelong":["VIC",475.6,447.2],"Shepparton":["VIC",489.6,420.7],"Traralgon":["VIC",504.8,447.8],"Townsville":["QLD",508.5,163.9],"Brisbane":["QLD",591.8,287.0],"Gold Coast":["QLD",596.8,295.0],"Sunshine Coast":["QLD",592.6,274.8],"Gympie":["QLD",586.8,267.9],"Adelaide":["SA",398.4,398.9],"Perth":["WA",93.7,354.2],"Launceston":["TAS",512.9,496.6],"Hobart":["TAS",515.4,518.2]};
-const el=id=>document.getElementById(id),{studies,locations}=JSON.parse(el('dataset').textContent)
+const el=id=>document.getElementById(id),{studies,locations,date:snapshotDate}=JSON.parse(el('dataset').textContent)
 const distinct=rows=>new Set(rows.map(r=>r[0])).size
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
@@ -135,6 +135,7 @@ layout();pipeline()
 
 // Compare areas within this snapshot only. Do not combine the wider public index.
 ;(()=>{
+ const printButton=el('print-areas'),sheet=el('area-sheet')
  const first=el('area-one'),second=el('area-two'),category=el('area-cancer')
  const available=Object.keys(areas).filter(a=>locations.some(r=>r[2]===a)).sort()
  for(const select of [first,second]){
@@ -150,8 +151,52 @@ layout();pipeline()
    parent.append(node)
    return node
  }
+ // Build the print table on demand so unopened screen details remain untouched.
+ function printAreas(a,b,rows,ids,sharedCount){
+   const date=new Intl.DateTimeFormat('en-AU',{dateStyle:'long',timeZone:'UTC'}).format(new Date(snapshotDate))
+   const sample=Object.values(studies).filter(s=>!category.value||s.cancer===category.value)
+   sheet.replaceChildren()
+   item(sheet,'h2','Trialwise Australia · '+a+' and '+b)
+   item(sheet,'p',(category.value||'All cancer categories')+' · ANZCTR snapshot · '+date)
+   item(sheet,'p','Studies across the two areas · '+ids.length+' of '+sample.length+' in this selection · '+sharedCount+' listed in both')
+   item(sheet,'p','This report covers '+Object.keys(studies).length+' selected studies across all statuses. It cannot confirm local openings or eligibility. A dash means no site listed in that area in this sample.')
+   const table=item(sheet,'table','')
+   item(table,'caption','Listed sites by study · Open a study ID for its registry record')
+   const head=item(item(table,'thead',''),'tr','')
+   for(const label of ['Study and source',a+' · '+areas[a][0],b+' · '+areas[b][0]])
+     item(head,'th',label).scope='col'
+   const body=item(table,'tbody','')
+   for(const id of ids){
+     const tr=item(body,'tr','')
+     const study=item(tr,'th',studies[id].title)
+     study.scope='row'
+     const link=item(study,'a',id)
+     link.href=studies[id].source
+     link.rel='noreferrer'
+     for(const area of [a,b]){
+       const sites=new Set(rows.filter(r=>r[0]===id&&r[2]===area).map(r=>r[5]))
+       const cell=item(tr,'td',sites.size?'':'—')
+       for(const site of sites)item(cell,'div',site)
+     }
+   }
+   const notes=item(sheet,'div','')
+   notes.className='area-notes'
+   item(notes,'h3','Questions for the study team')
+   for(const question of ['Which sites are accepting people for my group?', 'Which visits need travel and which campus would I visit?', 'Which costs are covered and what would I pay?'])
+     item(notes,'p',question)
+   const url='https://trialwise.com.au/australian-clinical-trials-report/#areas'
+   item(notes,'a',url).href=url
+   document.body.classList.add('areas-only')
+   window.print()
+ }
+ window.addEventListener('afterprint',()=>{
+   document.body.classList.remove('areas-only')
+   sheet.replaceChildren()
+ })
  function compareAreas(){
    const a=first.value,b=second.value
+   printButton.hidden=true
+   printButton.onclick=null
    const holder=el('area-lists')
    holder.replaceChildren()
    const rows=locations.filter(r=>!category.value||studies[r[0]].cancer===category.value)
@@ -186,9 +231,15 @@ layout();pipeline()
        link.rel='noreferrer'
      }
    }
+   const leftOnly=[...left].filter(id=>!right.has(id))
+   const rightOnly=[...right].filter(id=>!left.has(id))
    group('Both areas',shared,[a,b])
-   group(a+' only',[...left].filter(id=>!right.has(id)),[a])
-   group(b+' only',[...right].filter(id=>!left.has(id)),[b])
+   group(a+' only',leftOnly,[a])
+   group(b+' only',rightOnly,[b])
+   if(count){
+     printButton.hidden=false
+     printButton.onclick=()=>printAreas(a,b,rows,[...shared,...leftOnly,...rightOnly],shared.length)
+   }
  }
  for(const select of [first,second,category])select.onchange=compareAreas
  compareAreas()
