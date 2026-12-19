@@ -111,3 +111,35 @@ test("Public appointment list is temporary, state-specific and printable on mobi
     await browser.close();
   }
 });
+
+test("Exact location labels lead to the right dated study even after a conflicting search", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry:"cancer-trial-hospitals/", signedIn:false,
+      hash:"#location-evidence", viewport:{width:320,height:800}, reducedMotion:"reduce"});
+    const {records} = await p.evaluate(async url => (await fetch(url)).json(), BASE + "trial-sites.json");
+    const index = p.locator("#location-evidence");
+    const actual = await index.locator("dd a").evaluateAll(links => links.map(a =>
+      a.closest("dd").previousElementSibling.textContent + a.hash));
+    assert.deepEqual(actual.sort(), records.flatMap(r => r.sites.map(s => s + new URL(r.link).hash)).sort());
+    await p.fill("#find", "NSW");
+    await index.locator(":scope > summary").press("Enter");
+    await index.locator("details summary").filter({hasText:"VIC"}).press("Enter");
+    for (const width of [320,390]) {
+      await p.setViewportSize({width,height:800});
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    }
+    const target = records.find(r => r.sites.includes("Austin Health"));
+    const hash = new URL(target.link).hash;
+    await index.locator('a[href="' + hash + '"]').first().press("Enter");
+    await p.waitForURL(BASE + "cancer-trial-hospitals/" + hash);
+    assert.equal(await p.inputValue("#find"), "");
+    assert.ok(await p.locator("article:target").isVisible());
+    assert.equal(await p.locator("article:target small a").getAttribute("href"), target.source);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.reg.external, []);
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});

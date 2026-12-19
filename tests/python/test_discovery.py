@@ -78,6 +78,21 @@ class Discovery(unittest.TestCase):
         self.assertEqual(doc.schemas[0]["isPartOf"]["@id"],ROOT+"#website")
         self.assertIn(ROOT+"concierge/",(SITE/"llms.txt").read_text())
 
+    def test_location_evidence(self):
+        import csv
+        records = json.loads((SITE/'trial-sites.json').read_text())['records']
+        folder = SITE/'cancer-trial-hospitals'
+        with (folder/'locations.csv').open(encoding='utf-8', newline='') as stream:
+            rows = list(csv.DictReader(stream))
+        fields = ('state', 'trialId', 'cancer', 'listingChecked', 'siteAvailability', 'source', 'link')
+        self.assertCountEqual(
+            [(row['listedName'], *(row[k] for k in fields)) for row in rows],
+            [(name, *(r[k] for k in fields)) for r in records for name in r['sites']])
+        self.assertEqual(len(rows), len({(r['trialId'],r['state'],r['listedName']) for r in rows}))
+        html = (folder/'index.html').read_text()
+        self.assertIn(f'{len(rows)} location entries across {len(set(r["trialId"] for r in rows))} selected studies', html)
+        self.assertIn('locations.csv', Document(html).links)
+
     def test_hospital_directory(self):
         from html import unescape
         directory=json.loads((SITE/'trial-sites.json').read_text())

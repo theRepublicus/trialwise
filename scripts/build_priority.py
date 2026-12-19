@@ -1,7 +1,7 @@
 """Run after updating site/cancer-research.json. Regenerate public HTML and the discovery index."""
 from html import escape as h
 from pathlib import Path
-import json, os, re
+import csv, json, os, re
 from datetime import date
 ROOT=Path(os.getenv('TW_SITE_DIR',Path(__file__).resolve().parents[1]/'site'))
 BASE='https://trialwise.com.au/'
@@ -24,6 +24,39 @@ def marker(m):
 def paper(r):
     lines=''.join(f'<h4>{label}</h4><p>{h(r[key])}</p>' for label,key in [('What did researchers test?','experiment'),('What did they find?','result'),('What could this mean for my care?','meaning')])
     return f"""<div class="record paper" id="paper-{anchor(r['name'])}"><span class="eyeline">Published {int(r['year'])}</span><h3>{h(r['name'])}</h3>{lines}{ref(r,'Read the paper')}</div>"""
+def location_index(rows, folder):
+    """Group by exact public label and state. A service may span campuses."""
+    groups = {}
+    for row in rows:
+        for site in row['sites']:
+            groups.setdefault((row['state'], site), []).append(row)
+    fields = ['trialId', 'cancer', 'listingChecked', 'siteAvailability', 'source', 'link']
+    sections = []
+    with (folder/'locations.csv').open('w', encoding='utf-8', newline='') as stream:
+        out = csv.writer(stream, lineterminator='\n')
+        out.writerow(['state', 'listedName', *fields])
+        for state in sorted({key[0] for key in groups}):
+            names = sorted(name for code, name in groups if code == state)
+            sections.append(f'<details><summary>{state} · {len(names)} listed {"names" if len(names)!=1 else "name"}</summary><dl>')
+            for name in names:
+                sections.append(f'<dt>{h(name)}</dt><dd>')
+                for row in groups[state, name]:
+                    out.writerow([state, name, *(row[field] for field in fields)])
+                    target = h(row['link'].split('#')[1])
+                    sections.append(f'<a href="#{target}">{h(row["cancer"])} · {h(row["trialId"])}</a>')
+                sections.append('</dd>')
+            sections.append('</dl></details>')
+    studies = len({row['trialId'] for row in rows})
+    total = sum(map(len, groups.values()))
+    return f"""<details id="location-evidence">
+    <summary>Browse by listed hospital or service</summary>
+    <p>Choose a state or territory, then a study to see its source and check date. This list includes all locations in our sample, even when you use the search box.</p>
+    <p>Similar names may refer to the same place. A service may cover several campuses. Ask the study team which campus you would visit and whether it is taking participants for your group.</p>
+    {''.join(sections)}
+    <p><a download href="locations.csv">Download location evidence (CSV)</a></p>
+    <small>{total} location entries across {studies} selected studies. Each row pairs a study with a listed name and state or territory. Names are kept as recorded in the directory. These totals do not count unique hospitals or available places.</small>
+    </details>"""
+
 def hospitals(data,index):
     directory='cancer-trial-hospitals/'
     url=BASE+directory
@@ -64,7 +97,7 @@ def hospitals(data,index):
         for x in items:
             when=date.fromisoformat(x['listingChecked']).strftime('%d %b %Y')
             names=' · '.join(map(h,x['sites']))
-            body+=f"""<article id="{x['link'].split('#')[1]}">
+            body+=f"""<article tabindex="-1" id="{x['link'].split('#')[1]}">
             <div class="meta"><b>{h(x['cancer'])}</b><span>{h(x['studyStatus'])}</span></div>
             <h3><a href="{h('../'+x['study'][len(BASE):])}">{h(x['name'])} →</a></h3>
             <p>{names}</p><small>{h(x['trialId'])} · <a href="{h(x['source'])}" rel="noreferrer">Source</a> · Checked {when}</small>
@@ -83,6 +116,7 @@ def hospitals(data,index):
     <p>{scope}</p>
     <div hidden id="filter"><label for="find">State, hospital, cancer or trial ID</label><input id="find" type="search" placeholder="Search listings" autocomplete="off">
     <div role="status" id="count"></div></div>
+    {location_index(rows, folder)}
     <details id="appointment-list" hidden>
       <summary>Appointment list (<span id="appointment-count">0</span>)</summary>
       <p>Choose listings for your care team. No account needed; selections clear on reload.</p>

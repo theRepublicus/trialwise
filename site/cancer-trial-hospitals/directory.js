@@ -31,6 +31,10 @@
   q.oninput = filter;
   function resetSearch() { q.value = ''; filter(); }
   document.querySelector('.regions').onclick = resetSearch;
+  // Reveal the target before native fragment navigation, even for a repeated link.
+  by('location-evidence')?.addEventListener('click', event => {
+    if (event.target.closest('a[href^="#"]')) resetSearch();
+  });
   addEventListener('hashchange', resetSearch);
   by('filter').hidden = false;
 

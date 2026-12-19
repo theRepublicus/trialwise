@@ -102,3 +102,19 @@
   .hospitals #appointment-sheet h2 { display: block; font-size: 20pt; margin: 0 0 12px; }
   .hospitals #appointment-rows { padding-left: 22px; }
 }
+
+#location-evidence {
+  border-block: 1px solid #decfc4;
+  padding: 4px 0;
+}
+#location-evidence summary {
+  padding: 13px 4px;
+  font-weight: 650;
+  cursor: pointer;
+}
+#location-evidence details { border-top: 1px solid #decfc4 }
+#location-evidence dl { margin: 0 0 12px }
+#location-evidence dt { padding: 12px; background: #f8f3ef; font-weight: 600 }
+#location-evidence dd { margin: 0 0 12px }
+#location-evidence dd a { display: block; line-height: 1.5; padding: 10px 12px }
+#location-evidence small { display: block; margin-bottom: 16px; line-height: 1.5 }
