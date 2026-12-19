@@ -1,0 +1,25 @@
+<!doctype html><html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src https://*.google-analytics.com https://www.googletagmanager.com">
+<title>Trialwise homepage</title></head><body style="min-height:10000px">
+<script>
+(() => {
+  // Keep automatic measurement away from the page's forms, links and history.
+  const home = 'https://trialwise.com.au/';
+  if (parent === window || parent !== top || parent.location.href !== home ||
+      location.href !== home + 'homepage-metrics.html' || navigator.globalPrivacyControl ||
+      localStorage.getItem('tw.homepageAnalytics.v1') !== 'yes') return;
+  window.dataLayer = [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',
+    ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('set',{page_location:home,page_title:'Trialwise homepage',page_referrer:'',
+    allow_google_signals:false,allow_ad_personalization_signals:false});
+  dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PD7XP3HV';
+  document.head.append(script);
+})();
+</script></body></html>
