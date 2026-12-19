@@ -7,6 +7,21 @@ SITE = Path(__file__).resolve().parents[2] / "site"
 
 
 class PublicEntrypoints(unittest.TestCase):
+    def test_public_catalogue(self):
+        from scripts.public_index import make, reader_text
+        data=make(SITE)
+        body=(SITE/'llms-full.txt').read_text()
+        self.assertEqual(body,reader_text(data))
+        self.assertIn(data['indexURL'].replace('study-index.json','llms-full.txt'),(SITE/'llms.txt').read_text())
+        self.assertEqual(body.count('### '),data['studyCount'])
+        for row in data['studies']:
+            block=body.split('### '+row['id']+' | ',1)[1].split('### ',1)[0]
+            for key in ('sourceURL','citationURL','listingChecked','studyStatus'):
+                self.assertIn(row[key],block)
+            self.assertIn('eligibility are unconfirmed',block)
+            for place in row['sites']:
+                self.assertIn(place['name'],block)
+
     def test_browse_before_demo(self):
         for slug in json.loads((SITE/'cancer-research.json').read_text())['pages']:
             with self.subTest(slug=slug):

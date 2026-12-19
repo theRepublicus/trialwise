@@ -1,0 +1,363 @@
+# Trialwise Australia | Selected cancer studies
+
+Selected public examples only. Status applies to the study. Site availability, cohort openings and individual eligibility are unconfirmed. No complete national coverage.
+Read each status as of its listing check. Confirm current openings with the study team.
+Methods: https://trialwise.com.au/how-trialwise-works/
+Corrections: https://trialwise.com.au/how-trialwise-works/#corrections
+Structured records: https://trialwise.com.au/study-index.json
+
+## Bowel cancer
+https://trialwise.com.au/bowel-cancer-clinical-trials/#studies
+
+### NCT07221357 | ROSETTA CRC-203 · First treatment for advanced bowel cancer
+This trial compares pumitamig with bevacizumab, each given with chemotherapy, for bowel cancer that has returned or spread and cannot be cured with surgery. The study excludes known BRAF V600E, dMMR or MSI-high tumours.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- NSW: Chris O’Brien Lifehouse / Liverpool Hospital / Westmead Hospital
+- QLD: Sunshine Coast University Hospital / Royal Brisbane and Women’s Hospital
+Source: https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24365&isClinicalTrial=True
+Trialwise summary: https://trialwise.com.au/bowel-cancer-clinical-trials/#nct07221357
+
+### NCT07659795 | VS-7375 for bowel cancer with KRAS G12D
+Researchers are testing a tablet that targets KRAS G12D in adults whose bowel cancer has spread. Some groups also receive an antibody treatment or chemotherapy. Previous treatment affects which group the team can consider.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- NSW: Macquarie University Hospital / Calvary Mater Newcastle
+- QLD: Icon Cancer Centre Townsville
+- SA: Icon Cancer Centre Adelaide
+- TAS: Icon Cancer Centre Hobart
+Source: https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25142&isClinicalTrial=True
+Trialwise summary: https://trialwise.com.au/bowel-cancer-clinical-trials/#nct07659795
+
+## Brain cancer
+https://trialwise.com.au/brain-cancer-clinical-trials/#studies
+
+### ACTRN12619001735145 | FIG · FET-PET imaging for glioblastoma
+Researchers are checking whether adding a specialised PET scan to MRI helps plan radiotherapy and distinguish tumour growth from changes caused by treatment.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- ACT: Canberra Hospital
+- NSW: Liverpool Hospital
+- SA: Royal Adelaide Hospital
+- VIC: Austin Hospital
+Source: https://anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=12619001735145
+Trialwise summary: https://trialwise.com.au/brain-cancer-clinical-trials/#actrn12619001735145
+
+### ACTRN12623000096651 | LUMOS2 · Treatment for recurrent glioma
+This trial uses tumour testing to guide treatment for people whose grade 2 or 3 IDH-mutant glioma has returned. Researchers check whether the tumour remains stable after six months.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- NSW: Royal North Shore Hospital
+- QLD: Princess Alexandra Hospital
+- TAS: Royal Hobart Hospital
+- VIC: Peter MacCallum Cancer Centre
+- WA: Sir Charles Gairdner Hospital
+Source: https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=384830
+Trialwise summary: https://trialwise.com.au/brain-cancer-clinical-trials/#actrn12623000096651
+
+## Breast cancer
+https://trialwise.com.au/breast-cancer-clinical-trials/#studies
+
+### NCT05866458 | ROSALIE
+Can some women safely avoid breast radiotherapy? Researchers are following women with early breast cancer whose surgery after chemotherapy found no remaining invasive cancer.
+Study status: Check with team (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- NSW: Liverpool Hospital / Westmead Hospital
+- QLD: Princess Alexandra Hospital
+- VIC: St Vincent’s Hospital Melbourne
+- WA: Royal Perth Hospital
+Source: https://www.breastcancertrials.org.au/trials/rosalie/
+Trialwise summary: https://trialwise.com.au/breast-cancer-clinical-trials/#nct05866458
+
+### NCT07413939 | BREnnA
+For previously treated, advanced HER2-positive breast cancer, researchers are comparing a new medicine called RO7771950 with tucatinib. Both groups also receive trastuzumab and capecitabine.
+Study status: Check with team (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- VIC: Peter MacCallum Cancer Centre
+Source: https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials
+Trialwise summary: https://trialwise.com.au/breast-cancer-clinical-trials/#nct07413939
+
+## Cervical cancer
+https://trialwise.com.au/cervical-cancer-clinical-trials/#studies
+
+### NCT03635567 | KEYNOTE-826 · Immunotherapy with chemotherapy
+This completed study compared pembrolizumab with placebo alongside chemotherapy for cervical cancer that persisted, returned or spread. It has finished enrolling participants.
+Study status: Completed (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- NSW: Royal North Shore Hospital
+- QLD: Mater Cancer Care Centre
+- SA: Flinders Medical Centre
+- WA: St John of God Subiaco Hospital
+Source: https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=17938&isClinicalTrial=True
+Trialwise summary: https://trialwise.com.au/cervical-cancer-clinical-trials/#nct03635567
+
+### NCT06330064 | IDeate-PanTumor02 · Cancer that has returned or spread
+Researchers are testing ifinatamab deruxtecan in several cancers, including cervical cancer. They are checking tumour response and side effects. Ask whether the cervical cancer group is open at your hospital.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- NSW: Blacktown Hospital
+- QLD: Princess Alexandra Hospital
+- WA: St John of God Subiaco Hospital
+Source: https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=22773&isClinicalTrial=True
+Trialwise summary: https://trialwise.com.au/cervical-cancer-clinical-trials/#nct06330064
+
+## Kidney cancer
+https://trialwise.com.au/kidney-cancer-clinical-trials/#studies
+
+### ANZUP 1606 | RAMPART · Immunotherapy after kidney cancer surgery
+Researchers are following people at intermediate or high risk of cancer returning after surgery. They compared monitoring alone with durvalumab given alone or with tremelimumab. Australian enrolment has closed.
+Study status: In follow-up, not recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- NSW: Concord Repatriation General Hospital
+- QLD: Sunshine Coast University Hospital
+- SA: Royal Adelaide Hospital
+- VIC: Box Hill Hospital
+Source: https://anzup.org.au/clinical-trial/rampart/
+Trialwise summary: https://trialwise.com.au/kidney-cancer-clinical-trials/#anzup-1606
+
+### NCT07489495 | LITESPARK-034 · A medicine combination for advanced kidney cancer
+For people with previously treated advanced RCC with a clear cell component, researchers are testing whether adding zanzalintinib to belzutifan controls the cancer for longer than belzutifan alone.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- QLD: Princess Alexandra Hospital
+- VIC: Peter MacCallum Cancer Centre
+- WA: Fiona Stanley Hospital
+Source: https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24885&isClinicalTrial=True
+Trialwise summary: https://trialwise.com.au/kidney-cancer-clinical-trials/#nct07489495
+
+## Leukaemia
+https://trialwise.com.au/leukaemia-clinical-trials/#studies
+
+### ACTRN12623000900617 | ADAPT · First treatment for acute myeloid leukaemia
+Researchers are studying how to adapt treatment for people starting venetoclax and azacitidine for newly diagnosed AML. The aim is to help remission last longer.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- VIC: Peter MacCallum Cancer Centre / Monash Medical Centre, Clayton / Austin Hospital
+Source: https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=385534&isReview=true
+Trialwise summary: https://trialwise.com.au/leukaemia-clinical-trials/#actrn12623000900617
+
+### ACTRN12625000824460 | INTERCEPT · PHI-101 for AML with an FLT3 gene change
+This part of INTERCEPT tests the safety and effects of PHI-101 when sensitive tests show signs of leukaemia after treatment. The team checks the FLT3 result and changes in MRD over time.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- VIC: Peter MacCallum Cancer Centre / Royal Melbourne Hospital / Monash Medical Centre, Clayton / University Hospital Geelong
+Source: https://anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=ACTRN12625000824460
+Trialwise summary: https://trialwise.com.au/leukaemia-clinical-trials/#actrn12625000824460
+
+## Liver cancer
+https://trialwise.com.au/liver-cancer-clinical-trials/#studies
+
+### ACTRN12621001444875 | SOCRATES HCC · Focused radiotherapy for early liver cancer
+For people with a single early HCC, researchers are comparing precise beams of radiation with usual treatments such as destroying the tumour with heat or treating it through an artery.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- NSW: Nepean Hospital
+- QLD: Princess Alexandra Hospital
+- SA: Royal Adelaide Hospital
+- WA: Fiona Stanley Hospital
+Source: https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=381818
+Trialwise summary: https://trialwise.com.au/liver-cancer-clinical-trials/#actrn12621001444875
+
+### ACTRN12623000762651 | Austin Health · Blood tests after liver cancer treatment
+This observational study follows changes in blood samples before and after HCC treatment. Researchers are checking whether those changes could help predict when cancer might return.
+Study status: Active, not recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- VIC: Austin Hospital
+Source: https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=385607
+Trialwise summary: https://trialwise.com.au/liver-cancer-clinical-trials/#actrn12623000762651
+
+## Lung cancer
+https://trialwise.com.au/lung-cancer-clinical-trials/#studies
+
+### NCT07135882 | PRIME-Lung
+For adults with newly diagnosed stage IV NSCLC, researchers are testing whether adding radiotherapy to the original lung tumour before standard drug treatment helps more than drug treatment alone.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- NSW: Blacktown Hospital / Wollongong Hospital
+- QLD: Sunshine Coast University Hospital
+Source: https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25153&isClinicalTrial=True
+Trialwise summary: https://trialwise.com.au/lung-cancer-clinical-trials/#nct07135882
+
+### NCT07222566 | Symbiotic-Lung-01
+This trial compares two initial treatments for advanced NSCLC. Both groups receive chemotherapy, alongside either the experimental medicine PF-08634404 or pembrolizumab. Some gene changes rule out participation.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- ACT: Canberra Hospital
+- NSW: Royal North Shore Hospital
+- WA: Sir Charles Gairdner Hospital
+Source: https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24621&isClinicalTrial=True
+Trialwise summary: https://trialwise.com.au/lung-cancer-clinical-trials/#nct07222566
+
+## Lymphoma
+https://trialwise.com.au/lymphoma-clinical-trials/#studies
+
+### NCT05421663 | JNJ-90014496 · CAR T-cell therapy for B-cell lymphoma
+Researchers change a person’s own immune cells to recognise two targets on lymphoma cells. The study includes adults with certain B-cell lymphomas, including high-risk diffuse large B-cell lymphoma.
+Study status: Active, not recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- NSW: Calvary Mater Newcastle
+- VIC: St Vincent’s Hospital Melbourne / The Alfred
+- WA: Fiona Stanley Hospital
+Source: https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=22144&isClinicalTrial=True
+Trialwise summary: https://trialwise.com.au/lymphoma-clinical-trials/#nct05421663
+
+### NCT07082803 | TLN-121 for relapsed or refractory non-Hodgkin lymphoma
+This early trial tests the safety of TLN-121 alone or with other medicines. Researchers also check whether the lymphoma shrinks.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- NSW: Macquarie University Hospital
+- QLD: Princess Alexandra Hospital
+- VIC: Cabrini Malvern / Peter MacCallum Cancer Centre
+Source: https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24106&isClinicalTrial=True
+Trialwise summary: https://trialwise.com.au/lymphoma-clinical-trials/#nct07082803
+
+## Melanoma
+https://trialwise.com.au/melanoma-clinical-trials/#studies
+
+### NCT06163820 | BETTER
+This study is for selected adults whose melanoma has spread to the brain and causes symptoms or requires steroids. Researchers are checking the safety of combining two immunotherapies with bevacizumab and focused radiotherapy.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- VIC: The Alfred Hospital
+Source: https://www.masc.org.au/better/
+Trialwise summary: https://trialwise.com.au/melanoma-clinical-trials/#nct06163820
+
+### NCT07070232 | BNT326-01
+This early study tests the safety and possible benefits of BNT326 alone or with another medicine. It includes groups for advanced melanoma and other cancers. Prior treatment requirements vary by group.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- NSW: Blacktown Hospital / St Vincent’s Hospital Sydney
+- VIC: Austin Health / The Alfred Hospital
+Source: https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24418&isClinicalTrial=True
+Trialwise summary: https://trialwise.com.au/melanoma-clinical-trials/#nct07070232
+
+## Multiple myeloma
+https://trialwise.com.au/multiple-myeloma-clinical-trials/#studies
+
+### ACTRN12620000291987 | SeaLAND · Maintenance treatment after transplant
+This study compared lenalidomide alone with lenalidomide plus selinexor to keep myeloma under control after a transplant using the patient’s own stem cells. It stopped early and is closed to new participants.
+Study status: Stopped early (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- QLD: Princess Alexandra Hospital / Townsville University Hospital
+- VIC: Austin Hospital / Monash Medical Centre
+Source: https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=379290
+Trialwise summary: https://trialwise.com.au/multiple-myeloma-clinical-trials/#actrn12620000291987
+
+### NCT06297226 | QUINTESSENTIAL · CAR T-cell therapy for myeloma
+Researchers are testing a treatment that changes a person’s immune cells to recognise myeloma cells. They’re checking side effects and how often myeloma responds in people whose disease has returned or stopped responding to treatment.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- NSW: Royal Prince Alfred Hospital
+- QLD: Royal Brisbane and Women’s Hospital
+- VIC: The Alfred Hospital / St Vincent’s Hospital Melbourne
+Source: https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=23693&isClinicalTrial=True
+Trialwise summary: https://trialwise.com.au/multiple-myeloma-clinical-trials/#nct06297226
+
+## Ovarian cancer
+https://trialwise.com.au/ovarian-cancer-clinical-trials/#studies
+
+### NCT06682988 | Mirvetuximab · Comparing dose schedules
+This trial compares a standard dose every three weeks with smaller doses every two weeks for advanced, platinum-resistant ovarian cancer with high FRα levels. Researchers are checking side effects and how well each schedule controls the cancer.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- NSW: Blacktown Hospital
+- QLD: Royal Brisbane and Women’s Hospital
+- VIC: Ballarat Base Hospital
+Source: https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=23979&isClinicalTrial=True
+Trialwise summary: https://trialwise.com.au/ovarian-cancer-clinical-trials/#nct06682988
+
+### NCT07213804 | FRAmework-01 · Treatment after platinum chemotherapy
+Researchers are testing sofetabart mipitecan. The comparison treatment depends on how soon the cancer returned after platinum chemotherapy. Ask which part of the study is open locally.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- NSW: Royal North Shore Hospital
+- QLD: Gold Coast University Hospital
+- TAS: Launceston General Hospital
+- VIC: Cabrini Hospital Malvern
+Source: https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24426&isClinicalTrial=True
+Trialwise summary: https://trialwise.com.au/ovarian-cancer-clinical-trials/#nct07213804
+
+## Pancreatic cancer
+https://trialwise.com.au/pancreatic-cancer-clinical-trials/#studies
+
+### NCT06673017 | PTM-101 with chemotherapy
+This early trial tests what dose of PTM-101 can be given safely with chemotherapy. It is for people with untreated PDAC that is difficult to remove or has grown into nearby tissues.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- VIC: The Alfred
+Source: https://www.alfredhealth.org.au/research/clinical-trials/find-clinical-trials/a-phase-ib-dose-escalation-dose-expansion-study-of-ptm-101-as-an-adjunct-to-neoadjuvant-therapy-for-treatment-naive-borderline-resectable-and-locally-advanced-pancreatic-ductal-adenocarcinoma-pdac
+Trialwise summary: https://trialwise.com.au/pancreatic-cancer-clinical-trials/#nct06673017
+
+### NCT07555587 | NRT6008 for locally advanced pancreatic cancer
+Researchers plan to test the safety and effects of adding NRT6008 to standard chemotherapy when nearby spread means the pancreatic tumour cannot be removed by surgery.
+Study status: Not yet recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- SA: Royal Adelaide Hospital
+Source: https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24899&isClinicalTrial=True
+Trialwise summary: https://trialwise.com.au/pancreatic-cancer-clinical-trials/#nct07555587
+
+## Prostate cancer
+https://trialwise.com.au/prostate-cancer-clinical-trials/#studies
+
+### ANZUP 2102 | GenI-AIRSPACE
+For people with favourable intermediate-risk prostate cancer considering active surveillance. Researchers are testing whether genetic information helps patients and doctors decide when to start treatment.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- QLD: Princess Alexandra Hospital
+- VIC: Royal Melbourne Hospital / Footscray Hospital
+Source: https://anzup.org.au/clinical-trial/geni-airspace/
+Trialwise summary: https://trialwise.com.au/prostate-cancer-clinical-trials/#anzup-2102
+
+### ANZUP 2205 | DARO-LIPID
+For prostate cancer that has spread and is growing despite low testosterone. A blood test looks for a specific pattern of fats. The study compares darolutamide plus opaganib with darolutamide plus a placebo in people with that pattern.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- NSW: Chris O’Brien Lifehouse / Calvary Mater Newcastle / Westmead Hospital
+- QLD: Princess Alexandra Hospital
+- VIC: Box Hill Hospital
+- WA: Sir Charles Gairdner Hospital
+Source: https://anzup.org.au/clinical-trial/daro-lipid/
+Trialwise summary: https://trialwise.com.au/prostate-cancer-clinical-trials/#anzup-2205
+
+## Skin cancer
+https://trialwise.com.au/skin-cancer-clinical-trials/#studies
+
+### ACTRN12621000901808 | Pembrolizumab before skin cancer surgery
+For people with locally advanced cSCC that can be removed, researchers are testing whether immunotherapy before surgery could reduce the amount of surgery or radiotherapy needed.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- NSW: Chris O’Brien Lifehouse
+- QLD: Princess Alexandra Hospital / Royal Brisbane and Women’s Hospital
+Source: https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=366819
+Trialwise summary: https://trialwise.com.au/skin-cancer-clinical-trials/#actrn12621000901808
+
+### ACTRN12625000197437 | Cemiplimab for skin cancer spreading along large nerves
+This study plans to give adults with stage 3 or 4 head and neck cSCC immunotherapy every three weeks. Scans will check how cancer along large nerves responds.
+Study status: Not yet recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- QLD: Princess Alexandra Hospital / Royal Brisbane and Women’s Hospital
+Source: https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=389088
+Trialwise summary: https://trialwise.com.au/skin-cancer-clinical-trials/#actrn12625000197437
+
+## Stomach cancer
+https://trialwise.com.au/stomach-cancer-clinical-trials/#studies
+
+### NCT06731478 | DESTINY-Gastric05
+For advanced HER2-positive cancer that cannot be removed by surgery, this trial compares two first treatments. Chemotherapy is paired with either trastuzumab deruxtecan or trastuzumab. Both groups may also receive pembrolizumab.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- NSW: Wollongong Hospital
+- QLD: Townsville University Hospital
+- SA: Flinders Medical Centre
+- VIC: Monash Medical Centre / Peter MacCallum Cancer Centre
+- WA: St John of God Subiaco Hospital
+Source: https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24067&isClinicalTrial=True
+Trialwise summary: https://trialwise.com.au/stomach-cancer-clinical-trials/#nct06731478
+
+### NCT06921837 | BBI-4182-101
+This early study tests BDC-4182 on its own in people with advanced stomach or gastro-oesophageal cancer. Researchers are checking side effects and looking for a dose to study further.
+Study status: Listed as recruiting (listing checked 2026-12-18)
+Listed locations only. Hospital openings and eligibility are unconfirmed.
+- VIC: Peter MacCallum Cancer Centre
+Source: https://www.petermac.org/component/content/article/upper-gastrointestinal-cancer-clinical-trials
+Trialwise summary: https://trialwise.com.au/stomach-cancer-clinical-trials/#nct06921837
