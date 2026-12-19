@@ -1,0 +1,68 @@
+<!doctype html><html lang="en-AU"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Trialwise · Australian registry explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;padding:24px 5%;background:#f5f7f4;color:#123932;font:16px/1.5 system-ui}header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid #cedcd6}b{font-size:22px;letter-spacing:-1px}small,label,summary,button{font-weight:600}small{color:#45605a}h1{font:normal clamp(32px,5vw,52px)/1.1 Georgia;margin:28px 0 10px}p{margin:8px 0 16px}section,article{border:1px solid #d9e2de;background:white;border-radius:16px;padding:19px;margin:12px 0}section{background:#123932;color:white;display:grid;grid-template-columns:1fr 1fr;gap:14px}input,select,button{border:0;border-radius:8px;padding:12px;color:#143e35;background:white;font:inherit;max-width:100%}input,select{display:block;width:100%;margin-top:5px}button{cursor:pointer;background:#d8eeae;font-weight:600}label{font-size:14px;min-width:0}input,select{font-size:16px}h2{font-size:18px;line-height:1.4;margin:9px 0}summary,a{color:#116555;cursor:pointer}article{overflow-wrap:anywhere}em{font-style:normal;color:#904707;background:#fff0cf;padding:3px 8px;border-radius:6px;font-size:14px}li{margin:6px 0}ul{padding-left:20px}footer{margin:28px 0;font-size:14px;color:#47645f}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d69726} @media(max-width:620px){section{grid-template-columns:1fr}article,section{padding:15px}body{padding:18px 4%}}
+</style>
+<header><b>Trialwise<span style="color:#75a535">.</span></b><small>AUSTRALIA &nbsp; / &nbsp; PRIVATE PREVIEW</small></header>
+<main><h1>Explore cancer studies</h1>
+<p>Search Australian registry listings. A recruiting label cannot confirm a place or eligibility. Check with the study team.</p>
+<section>
+<label>Condition, title or registry ID<input type=search id=q placeholder="e.g. glioblastoma" autocomplete=off></label>
+<label>Hospital or suburb<input type=search id=place placeholder="e.g. Westmead" autocomplete=off></label>
+<label>View<select id=mode><option value=open>AU site listed as recruiting</option><option value=all>All records</option><option value=diff>Recruitment conflicts</option><option value=checks>Institutional checks</option><option value=pairs>Possible overlaps</option></select></label>
+<label>Site state or territory<select id=region><option value="">All locations</option><option>ACT</option><option>NSW</option><option>NT</option><option>QLD</option><option>SA</option><option>TAS</option><option>VIC</option><option>WA</option></select></label>
+</section>
+<div class=row><strong id=count aria-live=polite></strong><button id=reset>Reset filters</button></div>
+<p id=note></p><div id=results></div><button id=more>Show more</button></main>
+<footer>ClinicalTrials.gov snapshot · SNAPSHOT_DATE. ANZCTR export date unknown. Broad oncology search may include unrelated records. Provisional groups require a one-to-one ID reference and matching title. Other duplicates may remain. State filters use explicit site states only. ANZCTR hospital listings have no site status in this export. Searches run locally.</footer>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id), byId=new Map(data.map(r=>[r.id,r]));
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(), pretty=s=>s?s.replaceAll('_',' ').toLowerCase():'unknown';
+for(const r of data){
+ r.text=norm([r.id,r.a,r.t,r.e,...r.c,...r.p.map(p=>p[0])].join(' '));
+ r.diff=r.p.some(p=>p[3]);r.loc=r.l.map(l=>norm(l[0]+' '+l[1]));
+}
+function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+function draw(r,sites){
+ const card=add($('results'),'article','');
+ add(card,'small',[r.id,r.a,pretty(r.k)].filter(Boolean).join('  ·  '));
+ if(r.diff)add(card,'em',' Check status');
+ add(card,'h2',(r.e?r.e+' · ':'')+r.t);
+ add(card,'p',r.a?'Provisional pair · ClinicalTrials.gov — '+pretty(r.s)+' · ANZCTR — '+pretty(r.secondary):'Study status — '+pretty(r.s));
+ for(const [id,aid,title,diff] of r.p){
+ if(id===r.a)continue;
+ add(card,'p','Possible overlap · '+id+' · '+pretty(byId.get(id)?.s)+' · '+[aid?'ID reference':'',title?'title match':''].filter(Boolean).join(' + '));
+ }
+ if(r.e){
+ const a=add(card,'a','Icon listed '+r.e+' as open · checked 19 Dec 2026 ↗');a.href='https://iconcancercentre.com.au/research/find-a-trial/'+r.e.toLowerCase()+'/';a.target='_blank';a.rel='noopener noreferrer';
+ const source=add(add(card,'p',''),'a','Compare ANZCTR record ↗');source.href='https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id='+(r.e==='PUMA'?'389029':'391428');source.target='_blank';source.rel='noopener noreferrer'}
+ if(!sites.length){add(card,'p','No hospital listed in this extract.');return}
+ const d=add(card,'details','');add(d,'summary',sites.length+' matching site '+(sites.length===1?'entry':'entries'));
+ const ul=add(d,'ul','');for(const [name,city,state,status] of sites)add(ul,'li',[name,city,state,'Site status — '+pretty(status)].filter(Boolean).join(' · '));
+}
+let hits=[],shown=0;
+function next(){for(const [r,s] of hits.slice(shown,shown+15))draw(r,s);shown+=15;$('more').hidden=shown>=hits.length}
+function run(){
+ const mode=$('mode').value,region=$('region').value,place=norm($('place').value),terms=norm($('q').value).split(' ');
+ hits=[];shown=0;$('results').replaceChildren();
+ for(const r of data){
+ if(!terms.every(t=>r.text.includes(t)))continue;
+ if(mode==='open'&&(r.diff||r.s!=='RECRUITING'))continue;
+ if(mode==='checks'&&!r.e)continue;
+ if(mode==='pairs'&&!r.p.length||mode==='diff'&&!r.diff)continue;
+ const sites=r.l.filter((l,i)=>(mode!=='open'||l[3]==='RECRUITING')&&(!region||l[2]===region)&&r.loc[i].includes(place));
+ if(!sites.length&&(region||place||mode==='open'))continue;
+ if(['pairs','diff','checks'].includes(mode)&&r.id.startsWith('ACTRN')&&r.p.length===1&&byId.get(r.p[0][0])?.p.length===1&&!place&&!region&&!$('q').value)continue;
+ hits.push([r,sites]);
+ }
+ $('count').textContent=hits.length.toLocaleString('en-AU')+' results';
+ $('note').textContent=!hits.length?'Try a broader search or choose All records.':mode==='open'?'Both study and Australian site must say recruiting. Known recruitment conflicts are excluded.':mode==='diff'||mode==='pairs'?'Unfiltered review shows each one-to-one pair once. Check both sources before relying on a status.':'Study recruitment can differ from local site recruitment.';
+ next()
+}
+$('more').onclick=next;for(const id of ['q','place','mode','region'])$(id).oninput=run;
+$('reset').onclick=()=>{for(const id of ['q','place','region'])$(id).value='';$('mode').value='open';run()};run()
+</script></html>
