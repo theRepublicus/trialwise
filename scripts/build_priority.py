@@ -46,6 +46,10 @@ def hospitals(data,index):
                sections=[url+'#'+code.lower() for code in states])
     index['pages']=[x for x in index['pages'] if x['url']!=url]+[entry]
     scope='Selected studies only. Status applies to the whole study. Confirm places and eligibility with the hospital.'
+    dates=sorted(set(row['listingChecked'] for row in rows))
+    checked_bar='<div class="tw-refresh">Listings checked · '+(' – '.join(
+        f'<time datetime="{day}">{date.fromisoformat(day):%d %b %Y}</time>'
+        for day in sorted(set(dates[:1]+dates[-1:]))) or 'Date unavailable')+'</div>'
     (ROOT/'trial-sites.json').write_text(json.dumps(dict(coverage=scope,directory=url,records=rows),ensure_ascii=False,indent=2))
     schema={'@context':'https://schema.org','@type':'CollectionPage','inLanguage':'en-AU','url':url,'name':title,
         'description':desc,'citation':refs,'mainEntity':{'@type':'ItemList','itemListElement':[
@@ -74,7 +78,7 @@ def hospitals(data,index):
     <link rel="alternate" type="application/json" title="Australian cancer study sites" href="../trial-sites.json">
     <script type="application/ld+json">{dump(schema)}</script>
     <body><header><div class="wrap row"><a class="brand" href="../">trialwise</a><a href="../cancer-clinical-trials/" class="resume">All cancers →</a></div></header>
-    <main class="wrap twguide hospitals"><h1>Cancer trial hospitals in Australia</h1>
+    <main class="wrap twguide hospitals"><h1>Cancer trial hospitals in Australia</h1>{checked_bar}
     <p>{scope}</p><div class="regions">{jump}</div>
     <div hidden id="filter"><label for="find">State, hospital, cancer or trial ID</label><input id="find" type="search" placeholder="Search listings" autocomplete="off">
     <div role="status" id="count"></div></div>
