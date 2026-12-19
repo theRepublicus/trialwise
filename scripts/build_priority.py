@@ -18,7 +18,7 @@ def trial(t):
     return f"""<div class="record exampleTrial" id="{anchor(t['id'])}">
     <div class="panelhead"><span class="flag {tone}">{h(t['status'])}</span><span>{h(t['id'])}</span></div>
     <h3>{h(t['name'])}</h3><p>{h(t['summary'])}</p>
-    <b class="siteLabel">Australian sites on record</b><ul>{hospitals}</ul>{ref(t,'View study listing')}</div>"""
+    <b class="siteLabel">Selected Australian sites from our source snapshot</b><ul>{hospitals}</ul>{ref(t,'View study listing')}</div>"""
 def marker(m):
     return f"""<div class="record marker" id="marker-{anchor(m['name'])}"><h3>{h(m['name'])}</h3><p>{h(m['text'])}</p>{ref(m,'Read the source')}</div>"""
 def paper(r):
@@ -149,7 +149,7 @@ def build():
         block=f"""<!-- research:start --><div class="wrap">
         <div class="jump" role="navigation" aria-label="On this page"><a href="#studies">Trials and hospitals</a><a href="#biomarkers">Biomarkers</a><a href="#research">New research</a><a href="#questions">Questions</a></div>
         <div class="hub" id="studies"><h2>Australian {name} trials and hospitals</h2>
-        <p>These are examples. Recruitment labels apply to the study overall. Check your hospital’s availability before arranging travel.</p>
+        <p>These are selected examples. Hospital lists are selected from the cited source snapshot and may be incomplete. Open the source to check the current full list before arranging travel.</p>
         <div class="duo">{''.join(map(trial,d['trials']))}</div>
         <small class="scope">Listings checked {checked} · Hospital places unconfirmed · <a href="../cancer-trial-hospitals/">Hospitals by state</a></small></div>
         <div class="hub" id="biomarkers"><h2>Biomarkers in {name}</h2>
