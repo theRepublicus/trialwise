@@ -64,3 +64,30 @@ test("Home guided search keeps filters local and can widen an empty selection",a
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test("Postcode gaps stay fixed across chart filters and work by keyboard on mobile", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, { entry: "australian-clinical-trials-report/", hash: "#postcode",
+      signedIn: false, viewport: { width: 320, height: 740 } });
+    await p.waitForSelector("#chooser");
+    const requests = [];
+    p.on("request", req => requests.push(req.url()));
+    await p.press('#postcode a[href="#postcode-coverage"]', "Enter");
+    await p.waitForURL("**/#postcode-coverage");
+    const section = p.locator("#postcode-coverage");
+    await section.locator("summary").first().press("Enter");
+    assert.equal(await section.locator("tbody tr:visible").count(), 8);
+    const table = await section.locator("table").innerText();
+    await p.selectOption("#obs-category", {label: "Brain cancer"});
+    assert.equal(await section.locator("table").innerText(), table);
+    await section.locator("summary").last().press("Space");
+    assert.equal(await section.locator("ol li:visible").count(), 3);
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(requests, []);
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});

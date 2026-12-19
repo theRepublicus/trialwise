@@ -57,3 +57,34 @@ class DataLibrary(unittest.TestCase):
                 self.assertEqual({row[f['studyKey']] for row in csv.DictReader(stream)}, ids)
         self.assertEqual(self.files['report-locations.csv']['firstDate'], snapshot['date'])
         self.assertNotEqual(self.files['report-locations.csv']['group'], self.files['finder-locations.csv']['group'])
+
+    def test_postcode_coverage_matches_dated_snapshot(self):
+        snapshot = json.loads((self.folder / 'snapshot.json').read_text())
+        locations = snapshot['locations']
+        page = (self.folder / 'index.html').read_text().split('id="postcode-coverage">')[1].split('</section>')[0]
+        with (self.folder / 'postcode-coverage.csv').open(newline='', encoding='utf-8') as stream:
+            counts = list(csv.DictReader(stream))
+        self.assertEqual([r['state'] for r in counts], sorted({loc[1] for loc in locations}))
+        self.assertEqual(len(counts), 8)
+        self.assertEqual(snapshot['date'], '2026-12-19')
+        self.assertEqual(len(snapshot['studies']), 26)
+        self.assertEqual(len(set(snapshot['studies']) - {r[0] for r in locations if r[4]}), 3)
+        for row in counts:
+            self.assertEqual(row['source'], ROOT + REPORT + 'locations.csv')
+            self.assertEqual(row['method'], ROOT + REPORT + '#postcode-coverage')
+            self.assertEqual(row['snapshot_date'], snapshot['date'])
+            local = [r for r in locations if r[1] == row['state']]
+            ids = set(r[0] for r in local)
+            missed = {i for i in ids if not any(r[4] for r in local if r[0] == i)}
+            values = [len(local), sum(not r[4] for r in local), len(ids), len(ids)-len(missed), len(missed)]
+            self.assertEqual([int(row[k]) for k in ('location_rows', 'rows_without_postcode',
+                              'distinct_studies', 'studies_with_postcode', 'studies_without_postcode')], values)
+            self.assertIn('<th scope="row">'+row['state']+'</th>'+''.join(
+                f'<td>{v}</td>' for v in values[2:]), page)
+            if row['state'] == 'NSW':
+                self.assertEqual(values, [58, 5, 23, 21, 2])
+                brain = [r for r in local if snapshot['studies'][r[0]]['cancer'] == 'Brain cancer']
+                self.assertEqual(len(brain), 7)
+                self.assertEqual(len({r[0] for r in brain if r[5] == 'Liverpool Hospital'}), 2)
+                for study in {r[0] for r in brain}:
+                    self.assertIn('href="'+snapshot['studies'][study]['source']+'">'+study+'</a>', page)

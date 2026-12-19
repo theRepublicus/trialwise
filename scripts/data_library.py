@@ -18,6 +18,32 @@ REUSE = ('Cite the original source, file name and relevant date. Keep a copy of 
          'its checksum. Check each source’s reuse terms before redistributing material.')
 
 
+def postcode_counts(site):
+    """Count IDs within each jurisdiction, including partially coded studies once."""
+    folder = site / REPORT
+    sample = json.loads((folder / 'snapshot.json').read_text())
+    with (folder / 'locations.csv').open(encoding='utf-8', newline='') as stream:
+        rows = list(csv.DictReader(stream))
+    if {r['study_id'] for r in rows} != set(sample['studies']):
+        raise ValueError('Map and snapshot study identifiers differ')
+    for state in sorted({r['state'] for r in rows}):
+        local = [r for r in rows if r['state'] == state]
+        coded = [r for r in local if r['reported_postcode'].strip()]
+        ids = {r['study_id'] for r in local}
+        coded_ids = {r['study_id'] for r in coded}
+        yield dict(snapshot_date=sample['date'], state=state, location_rows=len(local),
+                   rows_without_postcode=len(local)-len(coded), distinct_studies=len(ids),
+                   studies_with_postcode=len(coded_ids), studies_without_postcode=len(ids-coded_ids),
+                   source=BASE+REPORT+'locations.csv', method=BASE+REPORT+'#postcode-coverage')
+
+
+def coverage_rows(counts):
+    return '\n'.join(
+        f'<tr><th scope="row">{escape(r["state"])}</th><td>{r["distinct_studies"]}</td>'
+        f'<td>{r["studies_with_postcode"]}</td><td>{r["studies_without_postcode"]}</td></tr>'
+        for r in counts)
+
+
 def catalogue(site):
     files = []
     snapshot_date = json.loads((site / REPORT / 'snapshot.json').read_text())['date']
@@ -92,6 +118,15 @@ def catalogue(site):
             'columns': 'Field order for each location array.',
             'locations': 'Each row starts with the study ID. Repeats are expected.'}, 'object keys')
 
+    add(report, REPORT+'postcode-coverage.csv', 'Postcode coverage by state and territory',
+        'jurisdictions', None, 'snapshot_date', 'Snapshot', {
+            'location_rows': 'All location entries in the jurisdiction, including repeats.',
+            'rows_without_postcode': 'Entries with missing or uncertain postcodes.',
+            'distinct_studies': 'Unique study IDs in this jurisdiction across all categories and statuses.',
+            'studies_with_postcode': 'IDs with at least one reported postcode here.',
+            'studies_without_postcode': 'IDs with no reported postcode here. Do not sum across areas.',
+            'source': 'Original map CSV with registry links.', 'method': 'Worked NSW example.'})
+
     evidence = 'Research and travel resources'
     add(evidence, 'cancer-clinical-trials/research.csv', 'Research papers', 'papers', None,
         'guide_prepared', 'Guides prepared', {
@@ -158,10 +193,18 @@ def render(data):
 
 
 def build_library(site):
-    data = catalogue(site)
     folder = site / REPORT
+    counts = list(postcode_counts(site))
+    with (folder / 'postcode-coverage.csv').open('w', encoding='utf-8', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=counts[0].keys(), lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(counts)
+    data = catalogue(site)
     page = folder / 'index.html'
     before, body = page.read_text(encoding='utf-8').split(START)
+    intro, table = before.split('<!-- counts:start -->')
+    _, rest = table.split('<!-- counts:end -->')
+    before = intro+'<!-- counts:start -->\n'+coverage_rows(counts)+'\n<!-- counts:end -->'+rest
     _, after = body.split(END)
     page.write_text(before+START+'\n'+render(data)+'\n'+END+after, encoding='utf-8')
     (folder/'data-library.json').write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n',

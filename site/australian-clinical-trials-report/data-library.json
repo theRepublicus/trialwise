@@ -125,6 +125,31 @@
       "distinctStudies": 26
     },
     {
+      "group": "Access report snapshot",
+      "title": "Postcode coverage by state and territory",
+      "url": "https://trialwise.com.au/australian-clinical-trials-report/postcode-coverage.csv",
+      "filename": "postcode-coverage.csv",
+      "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#data-library-postcode-coverage-csv",
+      "sha256": "9524e810c281fc9a37bc89b1981f89722495daeb3d277121d256e4eb0b4dcdca",
+      "collection": "CSV rows excluding header",
+      "count": 8,
+      "unit": "jurisdictions",
+      "dateField": "snapshot_date",
+      "dateMeaning": "Snapshot",
+      "firstDate": "2026-12-19",
+      "lastDate": "2026-12-19",
+      "undatedRows": 0,
+      "fields": {
+        "location_rows": "All location entries in the jurisdiction, including repeats.",
+        "rows_without_postcode": "Entries with missing or uncertain postcodes.",
+        "distinct_studies": "Unique study IDs in this jurisdiction across all categories and statuses.",
+        "studies_with_postcode": "IDs with at least one reported postcode here.",
+        "studies_without_postcode": "IDs with no reported postcode here. Do not sum across areas.",
+        "source": "Original map CSV with registry links.",
+        "method": "Worked NSW example."
+      }
+    },
+    {
       "group": "Research and travel resources",
       "title": "Research papers",
       "url": "https://trialwise.com.au/cancer-clinical-trials/research.csv",
