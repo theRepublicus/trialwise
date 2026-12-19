@@ -1,0 +1,104 @@
+.hospitals #appointment-list {
+  border: 1px solid #a39186;
+  border-radius: 16px;
+  padding: 14px 18px;
+  margin: 16px 0 24px;
+  background: #fff;
+}
+.hospitals #appointment-list summary {
+  cursor: pointer;
+  font-weight: 650;
+  min-height: 44px;
+  line-height: 44px;
+}
+.hospitals .appointment-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  width: fit-content;
+  cursor: pointer;
+  margin-top: 5px;
+  font-size: 16px;
+}
+.hospitals .appointment-choice input {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: #624334;
+}
+.hospitals #appointment-sheet h2 {
+  display: none;
+}
+.hospitals #appointment-rows {
+  padding-left: 24px;
+  margin: 12px 0;
+}
+.hospitals #appointment-rows li {
+  padding: 12px 0;
+  border-bottom: 1px solid #decfc4;
+}
+.hospitals #appointment-rows h3 {
+  font-size: 19px;
+  margin: 6px 0;
+}
+.hospitals #appointment-rows p { margin: 6px 0; }
+.hospitals .appointment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+}
+.hospitals .remove-appointment {
+  display: block;
+  min-height: 44px;
+  margin-top: 9px;
+  padding: 8px 18px;
+  color: #32231f;
+  background: #fff;
+  border: 1px solid #a39186;
+}
+.hospitals :is(button,input,summary,a):focus-visible {
+  outline: 3px solid #825333;
+  outline-offset: 3px;
+}
+.hospitals [hidden] { display: none !important; }
+@media print {
+  /* The shared homepage print rules hide non-checklist content; restore the
+     public directory's filtered rows, or only the selected appointment sheet. */
+  body.hospital-directory { background: #fff; color: #000; }
+  body.hospital-directory main.hospitals { width: 100%; max-width: none; padding: 0; }
+  body.hospital-directory main.hospitals > :is(h1,.tw-refresh,p,section):not([hidden]) {
+    display: block !important;
+  }
+  body.hospital-directory main.hospitals h1 { font-size: 25pt; margin: 0 0 10px; }
+  body.hospital-directory main.hospitals section { padding: 0; }
+  .hospitals article, .hospitals #appointment-rows li { break-inside: avoid; }
+  .hospitals article { border: 1px solid #aaa; padding: 10px; margin: 8px 0; }
+  .hospitals article h3 { font-size: 15pt; }
+  .hospitals section h2 { font-size: 19pt; }
+  .hospitals .appointment-choice { display: none !important; }
+  .hospitals article small a::after, .hospitals #appointment-rows small a::after {
+    content: " (" attr(href) ")";
+    font-size: 10pt;
+    overflow-wrap: anywhere;
+  }
+  body.hospital-directory.print-appointment main.hospitals > :not(#appointment-list) {
+    display: none !important;
+  }
+  body.hospital-directory.print-appointment main.hospitals > #appointment-list {
+    display: block !important;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  body.hospital-directory.print-appointment #appointment-list > :not(#appointment-sheet),
+  .hospitals #appointment-sheet button,
+  .hospitals #appointment-sheet > small {
+    display: none !important;
+  }
+  .hospitals #appointment-sheet h2 { display: block; font-size: 20pt; margin: 0 0 12px; }
+  .hospitals #appointment-rows { padding-left: 22px; }
+}

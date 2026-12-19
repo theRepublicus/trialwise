@@ -82,7 +82,7 @@ class Discovery(unittest.TestCase):
         from html import unescape
         directory=json.loads((SITE/'trial-sites.json').read_text())
         source=(SITE/'cancer-trial-hospitals/index.html').read_text()
-        html=unescape(source.split('<body>')[1].split('<script>')[0])
+        html=unescape(source.split('<body',1)[1].split('<script',1)[0])
         doc=Document(source)
         records=directory['records']
         self.assertEqual(len(records),len({x['link'] for x in records}))
@@ -98,6 +98,9 @@ class Discovery(unittest.TestCase):
                 self.assertIn(value,row)
             self.assertEqual(r['siteAvailability'],'Unconfirmed')
             self.assertNotIn('clinicaltrials.gov',r['source'].lower())
+            self.assertIn('class="appointment-choice" hidden',row)
+        for section in ['privacy','corrections']:
+            self.assertIn('../how-trialwise-works/#'+section,doc.links)
 
     def test_cancer_research_pages(self):
         from html import unescape

@@ -28,3 +28,86 @@ test("Mobile hospital search respects state codes, punctuation and full trial ID
     await browser.close();
   }
 });
+
+test("Public appointment list is temporary, state-specific and printable on mobile", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, { entry: "cancer-trial-hospitals/", hash: "",
+      signedIn: false, viewport: { width: 320, height: 800 } });
+    const { records } = await p.evaluate(async url => (await fetch(url)).json(), BASE + "trial-sites.json");
+    const trial = "ACTRN12619001735145";
+    const choices = ["NSW","VIC"].map(state => records.find(r => r.state === state && r.trialId === trial));
+    const originalUrl = p.url();
+    for (const row of choices) {
+      await p.fill("#find", row.state + " " + trial);
+      const checkbox = p.locator("#" + new URL(row.link).hash.slice(1) + " input[type=checkbox]");
+      await checkbox.focus();
+      await p.keyboard.press("Space");
+      assert.equal(await checkbox.isChecked(), true);
+    }
+    assert.equal(await p.locator("#appointment-count").textContent(), "2");
+    await p.fill("#find", "melanoma");
+    assert.equal(await p.locator("#appointment-count").textContent(), "2");
+    await p.locator("#appointment-list summary").focus();
+    await p.keyboard.press("Enter");
+    const items = p.locator("#appointment-rows li");
+    assert.equal(await items.count(), 2);
+    for (const [i,row] of choices.entries()) {
+      const item = items.nth(i);
+      const text = await item.textContent();
+      for (const v of [row.name,row.trialId,row.state,row.studyStatus,...row.sites]) {
+        assert.ok(text.includes(v), v);
+      }
+      assert.equal(await item.locator("small a").getAttribute("href"), row.source);
+      assert.match(text, /Checked \d{2} [A-Z][a-z]{2} \d{4}/);
+    }
+    assert.equal(p.url(), originalUrl);
+    for (const width of [320,390]) {
+      await p.setViewportSize({width,height:800});
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    }
+    await p.locator("#print-appointment").focus();
+    await p.keyboard.press("Enter");
+    assert.equal(await p.evaluate(() => window.__printed), 1);
+    await p.emulateMedia({media:"print"});
+    assert.equal(await p.locator("article:visible").count(), 0);
+    assert.equal(await p.locator("#appointment-rows li:visible").count(), 2);
+    assert.equal(await p.locator("#appointment-sheet button:visible").count(), 0);
+    assert.ok(await p.locator("#appointment-sheet p").first().isVisible());
+    assert.match(await items.first().locator("small a").evaluate(a => getComputedStyle(a,"::after").content), /https:/);
+    await p.emulateMedia({media:"screen"});
+    await p.evaluate(() => dispatchEvent(new Event("afterprint")));
+    // Removing a filtered-out row updates its original checkbox and retains
+    // keyboard focus in the list, even though the directory is filtered.
+    await items.first().locator("button").focus();
+    await p.keyboard.press("Enter");
+    assert.equal(await p.locator("#appointment-count").textContent(), "1");
+    assert.equal(await p.locator("#" + new URL(choices[0].link).hash.slice(1) + " input").isChecked(), false);
+    await p.locator("#clear-appointment").click();
+    assert.equal(await p.locator("#appointment-count").textContent(), "0");
+    assert.equal(await p.locator("#appointment-sheet").isVisible(), false);
+    // The normal browser print command also retains filtered public rows.
+    const visible = await p.locator("article:visible").count();
+    assert.ok(visible > 0);
+    await p.emulateMedia({media:"print"});
+    assert.equal(await p.locator("article:visible").count(), visible);
+    await p.emulateMedia({media:"screen"});
+    await p.fill("#find", trial);
+    await p.locator("article:visible .appointment-choice input").first().check();
+    assert.equal(await p.locator("#appointment-count").textContent(), "1");
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.reg.external, []);
+    await p.reload();
+    assert.equal(await p.locator("#appointment-count").textContent(), "0");
+    assert.equal(await p.locator(".appointment-choice input:checked").count(), 0);
+    // Static study listings remain accessible if the enhancement fails.
+    await p.route("**/directory.js", route => route.abort());
+    await p.reload();
+    assert.equal(await p.locator("article:visible").count(), records.length);
+    assert.equal(await p.locator("#appointment-list").isVisible(), false);
+    assert.equal(await p.locator(".appointment-choice:visible").count(), 0);
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});

@@ -67,53 +67,39 @@ def hospitals(data,index):
             body+=f"""<article id="{x['link'].split('#')[1]}">
             <div class="meta"><b>{h(x['cancer'])}</b><span>{h(x['studyStatus'])}</span></div>
             <h3><a href="{h('../'+x['study'][len(BASE):])}">{h(x['name'])} →</a></h3>
-            <p>{names}</p><small>{h(x['trialId'])} · <a href="{h(x['source'])}" rel="noreferrer">Source</a> · Checked {when}</small></article>"""
+            <p>{names}</p><small>{h(x['trialId'])} · <a href="{h(x['source'])}" rel="noreferrer">Source</a> · Checked {when}</small>
+            <label class="appointment-choice" hidden><input type="checkbox" autocomplete="off" aria-label="{h('Add to appointment list: '+x['trialId']+' in '+code)}">Add to appointment list</label></article>"""
         body+='</section>'
     folder=ROOT/directory
     folder.mkdir(exist_ok=True)
     page=f"""<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{title} | Trialwise</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
     <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}consult.webp">
-    <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../journey.css"><link rel="stylesheet" href="../discovery.css">
+    <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../journey.css"><link rel="stylesheet" href="../discovery.css"><link rel="stylesheet" href="directory.css">
     <link rel="alternate" type="application/json" title="Australian cancer study sites" href="../trial-sites.json">
     <script type="application/ld+json">{dump(schema)}</script>
-    <body><header><div class="wrap row"><a class="brand" href="../">trialwise</a><a href="../cancer-clinical-trials/" class="resume">All cancers →</a></div></header>
+    <body class="hospital-directory"><header><div class="wrap row"><a class="brand" href="../">trialwise</a><a href="../cancer-clinical-trials/" class="resume">All cancers →</a></div></header>
     <main class="wrap twguide hospitals"><h1>Cancer trial hospitals in Australia</h1>{checked_bar}
     <p>{scope}</p>
     <div hidden id="filter"><label for="find">State, hospital, cancer or trial ID</label><input id="find" type="search" placeholder="Search listings" autocomplete="off">
     <div role="status" id="count"></div></div>
+    <details id="appointment-list" hidden>
+      <summary>Appointment list (<span id="appointment-count">0</span>)</summary>
+      <p>Choose listings for your care team. No account needed; selections clear on reload.</p>
+      <p id="appointment-empty">Select a listing below to start.</p>
+      <div id="appointment-sheet" hidden>
+        <h2>Trialwise Australia · Trial appointment list</h2>
+        <p>Study-wide status only. Confirm places, study group and eligibility with the hospital.</p>
+        <div class="appointment-actions"><button id="print-appointment" type="button">Print list</button><button id="clear-appointment" type="button">Clear list</button></div>
+        <small>Keep printed copies private.</small>
+        <ol id="appointment-rows"></ol>
+        <p><a href="../australian-clinical-trials-report/#checklist">Appointment question checklist</a> · <a href="https://www.australianclinicaltrials.gov.au/participants/what-you-should-know" rel="noreferrer">Australian Clinical Trials: questions to ask</a></p>
+      </div>
+    </details>
     <div class="regions">{jump}</div>
-    {body}<div class="twgo"><a class="resume" href="../#locations">Browse by state →</a><a href="../how-trialwise-works/">How we select studies</a></div>
+    {body}<div class="twgo"><a class="resume" href="../#locations">Browse by state →</a><a href="../how-trialwise-works/">How we select studies</a><a href="../how-trialwise-works/#privacy">Privacy</a><a href="../how-trialwise-works/#corrections">Corrections</a></div>
     <small>Trialwise · General information pending clinical review. <a href="../trial-sites.json">Study site data (JSON)</a></small></main>
-    <script>
-    const q=document.querySelector('#find'),count=document.querySelector('#count');
-    const normalise=value=>value.toLowerCase().replace(/[’']/g,'').replace(/,/g,' ').trim();
-    const groups=Array.from(document.querySelectorAll('main section'),section=>{{
-      const region=normalise(section.querySelector('h2').textContent);
-      const rows=Array.from(section.querySelectorAll('article'),a=>({{a,text:region+' '+normalise(a.textContent)}}));
-      return {{section,rows}};
-    }});
-    const codes=new Set(groups.map(group=>group.section.id));
-    function filter(){{
-      const terms=normalise(q.value).split(/\\s+/);
-      let n=0;
-      for(const {{section,rows}} of groups){{
-        let matches=0;
-        for(const {{a,text}} of rows){{
-          a.hidden=!terms.every(term=>codes.has(term) ? section.id===term : text.includes(term));
-          if(!a.hidden) matches++;
-        }}
-        section.hidden=!!q.value.trim()&&!matches;
-        n+=matches;
-      }}
-      count.textContent=!q.value.trim()?'':n?n+' study and state listings':'Try another spelling or clear the search. This directory is a sample.';
-    }}
-    q.oninput=filter;
-    function resetSearch(){{q.value='';filter()}}
-    document.querySelector('.regions').onclick=resetSearch;
-    addEventListener('hashchange',resetSearch);
-    document.querySelector('#filter').hidden=false;
-    </script></body></html>"""
+    <script src="directory.js"></script></body></html>"""
     (folder/'index.html').write_text(page)
     sitemap=ROOT/'sitemap.xml'
     xml=sitemap.read_text()
