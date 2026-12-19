@@ -68,3 +68,40 @@ header a.concierge:hover{text-decoration:underline;text-underline-offset:5px}
 .tw-refresh:before,.focus small.scope:has(a[href="../cancer-trial-hospitals/"]):before{content:"";display:inline-block;width:11px;height:11px;margin-right:8px;border:1.5px solid currentColor;border-radius:50%;vertical-align:-1px;background:linear-gradient(currentColor,currentColor) center 2px/1.5px 4px no-repeat,linear-gradient(36deg,transparent 38%,currentColor 39% 61%,transparent 62%) 5px 5px/4px 4px no-repeat}
 .tw-refresh.unknown{background:#f7ecd9;color:#704415}
 .tw-refresh time{white-space:nowrap;font-weight:650}
+
+/* Public study browsing */
+header.simple .row{height:auto;min-height:76px;display:flex;flex-wrap:nowrap;align-items:center;gap:20px;padding:12px 0}
+.simple .brand{margin-right:auto}.simple details{position:relative;border:0;padding:0;margin:0}.simple summary,.simple .saved-link{display:flex;align-items:center;font:600 16px/1.25 Arial;padding:12px 17px;min-height:44px;border-radius:40px;cursor:pointer;letter-spacing:normal}
+.simple .saved-link{background:#32231f;color:white}.simple summary{border:1px solid #c7b8ae;gap:10px}.simple summary:after{content:'☰';font-size:15px}.simple summary::-webkit-details-marker{display:none}
+header.simple nav{position:absolute;z-index:20;right:0;top:52px;width:min(280px,85vw);display:grid;background:white;border:1px solid #e0d5ce;border-radius:16px;padding:10px;gap:0;box-shadow:0 14px 35px #30130019}
+header.simple nav a{padding:12px;display:block;font-size:16px;line-height:1.4}header.simple nav a:hover{background:#f8ede4;border-radius:8px}
+header.simple details:not([open]) nav{display:none}
+.search-hero .eyebrow{margin:0 0 20px;font-size:14px}.search-hero h1{font-size:clamp(54px,5.6vw,86px);line-height:1.02}.search-hero p{max-width:440px;margin-bottom:20px}
+#quick-find{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;max-width:475px}
+#quick-find label{display:grid;gap:6px;font-size:15px;font-weight:600;min-width:0}
+#quick-find select,.result-tools input[type=search]{border:1px solid #cdbfb4;background:#fff;color:#32231f;border-radius:12px;padding:0 10px;height:52px;width:100%;min-width:0;font:16px Arial}
+#quick-find button{grid-column:1/-1;font-size:17px;background:#30221f;color:white;min-height:52px}
+#nearby,#edit-search,#clear-search,#map-toggle{padding:8px 0;min-height:44px;font-size:15px;color:#583a31;background:transparent;text-decoration:underline;text-underline-offset:4px}
+#nearby{margin-top:6px}
+#browse-results{scroll-margin:16px;padding:30px 0 18px}#result-title{font-size:clamp(29px,4vw,45px);margin:0}
+.result-line,.result-tools,.row-actions,#guide-links{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap}
+.result-line{justify-content:space-between}.result-tools{margin:18px 0}.result-tools input[type=search]{max-width:390px}.result-tools label{display:flex;align-items:center;min-height:44px;font-size:16px}.result-tools input[type=checkbox]{width:20px;height:20px;margin:0 9px 0 0}
+#browse-results .scope-note{font-size:16px;margin:5px 0 16px}#browse-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#browse-list .public-card{background:#fff;border:1px solid #ded1c7;align-self:start;border-radius:18px;padding:22px;overflow-wrap:anywhere}
+.public-card h3{margin:9px 0;font-size:23px;line-height:1.22;letter-spacing:-.025em}
+#browse-results small{opacity:1;color:#52413c;font:14px/1.5 Arial;margin:0}
+.public-card p,.public-card li{font-size:16px;line-height:1.5;margin:8px 0 14px}
+.row-actions button{font:600 16px Arial;min-height:44px;padding:12px 18px}.row-actions .secondary{color:#392c26;border:1px solid #aa9687;background:white}
+.study-body{margin-top:20px;border-top:1px solid #e4d8d0}
+#browse-results a{display:inline-block;font-size:16px;color:#674233;text-decoration:underline;text-underline-offset:4px;padding:10px 0;margin-right:14px}
+#guide-links{margin-top:12px}#save-status:not(:empty){background:#dbefe7;color:#163d32;padding:14px;margin-bottom:12px;border-radius:12px}
+#state-map{max-width:600px;margin:12px auto 22px}#map-controls{position:relative;aspect-ratio:812/590;background:#e9f3f4 url(australia.svg) center/contain no-repeat;border-radius:16px}
+#map-controls button{position:absolute;transform:translate(-50%,-50%);font:bold 14px Arial;min-height:44px;padding:7px 11px;border:1px solid #a1b9b5;background:#fff;color:#164337}
+#map-controls button[aria-pressed=true]{color:#fff;background:#164337}
+#save-public{padding:10px;max-height:96dvh;border:1px solid #dfd1c8;border-radius:18px;background:#fffaf5;width:min(510px,95vw)}#save-public::backdrop{background:#21151082}
+#save-public iframe{width:100%;display:block;height:min(610px,78dvh);border:0}#save-public button{display:block;margin-left:auto;padding:10px 15px}
+@media(max-width:720px){header.simple .row{min-height:62px;gap:7px}.simple .brand{font-size:28px}.simple summary,.simple .saved-link{font-size:14px;padding:10px 13px}.search-hero h1{font-size:min(12vw,60px)}.search-hero .eyebrow{margin-bottom:12px;font-size:13px}#browse-list{grid-template-columns:100%}#browse-list .public-card{padding:16px}.result-tools{gap:5px 17px;margin:8px 0}.result-tools label,#map-toggle,#clear-search{font-size:14px}#map-controls button{font-size:12px;padding:6px}#quick-find{gap:10px}#quick-find label{font-size:14px}#quick-find select{padding:0 5px}}
+@media(max-width:480px){#quick-find{grid-template-columns:1fr}#quick-find label{display:flex;align-items:center;justify-content:space-between}#quick-find select{width:58%;height:46px}#quick-find button{min-height:46px;padding:13px}.search-hero img{height:48vw}.hero.search-hero>div{padding-top:25px}#map-controls{min-height:260px}}
+@media(max-width:360px){#quick-find label{font-size:13px}.simple .brand{font-size:25px}.simple summary,.simple .saved-link{padding:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+#map-controls{width:100%}#map-controls button{min-width:44px}@media(max-width:420px){#map-controls{min-height:290px}}

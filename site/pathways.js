@@ -48,9 +48,9 @@ function suggestions(mode=0){
 function results(){
  let rows=studies.filter(d=>candidate(d)&&(all||!d.status)&&(!loc||d.sites.some(x=>hospitals[x][1]===loc))&&[d.name,d.id,d.type,d.kind,d.setting,...d.sites.map(x=>hospitals[x][0])].join(' ').toLowerCase().includes(query.trim().toLowerCase())).sort((a,b)=>nearby(b).length-nearby(a).length)
  if(rows.length)return rows.map(d=>card(d)).join('')
- return ((query||loc)?'<aside>Outside your filters. '+btn('Clear filters',"query=loc='';all=false;draw()",'plain')+'</aside>':'')+suggestions(1)
+ return '<aside><strong>0 studies match your filters.</strong> '+btn('Clear filters',"query=loc='';all=true;draw()",'plain')+'</aside><details><summary>Other studies outside these filters</summary>'+suggestions(1)+'</details>'
 }
 function recommendations(){
  const more=optional().find(i=>!p[fields[i][0]])
- return '<h1>Recommended</h1><p>Hospitals confirm eligibility and places.</p>'+overview()+suggestions()+updates()+(more!==undefined&&p.age!=='Under 18'?'<aside><small>Optional</small>'+btn(fields[more][1]+' →','ask('+more+')','plain')+'</aside>':'')
+ return '<div class="between"><h1>Studies</h1>'+btn('Search & filter','go(1)','plain')+'</div><small>Quiz examples · Refresh date unknown. Study status only. Hospital places unconfirmed.</small>'+suggestions()+overview()+updates()+(more!==undefined&&p.age!=='Under 18'?'<aside><small>Optional</small>'+btn(fields[more][1]+' →','ask('+more+')','plain')+'</aside>':'')
 }

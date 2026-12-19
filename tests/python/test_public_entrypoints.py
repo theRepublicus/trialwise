@@ -11,14 +11,21 @@ class PublicEntrypoints(unittest.TestCase):
         for slug in json.loads((SITE/'cancer-research.json').read_text())['pages']:
             with self.subTest(slug=slug):
                 page=(SITE/(slug+'-clinical-trials')/'index.html').read_text()
-                hero=page.split('<!-- research:start --><div class="wrap">')[0]
-                self.assertLess(hero.index('href="#studies"'),hero.index('class="cta"'))
-                self.assertLess(hero.index('fictional answers only'),hero.index('class="cta"'))
-                self.assertEqual(hero.count('aria-describedby="quiz-privacy"'),4)
+                self.assertLess(page.index('id="studies"'),page.index('class="demo-more"'))
+                self.assertLess(page.index('href="#studies"'),page.index('class="cta"'))
+                self.assertLess(page.index('fictional answers only'),page.index('class="cta"'))
+                self.assertEqual(page.count('aria-describedby="quiz-privacy"'),4)
                 for section in ('privacy','corrections'):
                     self.assertIn('how-trialwise-works/#'+section,page.split('<footer')[-1])
         home=(SITE/'index.html').read_text()
-        self.assertLess(home.index('fictional answers only'),home.index('id=pick'))
+        self.assertLess(home.index('id="quick-find"'),home.index('id=pick'))
+        self.assertNotIn('startQuiz(',home)
+        from scripts.public_index import make
+        index=json.loads((SITE/'study-index.json').read_text())
+        self.assertEqual(index,make(SITE))
+        for study in index['studies']:
+            self.assertTrue(study['citationURL'].startswith('https://trialwise.com.au/'))
+            self.assertTrue(study['sourceURL'].startswith('https://'))
         quiz=(SITE/'my-trials/index.html').read_text()
         self.assertLess(quiz.index('fictional answers only'),quiz.index('id=screen'))
 

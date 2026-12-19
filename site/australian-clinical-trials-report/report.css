@@ -6,3 +6,24 @@
 .tw-refresh{display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:12px 0 16px;padding:8px 13px;border-radius:10px;background:#e4f1ec;color:#174c43;font:500 14px/1.5 system-ui,sans-serif;opacity:1;overflow-wrap:anywhere}
 .tw-refresh:before{content:"";display:inline-block;width:11px;height:11px;margin-right:8px;border:1.5px solid currentColor;border-radius:50%;vertical-align:-1px;background:linear-gradient(currentColor,currentColor) center 2px/1.5px 4px no-repeat,linear-gradient(36deg,transparent 38%,currentColor 39% 61%,transparent 62%) 5px 5px/4px 4px no-repeat}
 .tw-refresh time{white-space:nowrap;font-weight:650}
+
+.contents .pill{display:block;margin:6px 0}
+#refine,.contents{padding:10px 0}
+#refine summary,.contents summary{min-height:44px;cursor:pointer;padding:10px 0}
+#city-buttons,#map-toggle{display:none}
+@media screen{
+ #graphic[hidden],#more[hidden]{display:none}
+ #results{height:auto;overflow:visible}
+ #more{margin:0 18px 20px}
+ .explore{align-items:start}
+ #refine .filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media screen and (max-width:849px){
+ #map-toggle{display:block;min-height:44px}
+ #refine .filters{grid-template-columns:1fr}
+ #city-buttons{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:10px}
+ #city-buttons button{min-height:44px}
+ #city-buttons [aria-pressed=true]{outline:3px solid #b94819}
+ #aus{pointer-events:none}
+ .pin text,.pin rect,.pin path{display:none}
+}

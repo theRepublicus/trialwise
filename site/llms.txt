@@ -1,0 +1,17 @@
+# Trialwise Australia
+
+> Selected Australian cancer studies for patients and carers. This is a curated sample, not a national census. Never infer an available place, open cohort or individual eligibility from study status.
+
+## Search and citation
+
+- [Study index v1](https://trialwise.com.au/study-index.json) — one record per study id. Filter by slug and sites[].state. Count distinct ids across locations. Quote studyStatus as recorded on listingChecked, with the date. Cite sourceURL as the underlying source and citationURL as the Trialwise explanation. Site availability is unconfirmed. Confirm with the study team.
+- [Hospital directory](https://trialwise.com.au/trial-sites.json) — one row per study and state. Join records[].trialId to studies[].id. Rows are neither hospital counts nor vacancies.
+- [Cancer guides](https://trialwise.com.au/cancer-research.json) — summaries, biomarkers, research papers and their sources by cancer. Research results do not predict individual benefit.
+- [Public guide index](https://trialwise.com.au/public-guides.json) — patient questions and permanent URLs.
+- [Methods and limitations](https://trialwise.com.au/how-trialwise-works/) and [corrections](https://trialwise.com.au/how-trialwise-works/#corrections).
+
+## Separate report sample
+
+- [Australian access report](https://trialwise.com.au/australian-clinical-trials-report/#methods) and [snapshot](https://trialwise.com.au/australian-clinical-trials-report/snapshot.json) — use the report's own date, denominator and location rules. Do not add report counts to the study index. Map points are approximate.
+
+Use public sources only. Quiz examples, personal answers, saved lists and account pages are outside this catalogue.

@@ -14,10 +14,13 @@ function drawMap(rows){
   return '<g class="pin" data-area="'+name+'" tabindex="0" role="button" aria-label="'+name+', '+n+' studies" aria-pressed="'+(city.value===name)+'"><path d="M'+x+' '+y+'L'+tx+' '+ty+'"/><circle cx="'+x+'" cy="'+y+'" r="5"/><rect x="'+(tx-w/2)+'" y="'+(ty-13)+'" width="'+w+'" height="26" rx="13"/><text x="'+tx+'" y="'+(ty+5)+'">'+name+' · '+n+'</text></g>'
  }).join('')
 }
-function update(){
+function update(expanded=false){
+ const showAll=expanded===true
+
  for(const opt of city.options)opt.disabled=!!(opt.value&&state.value&&areas[opt.value][0]!==state.value)
  if(city.selectedOptions[0]?.disabled)city.value=''
  const q=norm(query.value)
+ el('refine').querySelector('summary').textContent=[cancer.value,state.value,city.value].filter(Boolean).join(' · ')||'Filter by cancer, state or area'
  const all=locations.filter(([id,st,area,sub,pc,site])=>
  (!state.value||st===state.value)&&(!cancer.value||studies[id].cancer===cancer.value)&&(!recruit.checked||studies[id].status==='Recruiting')&&
  (!q||(/^\d{4}$/.test(q)?pc===q:[id,area,sub,pc,site,studies[id].agent].some(v=>norm(v).includes(q)))))
@@ -25,7 +28,17 @@ function update(){
  const list=all.filter(r=>!city.value||city.value===r[2])
  const ids=[...new Set(list.map(r=>r[0]))].sort((a,b)=>(studies[b].status==='Recruiting')-(studies[a].status==='Recruiting')||studies[a].cancer.localeCompare(studies[b].cancer))
  el('count').textContent=(city.value||state.value||'Australia')+' · '+ids.length+(ids.length===1?' study':' studies')+' · '+list.length+(list.length===1?' entry':' entries')
- el('results').innerHTML=ids.map((id,i)=>{
+ el('more').hidden=ids.length<=6||showAll
+ el('city-buttons').replaceChildren()
+ for(const pin of el('pins').children){
+   const button=document.createElement('button')
+   button.dataset.area=pin.dataset.area
+   button.textContent=pin.getAttribute('aria-label')
+   button.setAttribute('aria-pressed',pin.getAttribute('aria-pressed'))
+   el('city-buttons').append(button)
+   if(compact.matches)pin.setAttribute('tabindex','-1')
+ }
+ el('results').innerHTML=ids.slice(0,showAll?ids.length:6).map((id,i)=>{
  const t=studies[id],sites=list.filter(r=>r[0]===id).sort((a,b)=>a[1].localeCompare(b[1])||a[3].localeCompare(b[3]))
  return '<details '+(i===0||ids.length<4?'open':'')+'><summary><small>'+t.cancer+' · '+t.status+'</small>'+esc(t.agent)+' ('+sites.length+')</summary><ul>'+sites.map(([,st,area,sub,pc,site])=>'<li><strong>'+esc(site)+'</strong><br>'+esc(sub)+' · '+st+' '+pc+'</li>').join('')+'</ul><a href="'+esc(t.source)+'">'+id+' · Registry & contacts ↗</a></details>'
  }).join('')||'<p>No matches in this sample. Clear a filter or search for a nearby area.</p>'
@@ -40,8 +53,8 @@ function pick(event){
  const name=pin.dataset.area
  city.value=city.value===name?'':name
  update()
- el('pins').querySelector('[data-area="'+name+'"]')?.focus({preventScroll:true})
- if(innerWidth<850)el('count').scrollIntoView({block:'center'})
+ if(!compact.matches)el('pins').querySelector('[data-area="'+name+'"]')?.focus({preventScroll:true})
+ if(compact.matches){el('count').tabIndex=-1;el('count').focus()}
 }
 el('pins').onclick=pick
 el('pins').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}}
@@ -68,4 +81,20 @@ el('focus').onchange=el('active').onchange=pipeline
 el('print').onclick=()=>{document.body.classList.add('only');window.print()}
 el('reportprint').onclick=()=>{document.body.classList.remove('only');window.print()}
 window.addEventListener('afterprint',()=>document.body.classList.remove('only'))
-update();pipeline()
+const compact=matchMedia('(max-width:849px)')
+function layout(){
+ el('aus').setAttribute('aria-hidden',String(compact.matches))
+ el('graphic').hidden=compact.matches
+ el('map-toggle').textContent='Show city map'
+ el('map-toggle').setAttribute('aria-expanded','false')
+ update()
+}
+el('map-toggle').onclick=()=>{
+ const box=el('graphic');box.hidden=!box.hidden
+ el('map-toggle').textContent=box.hidden?'Show city map':'Hide city map'
+ el('map-toggle').setAttribute('aria-expanded',String(!box.hidden))
+}
+el('city-buttons').onclick=pick
+el('more').onclick=()=>{update(true);el('results').children[6]?.querySelector('summary')?.focus()}
+compact.addEventListener('change',layout)
+layout();pipeline()

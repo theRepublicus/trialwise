@@ -37,3 +37,10 @@
 @media(max-width:780px){.duo{grid-template-columns:1fr;gap:14px}.jump{display:grid;grid-template-columns:1fr 1fr;gap:16px 8px;font-size:14px}.focus .detail h1{font-size:clamp(37px,9.5vw,55px)}.hub p{font-size:16px}.record .flag{line-height:1.45}}
 .focus .detail>*,.focus .record,.focus .twprepare>*,.focus .actionline>*{min-width:0;overflow-wrap:anywhere}.focus .actionline a{max-width:100%;white-space:normal;text-align:center}
 .record .flag.closed{background:#edf0f3;color:#414c57}.record .flag.future{background:#e5effc;color:#234c7b}
+.focus small.scope{opacity:1;color:#57443a}.focus .detail{display:block;max-width:1160px;padding:28px 0 20px}
+.focus .detail h1{font-size:clamp(32px,4.3vw,60px);margin:16px 0}.focus .detail h1 em{display:inline}
+.focus .detail p{max-width:70ch;font-size:17px;line-height:1.46;margin:12px 0 16px}
+.focus .demo-more{margin:24px 0;padding:20px;background:var(--wash);border-radius:16px}
+.focus .demo-more summary{font-size:19px;cursor:pointer}.focus .demo-more small{opacity:1}.focus .demo-more article{padding:16px 0;background:none}.focus .demo-more article a{padding:14px 0;border-top:1px solid var(--line)}
+.focus .jump{padding:8px 0;gap:4px 22px}.focus .jump a{padding:10px 0}.focus .hub{padding-top:20px;scroll-margin-top:12px}
+@media(max-width:600px){.focus .detail{padding:20px 0 14px}.focus .detail p{font-size:16px}.focus .jump{display:flex;flex-wrap:wrap;gap:2px 14px}.focus .jump a{font-size:14px}.focus .hub h2{margin-top:5px}.focus .record{padding:16px}}

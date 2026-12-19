@@ -79,10 +79,11 @@ def hospitals(data,index):
     <script type="application/ld+json">{dump(schema)}</script>
     <body><header><div class="wrap row"><a class="brand" href="../">trialwise</a><a href="../cancer-clinical-trials/" class="resume">All cancers →</a></div></header>
     <main class="wrap twguide hospitals"><h1>Cancer trial hospitals in Australia</h1>{checked_bar}
-    <p>{scope}</p><div class="regions">{jump}</div>
+    <p>{scope}</p>
     <div hidden id="filter"><label for="find">State, hospital, cancer or trial ID</label><input id="find" type="search" placeholder="Search listings" autocomplete="off">
     <div role="status" id="count"></div></div>
-    {body}<div class="twgo"><a class="resume" href="../cancer-clinical-trials/">Find your trial quiz →</a><a href="../how-trialwise-works/">How we select studies</a></div>
+    <div class="regions">{jump}</div>
+    {body}<div class="twgo"><a class="resume" href="../#locations">Browse by state →</a><a href="../how-trialwise-works/">How we select studies</a></div>
     <small>Trialwise · General information pending clinical review. <a href="../trial-sites.json">Study site data (JSON)</a></small></main>
     <script>
     const q=document.querySelector('#find'),count=document.querySelector('#count');
@@ -165,6 +166,7 @@ def build():
             'biomarkers':[{'name':x['name'],'link':url+'#marker-'+anchor(x['name'])} for x in d['markers']],
             'papers':[{'name':x['name'],'link':url+'#paper-'+anchor(x['name'])} for x in d['papers']]
         }
+        demo=re.search(r'<details class="demo-more">.*?</details>',s,re.S)
         s=re.sub(r'<!-- research:start -->.*?<!-- research:end -->','',s,flags=re.S)
         s=re.sub(r'<meta name=description content="[^"]*">',f'<meta name=description content="{desc}">',s)
         s=s.replace('<body>',f'<!-- research:start --><meta property="og:description" content="{desc}"><link rel="stylesheet" href="../research.css"><link rel="alternate" type="application/json" title="Trialwise cancer research" href="../cancer-research.json"><!-- research:end --><body>')
@@ -186,6 +188,8 @@ def build():
         <small class="scope">Prepared by Trialwise · {checked} · General information, pending independent clinical review.</small></div>
         <div class="actionline"><div><h2>Explore studies for your situation</h2><p>The quiz uses a selected set of studies. Your results may differ from these examples.</p></div><a class="resume" href="../my-trials/#{slug}">Start the {name} quiz →</a></div>
         </div><!-- research:end -->"""
+        if demo:
+            block=re.sub(r'<div class="actionline">.*?</a></div>',lambda _:demo[0],block,flags=re.S)
         related={'skin-cancer':['melanoma'],'melanoma':['skin-cancer'],'lymphoma':['leukaemia','multiple-myeloma'],'leukaemia':['lymphoma','multiple-myeloma'],'multiple-myeloma':['lymphoma','leukaemia']}
         if slug in related:
             links=''.join(f'<a href="../{other}-clinical-trials/">{other.replace("-"," ").capitalize()} clinical trials</a>' for other in related[slug])
@@ -200,6 +204,11 @@ def build():
         s=re.sub(r'<script type="application/ld\+json">.*?</script>',lambda m:'<script type="application/ld+json">'+dump(schema)+'</script>',s,count=1)
         page.write_text(public_entry(s,slug))
     hospitals(data,index)
+    if __package__:
+        from .public_index import build_index
+    else:
+        from public_index import build_index
+    build_index(ROOT)
     file.write_text(json.dumps(index,ensure_ascii=False,indent=2))
 if __name__=='__main__':
     build()

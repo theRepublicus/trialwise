@@ -191,3 +191,30 @@ body.journey:is(.gate,.portal){--ink:#183444;--nav:#183444;--slate:#506573;--str
 .access .firstVisit .sandbox{border-radius:0 0 12px 12px;padding-top:0}
 
 .quiz-notice{display:none}body:has(#screen .quiz) .quiz-notice{display:block;font:16px/1.5 system-ui;color:#523a32;margin-block:6px}.quiz-notice a{text-underline-offset:3px}
+
+/* The same colour and spacing system from quiz through saved studies. */
+body.journey,body.journey.portal,body.journey.gate{--nav:#35261f;--slate:#59473e;--tint:#f7e9df;--stroke:#e2d4c9;--ink:#34231f;background:#fffaf5;color:var(--ink)}
+body.journey header{background:#fffaf5}body.journey header .row{justify-content:space-between;padding:10px 0;min-height:60px;height:auto}body.journey header .brand{font-size:30px;color:#32231f}
+body.journey header a:not(.brand){min-height:44px;display:flex;align-items:center}
+body.journey .access{display:block;max-width:495px;margin:auto;background:transparent;border:0;box-shadow:none}
+body.journey .access .account{width:100%;padding:clamp(18px,4vw,34px);background:#fff;border:1px solid #e2d4c9;border-radius:20px;box-shadow:none}
+body.journey .access .account :is(h1,p,label,.kicker){color:#392920}body.journey .access button[type=submit]{background:#392920;color:white}
+body.journey .access .resume{margin:8px 0}
+body.embedded header,body.embedded .quiz-notice,.journey.gate .quiz-notice{display:none!important}
+body.embedded #screen{padding:0;width:100%}
+.journey .workspace .side{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#fcf0e7;border:0;border-radius:15px;padding:12px;margin-bottom:18px}
+.workspace .side .identity{border:0;margin:0;padding:0}.workspace .side .identity small{font-size:14px;margin:3px 0 0;line-height:1.35}.workspace .side .identity b{font-size:17px}
+.workspace .side details.account-menu{grid-row:1;grid-column:2;padding:0;position:relative;background:transparent;border:0;margin:0}
+.workspace .side details.account-menu summary{cursor:pointer;padding:12px 4px;min-height:44px;font-size:14px}
+.workspace .side .account-menu button.plain{display:block;margin:0;padding:9px 3px;font-size:15px}
+.workspace .side .tabs{grid-column:1/-1;grid-row:2;margin:0}.workspace .side .tabs button{min-height:44px;justify-content:center;background:white;font-size:15px;padding:11px 5px}.workspace .side .tabs button.active{background:#35261f;color:#fff}
+.workspace .content .between h1{margin:0;font-size:30px}.workspace .content .between{gap:6px}.workspace .between .plain{padding:10px 5px}
+.workspace .study .short-site{font-size:15px;line-height:1.45;color:#58483f}
+.workspace .study .actions button{min-height:44px}.workspace .study .actions{margin-top:14px}
+.workspace .content .study h2{margin-top:10px}.workspace .content .study p{margin:7px 0 10px}
+.workspace .content>small{display:block;line-height:1.4;opacity:1}.workspace .content>h2{font-size:21px;margin:18px 0 8px}
+.workspace .publicSaved a,.reading .source{display:inline-block;min-height:44px;padding:12px 4px}
+.journey .reading{max-width:700px;margin:auto}.journey .reading article{padding:18px;border-radius:16px;background:#fff;border:1px solid var(--stroke)}.journey .reading article h3{margin:0}
+@media(max-width:950px){.journey.portal #screen{padding-top:10px}.journey .workspace .side{margin-bottom:12px}.workspace .side .tabs{grid-template-columns:1fr 1.2fr}.workspace .content .study{padding:15px}.workspace .content .study h2{font-size:21px}.workspace .content .study .actions{gap:8px}}
+@media(min-width:951px){.journey .workspace .side{grid-template-columns:1fr}.workspace .side details.account-menu{grid-column:1;grid-row:3}.workspace .side .tabs{grid-template-columns:1fr}}
+@media print{.journey .workspace .side,body.journey header{display:none!important}}
