@@ -87,3 +87,10 @@
   .source-row a:focus-visible{outline-offset:-5px}
   body .benefits + .feature{margin-top:0}
 }
+@media screen {
+  #information-from{scroll-margin-top:clamp(30px,25vh,260px)}
+  .rotating .source-window{overflow:clip;position:relative}
+  .rotating .source-window::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,white,transparent 5%,transparent 95%,white)}
+  .rotating .source-window:focus-within::after{display:none}
+  .rotating .source-row{will-change:transform}
+}

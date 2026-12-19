@@ -8,40 +8,67 @@ if (sources) {
   const controls = $('.source-actions')
   const [back, toggle, next] = controls.querySelectorAll('button')
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-  let paused = reduce.matches, hovered = false, timer, motion
-  function update() {
-    clearInterval(timer)
-    toggle.setAttribute('aria-label', paused ? 'Start rotation' : 'Pause rotation')
-    if (!paused && !hovered && !document.hidden && !row.contains(document.activeElement))
-      timer = setInterval(() => move(1), 4200)
-  }
+  let paused = reduce.matches, hovering = false, frame, previous
+  let offset = 0, width = 0, visible = 0
+
+  // Six originals fill at most five slots plus the incoming edge.
+  // Recycle the departing link only once it is completely out of view.
   function layout() {
-    const count = Number(getComputedStyle(row).getPropertyValue('--visible'))
-    Array.from(row.children).forEach((item, i) => { item.inert = i >= count })
+    visible = Number(getComputedStyle(row).getPropertyValue('--visible'))
+    width = row.firstElementChild.getBoundingClientRect().width
+    render()
   }
-  function move(direction) {
-    motion?.finish()
-    const step = row.firstElementChild.getBoundingClientRect().width
-    if (direction < 0) row.prepend(row.lastElementChild)
-    const frames = [{transform:'translateX(0)'},{transform:'translateX(-'+step+'px)'}]
-    const finish = () => {
-      if (direction > 0) row.append(row.firstElementChild)
-      layout()
-      motion = null
+  function render() {
+    row.style.transform = 'translate3d(' + (-offset * width) + 'px,0,0)'
+    Array.from(row.children).forEach((item, i) => {
+      const hidden = i >= visible + offset
+      if (item.inert !== hidden) item.inert = hidden
+    })
+  }
+  function scrollLogos(time) {
+    if (previous != null && width) {
+      const speed = visible <= 2 ? 30 : 42
+      offset += speed * Math.min(time - previous, 80) / (1000 * width)
+      if (offset >= 1) {
+        offset -= 1
+        row.append(row.firstElementChild)
+      }
+      render()
     }
-    if (reduce.matches || !row.animate) return finish()
-    const animation = row.animate(direction > 0 ? frames : frames.reverse(), {duration:480,easing:'ease-in-out'})
-    motion = {finish(){animation.onfinish = null; animation.cancel(); finish()}}
-    animation.onfinish = () => motion?.finish()
+    previous = time
+    frame = requestAnimationFrame(scrollLogos)
+  }
+  function update() {
+    cancelAnimationFrame(frame)
+    previous = null
+    toggle.setAttribute('aria-label', paused ? 'Start rotation' : 'Pause rotation')
+    if (!paused && !hovering && !document.hidden && !row.contains(document.activeElement))
+      frame = requestAnimationFrame(scrollLogos)
+  }
+  function step(direction) {
+    paused = true
+    update()
+    if (direction > 0) row.append(row.firstElementChild)
+    else row.prepend(row.lastElementChild)
+    offset = 0
+    render()
   }
   controls.hidden = false
   sources.classList.add('rotating')
-  back.onclick = () => { move(-1); paused = true; update() }
-  next.onclick = () => { move(1); paused = true; update() }
+  back.onclick = () => step(-1)
+  next.onclick = () => step(1)
   toggle.onclick = () => { paused = !paused; update() }
-  row.onfocusin = () => { paused = true; update() }
-  sources.onmouseenter = () => { hovered = true; update() }
-  sources.onmouseleave = () => { hovered = false; update() }
+  row.onfocusin = event => {
+    paused = true
+    update()
+    if (event.target.matches(':focus-visible')) {
+      if (row.children[visible] === event.target) row.append(row.firstElementChild)
+      offset = 0
+      render()
+    }
+  }
+  row.onpointerenter = e => { if (e.pointerType === 'mouse') { hovering = true; update() } }
+  row.onpointerleave = () => { hovering = false; update() }
   reduce.onchange = () => { paused = reduce.matches; update() }
   document.addEventListener('visibilitychange', update)
   new ResizeObserver(layout).observe(row)
