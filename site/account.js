@@ -1,11 +1,10 @@
-let demoMode=false,demoRecords={}
-let guest=false, saving=false, afterSave=null, reading=[], libraryOnly=false, bookmark=null
+// Older cancer-specific quiz links now open an empty search.
+if(location.hash&&!['#save','#resume'].includes(location.hash))location.replace('../find-trials/')
+const $=s=>document.querySelector(s),main=$('#screen')
+let reading=[],libraryOnly=false,bookmark=null
+function btn(t,fn,c=''){return '<button class="'+c+'" onclick="'+fn+'">'+t+'</button>'}
+function safeText(value){return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
 const embedding=location.hash==='#save'&&parent!==window
-function requireSave(action){
- if(!guest)return false
- afterSave=action;saving=true;draw();return true
-}
-function cancelSave(){saving=false;afterSave=null;draw()}
 async function readBookmarks(){
  const name=vaultName+'.reading'
  return localStorage.getItem(name)?JSON.parse(await readVault(name)):[]
@@ -23,16 +22,16 @@ async function addBookmark(existing){
 async function removeBookmark(index){
  const next=reading.filter((_,i)=>i!==index)
  try{await seal(vaultName+'.reading',JSON.stringify(next));reading=next;draw(false)}
- catch{note('Could not update this list. Please try again.')}
+ catch{$('#toast').textContent='Could not update this list. Please try again.'}
 }
 function publicSaved(){
  if(!reading.length)return ''
  return '<h2>From the public guides</h2>'+reading.map((t,i)=>
-   '<article class="study publicSaved"><h3>'+safeText(t.name)+'</h3><p>'+safeText(t.id)+' · '+safeText(t.cancer)+'</p><a class="source" href="'+safeText(t.citationURL)+'">View study and sites →</a> '+btn('Remove','removeBookmark('+i+')','plain')+'</article>'
+   '<article class="study publicSaved"><h3>'+safeText(t.name)+'</h3><p>'+safeText(t.id)+' · '+safeText(t.cancer)+'</p><a class="source" href="'+safeText(t.citationURL.replace('https://trialwise.com.au/','../'))+'">View study and sites →</a> '+btn('Remove','removeBookmark('+i+')','plain')+'</article>'
  ).join('')
 }
 function library(){
- return '<div class="reading"><div class="between"><h1>Saved studies</h1>'+btn('Sign out','signOut()','plain')+'</div><p>Saved in this browser. Check current availability with the study team.</p>'+(publicSaved()||'<p>No studies saved yet.</p>')+'<a class="resume" href="../">Browse studies →</a></div>'
+ return '<div class="reading"><div class="between"><h1>Saved studies</h1>'+btn('Sign out','signOut()','plain')+'</div><p>Saved in this browser. Check current availability with the study team.</p>'+(publicSaved()||'<p>No studies saved yet.</p>')+'<a class="resume" href="../find-trials/">Find trials →</a></div>'
 }
 if(embedding){
  document.body.classList.add('embedded')
@@ -59,23 +58,7 @@ function accounts(){
 function accountPicker(){
  if(!locked)return ''
  const list=accounts()
- return list.length<2?'':'<label>Account on this browser<select id="accounts" onchange="vaultName=this.value;requested=&quot;resume&quot;;preset=undefined;draw()">'+list.map((name,i)=>'<option value="'+name+'" '+(vaultName===name?'selected':'')+'>Account '+(i+1)+'</option>').join('')+'</select></label>'
-}
-function startAgain(){
- const options=Object.keys(topics).sort((a,b)=>topics[a][0].localeCompare(topics[b][0])).map(id=>'<option value="'+id+'" '+(slug===id&&requested===slug?'selected':'')+'>'+topics[id][0]+'</option>').join('')
- modal(`<h2>${locked?'Start again':'Start trial quiz'}</h2><p>${locked?'Your existing account stays separate.':''}</p><label for="cancerChoice">Cancer type</label><select id="cancerChoice"><option value="">Select cancer type</option>${options}</select><button onclick="restartQuiz()">Start quiz →</button>`)
-}
-function restartQuiz(){
- const value=$('#cancerChoice').value
- if(!Object.hasOwn(topics,value)){$('#cancerChoice').required=true;$('#cancerChoice').reportValidity();return}
- const count=accounts().length
- vaultName=count?originalVault+'-'+(count+1):originalVault
- locked=false;vaultKey=null;vaultSalt=null
- db={p:{},saved:{},muted:[],done:false};p=db.p;S=db.saved
- step=tab=phase=0;detail=field=null;preset=undefined;requested=value
- selectCancer(value);labels.splice(10,2,...deeper[value].map(r=>r[0]))
- history.replaceState(null,'','#'+value)
- dialog.close();draw()
+ return list.length<2?'':'<label>Account on this browser<select id="accounts" onchange="vaultName=this.value;draw()">'+list.map((name,i)=>'<option value="'+name+'" '+(vaultName===name?'selected':'')+'>Account '+(i+1)+'</option>').join('')+'</select></label>'
 }
 try{const last=localStorage.getItem('tw.active');if(accounts().includes(last))vaultName=last}catch{}
 let vaultKey, vaultSalt, pending=Promise.resolve(),locked=false
@@ -96,7 +79,7 @@ async function readVault(name){
 function account(){
  const login=locked
  if(embedding&&!bookmark)return '<p>Loading study…</p>'
- if(!login&&resumeRoute()&&!saving&&!embedding)return `<div class="access"><div class="quiz account"><h1>Saved studies</h1><p>No saved account found in this browser. If you saved a study before, try the browser and device you used.</p><a class="resume" href="../">Browse studies →</a><p>Use fictional answers only in the demo.</p>${btn('Try demo','openDemo()','light')}</div></div>`
+ if(!login&&!embedding)return '<div class="access"><div class="quiz account"><h1>Saved studies</h1><p>No studies saved in this browser. If you saved a study before, try the browser and device you used.</p><a class="resume" href="../find-trials/">Find trials →</a></div></div>'
  return `<div class="access"><form class="quiz account" onsubmit="unlock(event)" autocomplete="off">
  <h1>${embedding?'Save study':login?'Welcome back':'Save your progress'}</h1>
  ${embedding?'<p>'+safeText(bookmark.name)+'</p>':''}
@@ -107,7 +90,7 @@ function account(){
  ${login?'':'<label>Confirm password<input name="repeat" type="password" required autocomplete="new-password"></label>'}
  <p role="alert" id="problem"></p>
  <button type="submit">${embedding?'Save study':login?'Sign in':'Create account & save'} →</button>
- ${embedding?'':saving?'<button type="button" class="plain" onclick="cancelSave()">Back to studies</button>':'<button type="button" class="plain restart" onclick="startAgain()">Start again</button><a href="../">Browse without signing in</a>'}
+ ${embedding?'':'<a href="../find-trials/">Find trials without signing in</a>'}
  </form></div>`
 }
 function reveal(b){
@@ -115,20 +98,10 @@ function reveal(b){
  input.type=input.type==='password'?'text':'password'
  b.textContent=input.type==='password'?'Show':'Hide'
 }
-function openDemo(){
- const fresh=!locked&&!resumeRoute()&&db.done
- const answers=fresh?{...p}:{who:'Myself',age:'40–59',state:'NSW',type:brain?'Glioblastoma':uns}
- db={p:answers,saved:{},muted:[],done:true};p=db.p;S=db.saved
- if(!fresh)applyPreset()
- vaultKey=null;demoMode=true;locked=false;quizMode=false
- tab=step=phase=0;field=detail=null
- draw()
-}
 async function unlock(event){
  event.preventDefault()
  const form=event.target,secret=form.elements.secret.value,problem=$('#problem'),button=form.querySelector('[type=submit]')
 
- if(!locked&&resumeRoute()&&!saving&&!embedding){problem.textContent='No local account. Start the quiz or try the demo.';return}
  if(!locked&&secret.length<12){problem.textContent='Use 12 or more characters to save your account.';return}
  if(!locked&&secret!==form.elements.repeat.value){problem.textContent='The passwords don’t match. Please try again.';return}
  if(!crypto.subtle){problem.textContent='Open this page over HTTPS to save securely.';return}
@@ -140,38 +113,16 @@ async function unlock(event){
  vaultKey=await derive(secret,vaultSalt)
  if(localStorage.getItem(vaultName)!==existing)throw Error('changed')
  if(embedding){await addBookmark(existing);return}
- if(existing){
- const last=await readVault(vaultName)
+ await readVault(vaultName)
  reading=await readBookmarks()
- if(last==='reading'&&requested==='resume'){libraryOnly=true;locked=false;draw();return}
- if((!requested||requested==='resume')&&last!==slug&&Object.hasOwn(topics,last)){
- history.replaceState(null,'','#'+last+':resume')
- selectCancer(last)
- labels.splice(10,2,...deeper[slug].map(r=>r[0]))
- }
- if(localStorage.getItem(vaultName+'.'+slug)){
- const old=JSON.parse(await readVault(vaultName+'.'+slug))
- Object.assign(db,old);p=db.p;S=db.saved
- }
- quizMode=!db.done||preselected;step=Math.min(db.step||0,limit-1)
- applyPreset()
- }else{
- await seal(vaultName,slug)
- }
- await seal(vaultName+'.'+slug,JSON.stringify(db))
- await seal(vaultName,slug);localStorage.setItem('tw.active',vaultName);if(vaultName===originalVault)localStorage.removeItem(key);localStorage.removeItem('tw.last')
- locked=false;guest=false;saving=false
- if(requested==='resume'&&db.done)tab=2
- const action=afterSave;afterSave=null
- draw()
- if(action)action()
+ libraryOnly=true;locked=false;draw()
  }catch(err){vaultKey=null;try{locked=!!localStorage.getItem(vaultName)}catch{};form.querySelectorAll('select,button,input').forEach(el=>el.disabled=false);problem.textContent=err.name==='OperationError'?'Incorrect password. Try again.':'Could not save. Check browser storage and reload.'}
-}
-function save(){
- if(demoMode||!vaultKey)return
- const snapshot=JSON.stringify(db),destination=vaultName+"."+slug
- pending=pending.then(()=>seal(destination,snapshot)).catch(()=>{temporary=true;note('Could not save. Check browser storage.')})
 }
 async function signOut(){await pending;location.reload()}
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
-function resumeRoute(){return requested==='resume'||preset==='resume'}
+function draw(){
+ document.body.classList.toggle('gate',!libraryOnly)
+ document.body.classList.toggle('portal',libraryOnly)
+ main.innerHTML=libraryOnly?library():account()
+}
+draw()

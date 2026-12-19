@@ -19,8 +19,9 @@ test("Public search gives patients next steps without mixing in fictional studie
     assert.equal(await p.locator(".phone-link").getAttribute("href"), "tel:131120");
     await p.getByText("Remove search term",{exact:true}).click();
     assert.ok(await p.locator(".public-card").first().isVisible());
-    await p.locator("footer a[href='./demo/']").click();
-    assert.equal(await p.locator(".twlinks a").count(), 16);
+    await p.locator("footer a[href='./find-trials/']").click();
+    await p.locator("#jump").waitFor()
+    assert.equal(await p.locator("#cancer option:not(:first-child)").count(), 16);
     assert.deepEqual(p.errors, []);
   } finally { await browser.close(); }
 });

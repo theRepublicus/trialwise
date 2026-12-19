@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1] / 'site'
 REPORT = 'australian-clinical-trials-report/'
 TRACKER = 'cancer-clinical-trials/#research-tracker'
 GROUPS = {
-    'Find a trial': [('Search trials', '#trial-finder'), ('Cancer types', 'cancer-clinical-trials/'),
+    'Find a trial': [('Guided trial finder', 'find-trials/'), ('Search trials', '#trial-finder'), ('Cancer types', 'cancer-clinical-trials/'),
                      ('Saved trials', 'my-trials/#resume'), ('Hospital directory', 'cancer-trial-hospitals/'),
                      ('Compare studies', REPORT+'#observatory')],
     'Research & tools': [('Research tracker', TRACKER), ('Trial map', REPORT+'#map'),
@@ -16,7 +16,7 @@ GROUPS = {
                         ('Travel assistance', REPORT+'#travel'), ('Appointment checklist', REPORT+'#checklist'),
                         ('Cancer Council 13&nbsp;11&nbsp;20', '#patient-support')],
     'About Trialwise': [('How we select studies', 'how-trialwise-works/'), ('Concierge', 'concierge/'),
-                        ('Quiz demo', 'demo/'), ('Privacy', 'how-trialwise-works/#privacy'),
+                        ('Privacy', 'how-trialwise-works/#privacy'),
                         ('Corrections', 'how-trialwise-works/#corrections')],
 }
 
@@ -28,9 +28,10 @@ def render(page):
     for name, href in [('Home',''), ('Research',TRACKER), ('Concierge','concierge/')]:
         active = ' aria-current="page"' if (path,name) in [('.', 'Home'), ('concierge','Concierge')] else ''
         nav += f'<a href="{base}{href}"{active}>{name}</a>'
+    cta, label = ('my-trials/#resume', 'Saved trials') if path == 'find-trials' else ('find-trials/', 'Find trials')
     header = f"""<header class="site-head" id="top"><div class="site-bar">{logo}
       <nav aria-label="Main">{nav}</nav>
-      <a class="quiz-link" href="{base}demo/">Take the quiz <span aria-hidden="true">→</span></a>
+      <a class="quiz-link" href="{base}{cta}">{label} <span aria-hidden="true">→</span></a>
     </div></header>"""
     columns = ''
     for title, items in GROUPS.items():

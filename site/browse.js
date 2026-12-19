@@ -9,24 +9,7 @@
  let data,limit=6,active=null,previous=null
  const map=by('state-map'), controls=by('map-controls')
  const states={WA:[20,48],NT:[40,24],SA:[40,54],QLD:[63,34],NSW:[69,56],VIC:[53,73],ACT:[84,74],TAS:[65,91]}
- const dialog=by('save-public')
- function bookmark(row){
-   const frame=document.createElement('iframe')
-   frame.title='Save study on this browser'
-   frame.src='./my-trials/#save'
-   frame.onload=()=>frame.contentWindow.postMessage({type:'bookmark',id:row.id},location.origin)
-   dialog.append(frame);dialog.showModal()
- }
- dialog.onclose=()=>dialog.querySelector('iframe')?.remove()
- dialog.querySelector('button').onclick=()=>dialog.close()
- addEventListener('message',e=>{
-   if(e.origin!==location.origin||!dialog.open||e.source!==dialog.querySelector('iframe')?.contentWindow)return
-   if(e.data==='dismiss'){dialog.close()}
-   if(e.data==='bookmarked'){
-     dialog.close();by('save-status').textContent='Saved on this browser. Open Saved to return to your list.'
-     by('save-status').focus()
-   }
- })
+ const bookmark=createBookmarkSaver('./')
  const norm=v=>v.toLowerCase().replace(/[^a-z0-9]/g,'')
  const dateFormat=new Intl.DateTimeFormat('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
  const regions={NSW:'New South Wales',VIC:'Victoria',TAS:'Tasmania',QLD:'Queensland',WA:'Western Australia',SA:'South Australia',NT:'the Northern Territory',ACT:'the ACT'}

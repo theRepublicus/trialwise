@@ -1,94 +1,51 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {launch, openPage, BASE} from "./harness.mjs";
-test("Pages homepage, all 16 trial quizzes and breast cancer dashboard", async () => {
- const browser = await launch();
+test("The finder uses published studies, filters sites locally and recovers from an empty search",async()=>{
+ const browser=await launch();
  try {
- const p = await openPage(browser,{entry:"",hash:"",signedIn:false});
- const options = await p.locator("#pick option").evaluateAll(items=>items.filter(o=>o.value).map(o=>o.value));
- assert.equal(options.length,16);
- for (const link of options) {
-   const url = new URL(link,BASE);
-   assert.ok(url.href.startsWith(BASE));
-   await p.goto(url.href);
-   await p.goto(BASE+"my-trials/#"+link.split("/")[1].replace("-clinical-trials",""));
-   await p.getByRole("button",{name:/Myself/}).waitFor();
-   assert.equal(await p.getByRole("button",{name:/not sure/i}).count(),0);
- }
- await p.goto(BASE+"my-trials/#breast-cancer");
- await p.reload();
- for(const name of [/Myself/,/40–59/,/NSW/,/not sure/i]) await p.getByRole("button",{name}).first().click();
- assert.equal(await p.locator('[name=secret]').count(),0);
- await p.locator("article.study").first().waitFor();
- await p.getByRole("button",{name:"Save",exact:true}).first().click();
- const demo="fixture account passphrase";
- await p.locator('[name=secret]').fill(demo);
- await p.locator('[name=repeat]').fill(demo);
- await p.locator('button[type=submit]').click();
- await p.locator('.account-menu summary').click();
- await p.getByRole("button",{name:"Sign out",exact:true}).click();
- await p.locator('[name=secret]').fill(demo);
- await p.locator('button[type=submit]').click();
- await p.getByText('Saved studies (1)',{exact:true}).waitFor();
- await p.goto(BASE+"skin-cancer-clinical-trials/");
- await p.goto(BASE+"my-trials/#skin-cancer");
- await p.locator('[name=secret]').fill(demo);
- await p.locator('button[type=submit]').click();
- for(const name of [/Someone I care for/,/Under 18/,/NSW/,/Merkel cell carcinoma/]) await p.getByRole("button",{name}).first().click();
- await p.getByText("Zero Childhood Cancer",{exact:true}).waitFor();
- assert.equal(await p.locator('a[href*="clinicaltrials.gov"]').count(),0);
- await p.locator('.account-menu summary').click();
- await p.getByRole('button',{name:'Profile',exact:true}).click();
- await p.getByRole('button',{name:/Age range/}).click();
- await p.getByRole('button',{name:/40–59/}).click();
- await p.getByRole('button',{name:/Cancer details/}).click();
- await p.getByRole('button',{name:/Cutaneous squamous/}).click();
- await p.getByRole('button',{name:/Location/}).click();
- await p.getByRole('button',{name:/^NT/}).click();
- await p.getByRole('button',{name:'Studies',exact:true}).click();
- await p.getByText("Interstate studies",{exact:true}).waitFor();
- await p.getByRole('button',{name:'View study',exact:true}).first().click();
- for(const name of ['What are they testing?','Who can take part?','Who do I contact?'])await p.getByRole('heading',{name,exact:true}).waitFor();
- assert.equal(await p.locator('.studyPage .statusbar').count(),1);
- await p.locator('.studyPage .locations summary').click();
- await p.locator('.siteRow').first().waitFor();
- await p.locator('.account-menu summary').click();
- await p.getByRole('button',{name:'Profile',exact:true}).click();
- await p.getByRole('button',{name:/Cancer type/}).click();
- await p.locator('#cancerChoice').selectOption('breast-cancer');
- await p.getByRole('button',{name:'Update profile'}).click();
- await p.getByText('Saved studies (1)',{exact:true}).waitFor();
- await p.getByRole('button',{name:'Studies',exact:true}).click();
- await p.getByRole('heading',{name:'Studies'}).waitFor();
- await p.locator('header a[href="../"]').first().waitFor();
- await p.locator('.account-menu summary').click();
- await p.getByRole('button',{name:'Sign out',exact:true}).click();
- await p.getByRole('button',{name:'Start again',exact:true}).click();
- await p.locator('#cancerChoice').selectOption('lung-cancer');
- await p.getByRole('button',{name:/Start quiz/}).click();
- for (const name of [/Myself/,/40–59/,/NSW/,/not sure/i]) await p.getByRole("button",{name}).first().click();
- await p.locator('.account-menu summary').click();await p.getByText('Save progress',{exact:true}).click();
- await p.locator('[name=secret]').fill(demo+'2');
- await p.locator('[name=repeat]').fill(demo+'2');
- await p.locator('button[type=submit]').click();
- await p.getByText('Saved studies (0)',{exact:true}).waitFor();
- await p.locator('.account-menu summary').click();
- await p.getByRole('button',{name:'Sign out',exact:true}).click();
- await p.locator('#accounts').selectOption({label:'Account 1'});
- await p.locator('[name=secret]').fill(demo);
- await p.locator('button[type=submit]').click();
- await p.locator('.account-menu summary').click();
- await p.getByRole('button',{name:'Profile',exact:true}).click();
- await p.getByRole('button',{name:/Cancer type/}).click();
- await p.locator('#cancerChoice').selectOption('breast-cancer');
- await p.getByRole('button',{name:'Update profile'}).click();
- await p.getByText('Saved studies (1)',{exact:true}).waitFor();
- await p.getByRole('button',{name:'Studies',exact:true}).click();
- await p.getByRole("heading",{name:"Studies"}).waitFor();
- assert.deepEqual(p.errors,[]);
+  const p=await openPage(browser,{entry:'find-trials/',hash:'',signedIn:false});
+  await p.waitForSelector('#jump');
+  const rows=await p.evaluate(async()=>(await (await fetch('../study-index.json')).json()).studies);
+  const requests=[];
+  p.on('request',r=>requests.push(r.url()));
+  for(const type of new Set(rows.map(row=>row.cancer))){
+   await p.selectOption('#cancer', {label:type});
+   const urls=await p.locator('article .actions a:nth-child(2)').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
+   assert.deepEqual(urls,rows.filter(row=>row.cancer===type).map(row=>row.sourceURL));
+  }
+  await p.selectOption('#cancer',{label:'Breast cancer'});
+  await p.selectOption('#state','NSW');
+  assert.match(await p.innerText('article'),/ROSALIE/);
+  assert.doesNotMatch(await p.innerText('.places'),/VIC/);
+  await p.check('#recruiting');
+  await p.waitForSelector('.registry');
+  await p.click('article button');
+  assert.equal(await p.innerText('#count'),'1 study');
+  await p.click('[type=reset]');
+  assert.equal(await p.innerText('#count'),rows.length+' studies');
+  assert.equal(p.url(),BASE+'find-trials/');
+  assert.deepEqual(requests,[]);
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[]);
+  assert.deepEqual(p.errors,[]);
  } finally {await browser.close()}
 });
-test("Concierge preview, isolated test login and eligibility labels",async()=>{
+test("Legacy quiz links redirect without a cancer selection and the finder can retry a failed load",async()=>{
+ const browser=await launch();
+ try{
+  const p=await openPage(browser,{entry:'',hash:'',signedIn:false});
+  await p.route('**/study-index.json',route=>route.fulfill({status:503}),{times:1});
+  await p.goto(BASE+'demo/');
+  await p.click('#retry');
+  await p.waitForSelector('#jump');
+  await p.goto(BASE+'my-trials/#lung-cancer');
+  await p.waitForSelector('#jump');
+  assert.equal(p.url(),BASE+'find-trials/');
+  assert.equal(await p.inputValue('#cancer'),'');
+  assert.deepEqual(p.errors,[]);
+ }finally{await browser.close()}
+});
+test("Concierge and the empty saved list lead back to the finder",async()=>{
  const browser=await launch();
  try{
  const p=await openPage(browser,{entry:"",hash:"",signedIn:false});
@@ -99,16 +56,13 @@ test("Concierge preview, isolated test login and eligibility labels",async()=>{
  await p.locator('#undo').click();
  await p.locator('footer').getByText('Saved trials',{exact:true}).click();
  assert.equal(await p.locator('.demoPassword').count(),0);
- await p.getByRole('button',{name:'Try demo'}).click();
- await p.getByRole('button',{name:'View study',exact:true}).first().click();
- await p.getByRole('heading',{name:'Could I qualify?',exact:true}).waitFor();
- assert.equal(await p.locator('.criterion').count(),3);
- assert.equal(await p.locator('#size').count(),0);
+ await p.click('#screen .resume');
+ await p.waitForSelector('#jump');
  assert.equal(await p.evaluate(()=>localStorage.getItem('tw.account.v1')),null);
  assert.deepEqual(p.errors,[]);
  }finally{await browser.close()}
 });
-test("All 16 cancer guides work on mobile and open the correct quiz",async()=>{
+test("All 16 cancer guides work on mobile and open the correct study finder",async()=>{
  const browser=await launch();
  try{
   const p=await openPage(browser,{entry:'',hash:'',signedIn:false,viewport:{width:390,height:844}});
@@ -126,26 +80,6 @@ test("All 16 cancer guides work on mobile and open the correct quiz",async()=>{
    assert.ok(await p.locator('.tw-finder').evaluate(d=>d.scrollWidth<=d.clientWidth+1));
    await p.keyboard.press('Escape');
   }
-  assert.deepEqual(p.errors,[]);
- }finally{await browser.close()}
-});
-
-test("Cancer resume link, shortlist and appointment summary on mobile",async()=>{
- const browser=await launch();
- try{
-  const p=await openPage(browser,{entry:'',hash:'',signedIn:false,viewport:{width:390,height:844}});
-  await p.goto(BASE+'my-trials/#brain-cancer:resume');
-  await p.getByRole('heading',{name:'Saved studies'}).waitFor();
-  await p.getByRole('button',{name:'Try demo'}).click();
-  await p.getByRole('button',{name:'Save',exact:true}).first().click();
-  await p.getByRole('button',{name:/Prepare for a visit/}).click();
-  await p.locator('dialog[open] #brief section').waitFor();
-  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-  await p.locator('#brief input').uncheck();
-  assert.ok(await p.locator('#printSelected').isDisabled());
-  await p.locator('#brief input').check();
-  await p.emulateMedia({media:'print'});
-  assert.ok(await p.locator('#brief').isVisible());
   assert.deepEqual(p.errors,[]);
  }finally{await browser.close()}
 });

@@ -41,8 +41,14 @@ class PublicEntrypoints(unittest.TestCase):
         for study in index['studies']:
             self.assertTrue(study['citationURL'].startswith('https://trialwise.com.au/'))
             self.assertTrue(study['sourceURL'].startswith('https://'))
-        quiz=(SITE/'my-trials/index.html').read_text()
-        self.assertLess(quiz.index('fictional answers only'),quiz.index('id=screen'))
+        self.assertIn('href="./find-trials/"',home)
+        self.assertIn('../find-trials/',(SITE/'demo/index.html').read_text())
+        for route in ['my-trials','find-trials']:
+            page=(SITE/route/'index.html').read_text()
+            self.assertNotIn('examples.js',page)
+            self.assertNotIn('patient.js',page)
+            self.assertNotIn('fictional answers only',page)
+        self.assertIn('../study-index.json',(SITE/'find-trials/search.js').read_text())
 
     def test_brain_selector_targets_public_guide(self):
         source = (SITE / "index.html").read_text()

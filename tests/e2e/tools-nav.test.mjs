@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {launch, openPage, BASE} from './harness.mjs'
 
-test('Guide logo, quiz, primary navigation and footer tools fit small phones and desktops', async () => {
+test('Guide logo, finder, primary navigation and footer tools fit small phones and desktops', async () => {
   const browser = await launch()
   try {
     const p = await openPage(browser, {entry:'',hash:'',signedIn:false})
@@ -18,8 +18,9 @@ test('Guide logo, quiz, primary navigation and footer tools fit small phones and
       }
     }
     await p.locator('header .quiz-link').click()
-    assert.equal(p.url(), BASE+'demo/')
-    assert.equal(await p.locator('.twlinks a').count(),16)
+    assert.equal(p.url(), BASE+'find-trials/')
+    await p.locator("#jump").waitFor()
+    assert.equal(await p.locator('#cancer option:not(:first-child)').count(),16)
     assert.deepEqual(p.errors, [])
   } finally {await browser.close()}
 })
