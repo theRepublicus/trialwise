@@ -194,8 +194,8 @@ body.journey:is(.gate,.portal){--ink:#183444;--nav:#183444;--slate:#506573;--str
 .quiz-notice{display:none}body:has(#screen .quiz) .quiz-notice{display:block;font:16px/1.5 system-ui;color:#523a32;margin-block:6px}.quiz-notice a{text-underline-offset:3px}
 
 /* The same colour and spacing system from quiz through saved studies. */
-body.journey,body.journey.portal,body.journey.gate{--nav:#35261f;--slate:#59473e;--tint:#f7e9df;--stroke:#e2d4c9;--ink:#34231f;background:#fffaf5;color:var(--ink)}
-body.journey header{background:#fffaf5}body.journey header .row{justify-content:space-between;padding:10px 0;min-height:60px;height:auto}body.journey header .brand{font-size:30px;color:#32231f}
+body.journey,body.journey.portal,body.journey.gate{--nav:#35261f;--slate:#59473e;--tint:#f7e9df;--stroke:#e2d4c9;--ink:#34231f;background:#fff;color:var(--ink)}
+body.journey header{background:#fff}body.journey header .row{justify-content:space-between;padding:10px 0;min-height:60px;height:auto}body.journey header .brand{font-size:30px;color:#32231f}
 body.journey header a:not(.brand){min-height:44px;display:flex;align-items:center}
 body.journey .access{display:block;max-width:495px;margin:auto;background:transparent;border:0;box-shadow:none}
 body.journey .access .account{width:100%;padding:clamp(18px,4vw,34px);background:#fff;border:1px solid #e2d4c9;border-radius:20px;box-shadow:none}

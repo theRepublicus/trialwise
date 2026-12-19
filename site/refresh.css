@@ -28,13 +28,10 @@
   .check-note{padding:22px 0;text-align:center;font-size:1rem;border-bottom:1px solid #dfd2ca}
   .check-note a{color:#843452;font-weight:550;margin-left:16px;text-decoration:underline;text-underline-offset:4px;display:inline-block}
   body .attribution{background:transparent;padding:32px 0;border-bottom:1px solid #dfd2ca}
-  .source-heading,.source-actions:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px}
   .attribution h2{font-size:clamp(1.3rem,2vw,1.75rem)!important;margin:0}
-  .source-actions button{width:44px;height:44px;border:1px solid #cabdb4;background:transparent;color:#32231f;padding:0;font-size:19px}
-  .source-actions button:hover{background:#f5e6da}
   .source-window{overflow:hidden;margin:20px 0;background:white;border-radius:16px}
-  .source-row{--visible:5;display:flex;flex-wrap:wrap}
-  .rotating .source-row{flex-wrap:nowrap}
+  .source-row{--visible:5;display:flex;flex-wrap:wrap;justify-content:center}
+  .rotating .source-row{flex-wrap:nowrap;justify-content:flex-start}
   .source-row a{display:grid;place-items:center;flex:0 0 calc(100% / var(--visible));height:116px;min-width:0;padding:18px;outline-offset:-5px}
   .source-row img{width:100%;max-width:175px;height:76px;object-fit:contain}
   body .attribution p{max-width:none;font-size:.9375rem;line-height:1.5;color:#664f48;margin:0}
@@ -64,7 +61,6 @@
     .trial-finder{width:100%;border-radius:0}
     .source-row{--visible:2}
     .source-row a{padding:12px;height:100px}
-    .source-actions:not([hidden]){gap:4px}
     body .attribution{padding:22px 0}
     body .simple :is(summary,.saved-link),main .trial-finder .eyebrow{font-size:.875rem}
     body #types .cards .card{font-size:1.0625rem}
@@ -81,9 +77,6 @@
 @media screen {
   .focus .detail h1 em{font:inherit;letter-spacing:inherit}
   body main.focus .detail p{font-size:clamp(1.0625rem,1.3vw,1.125rem);line-height:1.55}
-  .source-actions button:nth-child(2){display:grid;place-items:center}
-  .source-actions button:nth-child(2)::before{content:"";height:14px;width:5px;border-inline:3px solid currentColor}
-  .source-actions button[aria-label="Start rotation"]::before{width:0;height:0;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:currentColor}
   .source-row a:focus-visible{outline-offset:-5px}
   body .benefits + .feature{margin-top:0}
 }
