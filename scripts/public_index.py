@@ -50,8 +50,26 @@ def reader_text(data):
         lines.extend(['Source: '+row['sourceURL'], 'Trialwise summary: '+row['citationURL']])
     return '\n'.join(lines)+'\n'
 
+def feed(data):
+    import xml.etree.ElementTree as ET
+    root=ET.Element('rss',version='2.0')
+    channel=ET.SubElement(root,'channel')
+    ET.SubElement(channel,'title').text='Trialwise Australia | Study listings'
+    ET.SubElement(channel,'link').text=BASE
+    ET.SubElement(channel,'description').text='Selected listings. Confirm openings with the team.'
+    for r in data['studies']:
+        item=ET.SubElement(channel,'item')
+        ET.SubElement(item,'guid',isPermaLink='false').text='trialwise-au:'+r['id']
+        ET.SubElement(item,'title').text=r['cancer']+' | '+r['name']
+        ET.SubElement(item,'category').text=r['cancer']
+        ET.SubElement(item,'link').text=r['citationURL']
+        ET.SubElement(item,'description').text=r['id']+' · Listing checked '+r['listingChecked']+'. '+r['summary']+' Local openings unconfirmed.'
+    ET.indent(root)
+    return ET.tostring(root, encoding='unicode',xml_declaration=True)+'\n'
+
 def build_index(site):
     data=make(site)
+    (site/"studies.xml").write_text(feed(data),encoding="utf-8")
     (site/'llms-full.txt').write_text(reader_text(data),encoding='utf-8')
     (site/'study-index.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
 

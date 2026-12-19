@@ -26,7 +26,21 @@ This is the operating roadmap for [the 90-day growth playbook](SEARCH-AND-AI.md)
 
 1. TOOL USEFULNESS — Trial Access Explorer. Compare two areas in the dated report, show distinct study counts and disclose unmapped location entries with a denominator.
 2. CONTENT DEPTH — Biomarker Trial Explorer. Audit breast and lung study sources for explicit marker references and link supported examples without inferring eligibility.
-3. TOOL USEFULNESS — Patient Travel Support Finder. Filter official schemes by home jurisdiction and keep planning questions printable.
+3. TOOL USEFULNESS — Patient Travel Support Finder. Audit official home scheme links and review printable planning questions.
+
+## Patient tools sprint
+
+[Implementation and private review instructions](PATIENT-TOOLS.md). Track delivery separately from the evidence needed to confirm local openings.
+
+| Work | Release candidate | Next check |
+| --- | --- | --- |
+| [Site verification](https://trialwise.com.au/australian-clinical-trials-report/#coordinator) | Facility-specific draft, offline validation and optional fortnightly calendar reminder | Verify respondent identity and evidence privately. No automatic submissions, emails or public status changes. |
+| Registry ingestion | [Review importer](../scripts/registry_review.py) collected 600 distinct external NCT IDs with Australian location rows on 19 Dec. These are unreviewed leads outside the 32-study index. | Audit secondary IDs, relevance and primary sources before expanding coverage. |
+| [Contact preparation](https://trialwise.com.au/australian-clinical-trials-report/#observatory) | Choose a listed facility, copy an enquiry and consult the original source | Check official contact routes. No message sent. |
+| [Study alerts](https://trialwise.com.au/studies.xml) | RSS generated from public listings | Check that a new approved record produces one new feed item. |
+| [Biomarker mentions](https://trialwise.com.au/australian-clinical-trials-report/#markers) | Search published summaries including exclusions | Confirm supported marker associations with primary sources before adding interpretation. |
+| [Travel planner](https://trialwise.com.au/australian-clinical-trials-report/#trip) | Visit and accommodation estimates with home scheme links | Review official links regularly. No reimbursement estimates. |
+| Research assistant | In each study enquiry, select a topic or use optional on-device AI routing to existing passages | Test on supported real hardware. Browser model tests currently use a stub. |
 
 ## Eight-tool roadmap
 
@@ -127,3 +141,4 @@ GSC Wizard last checked at 20:50 Sydney on 19 Dec. The tracker shows seven known
 | 19 Dec 2026 | CONTENT DEPTH — [Cancer Research Tracker](https://trialwise.com.au/cancer-clinical-trials/#research-tracker) unifies the existing guide summaries with original sources and a [CSV](https://trialwise.com.au/cancer-clinical-trials/research.csv). All 32 issue months checked against PubMed ESummary pubdate (30) or Crossref published-print (2). The sample covers the 16 guides only. Separate guide preparation from journal issue, online publication, clinical review and recruitment. Regenerate with `python3 scripts/research_tracker.py`. | ✅ Verified on [Pages](https://github.com/theRepublicus/trialwise/actions/runs/50470511169). 30 unit and 15 browser tests passed on the candidate, including every filter at 320/390px, keyboard navigation, script fallback, no filter requests or storage, source anchors and reproducible CSV. Next up is Hospital Trial Directory evidence. |
 | 19 Dec 2026 | TOOL USEFULNESS · [Find and compare](https://trialwise.com.au/australian-clinical-trials-report/#observatory) brings all 32 public listings into the Observatory, including six outside the 26-study map. Compare two records across filters, open original sources and print. No new study facts or verification dates. 30 unit tests and 15 browser tests passed. Checked A4 output, keyboard access, 320px layout and no selection requests or storage. | ✅ Verified on [Pages 50472871476](https://github.com/theRepublicus/trialwise/actions/runs/50472871476). 42 live URL and crawler checks passed plus an exact comparison script match. The two-study comparison browser test passed. No new ANZCTR export was present in data/raw. |
 | 19 Dec 2026 | CONTENT DEPTH · [Hospital location evidence](https://trialwise.com.au/cancer-trial-hospitals/#location-evidence). Reviewed 45 distinct name and jurisdiction pairs in 84 study-state listings. The directory names both Austin Health and Austin Hospital. [Austin Health](https://www.austin.org.au/Assets/Files/Volunteer%20Services%20Brochure.pdf) describes multiple campuses. Preserve every label, avoid hospital counts and confirm the campus with the study team. The index and CSV trace 108 location entries to 32 public studies, separate from the 26-study report. | 🟡 Prepared in this commit. 31 unit and 18 browser tests passed, including all location links, CSV parity, mobile keyboard access, filter reset and appointment printing. No trial or verification fields changed. Next verify deployment and rotate to Trial Access Explorer. |
+| 19 Dec 2026 | TOOL USEFULNESS · [Patient tools sprint](#patient-tools-sprint) prepared. 34 Python and 20 browser tests passed, including mobile, local-only selections, source counts, draft validation and RSS parity. The registry review file remains outside the public site. | Verify Pages and live assets before marking shipped. Check the next batch for duplicate registrations and location gaps. |

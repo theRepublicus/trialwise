@@ -24,6 +24,7 @@
  }
  for(const name of [...new Set(records.map(r=>r.cancer))].sort())condition.add(new Option(name,name))
  for(const code of ['ACT','NSW','NT','QLD','SA','TAS','VIC','WA'])region.add(new Option(code,code))
+ const marker=studyTools.setup(records)
  const sites=r=>r.sites.filter(s=>!region.value||s.state===region.value)
  function updateSelection(){
    compare.textContent='Compare ('+selected.size+'/2)'
@@ -49,7 +50,7 @@
  chosen.id='chosen'
  compare.parentNode.append(chosen)
  function render(){
-   const rows=records.filter(r=>(!condition.value||r.cancer===condition.value)&&sites(r).length&&
+   const rows=records.filter(r=>studyTools.mentions(r,marker.value)&&(!condition.value||r.cancer===condition.value)&&sites(r).length&&
      (!recruiting.checked||r.studyStatus==='Listed as recruiting'))
      .sort((a,b)=>Number(b.studyStatus==='Listed as recruiting')-Number(a.studyStatus==='Listed as recruiting')||a.cancer.localeCompare(b.cancer))
    get('matches').textContent=rows.length+' of '+records.length+' studies'
@@ -78,18 +79,19 @@
        if(selected.size===2)compare.focus()
      }
      source(actions,r)
+     studyTools.enquiry(card,r,places)
    }
    get('expand-list').hidden=rows.length<=size
    updateSelection()
  }
  function reset(){
-   condition.value=region.value=''
+   marker.value=condition.value=region.value=''
    recruiting.checked=false
    size=4
    render()
    condition.focus()
  }
- for(const control of [condition,region,recruiting])control.onchange=()=>{size=4;render()}
+ for(const control of [condition,region,recruiting,marker])control.onchange=()=>{size=4;render()}
  get('clear-choices').onclick=reset
  get('expand-list').onclick=()=>{
    const next=size

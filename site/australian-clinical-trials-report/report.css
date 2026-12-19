@@ -92,3 +92,24 @@
  #pair a:after{content:" " attr(href);display:block;font-size:8pt}
  #observatory:not(:has(dialog[open])){display:none}
 }
+
+#observatory .quick{margin:0;gap:10px 20px;font-size:15px}
+#review:not([hidden]),#budget{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;align-items:end;margin:18px 0}
+#review label,#budget label,.ask label,#markers label{display:block;min-width:0}
+#review input,#budget input,.ask textarea,.ask input{display:block;width:100%;margin-top:6px;font:inherit}
+#review button:first-of-type,#feed-copy,.ask button{background:#155c52;color:white}
+#markers{padding:0 0 10px}
+#markers summary,.ask summary,#trip summary{min-height:44px;padding:10px 0;color:#155c52}
+#markers label{max-width:460px}
+#estimate{font-size:21px;font-weight:600}
+#scheme{padding-bottom:10px}
+#choices details.ask{margin:10px 0 0;padding:0;border-bottom:0}
+.ask textarea{padding:10px;border:1px solid #a89c93;border-radius:10px;resize:vertical}
+.ask label,.ask button{margin:12px 0}
+.ask select{max-width:100%}
+#feed-result{display:block;overflow-wrap:anywhere}
+@media print{#coordinator,#alerts,#trip{display:none}}
+.ask textarea,#budget input{font-size:16px;font-weight:400}
+.ask,.ask details{scroll-margin-top:155px}
+#estimate{font-size:17px}
+@media print{#trip{display:block}#trip form,#trip summary{display:none}}
