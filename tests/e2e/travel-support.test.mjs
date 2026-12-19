@@ -1,0 +1,50 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {launch,openPage,BASE} from './harness.mjs'
+
+const entry='australian-clinical-trials-report/'
+test('Travel plan keeps home, costs and print selection local and independent of hospital filters',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry,hash:'#travel',signedIn:false,viewport:{width:320,height:740}})
+  await p.waitForSelector('#chooser')
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  await p.selectOption('#jurisdiction','VIC')
+  assert.equal(await p.inputValue('#home-state'),'')
+  const codes=['ACT','NSW','NT','QLD','SA','TAS','VIC','WA']
+  for(const [i,code] of codes.entries()){
+   await p.selectOption('#home-state',{label:code})
+   const source=p.locator('.travel a').nth(i)
+   assert.equal(await p.getAttribute('#scheme a','href'),await source.getAttribute('href'))
+   assert.equal(await p.innerText('#scheme span'),await source.locator('span').textContent())
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  }
+  await p.press('#home-state','Home')
+  assert.equal(await p.locator('#scheme a').count(),0)
+  await p.press('#home-state','ArrowDown')
+  assert.match(await p.innerText('#scheme'),/ACT/)
+  for(const [i,v] of ['3','80','2','120'].entries()) await p.locator('#budget input').nth(i).fill(v)
+  assert.match(await p.innerText('#estimate'),/480\.00/)
+  await p.press('#print-trip','Enter')
+  assert.equal(await p.evaluate(()=>window.__printed),1)
+  await p.emulateMedia({media:'print'})
+  for(const id of ['#scheme a','#estimate','#travel-questions'])assert.ok(await p.isVisible(id),id)
+  for(const id of ['#budget','#travel-directory','#checklist','#map','#observatory'])assert.ok(await p.isHidden(id),id)
+  await p.evaluate(()=>dispatchEvent(new Event('afterprint')))
+  assert.ok(await p.isHidden('#scheme'))
+  assert.ok(await p.isHidden('#estimate'))
+  await p.emulateMedia({media:'screen'})
+  await p.click('#budget button')
+  await p.waitForSelector('#estimate',{state:'hidden'})
+  assert.match(await p.innerText('#scheme'),/ACT/)
+  assert.equal(p.url(),BASE+entry+'#travel')
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+  await p.context().route('**/tools.js',r=>r.abort())
+  await p.reload()
+  assert.equal(await p.locator('.travel a:visible').count(),8)
+  assert.ok(await p.isHidden('#print-trip'))
+ }finally{await browser.close()}
+})

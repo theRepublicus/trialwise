@@ -108,11 +108,11 @@
 .ask label,.ask button{margin:12px 0}
 .ask select{max-width:100%}
 #feed-result{display:block;overflow-wrap:anywhere}
-@media print{#coordinator,#alerts,#trip{display:none}}
+@media print{#coordinator,#alerts{display:none}}
 .ask textarea,#budget input{font-size:16px;font-weight:400}
 .ask,.ask details{scroll-margin-top:155px}
 #estimate{font-size:17px}
-@media print{#trip{display:block}#trip form,#trip summary{display:none}}
+
 
 .area-fields,#area-lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 #area-summary{font-weight:600;color:#155c52}
@@ -133,3 +133,30 @@
 .marker-cards h3{margin-top:0;line-height:1.2}
 .marker-cards article:target{outline:2px solid #155c52}
 .marker-cards article>a,#marker-evidence>a{display:block;width:fit-content;padding:10px 0;min-height:44px}
+
+#travel-picker label{display:block;font-weight:600}
+#home-state{display:block;margin:6px 0 12px;width:min(100%,420px);font-size:16px}
+#scheme:empty{display:none}
+#scheme a{text-decoration:none;display:block;max-width:72ch;background:#e6f1ed;padding:18px;border-radius:16px;overflow-wrap:anywhere}
+#scheme strong{margin-right:8px;text-decoration:underline}
+#scheme a:hover strong,.travel a:hover strong{text-decoration:underline double}
+#scheme span,.travel span{display:block;margin-top:10px;color:#32231f}
+#travel-directory>a,#print-trip{display:block;margin-top:16px;min-height:44px}
+#print-trip{background:#155c52;color:white}
+#travel-questions{max-width:76ch}
+#travel-questions ul{padding-left:1.2em}
+#travel-questions li{margin:9px 0}
+#estimate{overflow-wrap:anywhere}
+#trip{scroll-margin-top:100px}
+@media print{
+ #travel-picker,#travel-tools,#travel-directory summary,#travel-directory>a{display:none}
+ .travel-only main>:not(#travel),.travel-only #travel>:not(h2,.lead,.tw-refresh,#trip),.travel-only #travel-directory,
+ .travel-only #travel-picker label,.travel-only #cost-inputs,.travel-only #estimate.incomplete{display:none!important}
+ .travel-only #travel-picker,.travel-only #travel-tools{display:block}
+ .travel-only #travel{border:0}
+ .travel-only #scheme a{padding:0;color:inherit;text-decoration:none}
+ .travel-only #scheme a:after{display:block;content:attr(href);font-size:9pt;overflow-wrap:anywhere;margin-top:4pt}
+ .travel-only #travel-questions li{margin-bottom:18pt;border-bottom:1px solid #aaa;padding-bottom:15pt}
+ .travel-only #travel-tools small{display:none}
+ .travel-only #estimate:not(.incomplete):after{content:" AUD before assistance"}
+}

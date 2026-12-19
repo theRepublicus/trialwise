@@ -233,7 +233,7 @@ layout();pipeline()
   })
   const reopen = new Set()
   addEventListener('beforeprint', () => {
-    for (const panel of panels.values()) {
+    for (const panel of [...panels.values(), ...document.querySelectorAll("#travel-directory")]) {
       if (!panel.open) reopen.add(panel)
       panel.open = true
     }

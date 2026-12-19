@@ -14,14 +14,31 @@ const studyTools=(()=>{
  $('feed-copy').onclick=()=>copy(new URL('../studies.xml',location.href).href,$('feed-result'))
  const budget=$('budget'), home=$('home-state'), schemes=[...document.querySelectorAll('#travel .travel a')]
  for(const [index,a] of schemes.entries())home.add(new Option(a.querySelector('strong').textContent.split(' ')[0],index))
+ function showScheme(){
+   const chosen=schemes[home.value]
+   $('scheme').replaceChildren()
+   if(chosen) $('scheme').append(chosen.cloneNode(true))
+ }
+ home.onchange=showScheme
+ showScheme()
+ $('travel-directory').open=false
+ $('travel-picker').hidden=false
+ $('travel-tools').hidden=false
+ $('print-trip').onclick=()=>{
+   document.body.classList.add('travel-only')
+   window.print()
+ }
+ window.addEventListener('afterprint',()=>document.body.classList.remove('travel-only'))
+ const money=new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD'})
  function total(){
    const [visits,fare,nights,rate]=[...budget.querySelectorAll('input')].map(i=>i.valueAsNumber)
    const value=visits*fare+nights*rate
-   $('estimate').textContent=budget.checkValidity()&&Number.isFinite(value)?
-     'Estimated total: '+value.toLocaleString('en-AU',{style:'currency',currency:'AUD'}):
+   const valid=budget.checkValidity()&&Number.isFinite(value)
+   $('estimate').hidden=!valid && !budget.querySelector('input:invalid:not(:placeholder-shown)')
+   $('estimate').classList.toggle('incomplete',!valid)
+   $('estimate').textContent=valid?
+     'Estimated total: '+money.format(value)+' · Travel '+money.format(visits*fare)+' + accommodation '+money.format(nights*rate):
      'Enter travel costs and whole numbers of visits and nights.'
-   $('scheme').replaceChildren()
-   if(home.value!=='')$('scheme').append(schemes[home.value].cloneNode(true))
  }
  budget.oninput=total
  budget.onsubmit=e=>e.preventDefault()
