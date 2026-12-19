@@ -20,6 +20,12 @@ for (const entry of ['', 'find-trials/']) {
       await p.selectOption(state,'NSW');
       const picks = p.locator('.tw-pick');
       assert.equal(await picks.count(),2);
+      // Changing viewport and scrolling can load the homepage illustration.
+      // Finish that static request before measuring every shortlist interaction.
+      if (!entry) await p.locator('img[src="./consult.webp"]').evaluate(async image => {
+        image.loading = 'eager';
+        await image.decode();
+      });
       const requests = [];
       p.on('request', r=>requests.push(r.url()));
       await picks.first().press('Enter');
