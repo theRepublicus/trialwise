@@ -106,7 +106,7 @@ def hospitals(data,index):
     folder=ROOT/directory
     folder.mkdir(exist_ok=True)
     page=f"""<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <link rel="icon" type="image/svg+xml" href="../trialwise-mark.svg"><title>{title} | Trialwise</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRyaWFsd2lzZSI+PHBhdGggZmlsbD0iIzg0MzQ1MiIgZD0iTTUgMTZRNSA5IDEyIDExTDMyIDE4UTQ2IDIzIDQ2IDM3VjkxTDE3IDgwUTUgNzYgNSA2NFoiLz48cGF0aCBmaWxsPSIjQjk1MjZCIiBkPSJNOTUgMTZROTUgOSA4OCAxMUw2OCAxOFE1NCAyMyA1NCAzN1Y5MUw4MyA4MFE5NSA3NiA5NSA2NFoiLz48cGF0aCBmaWxsPSIjRjZCMTkwIiBkPSJNNTQgNjZRNjUgMzkgOTUgMzRWNTFRNjkgNTQgNTQgODdaIi8+PC9zdmc+"><title>{title} | Trialwise</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
     <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}consult.webp">
     <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../journey.css"><link rel="stylesheet" href="../discovery.css"><link rel="stylesheet" href="directory.css">
     <link rel="alternate" type="application/json" title="Australian cancer study sites" href="../trial-sites.json">
