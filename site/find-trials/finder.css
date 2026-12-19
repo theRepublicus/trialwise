@@ -63,3 +63,21 @@ article{border:1px solid var(--border);margin-bottom:18px}
  .actions a{padding:8px 0}
  .meta{gap:8px}
 }
+
+/* Optional, local study topics */
+form.asking{position:static}
+#deeper{margin-top:18px;border-top:1px solid #d9beb1;padding-top:12px}
+#deeper h3{font-size:20px;line-height:1.3;margin:6px 0 14px;scroll-margin:65px}
+#deeper p{font-size:14px;color:#634f46;margin-top:10px}
+#deeper .row{font-size:14px;gap:0}
+.start-topics,.revise{width:100%;font-size:15px;padding:10px}
+.revise{border-radius:12px;text-align:left;margin:3px 0}
+.answer-options{display:flex;flex-wrap:wrap;gap:6px}
+.answer-options button{flex:1 0 auto;padding:9px 11px;font-size:15px}
+.answer-options [aria-pressed=true]{color:white;background:var(--wine)}
+#topic-tools,.topic-note{padding:14px 16px;border-radius:14px;background:#f6f3ed;margin:12px 0;font-size:15px}
+#topic-tools summary{cursor:pointer;color:var(--wine);font-weight:600;padding:12px 0}
+#topic-tools ul{padding-left:20px;margin:0}
+#topic-tools button{margin:10px 14px 0 0}
+.topic-note p+p,#topic-tools li+li{margin-top:6px}
+@media print{#deeper,#topic-tools,.topic-note{display:none!important}}
