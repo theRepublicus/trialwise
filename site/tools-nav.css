@@ -1,0 +1,36 @@
+header.has-tools :is(.row,.brand){min-width:0}
+header.has-tools .row{position:relative}
+header.has-tools .brand{margin-right:auto}
+header.has-tools .tools-toggle{display:inline-flex;align-items:center;gap:9px;background:none;color:#32231f;font:550 16px/1.25 Inter,Arial,sans-serif;border:0;padding:0 2px;min-height:44px;cursor:pointer}
+header.has-tools .tools-toggle::after{content:"";border:solid currentColor;border-width:0 1.6px 1.6px 0;width:6px;height:6px;transform:translateY(-2px) rotate(45deg)}
+header.has-tools .tools-toggle[aria-expanded=true]{color:#843452}
+header.has-tools .tools-toggle[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+header.has-tools #patient-tools[hidden]{display:none}
+header.has-tools #patient-tools{position:absolute;z-index:60;right:0;top:calc(100% - 5px);display:grid;grid-template-columns:1fr 1fr;width:min(580px,90vw);max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;gap:3px;background:white;border:1px solid #e5d9d1;padding:10px;border-radius:20px;box-shadow:0 16px 44px #3515131a}
+header.has-tools #patient-tools a{display:grid;gap:4px;align-content:center;color:#32231f;border-radius:12px;padding:14px;text-decoration:none;font:400 16px/1.35 Inter,Arial,sans-serif;white-space:normal}
+header.has-tools #patient-tools strong{font:600 16px/1.3 Inter,Arial,sans-serif}
+header.has-tools #patient-tools span{font:400 14px/1.4 Inter,Arial,sans-serif;color:#62524b}
+header.has-tools #patient-tools a:is(:hover,:focus-visible){background:#fcf2eb;color:#843452}
+@media(max-width:640px){
+ header.has-tools #patient-tools{grid-template-columns:1fr;padding:7px}
+ header.has-tools #patient-tools a{padding:10px 12px}
+ header.has-tools .tools-toggle{font-size:14px;gap:6px}
+ body header.simple.has-tools .row{gap:12px}
+ body header.simple.has-tools summary{gap:6px}
+}
+@media(max-width:430px){
+ body header.simple.has-tools .saved-long{display:none}
+ body header.simple.has-tools .brand{font-size:25px}
+ body header.simple.has-tools .row{gap:10px}
+ body header.simple.has-tools summary::after{display:none}
+ header.has-tools:not(.simple) .row{gap:9px}
+ header.has-tools:not(.simple) .brand{font-size:24px}
+ header.has-tools:not(.simple) .resume{font-size:13px;padding:8px}
+}
+@media print{header.has-tools .tools-toggle,#patient-tools{display:none!important}}
+header.has-tools:has(> .tools-toggle){position:relative;z-index:45}
+@media(max-width:490px){
+ header.has-tools:has(> .tools-toggle){gap:10px;flex-wrap:nowrap}
+ header.has-tools:has(> .tools-toggle) .brand{font-size:24px}
+ header.has-tools:has(> .tools-toggle) > a:last-child{max-width:10ch}
+}

@@ -145,3 +145,38 @@
     #browse-results #guide-links{padding:20px;flex-direction:column}
   }
 }
+
+/* Plain-language study sources and optional homepage analytics */
+@media screen {
+  main .source-library,#tw-metrics{width:90%;max-width:1280px;margin-inline:auto;color:#32231f}
+  main .source-library{background:#fbf1ea;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:clamp(28px,6vw,100px);border-radius:24px;padding:clamp(26px,4vw,60px);margin-block:54px 26px}
+  main .source-library h2{margin:0 0 14px}
+  main .source-library p{max-width:46ch;margin:0 0 22px;line-height:1.55;font-size:1.125rem}
+  .source-main{display:inline-flex;background:#32231f;color:white;padding:14px 22px;gap:22px;align-items:center;border-radius:28px;font-weight:550;font-size:1rem}
+  .source-main:hover{background:#733346}
+  main .source-data h3{font-size:1.15rem!important;margin:0 0 10px}
+  .source-data a{border-bottom:1px solid #d7c5ba;display:flex;gap:14px;align-items:center;justify-content:space-between;font-size:1rem;padding:17px 0}
+  .source-data a:hover{text-decoration:underline;text-underline-offset:5px}
+  .source-data a span{font-size:.875rem;white-space:nowrap;color:#843452;font-weight:550}
+  #tw-metrics{margin-block:30px 54px;padding:12px 0}
+  #tw-metrics[hidden],#tw-metrics [hidden]{display:none!important}
+  #tw-choice{display:flex;align-items:center;justify-content:space-between;gap:36px;padding:0 clamp(26px,4vw,60px)}
+  #tw-choice h2{font-size:1.35rem!important;margin:0 0 8px}
+  #tw-choice p{margin:0;font-size:1rem;line-height:1.6;max-width:68ch;color:#564740}
+  #tw-choice a{color:#843452;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+  .privacy-actions{display:flex;gap:10px;flex-shrink:0}
+  #tw-metrics button{background:white;border:1px solid #94827a;border-radius:30px;color:#32231f;font:550 1rem/1.4 Inter,Arial,sans-serif;padding:11px 19px;min-height:46px}
+  #tw-metrics button:hover{background:#fbf1ea;border-color:#734132}
+  #tw-metrics [role=status]{font-size:.95rem;margin-left:14px}
+  @media(max-width:990px){
+    #tw-choice{align-items:flex-start;flex-direction:column;gap:18px}
+    #tw-metrics [role=status]{display:block;margin:10px 0 0}
+  }
+  @media(max-width:760px){
+    main .source-library{grid-template-columns:1fr;margin-top:36px;padding:24px;gap:30px}
+    main .source-library p{font-size:1.0625rem}
+    #tw-choice{padding:0 6px}
+    .privacy-actions{flex-wrap:wrap}
+    #tw-metrics button{padding:10px 15px}
+  }
+}
