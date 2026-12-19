@@ -143,3 +143,42 @@ test("Exact location labels lead to the right dated study even after a conflicti
     await browser.close();
   }
 });
+
+test("Campus examples open the right source listings and keep travel questions in print", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry:"cancer-trial-hospitals/", signedIn:false,
+      hash:"#campus-check", viewport:{width:320,height:800}, reducedMotion:"reduce"});
+    const panel = p.locator("#campus-check");
+    await panel.locator("ul").waitFor();
+    const requests = [];
+    p.on("request", req => requests.push(req.url()));
+    for (const item of await panel.locator("li").all()) {
+      const target = await item.locator('a[href^="#"]').getAttribute("href");
+      const source = await item.locator('a[rel="noreferrer"]').getAttribute("href");
+      await p.fill("#find", "NSW");
+      await item.locator('a[href^="#"]').press("Enter");
+      await p.waitForURL(BASE + "cancer-trial-hospitals/" + target);
+      assert.ok(await p.locator("article:target").isVisible());
+      assert.equal(await p.locator("article:target small a").getAttribute("href"), source);
+      await p.locator("article:target input").check();
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    }
+    assert.equal(await p.locator("#appointment-count").innerText(), "2");
+    await p.locator("#appointment-list summary").press("Enter");
+    await p.locator("#print-appointment").press("Enter");
+    assert.equal(await p.evaluate(() => window.__printed), 1);
+    await p.emulateMedia({media:"print"});
+    assert.ok(await p.locator("#appointment-sheet p").filter({hasText:"Which campus"}).isVisible());
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(requests, []);
+    await p.emulateMedia({media:"screen"});
+    await p.route("**/directory.js", route => route.abort());
+    await p.reload();
+    await panel.locator("summary").press("Enter");
+    assert.equal(await panel.locator("li:visible").count(), 2);
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});

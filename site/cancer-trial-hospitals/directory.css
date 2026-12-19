@@ -107,7 +107,7 @@
   border-block: 1px solid #decfc4;
   padding: 4px 0;
 }
-#location-evidence summary {
+#location-evidence summary, #campus-check summary {
   padding: 13px 4px;
   font-weight: 650;
   cursor: pointer;
@@ -122,3 +122,12 @@
 .hospitals .more-locations {min-height:46px;padding:10px 18px;color:#843452;background:white;border:1px solid #843452;font:600 16px/1.4 TrialwiseInter,Arial,sans-serif;border-radius:28px;cursor:pointer}
 .hospitals article:focus-visible {outline:3px solid #843452}
 @media print {.hospitals .more-locations {display:none!important}}
+
+#campus-check { border-bottom: 1px solid #decfc4; scroll-margin-top: 6rem; overflow-wrap: anywhere }
+#campus-check ul { list-style: none; display: grid; gap: .75rem; padding: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)) }
+#campus-check li, #campus-check .campus-question { margin: 0; padding: 1rem; border-radius: .75rem; background: #f8f3ef }
+#campus-check li { display: flex; flex-direction: column }
+#campus-check li p { margin: .5rem 0 }
+#campus-check li > a { margin-top: auto }
+#campus-check a { text-decoration: underline; text-underline-offset: .18em }
+#campus-check small { display: block; margin-bottom: 1rem; line-height: 1.5 }

@@ -57,6 +57,38 @@ def location_index(rows, folder):
     <small>{total} location entries across {studies} selected studies. Each row pairs a study with a listed name and state or territory. Names are kept as recorded in the directory. These totals do not count unique hospitals or available places.</small>
     </details>"""
 
+CAMPUS_QUESTION = ('Which campus, building and entrance should I use for the first visit? '
+                   'Would later visits or scans be at another address?')
+
+def campus_check(rows):
+    """Tie the two dated ANZCTR examples to their existing Victorian listings."""
+    examples = [
+        ('NCT07070232', 'Austin Health', 'Austin Health - Heidelberg'),
+        ('ACTRN12623000900617', 'Austin Hospital', 'Austin Health - Austin Hospital - Heidelberg'),
+    ]
+    items = []
+    for trial, label, wording in examples:
+        matches = [r for r in rows if r['state'] == 'VIC' and r['trialId'] == trial and label in r['sites']]
+        if len(matches) != 1:
+            raise ValueError('Review the hospital name example for ' + trial)
+        row = matches[0]
+        target = h(row['link'].split('#')[1])
+        items.append(f"""<li><div><strong>{h(label)}</strong> · {h(row['cancer'])}</div>
+        <p>The <a href="{h(row['source'])}" rel="noreferrer">ANZCTR record for {trial}</a> lists “{h(wording)}”.</p>
+        <a href="#{target}">View this {h(row['cancer'].lower())} listing in Victoria</a></li>""")
+    return f"""<details id="campus-check">
+    <summary>How do I check which campus to visit?</summary>
+    <p>Open the source beside the study ID. On ANZCTR, look for “Recruitment hospital”. A health service can run several sites.</p>
+    <h3>Two examples from Heidelberg, Victoria</h3>
+    <ul>{''.join(items)}</ul>
+    <p>The first record names the service and suburb. The second also names the hospital. Neither confirms an appointment or a place in a study.</p>
+    <h3>Before booking travel</h3>
+    <p>Give the study team the ID. Ask whether the site is accepting people into your study group.</p>
+    <p class="campus-question">“{CAMPUS_QUESTION}”</p>
+    <p>Ask for written directions. For these examples, use the <a href="https://www.austin.org.au/maps/" rel="noreferrer">Austin Health maps</a> once the team confirms the address.</p>
+    <small>Registry wording and maps reviewed 20 December 2026. Study listing dates appear separately.</small>
+    </details>"""
+
 def hospitals(data,index):
     directory='cancer-trial-hospitals/'
     url=BASE+directory
@@ -117,6 +149,7 @@ def hospitals(data,index):
     <div hidden id="filter"><label for="find">State, hospital, cancer or trial ID</label><input id="find" type="search" placeholder="Search listings" autocomplete="off">
     <div role="status" id="count"></div></div>
     {location_index(rows, folder)}
+    {campus_check(rows)}
     <details id="appointment-list" hidden>
       <summary>Appointment list (<span id="appointment-count">0</span>)</summary>
       <p>Choose listings for your care team. No account needed; selections clear on reload.</p>
@@ -127,6 +160,7 @@ def hospitals(data,index):
         <div class="appointment-actions"><button id="print-appointment" type="button">Print list</button><button id="clear-appointment" type="button">Clear list</button></div>
         <small>Keep printed copies private.</small>
         <ol id="appointment-rows"></ol>
+        <p><strong>Before booking travel</strong><br>{CAMPUS_QUESTION}</p>
         <p><a href="../australian-clinical-trials-report/#checklist">Appointment question checklist</a> · <a href="https://www.australianclinicaltrials.gov.au/participants/what-you-should-know" rel="noreferrer">Australian Clinical Trials: questions to ask</a></p>
       </div>
     </details>

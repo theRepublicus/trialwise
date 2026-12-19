@@ -62,10 +62,19 @@
   q.oninput = () => filter(!q.value.trim());
   function resetSearch() { q.value = ''; filter(); }
   document.querySelector('.regions').onclick = resetSearch;
-  by('location-evidence')?.addEventListener('click', event => {
-    if (event.target.closest('a[href^="#"]')) resetSearch();
+  for (const panel of [by('location-evidence'), by('campus-check')]) {
+    panel?.addEventListener('click', event => {
+      if (event.target.closest('a[href^="#"]')) resetSearch();
+    });
+  }
+  function revealCampusCheck() {
+    if (location.hash === '#campus-check' && by('campus-check')) by('campus-check').open = true;
+  }
+  revealCampusCheck();
+  addEventListener('hashchange', () => {
+    revealCampusCheck();
+    resetSearch();
   });
-  addEventListener('hashchange', resetSearch);
   filter(!location.hash && !q.value);
   let collapsed = [];
   addEventListener('beforeprint', () => {

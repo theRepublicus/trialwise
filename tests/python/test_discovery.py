@@ -93,6 +93,24 @@ class Discovery(unittest.TestCase):
         self.assertIn(f'{len(rows)} location entries across {len(set(r["trialId"] for r in rows))} selected studies', html)
         self.assertIn('locations.csv', Document(html).links)
 
+    def test_campus_examples_use_distinct_source_labels(self):
+        from scripts.build_priority import CAMPUS_QUESTION, campus_check
+        rows = json.loads((SITE/'trial-sites.json').read_text())['records']
+        html = (SITE/'cancer-trial-hospitals/index.html').read_text()
+        guide = campus_check(rows)
+        self.assertIn(guide, html)
+        self.assertIn(CAMPUS_QUESTION, html.split('id="appointment-sheet"')[1].split('</details>')[0])
+        links = Document(guide).links
+        for trial, label in [('NCT07070232', 'Austin Health'), ('ACTRN12623000900617', 'Austin Hospital')]:
+            row, = [r for r in rows if r['state'] == 'VIC' and r['trialId'] == trial]
+            self.assertIn(label, row['sites'])
+            self.assertIn(row['source'], links)
+            self.assertIn('#'+urldefrag(row['link'])[1], links)
+        self.assertIn('https://www.austin.org.au/maps/', links)
+        self.assertIn(ROOT+'cancer-trial-hospitals/#campus-check', (SITE/'llms.txt').read_text())
+        with self.assertRaises(ValueError):
+            campus_check([r for r in rows if r['trialId'] != 'NCT07070232'])
+
     def test_hospital_directory(self):
         from html import unescape
         directory=json.loads((SITE/'trial-sites.json').read_text())
