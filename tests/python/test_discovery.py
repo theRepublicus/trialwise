@@ -64,6 +64,20 @@ class Discovery(unittest.TestCase):
             seen |= set().union(*(graph[u] for u in seen))
         self.assertEqual(seen,urls)
         self.assertIn("noindex",(SITE/"my-trials/index.html").read_text())
+    def test_concierge_identity(self):
+        entry=next(row for row in json.loads((SITE/"public-guides.json").read_text())["pages"] if row["url"]==ROOT+"concierge/")
+        page=(SITE/"concierge/index.html").read_text()
+        doc=Document(page)
+        home=Document((SITE/"index.html").read_text())
+        self.assertIn("Trialwise Australia Concierge | Coming soon",page)
+        self.assertIn("Trialwise Australia’s cancer trial Concierge is coming soon.",page)
+        self.assertEqual(doc.schemas[0]["name"],entry["title"])
+        self.assertEqual(doc.schemas[0]["description"],entry["summary"])
+        self.assertEqual([a["content"] for tag,a in doc.tags if tag=="meta" and a.get("name")=="description"],[entry["summary"]])
+        self.assertEqual(doc.schemas[0]["isPartOf"],home.schemas[0]["isPartOf"])
+        self.assertEqual(doc.schemas[0]["isPartOf"]["@id"],ROOT+"#website")
+        self.assertIn(ROOT+"concierge/",(SITE/"llms.txt").read_text())
+
     def test_hospital_directory(self):
         from html import unescape
         directory=json.loads((SITE/'trial-sites.json').read_text())

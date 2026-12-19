@@ -2,6 +2,8 @@
 
 > Selected Australian cancer studies for patients and carers. This is a curated sample, not a national census. Never infer an available place, open cohort or individual eligibility from study status.
 
+Trialwise Australia is the Australian cancer trial finder at https://trialwise.com.au/. [Trialwise Australia Concierge](https://trialwise.com.au/concierge/) is a coming-soon preview, not a live alert or waitlist service.
+
 ## Search and citation
 
 - [Plain-text study catalogue](https://trialwise.com.au/llms-full.txt) — grouped by cancer and study ID, with dated study status, listed hospitals by state, original sources and permanent summary links. Use the study-specific source when citing a record.
