@@ -194,3 +194,50 @@ layout();pipeline()
  compareAreas()
  el('area-picker').hidden=false
 })()
+
+// Keep the original report readable without JavaScript and on paper.
+;(() => {
+  const panels = new Map()
+  for (const [id, label] of Object.entries({
+    report: 'State and territory charts',
+    postcode: 'Search reported postcodes',
+    pipeline: 'Browse study summaries',
+    glossary: 'Browse clinical trial terms'
+  })) {
+    const section = document.getElementById(id)
+    const intro = section.querySelector('p.lead')
+    if (!intro) continue
+    const panel = document.createElement('details')
+    panel.className = 'report-panel'
+    const summary = document.createElement('summary')
+    summary.textContent = label
+    panel.append(summary)
+    while (intro.nextSibling) panel.append(intro.nextSibling)
+    section.append(panel)
+    panels.set(section, panel)
+  }
+  function reveal(hash) {
+    const target = document.getElementById(hash.slice(1))
+    if (!target) return
+    for (const [section, panel] of panels) {
+      if (section.contains(target)) panel.open = true
+    }
+  }
+  reveal(location.hash)
+  addEventListener('hashchange', () => reveal(location.hash))
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#"]')
+    if (link) reveal(link.hash)
+  })
+  const reopen = new Set()
+  addEventListener('beforeprint', () => {
+    for (const panel of panels.values()) {
+      if (!panel.open) reopen.add(panel)
+      panel.open = true
+    }
+  })
+  addEventListener('afterprint', () => {
+    for (const panel of reopen) panel.open = false
+    reopen.clear()
+  })
+})()

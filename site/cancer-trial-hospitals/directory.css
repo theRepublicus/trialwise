@@ -118,3 +118,7 @@
 #location-evidence dd { margin: 0 0 12px }
 #location-evidence dd a { display: block; line-height: 1.5; padding: 10px 12px }
 #location-evidence small { display: block; margin-bottom: 16px; line-height: 1.5 }
+.hospitals .match-field {display:inline-block;color:#105f55;background:#e4f3ed;font-size:15px;border-radius:8px;padding:6px 10px}
+.hospitals .more-locations {min-height:46px;padding:10px 18px;color:#843452;background:white;border:1px solid #843452;font:600 16px/1.4 TrialwiseInter,Arial,sans-serif;border-radius:28px;cursor:pointer}
+.hospitals article:focus-visible {outline:3px solid #843452}
+@media print {.hospitals .more-locations {display:none!important}}

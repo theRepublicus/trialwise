@@ -3,6 +3,7 @@ const by = id => document.getElementById(id)
 const cancer = by('cancer'), state = by('state'), recruiting = by('recruiting')
 const form = document.querySelector('form')
 const save = createBookmarkSaver('../')
+const shortlist = createShortlist(by('results').parentElement)
 const date = new Intl.DateTimeFormat('en-AU', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'})
 const isRecruiting = study => study.studyStatus === 'Listed as recruiting'
 const total = n => n === 1 ? '1 study' : n + ' studies'
@@ -40,21 +41,30 @@ function card(study) {
   const button = element(actions, 'button', 'Save study')
   button.setAttribute('aria-label','Save study ' + study.name)
   button.onclick = () => save(study)
+  shortlist(actions, {...study, sites})
 }
 
 function empty() {
   const panel = element(by('results'), 'article', '')
   element(panel, 'h3', 'Try a wider search')
   element(panel, 'p', 'Our selection covers only some Australian trials. Ask your cancer care team about other studies or search the Australian New Zealand Clinical Trials Registry.')
-  if (recruiting.checked || state.value) {
-    const button = element(panel, 'button', recruiting.checked ? 'Include all study statuses' : 'Search all of Australia')
+  // Keep cancer type fixed. Offer only changes that return actual records.
+  const candidates = studies.filter(s => !cancer.value || s.cancer === cancer.value)
+  function offer(label, rows, widenArea, widenStatus) {
+    if (!rows.length) return
+    const button = element(panel, 'button', label + ' (' + rows.length + ')')
     button.onclick = () => {
-      if (recruiting.checked) recruiting.checked = false
-      else state.value = ''
+      if (widenArea) state.value = ''
+      if (widenStatus) recruiting.checked = false
       update()
       by('count').focus()
     }
   }
+  if (recruiting.checked) offer('Include all study statuses', candidates.filter(s =>
+    !state.value || s.sites.some(site => site.state === state.value)), false, true)
+  if (state.value) offer('Search all of Australia', candidates.filter(s =>
+    !recruiting.checked || isRecruiting(s)), true, false)
+  if (!panel.querySelector('button')) offer('All states and statuses', candidates, true, true)
   element(panel, 'a', 'Search ANZCTR →', 'registry').href = 'https://www.anzctr.org.au/TrialSearch.aspx'
 }
 

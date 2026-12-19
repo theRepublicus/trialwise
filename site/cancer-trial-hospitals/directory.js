@@ -6,36 +6,76 @@
   const normalise = value => value.toLowerCase().replace(/[’']/g, '').replace(/,/g, ' ').trim();
   const groups = Array.from(document.querySelectorAll('main section'), section => {
     const region = normalise(section.querySelector('h2').textContent);
-    const rows = Array.from(section.querySelectorAll('article'), a => ({
-      a, state: section.id.toUpperCase(),
-      text: region + ' ' + normalise(Array.from(a.querySelectorAll('.meta,h3,p,small'), item => item.textContent).join(' ')),
-      check: a.querySelector('.appointment-choice input')
-    }));
-    return {section, rows};
+    const rows = Array.from(section.querySelectorAll('article'), a => {
+      const why = document.createElement('span');
+      why.className = 'match-field';
+      why.hidden = true;
+      a.querySelector('h3').after(why);
+      const names = a.querySelector('p').textContent.split(' · ');
+      const title = normalise(a.querySelector('h3').textContent);
+      const common = region + ' ' + normalise(a.querySelector('.meta b').textContent + ' ' +
+        a.querySelector('small').textContent.split(' · ')[0]);
+      return {a, why, names, title, common, state: section.id.toUpperCase(),
+        check: a.querySelector('.appointment-choice input')};
+    });
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'more-locations';
+    more.textContent = 'Show all ' + rows.length + ' listings in ' + section.id.toUpperCase();
+    more.hidden = true;
+    more.onclick = () => {
+      rows.forEach(row => row.a.hidden = false);
+      more.hidden = true;
+      rows[3].a.focus();
+    };
+    section.append(more);
+    return {section, rows, more};
   });
   const codes = new Set(groups.map(group => group.section.id));
-  function filter() {
-    const terms = normalise(q.value).split(/\s+/);
+  function filter(compact = false) {
+    const terms = normalise(q.value).split(/\s+/).filter(Boolean);
     let n = 0;
-    for (const {section, rows} of groups) {
+    for (const {section, rows, more} of groups) {
       let matches = 0;
-      for (const {a, text} of rows) {
-        a.hidden = !terms.every(term => codes.has(term) ? section.id === term : text.includes(term));
-        if (!a.hidden) matches++;
+      more.hidden = !compact || rows.length <= 3;
+      for (const {a, why, names, title, common} of rows) {
+        const words = terms.filter(term => !codes.has(term) && !common.includes(term));
+        const matchesWords = text => words.every(term => normalise(text).includes(term));
+        const locations = names.filter(matchesWords);
+        const titleMatch = matchesWords(title);
+        // A query cannot combine fragments of two different hospitals.
+        const match = terms.every(term => !codes.has(term) || section.id === term)
+          && (locations.length || titleMatch || names.some(name => matchesWords(name + ' ' + title)));
+        a.hidden = !match || (compact && matches >= 3);
+        why.hidden = !match || !words.length;
+        if (!why.hidden) {
+          why.textContent = locations.length ? 'Listed location · ' + locations.join(' · ')
+            : titleMatch ? 'Matched study title' : 'Matched title and location';
+        }
+        if (match) matches++;
       }
-      section.hidden = !!q.value.trim() && !matches;
+      section.hidden = !!terms.length && !matches;
       n += matches;
     }
-    count.textContent = !q.value.trim() ? '' : n ? n + ' study and state listings' : 'Try another spelling or clear the search. This directory is a sample.';
+    count.textContent = !terms.length ? '' : n ? n + ' study and state listing' + (n === 1 ? '' : 's') : 'Try another spelling or clear the search. This directory is a sample.';
   }
-  q.oninput = filter;
+  q.oninput = () => filter(!q.value.trim());
   function resetSearch() { q.value = ''; filter(); }
   document.querySelector('.regions').onclick = resetSearch;
-  // Reveal the target before native fragment navigation, even for a repeated link.
   by('location-evidence')?.addEventListener('click', event => {
     if (event.target.closest('a[href^="#"]')) resetSearch();
   });
   addEventListener('hashchange', resetSearch);
+  filter(!location.hash && !q.value);
+  let collapsed = [];
+  addEventListener('beforeprint', () => {
+    collapsed = groups.filter(group => !group.more.hidden);
+    for (const group of collapsed) group.rows.forEach(row => row.a.hidden = false);
+  });
+  addEventListener('afterprint', () => {
+    for (const group of collapsed) group.rows.slice(3).forEach(row => row.a.hidden = true);
+    collapsed = [];
+  });
   by('filter').hidden = false;
 
   const all = groups.flatMap(group => group.rows);

@@ -10,6 +10,7 @@
  const map=by('state-map'), controls=by('map-controls')
  const states={WA:[20,48],NT:[40,24],SA:[40,54],QLD:[63,34],NSW:[69,56],VIC:[53,73],ACT:[84,74],TAS:[65,91]}
  const bookmark=createBookmarkSaver('./')
+ const shortlist=createShortlist(box)
  const norm=v=>v.toLowerCase().replace(/[^a-z0-9]/g,'')
  const dateFormat=new Intl.DateTimeFormat('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
  const regions={NSW:'New South Wales',VIC:'Victoria',TAS:'Tasmania',QLD:'Queensland',WA:'Western Australia',SA:'South Australia',NT:'the Northern Territory',ACT:'the ACT'}
@@ -20,22 +21,35 @@
    text(panel,'h3','No matches'+cancer+where)
    text(panel,'p','No studies in our selection match these filters. Other trials may be available.')
    const actions=text(panel,'div','','recovery')
-   if(region.value)button(actions,otherStates?'Check all states ('+otherStates+')':'Check all states',()=>{region.value='';render(true)})
-   if(term)button(actions,'Remove search term',()=>{by('place').value='';render(true)})
-   if(by('recruiting').checked)button(actions,'Show all statuses',()=>{by('recruiting').checked=false;render(true)})
+   const local = rows => rows.filter(r=>r.sites.some(s=>!region.value||s.state===region.value)).length
+   const recruiting = by('recruiting')
+   const localCount = local(matching(term,false))
+   if(recruiting.checked && localCount)button(actions,'Show all statuses ('+localCount+')',()=>{recruiting.checked=false;render(true)})
+   if(region.value && otherStates)button(actions,'Check all states ('+otherStates+')',()=>{region.value='';render(true)})
+   if(term && local(matching('',recruiting.checked)))button(actions,'Remove search term',()=>{by('place').value='';render(true)})
+   if(!actions.children.length && (term||region.value||recruiting.checked)){
+     const total=matching('',false).length
+     if(total)button(actions,'Clear location, search term and status ('+total+')',()=>{
+       region.value='';by('place').value='';recruiting.checked=false;render(true)
+     })
+   }
    const registry=link(actions,'Search ANZCTR →','https://www.anzctr.org.au/TrialSearch.aspx')
    registry.rel='noreferrer';registry.target='_blank'
    text(panel,'p','The Australian New Zealand Clinical Trials Registry (ANZCTR) lists more trials. Enter your search there to check its records.')
    text(panel,'blockquote','Try asking “Are there other trials near me, or could I do some visits locally?”')
+ }
+ function matching(term,onlyRecruiting){
+   const slug=pick.value.split('/')[1]?.replace('-clinical-trials','')||''
+   return data.filter(r=>(!slug||r.slug===slug)&&(!onlyRecruiting||r.studyStatus==='Listed as recruiting'))
+     .map(r=>({...r,sites:r.sites.filter(s=>!term||norm(s.name).includes(term)||norm(r.id).includes(term)||norm(r.name).includes(term))}))
+     .filter(r=>r.sites.length)
  }
  function render(scroll=false){
    if(history.state?.browse)history.replaceState(null,'')
    active=previous=null
    const slug=pick.value.split('/')[1]?.replace('-clinical-trials','')||''
    const term=norm(by('place').value)
-   const rows=data.filter(r=>(!slug||r.slug===slug)&&(!by('recruiting').checked||r.studyStatus==='Listed as recruiting'))
-     .map(r=>({...r,sites:r.sites.filter(s=>!term||norm(s.name).includes(term)||norm(r.id).includes(term)||norm(r.name).includes(term))}))
-     .filter(r=>r.sites.length)
+   const rows=matching(term,by('recruiting').checked)
    controls.replaceChildren()
    for(const [code,[x,y]] of Object.entries(states)){
      const n=rows.filter(r=>r.sites.some(s=>s.state===code)).length
@@ -74,6 +88,7 @@
      })
      open.setAttribute('aria-expanded','false')
      button(actions,'Save',()=>bookmark(r),'secondary').setAttribute('aria-label','Save '+r.name)
+     shortlist(actions,r)
      const detail=text(card,'div','','study-body');detail.hidden=true
      text(detail,'p','Study ID · '+r.id)
      text(detail,'strong','Listed sites matching your filters')
@@ -92,7 +107,7 @@
      link(by('guide-links'),'Explore the '+selected.toLowerCase()+' guide','./'+slug+'-clinical-trials/')
      button(by('guide-links'),'Find studies by state and status →',()=>openStudyFinder(slug,region.value))
    }
-   link(by("guide-links"),"Compare two studies →","./australian-clinical-trials-report/#observatory")
+   link(by('guide-links'),'Explore the hospital map →','./australian-clinical-trials-report/#map')
    link(by('guide-links'),'Questions for your appointment','#visit-questions')
    link(by('guide-links'),'Information sources','./how-trialwise-works/')
    link(by('guide-links'),'Cancer support · 13 11 20','#patient-support')

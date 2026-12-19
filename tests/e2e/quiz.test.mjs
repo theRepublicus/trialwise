@@ -50,10 +50,10 @@ test("Concierge and the empty saved list lead back to the finder",async()=>{
  try{
  const p=await openPage(browser,{entry:"",hash:"",signedIn:false});
  await p.locator('header nav').getByText('Concierge',{exact:true}).click();
- await p.locator('#email').fill('sample@example.com');
- await p.locator('#wait button').click();
- await p.locator('#thanks').waitFor();
- await p.locator('#undo').click();
+ assert.equal(await p.locator('main form,main input').count(),0);
+ assert.match(await p.innerText('main'),/Sign-ups and personal alerts are not available/);
+ await p.getByText('Find trials now',{exact:false}).click();
+ await p.waitForSelector('#jump');
  await p.locator('footer').getByText('Saved trials',{exact:true}).click();
  assert.equal(await p.locator('.demoPassword').count(),0);
  await p.click('#screen .resume');
