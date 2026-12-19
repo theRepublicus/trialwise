@@ -19,3 +19,47 @@ test("Priority public discovery routes fit mobile and declare canonical URLs", a
     await browser.close();
   }
 });
+
+test("Observatory counts distinct studies per jurisdiction for every category",async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#observatory',signedIn:false,viewport:{width:320,height:720}})
+  const sample=await p.evaluate(async()=>await (await fetch('snapshot.json')).json())
+  for(const name of ['',...new Set(Object.values(sample.studies).map(s=>s.cancer))]){
+   await p.selectOption('#obs-category',{label:name||'All cancer categories'})
+   const expected=Object.keys(sample.studies).filter(id=>!name||sample.studies[id].cancer===name)
+   const output=await p.locator('#obs-bars> *').evaluateAll(nodes=>nodes.map(n=>[n.querySelector('strong').textContent,n.querySelector('b').textContent,[...n.querySelectorAll('a')].map(a=>a.href)]))
+   assert.equal(output.length,8)
+   for(const [code,label,links] of output){
+    const ids=new Set(sample.locations.filter(r=>r[1]===code&&expected.includes(r[0])).map(r=>r[0]))
+    assert.equal(label,ids.size+' / '+expected.length)
+    assert.deepEqual(links.sort(),[...ids].map(id=>sample.studies[id].source).sort())
+   }
+  }
+  await p.locator('#obs-bars summary').first().press('Enter')
+  assert.ok(await p.locator('#obs-bars details[open] a').first().isVisible())
+  assert.ok(await p.locator('#observatory').evaluate(n=>n.scrollWidth<=n.clientWidth+1))
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})
+
+test("Home guided search keeps filters local and can widen an empty selection",async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'',hash:'',signedIn:false,viewport:{width:320,height:760}})
+  await p.selectOption('#pick','./brain-cancer-clinical-trials/')
+  await p.click('#quick-find button')
+  await p.click('#guide-links button')
+  const dialog=p.locator('.tw-finder')
+  await dialog.locator('select').first().selectOption('NT')
+  await dialog.locator('select').last().selectOption({index:1})
+  await dialog.getByText('Show studies').click()
+  await dialog.getByText(/See all Australian/).click()
+  assert.equal(await dialog.locator('article').count(),2)
+  assert.equal(p.url(),BASE)
+  assert.ok(await dialog.evaluate(n=>n.scrollWidth<=n.clientWidth+1))
+  await p.keyboard.press('Escape')
+  assert.equal(await dialog.count(),0)
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})

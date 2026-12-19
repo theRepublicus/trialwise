@@ -22,14 +22,14 @@ class PublicEntrypoints(unittest.TestCase):
             for place in row['sites']:
                 self.assertIn(place['name'],block)
 
-    def test_browse_before_demo(self):
+    def test_browse_before_finder(self):
         for slug in json.loads((SITE/'cancer-research.json').read_text())['pages']:
             with self.subTest(slug=slug):
                 page=(SITE/(slug+'-clinical-trials')/'index.html').read_text()
-                self.assertLess(page.index('id="studies"'),page.index('class="demo-more"'))
-                self.assertLess(page.index('href="#studies"'),page.index('class="cta"'))
-                self.assertLess(page.index('fictional answers only'),page.index('class="cta"'))
-                self.assertEqual(page.count('aria-describedby="quiz-privacy"'),4)
+                self.assertLess(page.index('id="studies"'),page.index('data-finder='))
+                self.assertIn('../finder.js',page)
+                self.assertNotIn('fictional answers only',page)
+                self.assertNotIn('../my-trials/#'+slug,page)
                 for section in ('privacy','corrections'):
                     self.assertIn('how-trialwise-works/#'+section,page.split('<footer')[-1])
         home=(SITE/'index.html').read_text()

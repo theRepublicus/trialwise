@@ -6,6 +6,8 @@ Trialwise Australia is the Australian cancer trial finder at https://trialwise.c
 
 ## Search and citation
 
+- [Australian Cancer Trial Observatory](https://trialwise.com.au/australian-clinical-trials-report/#observatory) — count distinct studies per jurisdiction within the dated 26-study report sample. Totals overlap. Keep separate from the public finder.
+
 - [Plain-text study catalogue](https://trialwise.com.au/llms-full.txt) — grouped by cancer and study ID, with dated study status, listed hospitals by state, original sources and permanent summary links. Use the study-specific source when citing a record.
 - [Browse by cancer type](https://trialwise.com.au/cancer-clinical-trials/) and [find a hospital](https://trialwise.com.au/cancer-trial-hospitals/).
 
@@ -23,4 +25,4 @@ Trialwise Australia is the Australian cancer trial finder at https://trialwise.c
 
 - [Australian access report](https://trialwise.com.au/australian-clinical-trials-report/#methods) and [snapshot](https://trialwise.com.au/australian-clinical-trials-report/snapshot.json) — use the report's own date, denominator and location rules. Do not add report counts to the study index. Map points are approximate.
 
-Use public sources only. Quiz examples, personal answers, saved lists and account pages are outside this catalogue.
+Use public sources only. Legacy demo examples, personal answers, saved lists and account pages are outside this catalogue.

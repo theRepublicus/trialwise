@@ -112,20 +112,6 @@ def hospitals(data,index):
             f.write_text(html)
 
 def public_entry(html,slug):
-    """Keep study browsing and demo safeguards intact when rebuilding the guides."""
-    if 'id="quiz-privacy"' not in html:
-        html=html.replace('<a class=cta ', '<a class="resume" href="#studies">Browse trials and hospitals ↓</a>'
-            '<p id="quiz-privacy"><small>Read the studies without entering personal details. '
-            'For the demo quiz, use fictional answers only. '
-            '<a href="../how-trialwise-works/#privacy" style="text-decoration:underline">Privacy</a></small></p>'
-            '<a class="cta" aria-describedby="quiz-privacy" ',1)
-    html=html.replace('<h2>Start with a subtype or setting</h2>',
-        '<h2>Demo quiz by subtype or setting</h2><p><small>Use fictional answers only.</small></p>')
-    for i in range(3):
-        link=f'href="../my-trials/#{slug}:{i}"'
-        html=html.replace('<a '+link,'<a aria-describedby="quiz-privacy" '+link)
-    html=html.replace('Your results may differ from these examples.</p>',
-        'Your results may differ from these examples. Use fictional answers only in the demo.</p>')
     if 'how-trialwise-works/#corrections' not in html:
         html=html.replace('How we select studies</a>', 'How we select studies</a>'
             '<a href="../how-trialwise-works/#privacy">Privacy</a>'
@@ -152,7 +138,6 @@ def build():
             'biomarkers':[{'name':x['name'],'link':url+'#marker-'+anchor(x['name'])} for x in d['markers']],
             'papers':[{'name':x['name'],'link':url+'#paper-'+anchor(x['name'])} for x in d['papers']]
         }
-        demo=re.search(r'<details class="demo-more">.*?</details>',s,re.S)
         s=re.sub(r'<!-- research:start -->.*?<!-- research:end -->','',s,flags=re.S)
         s=re.sub(r'<meta name=description content="[^"]*">',f'<meta name=description content="{desc}">',s)
         s=s.replace('<body>',f'<!-- research:start --><meta property="og:description" content="{desc}"><link rel="stylesheet" href="../research.css"><link rel="alternate" type="application/json" title="Trialwise cancer research" href="../cancer-research.json"><!-- research:end --><body>')
@@ -166,16 +151,14 @@ def build():
         <div class="duo">{''.join(map(trial,d['trials']))}</div>
         <small class="scope">Listings checked {checked} · Hospital places unconfirmed · <a href="../cancer-trial-hospitals/">Hospitals by state</a></small></div>
         <div class="hub" id="biomarkers"><h2>Biomarkers in {name}</h2>
-        <p>A biomarker is a feature that can be measured in a test. You can start the quiz without these results.</p>
+        <p>A biomarker is a feature that can be measured in a test. You can search without these results.</p>
         <div class="duo">{''.join(map(marker,d['markers']))}</div></div>
         <div class="hub" id="research"><h2>Recent {name} research</h2>
         <p>These published findings are separate from the trial listings above. Your care team can explain how they apply to you.</p>
         <div class="duo">{''.join(map(paper,d['papers']))}</div>
         <small class="scope">Prepared by Trialwise · {checked} · General information, pending independent clinical review.</small></div>
-        <div class="actionline"><div><h2>Explore studies for your situation</h2><p>The quiz uses a selected set of studies. Your results may differ from these examples.</p></div><a class="resume" href="../my-trials/#{slug}">Start the {name} quiz →</a></div>
-        </div><!-- research:end -->"""
-        if demo:
-            block=re.sub(r'<div class="actionline">.*?</a></div>',lambda _:demo[0],block,flags=re.S)
+        <div class="actionline"><div><h2>Find {name} studies</h2><p>Filter published listings by state and study status.</p></div><button type="button" class="resume" data-finder="{slug}" hidden>Start the study finder →</button></div>
+        <script defer src="../finder.js"></script></div><!-- research:end -->"""
         related={'skin-cancer':['melanoma'],'melanoma':['skin-cancer'],'lymphoma':['leukaemia','multiple-myeloma'],'leukaemia':['lymphoma','multiple-myeloma'],'multiple-myeloma':['lymphoma','leukaemia']}
         if slug in related:
             links=''.join(f'<a href="../{other}-clinical-trials/">{other.replace("-"," ").capitalize()} clinical trials</a>' for other in related[slug])

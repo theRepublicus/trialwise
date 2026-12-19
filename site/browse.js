@@ -84,8 +84,7 @@
    by('guide-links').replaceChildren()
    if(slug){
      link(by('guide-links'),'Explore the '+selected.toLowerCase()+' guide','./'+slug+'-clinical-trials/')
-     link(by('guide-links'),'Try the optional demo quiz →','./my-trials/#'+slug)
-     text(by('guide-links'),'small','Use fictional answers only. The quiz uses separate examples.')
+     button(by('guide-links'),'Find studies by state and status →',()=>openStudyFinder(slug,region.value))
    }
    if(scroll){by('result-title').focus({preventScroll:true});box.scrollIntoView({block:'start'})}
  }

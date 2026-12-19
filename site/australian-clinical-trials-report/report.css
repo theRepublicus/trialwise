@@ -27,3 +27,14 @@
  #aus{pointer-events:none}
  .pin text,.pin rect,.pin path{display:none}
 }
+
+#obs-category{display:block;width:min(100%,26rem);margin-top:8px}
+#obs-bars{max-width:850px;font-variant-numeric:tabular-nums}
+#obs-bars details,#obs-bars>div{border:0;border-bottom:1px solid #dbcfc5;padding:0;margin:0;background:transparent}
+#obs-bars .obs-line{display:grid;grid-template-columns:45px 1fr 65px 18px;align-items:center;gap:8px;min-height:48px;font:16px Arial;padding:0}
+#obs-bars summary::after{content:'+'}
+#obs-bars details[open] summary::after{content:'−'}
+#obs-bars span,#obs-bars i{display:block;background:#e9ded3;border-radius:4px;height:14px}
+#obs-bars i{background:#16685e}
+#obs-bars b{text-align:right}
+#obs-bars a{display:block;padding:9px 0;overflow-wrap:anywhere}

@@ -11,7 +11,7 @@ test("Pages homepage, all 16 trial quizzes and breast cancer dashboard", async (
    const url = new URL(link,BASE);
    assert.ok(url.href.startsWith(BASE));
    await p.goto(url.href);
-   await p.locator(".demo-more summary").click(); await p.locator(".cta").first().click();
+   await p.goto(BASE+"my-trials/#"+link.split("/")[1].replace("-clinical-trials",""));
    await p.getByRole("button",{name:/Myself/}).waitFor();
    assert.equal(await p.getByRole("button",{name:/not sure/i}).count(),0);
  }
@@ -31,7 +31,7 @@ test("Pages homepage, all 16 trial quizzes and breast cancer dashboard", async (
  await p.locator('button[type=submit]').click();
  await p.getByText('Saved studies (1)',{exact:true}).waitFor();
  await p.goto(BASE+"skin-cancer-clinical-trials/");
- await p.locator(".demo-more summary").click(); await p.locator(".cta").first().click();
+ await p.goto(BASE+"my-trials/#skin-cancer");
  await p.locator('[name=secret]').fill(demo);
  await p.locator('button[type=submit]').click();
  for(const name of [/Someone I care for/,/Under 18/,/NSW/,/Merkel cell carcinoma/]) await p.getByRole("button",{name}).first().click();
@@ -118,9 +118,13 @@ test("All 16 cancer guides work on mobile and open the correct quiz",async()=>{
    assert.equal(await p.locator('.paper').count(),2);
    assert.equal(await p.locator('.marker').count(),2);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),slug);
-   await p.locator('.demo-more summary').click();await p.locator('.cta').first().click();
-   await p.getByRole('button',{name:/Myself/}).waitFor();
-   assert.equal(new URL(p.url()).hash,'#'+slug);
+   await p.locator('[data-finder]').click();
+   await p.getByRole('button',{name:'Show studies'}).click();
+   const expected=await p.evaluate(async slug=>(await (await fetch('../study-index.json')).json()).studies.filter(r=>r.slug===slug).map(r=>r.sourceURL),slug);
+   assert.equal(expected.length,2);
+   assert.deepEqual(await p.locator('.tw-finder article a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),expected);
+   assert.ok(await p.locator('.tw-finder').evaluate(d=>d.scrollWidth<=d.clientWidth+1));
+   await p.keyboard.press('Escape');
   }
   assert.deepEqual(p.errors,[]);
  }finally{await browser.close()}

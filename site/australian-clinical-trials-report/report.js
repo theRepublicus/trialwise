@@ -98,3 +98,37 @@ el('city-buttons').onclick=pick
 el('more').onclick=()=>{update(true);el('results').children[6]?.querySelector('summary')?.focus()}
 compact.addEventListener('change',layout)
 layout();pipeline()
+
+// Reuse the report snapshot. Count each registry ID once within each jurisdiction.
+;(() => {
+ const category=el('obs-category'), bars=el('obs-bars')
+ for(const name of [...new Set(Object.values(studies).map(s=>s.cancer))].sort())
+   category.add(new Option(name,name))
+ function compare(){
+   const ids=Object.keys(studies).filter(id=>!category.value||studies[id].cancer===category.value)
+   const rows=['ACT','NSW','NT','QLD','SA','TAS','VIC','WA'].map(code=>{
+     const found=ids.filter(id=>locations.some(r=>r[0]===id && r[1]===code))
+     return {code,found}
+   }).sort((a,b)=>b.found.length-a.found.length)
+   el('obs-total').textContent=ids.length+' selected '+(ids.length===1?'study':'studies')+' · '+rows.filter(r=>r.found.length).length+' of 8 jurisdictions represented'
+   bars.replaceChildren()
+   for(const {code,found} of rows){
+     const row=document.createElement(found.length?'details':'div')
+     const line=document.createElement(found.length?'summary':'div')
+     line.className='obs-line'
+     line.innerHTML='<strong>'+code+'</strong><span aria-hidden="true"><i style="width:'+100*found.length/ids.length+'%"></i></span><b>'+found.length+' / '+ids.length+'</b>'
+     row.append(line)
+     for(const id of found){
+       const a=document.createElement('a')
+       a.href=studies[id].source
+       a.textContent=studies[id].title+' · '+id+' ↗'
+       a.rel='noreferrer'
+       row.append(a)
+     }
+     bars.append(row)
+   }
+ }
+ category.onchange=compare
+ compare()
+ el('obs-tools').hidden=false
+})()

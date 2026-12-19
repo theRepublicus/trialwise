@@ -114,7 +114,7 @@ class Discovery(unittest.TestCase):
             path=SITE/(slug+'-clinical-trials')/'index.html'
             source=path.read_text()
             doc=Document(source)
-            self.assertIn('../my-trials/#'+slug,doc.links)
+            self.assertIn(f'data-finder="{slug}"',source)
             self.assertFalse(any('clinicaltrials.gov' in href for href in doc.links))
             content=unescape(source.split('<body>',1)[1])
             ids=[a['id'] for _,a in doc.tags if 'id' in a]
