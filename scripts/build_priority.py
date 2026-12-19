@@ -124,6 +124,27 @@ def hospitals(data,index):
             html=html.replace('<div class="twlinks">',f'<div class="twlinks"><a href="{prefix}{directory}">Cancer trial hospitals by state</a>',1)
             f.write_text(html)
 
+def public_entry(html,slug):
+    """Keep study browsing and demo safeguards intact when rebuilding the guides."""
+    if 'id="quiz-privacy"' not in html:
+        html=html.replace('<a class=cta ', '<a class="resume" href="#studies">Browse trials and hospitals ↓</a>'
+            '<p id="quiz-privacy"><small>Read the studies without entering personal details. '
+            'For the demo quiz, use fictional answers only. '
+            '<a href="../how-trialwise-works/#privacy" style="text-decoration:underline">Privacy</a></small></p>'
+            '<a class="cta" aria-describedby="quiz-privacy" ',1)
+    html=html.replace('<h2>Start with a subtype or setting</h2>',
+        '<h2>Demo quiz by subtype or setting</h2><p><small>Use fictional answers only.</small></p>')
+    for i in range(3):
+        link=f'href="../my-trials/#{slug}:{i}"'
+        html=html.replace('<a '+link,'<a aria-describedby="quiz-privacy" '+link)
+    html=html.replace('Your results may differ from these examples.</p>',
+        'Your results may differ from these examples. Use fictional answers only in the demo.</p>')
+    if 'how-trialwise-works/#corrections' not in html:
+        html=html.replace('How we select studies</a>', 'How we select studies</a>'
+            '<a href="../how-trialwise-works/#privacy">Privacy</a>'
+            '<a href="../how-trialwise-works/#corrections">Corrections</a>')
+    return html
+
 def build():
     data=json.loads((ROOT/'cancer-research.json').read_text())['pages']
     file=ROOT/'public-guides.json'
@@ -148,7 +169,7 @@ def build():
         s=re.sub(r'<meta name=description content="[^"]*">',f'<meta name=description content="{desc}">',s)
         s=s.replace('<body>',f'<!-- research:start --><meta property="og:description" content="{desc}"><link rel="stylesheet" href="../research.css"><link rel="alternate" type="application/json" title="Trialwise cancer research" href="../cancer-research.json"><!-- research:end --><body>')
         s=re.sub(r'<main[^>]*>',f'<main class="focus" data-cancer="{slug}">',s,count=1)
-        s=re.sub(r'</h1><p>.*?</p><a class=cta',f'</h1><p>{h(d["intro"])}</p><a class=cta',s,count=1)
+        s=re.sub(r'</h1><p>.*?</p>',lambda m:f'</h1><p>{h(d["intro"])}</p>',s,count=1)
         states={'NSW':'New South Wales','QLD':'Queensland','ACT':'Australian Capital Territory','VIC':'Victoria','SA':'South Australia','TAS':'Tasmania','WA':'Western Australia','NT':'Northern Territory'}
         block=f"""<!-- research:start --><div class="wrap">
         <div class="jump" role="navigation" aria-label="On this page"><a href="#studies">Trials and hospitals</a><a href="#biomarkers">Biomarkers</a><a href="#research">New research</a><a href="#questions">Questions</a></div>
@@ -177,7 +198,7 @@ def build():
         'mainEntity':{'@type':'ItemList','name':'Selected Australian '+name+' trials','itemListElement':[{'@type':'ListItem','position':i+1,'item':{'@type':'MedicalTrial','@id':url+'#'+anchor(x['id']),'name':x['name'],'identifier':x['id'],'url':x['url'],'description':x['summary'],'studyLocation':[{'@type':'AdministrativeArea','name':states[code]} for code in sorted({site.split(', ')[-1] for site in x['sites']})]}} for i,x in enumerate(d['trials'])]},
         'mentions':[{'@type':'DefinedTerm','@id':url+'#marker-'+anchor(x['name']),'name':x['name'],'description':x['text']} for x in d['markers']]+[{'@type':'ScholarlyArticle','@id':url+'#paper-'+anchor(x['name']),'name':x['name'],'url':x['url'],'description':x['result']} for x in d['papers']]+[{'@type':'Hospital','name':site.rsplit(', ',1)[0],'address':{'@type':'PostalAddress','addressRegion':site.split(', ')[-1],'addressCountry':'AU'}} for site in sorted({site for t in d['trials'] for site in t['sites']})]})
         s=re.sub(r'<script type="application/ld\+json">.*?</script>',lambda m:'<script type="application/ld+json">'+dump(schema)+'</script>',s,count=1)
-        page.write_text(s)
+        page.write_text(public_entry(s,slug))
     hospitals(data,index)
     file.write_text(json.dumps(index,ensure_ascii=False,indent=2))
 if __name__=='__main__':
