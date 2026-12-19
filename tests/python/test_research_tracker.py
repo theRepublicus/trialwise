@@ -38,3 +38,22 @@ class ResearchTracker(unittest.TestCase):
             guide_html = (SITE / url.removeprefix(BASE) / "index.html").read_text()
             section = guide_html.split(f'id="{anchor}"', 1)[1].split('class="record ', 1)[0]
             self.assertIn(f'href="{paper["url"]}"', section)
+
+    def test_electronic_dates_and_identifiers(self):
+        with (SITE / HUB / "research.csv").open() as stream:
+            rows = list(csv.DictReader(stream))
+        html = (SITE / HUB / "index.html").read_text()
+        self.assertEqual(len({r["doi"].lower() for r in rows}), len(rows))
+        self.assertEqual(len({r["pmid"] for r in rows}), len(rows))
+        for r in rows:
+            self.assertEqual(r["pubmed_url"], f'https://pubmed.ncbi.nlm.nih.gov/{r["pmid"]}/')
+            item = html.split('href="' + r['publication_url'] + '" rel="noreferrer"')[1].split('</li>')[0]
+            self.assertIn('PMID ' + r['pmid'], item)
+            self.assertIn('href="https://doi.org/' + r['doi'] + '"', item)
+            self.assertIn('href="' + r['pubmed_url'] + '"', html)
+        by_id = {r["pmid"]: r for r in rows}
+        self.assertEqual(by_id["39652675"]["journal_issue_month"], "2025-05")
+        self.assertEqual(by_id["39652675"]["pubmed_epub_date"], "2024-12-09")
+        self.assertEqual(by_id["40706052"]["pubmed_epub_date"], "")
+        missing = sum(not r["pubmed_epub_date"] for r in rows)
+        self.assertEqual(html.count('Online date unavailable'), missing)

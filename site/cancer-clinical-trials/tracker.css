@@ -17,7 +17,7 @@
   background: #f7eee6;
   border-radius: 1rem;
 }
-#paper-filter {
+#paper-filter, #paper-order {
   max-width: 100%;
   font: inherit;
   font-size: 1rem;
@@ -48,4 +48,8 @@
 @media (min-width: 44rem) {
   #research-tracker li:not([hidden]) { grid-template-columns: minmax(0,1fr) auto }
   #research-tracker small { grid-column: 1 / -1 }
+}
+#research-tracker .paper-ids a { font-size: .9rem; font-weight: 400; color: #5a4840; display: inline-block; max-width: 100%; padding: .25rem 0 }
+@media (max-width: 44rem) {
+  #paper-controls:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem }
 }

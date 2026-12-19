@@ -2,6 +2,8 @@
 
 Maintain publication-months.json by publication URL. Use PubMed ESummary pubdate
 (not epubdate) or Crossref published-print.date-parts where indicated below.
+For publication-identifiers.json use PubMed ESummary uid, articleids (doi)
+and epubdate (ISO day or empty). Match publisher URLs to PubMed by exact DOI.
 Do not substitute a guide preparation date or a trial registry event.
 """
 import csv
@@ -21,6 +23,7 @@ PRINT_DOIS = {
 
 def records(data, pages):
     months = json.loads(Path(__file__).with_name("publication-months.json").read_text())
+    identifiers = json.loads(Path(__file__).with_name("publication-identifiers.json").read_text())
     rows = []
     for slug, guide in sorted(data.items()):
         page = pages[BASE + slug + "-clinical-trials/"]
@@ -32,10 +35,21 @@ def records(data, pages):
                 raise ValueError("Check issue year for " + url)
             source = url if url.startswith("https://pubmed.ncbi.nlm.nih.gov/") else (
                 "https://api.crossref.org/works/" + PRINT_DOIS[url])
+            ref = identifiers[url]
+            pmid, doi = ref["pmid"], ref["doi"]
+            pubmed = f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
+            if not pmid.isdigit() or not doi.startswith("10.") or (
+                    url != pubmed and PRINT_DOIS.get(url, "").lower() != doi.lower()):
+                raise ValueError("Check publication identifiers for " + url)
+            online = ref["epubdate"]
+            if online:
+                date.fromisoformat(online)
             rows.append(dict(journal_issue_month=month, cancer=slug.replace("-", " ").capitalize(),
                              guide_topic=paper["name"], publication_url=url, date_source_url=source,
-                             guide_url=links[paper["name"]], guide_prepared=guide["checked"]))
-    if len({r["publication_url"] for r in rows}) != len(rows):
+                             guide_url=links[paper["name"]], guide_prepared=guide["checked"],
+                             pmid=pmid, doi=doi, pubmed_epub_date=online, pubmed_url=pubmed))
+    if any(len({r[key].lower() for r in rows}) != len(rows)
+           for key in ("publication_url", "pmid", "doi")):
         raise ValueError("Deduplicate shared publications before counting them")
     return sorted(rows, key=lambda row: row["journal_issue_month"], reverse=True)
 
@@ -43,13 +57,21 @@ def records(data, pages):
 def item(row):
     month = row["journal_issue_month"]
     label = date.fromisoformat(month + "-01").strftime("%b %Y")
+    online = row["pubmed_epub_date"]
+    online_label = (f'<time datetime="{online}">{date.fromisoformat(online).strftime("%d %b %Y")}</time>'
+                    if online else 'date unavailable')
+    pmid = "PMID " + row["pmid"]
+    if row["pubmed_url"] != row["publication_url"]:
+        pmid = f'<a href="{row["pubmed_url"]}" rel="external noreferrer">{pmid}</a>'
+    doi = escape(row["doi"])
     cancer = escape(row["cancer"])
     topic = escape(row["guide_topic"])
     link = escape(row["guide_url"].removeprefix(BASE))
     return f'''<li data-cancer="{cancer}">
-<small><time datetime="{month}">{label}</time> · {cancer}</small>
+<small>{cancer} · Issue <time datetime="{month}">{label}</time> · Online {online_label}</small>
 <a href="../{link}">{topic}</a>
-<a href="{escape(row["publication_url"])}" rel="noreferrer" aria-label="Original paper for {topic}">Original paper</a></li>'''
+<a href="{escape(row["publication_url"])}" rel="noreferrer" aria-label="Original paper for {topic}">Original paper</a>
+<small class="paper-ids">{pmid} · <a href="https://doi.org/{doi}" rel="external noreferrer">DOI {doi}</a></small></li>'''
 
 
 def build_tracker(root, index, data):
@@ -63,22 +85,27 @@ def build_tracker(root, index, data):
     before, rest = page.read_text().split("<!-- timeline:start -->")
     _, after = rest.split("<!-- timeline:end -->")
     options = "".join(f"<option>{escape(name)}</option>" for name in cancers)
+    dated = sum(bool(r["pubmed_epub_date"]) for r in rows)
     blocks = [f'''<!-- timeline:start -->
 <section id="research-tracker" aria-labelledby="tracker-title">
 <h2 id="tracker-title">Cancer Research Tracker</h2>
-<p>Explore {len(rows)} selected papers from {len(cancers)} cancer guides. Choose a topic for a plain-language summary or open the original paper.</p>
-<p>Dates show the journal issue month. A paper may have appeared online earlier. Publication does not tell you whether a trial is open or a hospital has places.</p>
+<p>Choose a topic for a plain-language summary from one of {len(cancers)} cancer guides.</p>
+<p>Papers can appear online before the journal issue. PubMed lists online dates for {dated} of {len(rows)} selected papers. Publication does not confirm local trial openings.</p>
 <div hidden id="paper-controls"><label for="paper-filter">Filter by cancer type</label>
 <select id="paper-filter" autocomplete="off"><option value="">All cancer types</option>{options}</select>
-<span role="status"></span></div>''']
+<label for="paper-order">Newest first by</label>
+<select id="paper-order" autocomplete="off"><option value="issue">Journal issue</option><option value="online">Online publication</option></select>
+<span role="status"></span></div>
+<div id="paper-years">''']
     for i, (year, group) in enumerate(groupby(rows, key=lambda r: r["journal_issue_month"][:4])):
         articles = list(group)
         count = len(articles)
         blocks.append(f'<details{" open" if i == 0 else ""}><summary>{year} · <span>{count} {"paper" if count == 1 else "papers"}</span></summary><ul>')
         blocks.extend(item(row) for row in articles)
         blocks.append("</ul></details>")
-    blocks.append(f'''<p><a href="research.csv" download>Download all {len(rows)} papers and source links (CSV)</a></p>
-<p class="notes">This list covers only the papers featured in our guides. Issue dates come from PubMed or Crossref print records. The CSV links to each date source. Trialwise prepared the guide summaries on {prepared}. Independent clinical review is pending.</p>
+    blocks.append(f'''</div>
+<p><a href="research.csv" download>Download all {len(rows)} papers, dates and identifiers (CSV)</a></p>
+<p class="notes">This list covers only the papers featured in our guides. Issue dates come from PubMed or Crossref print records. Online dates use PubMed’s electronic publication field and may differ from the earliest public version. Missing dates appear last when sorted by online publication. Use the PMID or DOI to find the same paper with your care team. Trialwise prepared the guide summaries on {prepared}. Independent clinical review is pending.</p>
 </section>
 <!-- timeline:end -->''')
     page.write_text(before + "\n".join(blocks) + after)

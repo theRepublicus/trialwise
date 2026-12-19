@@ -61,3 +61,40 @@ test("Research timeline still opens papers when the filter script is blocked", a
     await browser.close();
   }
 });
+
+test("Online sort changes years, retains undated papers and keeps selection local", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry: "cancer-clinical-trials/", hash: "#research-tracker",
+      signedIn: false, viewport: {width: 320, height: 810}});
+    const order = p.getByLabel("Newest first by");
+    await order.waitFor();
+    const requests = [];
+    p.on("request", r => requests.push(r.url()));
+    const papers = p.locator("#paper-years li");
+    const ids = () => papers.locator(".paper-ids").allTextContents();
+    const initial = await ids();
+    await order.press("ArrowDown");
+    assert.equal(await order.inputValue(), "online");
+    const dates = await papers.evaluateAll(items => items.map(item => {
+      const date = item.querySelectorAll("time")[1]?.dateTime;
+      const group = item.closest("details").querySelector("summary").textContent;
+      if (!group.startsWith(date ? date.slice(0, 4) : "Online date unavailable")) throw Error(group);
+      return date || "";
+    }));
+    assert.deepEqual(dates, [...dates].sort().reverse());
+    assert.ok(dates.includes("") && dates.includes("2024-12-09"));
+    assert.deepEqual((await ids()).sort(), [...initial].sort());
+    await p.getByLabel("Filter by cancer type").selectOption({label: "Brain cancer"});
+    assert.equal(await p.locator("#paper-years li:visible").count(), 2);
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await order.press("Home");
+    await p.getByLabel("Filter by cancer type").press("Home");
+    assert.deepEqual(await ids(), initial);
+    assert.deepEqual(requests, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});

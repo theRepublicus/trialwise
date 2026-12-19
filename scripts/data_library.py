@@ -130,7 +130,10 @@ def catalogue(site):
     evidence = 'Research and travel resources'
     add(evidence, 'cancer-clinical-trials/research.csv', 'Research papers', 'papers', None,
         'guide_prepared', 'Guides prepared', {
-            'journal_issue_month': 'Journal issue month. First online publication may differ.',
+            'journal_issue_month': 'Journal issue month. Online publication may differ.',
+            'pmid': 'PubMed identifier.', 'doi': 'Digital object identifier of the paper.',
+            'pubmed_epub_date': 'PubMed electronic publication date. Blank if absent.',
+            'pubmed_url': 'Source for identifiers and electronic publication date.',
             'publication_url': 'Original paper.', 'date_source_url': 'Issue date evidence.',
             'guide_url': 'Plain-language summary.'})
     add(evidence, REPORT+'marker-evidence.csv', 'Biomarker examples', 'term references', None,

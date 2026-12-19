@@ -155,7 +155,7 @@
       "url": "https://trialwise.com.au/cancer-clinical-trials/research.csv",
       "filename": "research.csv",
       "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#data-library-research-csv",
-      "sha256": "f186d1037b2418c77ce481739bcbe8936d995abe6f73e348f354cf71cb3ff5ed",
+      "sha256": "a09f41a62cb2b56bde9d465c19dc0c7842a9469fdf27565ae6bbf6edb0ad9f93",
       "collection": "CSV rows excluding header",
       "count": 32,
       "unit": "papers",
@@ -165,7 +165,11 @@
       "lastDate": "2026-12-18",
       "undatedRows": 0,
       "fields": {
-        "journal_issue_month": "Journal issue month. First online publication may differ.",
+        "journal_issue_month": "Journal issue month. Online publication may differ.",
+        "pmid": "PubMed identifier.",
+        "doi": "Digital object identifier of the paper.",
+        "pubmed_epub_date": "PubMed electronic publication date. Blank if absent.",
+        "pubmed_url": "Source for identifiers and electronic publication date.",
         "publication_url": "Original paper.",
         "date_source_url": "Issue date evidence.",
         "guide_url": "Plain-language summary."
