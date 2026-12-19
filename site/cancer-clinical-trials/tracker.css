@@ -1,0 +1,51 @@
+.tracker-jump, #research-tracker a {
+  color: #743821;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  line-height: 1.5;
+}
+.tracker-jump { display: inline-block; margin-bottom: 1rem }
+#research-tracker { padding: 0; background: transparent; scroll-margin-top: 2rem; overflow-wrap: anywhere }
+#research-tracker [hidden] { display: none }
+#paper-controls:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  padding: 1rem;
+  margin: 1.5rem 0;
+  background: #f7eee6;
+  border-radius: 1rem;
+}
+#paper-filter {
+  max-width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: inherit;
+  background: white;
+  padding: .75rem;
+  border: 1px solid #896452;
+  border-radius: .5rem;
+}
+#research-tracker summary {
+  padding: 1rem .25rem;
+  border-top: 1px solid #d5bfb1;
+  font-weight: 600;
+  cursor: pointer;
+}
+#research-tracker ul { list-style: none; padding: 0; margin: 0 0 1rem }
+#research-tracker li:not([hidden]) {
+  display: grid;
+  padding: 1rem;
+  gap: .4rem 1.25rem;
+  background: #faf7f3;
+  margin: .35rem 0;
+  border-radius: .75rem;
+}
+#research-tracker small, #research-tracker .notes { font-size: .94rem; color: #5a4840 }
+#research-tracker li a:first-of-type { font-weight: 600 }
+#research-tracker :focus-visible, .tracker-jump:focus-visible { outline: 3px solid #754329; outline-offset: 3px }
+@media (min-width: 44rem) {
+  #research-tracker li:not([hidden]) { grid-template-columns: minmax(0,1fr) auto }
+  #research-tracker small { grid-column: 1 / -1 }
+}

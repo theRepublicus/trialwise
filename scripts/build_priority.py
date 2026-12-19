@@ -175,9 +175,12 @@ def build():
     hospitals(data,index)
     if __package__:
         from .public_index import build_index
+        from .research_tracker import build_tracker
     else:
         from public_index import build_index
+        from research_tracker import build_tracker
     build_index(ROOT)
+    build_tracker(ROOT,index,data)
     file.write_text(json.dumps(index,ensure_ascii=False,indent=2))
 if __name__=='__main__':
     build()

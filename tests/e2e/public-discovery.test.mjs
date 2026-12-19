@@ -59,6 +59,7 @@ test("Home guided search keeps filters local and can widen an empty selection",a
   assert.equal(p.url(),BASE)
   assert.ok(await dialog.evaluate(n=>n.scrollWidth<=n.clientWidth+1))
   await p.keyboard.press('Escape')
+  await dialog.waitFor({state:"detached", timeout:3000})
   assert.equal(await dialog.count(),0)
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}

@@ -188,9 +188,46 @@
     {
       "url": "https://trialwise.com.au/cancer-clinical-trials/",
       "title": "Cancer clinical trials in Australia by cancer type",
-      "summary": "Choose a cancer type to explore study questions, compare research options and start a personalised search for yourself or someone you care for.",
+      "summary": "Choose a cancer type to find Australian trial listings and hospitals, or browse published research by date with plain-language summaries and original sources.",
       "category": "directory",
-      "sources": []
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/42648402/",
+        "https://pubmed.ncbi.nlm.nih.gov/42223072/",
+        "https://pubmed.ncbi.nlm.nih.gov/41974150/",
+        "https://pubmed.ncbi.nlm.nih.gov/41160818/",
+        "https://pubmed.ncbi.nlm.nih.gov/41104938/",
+        "https://pubmed.ncbi.nlm.nih.gov/41115959/",
+        "https://pubmed.ncbi.nlm.nih.gov/41175888/",
+        "https://www.nature.com/articles/s41591-025-03961-8",
+        "https://pubmed.ncbi.nlm.nih.gov/40706052/",
+        "https://pubmed.ncbi.nlm.nih.gov/40945523/",
+        "https://pubmed.ncbi.nlm.nih.gov/40451950/",
+        "https://pubmed.ncbi.nlm.nih.gov/40454637/",
+        "https://pubmed.ncbi.nlm.nih.gov/40454639/",
+        "https://pubmed.ncbi.nlm.nih.gov/40454632/",
+        "https://pubmed.ncbi.nlm.nih.gov/40454643/",
+        "https://pubmed.ncbi.nlm.nih.gov/40349714/",
+        "https://www.nejm.org/doi/full/10.1056/NEJMoa2409029",
+        "https://pubmed.ncbi.nlm.nih.gov/39863775/",
+        "https://pubmed.ncbi.nlm.nih.gov/39978375/",
+        "https://pubmed.ncbi.nlm.nih.gov/39956124/",
+        "https://pubmed.ncbi.nlm.nih.gov/39651791/",
+        "https://pubmed.ncbi.nlm.nih.gov/39798578/",
+        "https://pubmed.ncbi.nlm.nih.gov/39550172/",
+        "https://pubmed.ncbi.nlm.nih.gov/38828984/",
+        "https://pubmed.ncbi.nlm.nih.gov/39288779/",
+        "https://pubmed.ncbi.nlm.nih.gov/39419054/",
+        "https://pubmed.ncbi.nlm.nih.gov/39413375/",
+        "https://pubmed.ncbi.nlm.nih.gov/39052958/",
+        "https://pubmed.ncbi.nlm.nih.gov/39167807/",
+        "https://pubmed.ncbi.nlm.nih.gov/38598794/",
+        "https://pubmed.ncbi.nlm.nih.gov/38084760/",
+        "https://pubmed.ncbi.nlm.nih.gov/38055253/"
+      ],
+      "sections": [
+        "https://trialwise.com.au/cancer-clinical-trials/#research-tracker"
+      ],
+      "researchTimeline": "https://trialwise.com.au/cancer-clinical-trials/research.csv"
     },
     {
       "url": "https://trialwise.com.au/cancer-trial-eligibility/",

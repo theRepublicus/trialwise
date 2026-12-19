@@ -1,0 +1,63 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { launch, openPage, BASE } from "./harness.mjs";
+
+test("Research tracker filters the published guides locally and links to the right summary", async () => {
+  const browser = await launch();
+  try {
+    const entry = "cancer-clinical-trials/";
+    const p = await openPage(browser, { entry, hash: "", signedIn: false, viewport: { width: 320, height: 810 } });
+    const guides = await p.evaluate(async () => (await (await fetch("../cancer-research.json")).json()).pages);
+    await p.locator(".tracker-jump").press("Enter");
+    assert.equal(p.url(), BASE + entry + "#research-tracker");
+    const select = p.getByLabel("Filter by cancer type");
+    const list = p.locator("#research-tracker li");
+    const total = Object.values(guides).flatMap(g => g.papers).length;
+    assert.equal(await list.count(), total);
+    const requests = [];
+    p.on("request", r => requests.push(r.url()));
+    for (const width of [320, 390]) {
+      await p.setViewportSize({ width, height: 810 });
+      await select.press("ArrowDown");
+      assert.ok(await select.inputValue());
+      for (const [slug, guide] of Object.entries(guides)) {
+        const name = slug[0].toUpperCase() + slug.slice(1).replaceAll("-", " ");
+        await select.selectOption({ label: name });
+        const shown = await p.locator("#research-tracker li:visible a[rel=noreferrer]").evaluateAll(nodes => nodes.map(a => a.href));
+        assert.deepEqual(shown.sort(), guide.papers.map(paper => paper.url).sort());
+        assert.equal(await p.locator("#paper-controls [role=status]").innerText(), guide.papers.length + " of " + total + " papers");
+        assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      }
+      await select.press("Home");
+      assert.equal(await p.locator("#research-tracker li:not([hidden])").count(), total);
+    }
+    assert.deepEqual(requests, []);
+    assert.deepEqual(p.reg.external, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    await select.selectOption({ label: "Brain cancer" });
+    await p.locator("#research-tracker li:visible a").first().press("Enter");
+    await p.waitForURL(BASE + "brain-cancer-clinical-trials/#paper-*");
+    await p.locator(":target").waitFor({state:"visible"});
+    assert.ok(p.url().startsWith(BASE + "brain-cancer-clinical-trials/#paper-"));
+    assert.ok(await p.locator(":target").isVisible());
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});
+
+test("Research timeline still opens papers when the filter script is blocked", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, { entry: "cancer-clinical-trials/", signedIn: false, hash: "#research-tracker" });
+    await p.route("**/tracker.js", r => r.abort());
+    await p.reload();
+    assert.ok(await p.locator("#paper-controls").isHidden());
+    const older = p.locator("#research-tracker details").last();
+    await older.locator("summary").press("Enter");
+    assert.ok(await older.locator("a[rel=noreferrer]").first().isVisible());
+    assert.ok(await p.locator("a[download]").isVisible());
+  } finally {
+    await browser.close();
+  }
+});
