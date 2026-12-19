@@ -1062,7 +1062,7 @@
     {
       "url": "https://trialwise.com.au/australian-clinical-trials-report/",
       "title": "Australian cancer clinical trials access report and hospital map",
-      "summary": "Explore 26 cancer studies across Australia. Search by hospital or postcode, check study sources and prepare for your next appointment.",
+      "summary": "Compare Australian cancer studies by location and recruitment status. Check sources and explore the separate 26-study hospital map.",
       "category": "report",
       "sources": [
         "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24365&isClinicalTrial=True",
@@ -1094,6 +1094,8 @@
       ],
       "updated": "2026-12-19",
       "sections": [
+        "https://trialwise.com.au/australian-clinical-trials-report/#observatory",
+        "https://trialwise.com.au/australian-clinical-trials-report/#coverage",
         "https://trialwise.com.au/australian-clinical-trials-report/#map",
         "https://trialwise.com.au/australian-clinical-trials-report/#postcode",
         "https://trialwise.com.au/australian-clinical-trials-report/#pipeline",

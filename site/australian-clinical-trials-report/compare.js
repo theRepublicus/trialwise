@@ -1,0 +1,122 @@
+// Keep selections in memory. The report and its map retain their own dated dataset.
+;(async()=>{
+ const get=id=>document.getElementById(id)
+ const condition=get('condition'), region=get('jurisdiction'), recruiting=get('open-only')
+ const cards=get('choices'), compare=get('compare'), modal=get('comparison')
+ const selected=new Set()
+ let size=4, records
+ try{
+   const response=await fetch('../study-index.json')
+   if(!response.ok) return
+   records=(await response.json()).studies
+   if(!records.length)return
+ }catch{return}
+ const add=(parent,tag,value)=>{
+   const node=document.createElement(tag)
+   node.textContent=value
+   parent.append(node)
+   return node
+ }
+ function source(parent,r){
+   const a=add(parent,'a','Study source ↗')
+   a.href=r.sourceURL
+   a.rel='noreferrer'
+ }
+ for(const name of [...new Set(records.map(r=>r.cancer))].sort())condition.add(new Option(name,name))
+ for(const code of ['ACT','NSW','NT','QLD','SA','TAS','VIC','WA'])region.add(new Option(code,code))
+ const sites=r=>r.sites.filter(s=>!region.value||s.state===region.value)
+ function updateSelection(){
+   compare.textContent='Compare ('+selected.size+'/2)'
+   compare.disabled=selected.size!==2
+   for(const b of cards.querySelectorAll('[data-study]')){
+     const on=selected.has(b.dataset.study)
+     b.setAttribute('aria-pressed',String(on))
+     b.textContent=on?'Remove':'Add to compare'
+     b.disabled=!on&&selected.size===2
+   }
+   get('chosen').replaceChildren()
+   for(const r of records.filter(r=>selected.has(r.id))){
+     const remove=add(get('chosen'),'button',r.name+' ×')
+     remove.setAttribute('aria-label','Remove '+r.name+' from comparison')
+     remove.onclick=()=>{
+       selected.delete(r.id)
+       updateSelection()
+       ;(get('chosen').firstChild||condition).focus()
+     }
+   }
+ }
+ const chosen=document.createElement('div')
+ chosen.id='chosen'
+ compare.parentNode.append(chosen)
+ function render(){
+   const rows=records.filter(r=>(!condition.value||r.cancer===condition.value)&&sites(r).length&&
+     (!recruiting.checked||r.studyStatus==='Listed as recruiting'))
+     .sort((a,b)=>Number(b.studyStatus==='Listed as recruiting')-Number(a.studyStatus==='Listed as recruiting')||a.cancer.localeCompare(b.cancer))
+   get('matches').textContent=rows.length+' of '+records.length+' studies'
+   cards.replaceChildren()
+   if(!rows.length){
+     const empty=add(cards,'div','No matches in these listings. Other studies may exist. ')
+     add(empty,'button','Show all studies').onclick=reset
+   }
+   for(const r of rows.slice(0,size)){
+     const card=add(cards,'article','')
+     add(card,'small',r.cancer+' · '+r.studyStatus)
+     add(card,'h3',r.name)
+     add(card,'p',r.summary)
+     const places=sites(r)
+     const detail=add(card,'details','')
+     add(detail,'summary',places.length===1?places[0].name+' · '+places[0].state:places.length+' listed sites · '+[...new Set(places.map(s=>s.state))].join(', '))
+     const ul=add(detail,'ul','')
+     for(const s of places)add(ul,'li',s.name+' · '+s.state)
+     add(card,'small',r.id+' · Listing checked '+r.listingChecked)
+     const actions=add(card,'div','')
+     const b=add(actions,'button','')
+     b.dataset.study=r.id
+     b.onclick=()=>{
+       if(!selected.delete(r.id))selected.add(r.id)
+       updateSelection()
+       if(selected.size===2)compare.focus()
+     }
+     source(actions,r)
+   }
+   get('expand-list').hidden=rows.length<=size
+   updateSelection()
+ }
+ function reset(){
+   condition.value=region.value=''
+   recruiting.checked=false
+   size=4
+   render()
+   condition.focus()
+ }
+ for(const control of [condition,region,recruiting])control.onchange=()=>{size=4;render()}
+ get('clear-choices').onclick=reset
+ get('expand-list').onclick=()=>{
+   const next=size
+   size+=4
+   render()
+   cards.children[next].querySelector('summary').focus()
+ }
+ compare.onclick=()=>{
+   const pair=records.filter(r=>selected.has(r.id))
+   const container=get('pair')
+   container.replaceChildren()
+   function row(title,fill){
+     add(container,'strong',title)
+     for(const r of pair)fill(add(container,'div',''),r)
+   }
+   row('Study',(cell,r)=>{add(cell,'b',r.name);add(cell,'small',r.cancer+' · '+r.id)})
+   row('What is being studied',(cell,r)=>cell.textContent=r.summary)
+   row('Study status',(cell,r)=>{add(cell,'b',r.studyStatus);add(cell,'small','Listing checked '+r.listingChecked)})
+   row('Listed locations · openings unconfirmed',(cell,r)=>{
+     for(const site of r.sites)add(cell,'p',site.name+' · '+site.state)
+   })
+   row('Check contact details',(cell,r)=>source(cell,r))
+   modal.showModal()
+   modal.scrollTop=0
+ }
+ get('print-pair').onclick=()=>window.print()
+ render()
+ get('chooser').hidden=false
+ get('fallback').hidden=true
+})()
