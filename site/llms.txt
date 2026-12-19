@@ -15,6 +15,10 @@ Trialwise Australia is the Australian cancer trial finder at https://trialwise.c
 - [Public guide index](https://trialwise.com.au/public-guides.json) — patient questions and permanent URLs.
 - [Methods and limitations](https://trialwise.com.au/how-trialwise-works/) and [corrections](https://trialwise.com.au/how-trialwise-works/#corrections).
 
+## Planning a trial visit
+
+- [Interstate trials](https://trialwise.com.au/interstate-cancer-trials/) and [trial costs](https://trialwise.com.au/cancer-clinical-trial-costs/) — questions to ask the study team, with source links. See [official travel assistance schemes by jurisdiction](https://trialwise.com.au/australian-clinical-trials-report/#travel) and the [printable appointment checklist](https://trialwise.com.au/australian-clinical-trials-report/#checklist). Travel assistance is subject to each scheme’s rules; confirm with the relevant service.
+
 ## Separate report sample
 
 - [Australian access report](https://trialwise.com.au/australian-clinical-trials-report/#methods) and [snapshot](https://trialwise.com.au/australian-clinical-trials-report/snapshot.json) — use the report's own date, denominator and location rules. Do not add report counts to the study index. Map points are approximate.
