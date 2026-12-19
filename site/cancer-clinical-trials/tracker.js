@@ -14,7 +14,7 @@ function showPapers() {
   selected.sort((a, b) => b[field].localeCompare(a[field]));
   const groups = new Map();
   for (const paper of selected) {
-    const label = paper[field].slice(0, 4) || "Online date unavailable";
+    const label = paper[field].slice(0, 4) || "Online date missing in PubMed";
     if (!groups.has(label)) groups.set(label, []);
     groups.get(label).push(paper.item);
   }

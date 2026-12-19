@@ -79,7 +79,7 @@ test("Online sort changes years, retains undated papers and keeps selection loca
     const dates = await papers.evaluateAll(items => items.map(item => {
       const date = item.querySelectorAll("time")[1]?.dateTime;
       const group = item.closest("details").querySelector("summary").textContent;
-      if (!group.startsWith(date ? date.slice(0, 4) : "Online date unavailable")) throw Error(group);
+      if (!group.startsWith(date ? date.slice(0, 4) : "Online date missing in PubMed")) throw Error(group);
       return date || "";
     }));
     assert.deepEqual(dates, [...dates].sort().reverse());

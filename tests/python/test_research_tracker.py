@@ -56,4 +56,4 @@ class ResearchTracker(unittest.TestCase):
         self.assertEqual(by_id["39652675"]["pubmed_epub_date"], "2024-12-09")
         self.assertEqual(by_id["40706052"]["pubmed_epub_date"], "")
         missing = sum(not r["pubmed_epub_date"] for r in rows)
-        self.assertEqual(html.count('Online date unavailable'), missing)
+        self.assertEqual(html.count('Online date missing in PubMed'), missing)

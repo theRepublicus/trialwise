@@ -59,7 +59,7 @@ def item(row):
     label = date.fromisoformat(month + "-01").strftime("%b %Y")
     online = row["pubmed_epub_date"]
     online_label = (f'<time datetime="{online}">{date.fromisoformat(online).strftime("%d %b %Y")}</time>'
-                    if online else 'date unavailable')
+                    if online else 'date missing in PubMed')
     pmid = "PMID " + row["pmid"]
     if row["pubmed_url"] != row["publication_url"]:
         pmid = f'<a href="{row["pubmed_url"]}" rel="external noreferrer">{pmid}</a>'
