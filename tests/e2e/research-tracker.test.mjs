@@ -79,11 +79,17 @@ test("Online sort changes years, retains undated papers and keeps selection loca
     const dates = await papers.evaluateAll(items => items.map(item => {
       const date = item.querySelectorAll("time")[1]?.dateTime;
       const group = item.closest("details").querySelector("summary").textContent;
-      if (!group.startsWith(date ? date.slice(0, 4) : "Online date missing in PubMed")) throw Error(group);
+      if (!group.startsWith(date ? date.slice(0, 4) : "Online date unconfirmed")) throw Error(group);
       return date || "";
     }));
     assert.deepEqual(dates, [...dates].sort().reverse());
     assert.ok(dates.includes("") && dates.includes("2024-12-09"));
+    assert.equal(dates.filter(Boolean).length, 31)
+    assert.match(await papers.last().textContent(), /STARGLO/)
+    assert.equal(await papers.locator('a:text("Online date from NEJM")').count(),4)
+    const agile = papers.filter({hasText:"AGILE ·"})
+    assert.equal(await agile.locator("time").nth(1).getAttribute("datetime"),"2025-10-15")
+    assert.match(await agile.textContent(), /First Edition, 24 Jul 2025/)
     assert.deepEqual((await ids()).sort(), [...initial].sort());
     await p.getByLabel("Filter by cancer type").selectOption({label: "Brain cancer"});
     assert.equal(await p.locator("#paper-years li:visible").count(), 2);

@@ -4,6 +4,8 @@ Maintain publication-months.json by publication URL. Use PubMed ESummary pubdate
 (not epubdate) or Crossref published-print.date-parts where indicated below.
 For publication-identifiers.json use PubMed ESummary uid, articleids (doi)
 and epubdate (ISO day or empty). Match publisher URLs to PubMed by exact DOI.
+For missing epubdate only, check the exact DOI on the journal page or in
+Crossref published-online.date-parts. Keep prepublication dates separate.
 Do not substitute a guide preparation date or a trial registry event.
 """
 import csv
@@ -19,6 +21,35 @@ PRINT_DOIS = {
     "https://www.nature.com/articles/s41591-025-03961-8": "10.1038/s41591-025-03961-8",
     "https://www.nejm.org/doi/full/10.1056/NEJMoa2409029": "10.1056/NEJMoa2409029",
 }
+
+
+# NEJM article history, "Published online". Dates are keyed by article DOI.
+NEJM_ONLINE = {
+    "10.1056/NEJMoa2309169": "2023-12-06",
+    "10.1056/NEJMoa2310532": "2024-04-10",
+    "10.1056/NEJMoa2313906": "2024-08-21",
+    "10.1056/NEJMoa2405888": "2024-10-16",
+}
+AGILE = "10.1182/bloodadvances.2025016399"
+
+
+def online_evidence(doi, pubmed, epub):
+    """Return the date used for sorting and a separately labelled earlier edition."""
+    online, source, url = epub, "PubMed" if epub else "", pubmed if epub else ""
+    early, early_url = "", ""
+    if not epub and doi in NEJM_ONLINE:
+        online, source = NEJM_ONLINE[doi], "NEJM"
+        url = "https://www.nejm.org/doi/full/" + doi
+    if doi == AGILE:
+        if not epub:
+            online, source = "2025-10-15", "Crossref"
+            url = "https://api.crossref.org/works/" + doi
+        early = "2025-07-24"
+        early_url = "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/pdf/#page=1"
+    if online:
+        date.fromisoformat(online)
+    return dict(online_date=online, online_date_source=source, online_date_source_url=url,
+                first_edition_date=early, first_edition_source_url=early_url)
 
 
 def records(data, pages):
@@ -42,12 +73,11 @@ def records(data, pages):
                     url != pubmed and PRINT_DOIS.get(url, "").lower() != doi.lower()):
                 raise ValueError("Check publication identifiers for " + url)
             online = ref["epubdate"]
-            if online:
-                date.fromisoformat(online)
             rows.append(dict(journal_issue_month=month, cancer=slug.replace("-", " ").capitalize(),
                              guide_topic=paper["name"], publication_url=url, date_source_url=source,
                              guide_url=links[paper["name"]], guide_prepared=guide["checked"],
-                             pmid=pmid, doi=doi, pubmed_epub_date=online, pubmed_url=pubmed))
+                             pmid=pmid, doi=doi, pubmed_epub_date=online, pubmed_url=pubmed,
+                             **online_evidence(doi, pubmed, online)))
     if any(len({r[key].lower() for r in rows}) != len(rows)
            for key in ("publication_url", "pmid", "doi")):
         raise ValueError("Deduplicate shared publications before counting them")
@@ -57,9 +87,19 @@ def records(data, pages):
 def item(row):
     month = row["journal_issue_month"]
     label = date.fromisoformat(month + "-01").strftime("%b %Y")
-    online = row["pubmed_epub_date"]
-    online_label = (f'<time datetime="{online}">{date.fromisoformat(online).strftime("%d %b %Y")}</time>'
-                    if online else 'date missing in PubMed')
+    online = row["online_date"]
+    online_label = "Online date unconfirmed"
+    evidence = ""
+    if online:
+        shown = date.fromisoformat(online).strftime("%d %b %Y")
+        online_label = f'Online <time datetime="{online}">{shown}</time>'
+        if row["online_date_source"] != "PubMed":
+            evidence = (f'<br><a href="{escape(row["online_date_source_url"])}" rel="external noreferrer">'
+                        f'Online date from {escape(row["online_date_source"])}</a>')
+    if row["first_edition_date"]:
+        early = date.fromisoformat(row["first_edition_date"]).strftime("%d %b %Y")
+        evidence += (f'<br>Earlier version · <a href="{escape(row["first_edition_source_url"])}" '
+                     f'rel="external noreferrer">Blood Advances First Edition, {early} (PDF)</a>')
     pmid = "PMID " + row["pmid"]
     if row["pubmed_url"] != row["publication_url"]:
         pmid = f'<a href="{row["pubmed_url"]}" rel="external noreferrer">{pmid}</a>'
@@ -68,10 +108,10 @@ def item(row):
     topic = escape(row["guide_topic"])
     link = escape(row["guide_url"].removeprefix(BASE))
     return f'''<li data-cancer="{cancer}">
-<small>{cancer} · Issue <time datetime="{month}">{label}</time> · Online {online_label}</small>
+<small>{cancer} · Issue <time datetime="{month}">{label}</time> · {online_label}</small>
 <a href="../{link}">{topic}</a>
 <a href="{escape(row["publication_url"])}" rel="noreferrer" aria-label="Original paper for {topic}">Original paper</a>
-<small class="paper-ids">{pmid} · <a href="https://doi.org/{doi}" rel="external noreferrer">DOI {doi}</a></small></li>'''
+<small class="paper-ids">{pmid} · <a href="https://doi.org/{doi}" rel="external noreferrer">DOI {doi}</a>{evidence}</small></li>'''
 
 
 def build_tracker(root, index, data):
@@ -85,12 +125,13 @@ def build_tracker(root, index, data):
     before, rest = page.read_text().split("<!-- timeline:start -->")
     _, after = rest.split("<!-- timeline:end -->")
     options = "".join(f"<option>{escape(name)}</option>" for name in cancers)
-    dated = sum(bool(r["pubmed_epub_date"]) for r in rows)
+    dated = sum(bool(r["online_date"]) for r in rows)
+    pubmed_count = sum(bool(r["pubmed_epub_date"]) for r in rows)
     blocks = [f'''<!-- timeline:start -->
 <section id="research-tracker" aria-labelledby="tracker-title">
 <h2 id="tracker-title">Cancer Research Tracker</h2>
 <p>Choose a topic for a plain-language summary from one of {len(cancers)} cancer guides.</p>
-<p>Papers can appear online before the journal issue. PubMed lists online dates for {dated} of {len(rows)} selected papers. Publication does not confirm local trial openings.</p>
+<p>Papers can appear online before the journal issue. We found online publication dates for {dated} of {len(rows)} selected papers. Publication does not confirm local trial openings.</p>
 <div hidden id="paper-controls"><label for="paper-filter">Filter by cancer type</label>
 <select id="paper-filter" autocomplete="off"><option value="">All cancer types</option>{options}</select>
 <label for="paper-order">Newest first by</label>
@@ -105,7 +146,7 @@ def build_tracker(root, index, data):
         blocks.append("</ul></details>")
     blocks.append(f'''</div>
 <p><a href="research.csv" download>Download all {len(rows)} papers, dates and identifiers (CSV)</a></p>
-<p class="notes">This list covers only the papers featured in our guides. Issue dates come from PubMed or Crossref print records. Online dates use PubMed’s electronic publication field and may differ from the earliest public version. Missing dates appear last when sorted by online publication. Use the PMID or DOI to find the same paper with your care team. Trialwise prepared the guide summaries on {prepared}. Independent clinical review is pending.</p>
+<p class="notes">This list covers only the papers featured in our guides. Issue dates come from PubMed or Crossref print records. The online sort uses {pubmed_count} dates from PubMed and {dated - pubmed_count} from journal pages or Crossref when PubMed has no electronic date. An earlier edition may exist. We show that date separately where identified. Papers without a confirmed online date appear last in this sort. Use the PMID or DOI to find the same paper with your care team. Trialwise prepared the guide summaries on {prepared}. Independent clinical review is pending.</p>
 </section>
 <!-- timeline:end -->''')
     page.write_text(before + "\n".join(blocks) + after)

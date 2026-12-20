@@ -56,4 +56,24 @@ class ResearchTracker(unittest.TestCase):
         self.assertEqual(by_id["39652675"]["pubmed_epub_date"], "2024-12-09")
         self.assertEqual(by_id["40706052"]["pubmed_epub_date"], "")
         missing = sum(not r["pubmed_epub_date"] for r in rows)
-        self.assertEqual(html.count('Online date missing in PubMed'), missing)
+        self.assertEqual(missing, 6)
+        extra = {"38055253": "2023-12-06", "38598794": "2024-04-10",
+                 "39167807": "2024-08-21", "39413375": "2024-10-16",
+                 "40706052": "2025-10-15"}
+        for r in rows:
+            self.assertEqual(r["online_date"], r["pubmed_epub_date"] or extra.get(r["pmid"], ""))
+            if r["pubmed_epub_date"]:
+                self.assertEqual(r["online_date_source"], "PubMed")
+                self.assertEqual(r["online_date_source_url"], r["pubmed_url"])
+            elif r["pmid"] in extra:
+                agile = r["pmid"] == "40706052"
+                self.assertEqual(r["online_date_source"], "Crossref" if agile else "NEJM")
+                self.assertTrue(r["online_date_source_url"].endswith(r["doi"]))
+                self.assertIn('href="' + r["online_date_source_url"] + '"', html)
+            else:
+                self.assertEqual(r["pmid"], "39550172")
+                self.assertFalse(r["online_date_source"] or r["online_date_source_url"])
+        self.assertEqual(html.count("Online date unconfirmed"), 1)
+        self.assertEqual([r["first_edition_date"] for r in rows if r["first_edition_date"]], ["2025-07-24"])
+        self.assertIn("PMC12550153", by_id["40706052"]["first_edition_source_url"])
+        self.assertIn("First Edition, 24 Jul 2025", html)

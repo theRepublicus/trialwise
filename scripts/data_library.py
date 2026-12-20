@@ -188,7 +188,12 @@ def catalogue(site):
             'journal_issue_month': 'Journal issue month. Online publication may differ.',
             'pmid': 'PubMed identifier.', 'doi': 'Digital object identifier of the paper.',
             'pubmed_epub_date': 'PubMed electronic publication date. Blank if absent.',
-            'pubmed_url': 'Source for identifiers and electronic publication date.',
+            'pubmed_url': 'Source for identifiers and the PubMed date.',
+            'online_date': 'Online sort date. PubMed first, then journal or Crossref. Blank if unconfirmed.',
+            'online_date_source': 'Source used for the online sort date.',
+            'online_date_source_url': 'Evidence for the online sort date.',
+            'first_edition_date': 'Earlier edition where identified. Excluded from sorting.',
+            'first_edition_source_url': 'Evidence for the earlier edition.',
             'publication_url': 'Original paper.', 'date_source_url': 'Issue date evidence.',
             'guide_url': 'Plain-language summary.'})
     add(evidence, REPORT+'marker-evidence.csv', 'Biomarker examples', 'term references', None,
