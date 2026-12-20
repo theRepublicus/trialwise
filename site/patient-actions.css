@@ -67,3 +67,14 @@ dialog.tw-review .tw-review-top button:not(#close),dialog.tw-review .tw-review-r
 .report-panel > summary {cursor:pointer;font-weight:600;color:#843452;border:1px solid #dfd5d0;border-radius:14px;padding:14px 16px;margin:12px 0}
 .report-panel > summary:focus-visible {outline:3px solid #105f55;outline-offset:3px}
 @media print {.report-panel > summary {display:none}}
+
+/* In-page study summaries */
+#browse-list .brief-points,#results .brief-points{padding-left:1.3em;margin:10px 0;overflow-wrap:anywhere;list-style:disc outside}
+#browse-list ol.brief-points,#results ol.brief-points{list-style:decimal outside}
+#browse-list .brief-points li,#results .brief-points li{line-height:1.48;margin:6px 0;padding-left:3px}
+.brief-points li::marker{color:#843452;font-weight:600}
+#results .brief-panel{background:#faf5f1;border-radius:14px;padding:0 14px;margin:14px 0}
+#results .brief-panel summary{cursor:pointer;font-weight:600;color:#843452;padding:13px 0}
+#results .brief-panel[open]{padding-bottom:8px}
+#results .brief-panel[open] summary{border-bottom:1px solid var(--border)}
+#browse-list .brief-panel h4,#results .brief-panel h4{margin:15px 0 6px;font-size:17px;letter-spacing:normal;line-height:1.3}

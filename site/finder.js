@@ -19,6 +19,9 @@
    .tw-finder a{text-decoration:underline;color:#135950}
    .tw-finder select,.tw-finder button{display:block;font:inherit;min-height:44px;border:1px solid #977;border-radius:12px;padding:8px;background:white;color:#32231f;width:100%;margin:8px 0;cursor:pointer}
    .tw-finder button:last-child{background:#135950;color:white}
+   .tw-finder summary{cursor:pointer;color:#843452;font-weight:600;padding:12px 0}
+   .tw-finder h4{margin:12px 0 6px}
+   .tw-finder .brief-points{margin:8px 0;padding-left:20px}
    .tw-finder article{border-top:1px solid #ccb;padding:12px 0}
    </style><form method="dialog"><button>Close</button></form><h2 id="finder-heading" tabindex="-1">Find studies</h2><div role="status">Loading listings…</div>`
    document.body.append(dialog)
@@ -26,7 +29,10 @@
    dialog.showModal()
    const heading=dialog.querySelector('h2'), panel=dialog.querySelector('[role=status]')
    try{
-     const response=await fetch(new URL('study-index.json',base))
+     const [response]=await Promise.all([
+       fetch(new URL('study-index.json',base)),
+       window.studyBrief || import(new URL('study-briefs.js',base).href).catch(()=>null)
+     ])
      if(!response.ok)throw Error()
      const rows=(await response.json()).studies.filter(r=>r.slug===slug)
      if(!rows.length)throw Error()
@@ -63,7 +69,10 @@
          const card=document.createElement('article')
          function add(tag,value){const node=document.createElement(tag);node.textContent=value;card.append(node);return node}
          add('strong',r.name)
-         add('p',r.summary)
+         if(window.studyBrief){
+           studyBrief.summary(card,r)
+           studyBrief.steps(card,r)
+         }else add('p',r.summary)
          add('p',r.studyStatus+' · Listing checked '+r.listingChecked)
          add('p',r.sites.filter(s=>!state||s.state===state).map(s=>s.name+' ('+s.state+')').join(' · '))
          const a=add('a','Original study record · '+r.id)

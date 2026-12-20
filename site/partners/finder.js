@@ -67,7 +67,10 @@ function render(move=false){
    view.setAttribute('aria-expanded',String(!detail.hidden))
    view.textContent=detail.hidden?'View study':'Hide details'
   }
-  node(detail,'p',t.summary)
+  if(window.studyBrief){
+   studyBrief.summary(detail,t)
+   studyBrief.steps(detail,t,false)
+  }else node(detail,'p',t.summary)
   node(detail,'strong','All listed sites · openings unconfirmed')
   const locations=node(detail,'ul','')
   t.sites.forEach(s=>node(locations,'li',place(s)))

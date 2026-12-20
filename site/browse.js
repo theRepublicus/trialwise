@@ -71,7 +71,8 @@
      const stamp=text(meta,'time','Reviewed '+dateFormat.format(new Date(r.listingChecked)))
      stamp.dateTime=r.listingChecked
      text(card,'h3',r.name)
-     text(card,'p',r.summary,'plain-summary')
+     if(window.studyBrief) studyBrief.summary(card,r)
+     else text(card,'p',r.summary,'plain-summary')
      const first=r.sites[0]
      text(card,'p',first.name+' · '+first.state+(r.sites.length>1?'  + '+(r.sites.length-1)+' more':''),'hospital-name')
      text(card,'small','Hospital places and eligibility unconfirmed.')
@@ -90,12 +91,12 @@
      button(actions,'Save',()=>bookmark(r),'secondary').setAttribute('aria-label','Save '+r.name)
      shortlist(actions,r)
      const detail=text(card,'div','','study-body');detail.hidden=true
+     window.studyBrief?.steps(detail,r,false)
      text(detail,'p','Study ID · '+r.id)
      text(detail,'strong','Listed sites matching your filters')
      const ul=text(detail,'ul','')
      for(const site of r.sites)text(ul,'li',site.name+' · '+site.state)
-     text(detail,'strong','Questions for the study team')
-     text(detail,'p','Is my hospital accepting participants? Which test results or previous treatments affect whether I can join?')
+     if(!detail.querySelector('.brief-panel')) text(detail,'p','Ask the team about eligibility and local openings.')
      link(detail,'Questions to print','#visit-questions')
      const a=link(detail,'Original study source →',r.sourceURL);a.rel='noreferrer';a.target='_blank'
      link(detail,'Cancer guide →','./'+r.slug+'-clinical-trials/#studies')

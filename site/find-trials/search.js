@@ -212,13 +212,16 @@ function card(study) {
     element(box, 'strong', 'Check with the team')
     for (const q of other) element(box, 'p', q.check)
   }
-  element(article, 'p', study.summary)
+  if (window.studyBrief) {
+    studyBrief.summary(article, study)
+    studyBrief.steps(article, study)
+  } else element(article, 'p', study.summary)
   const sites = study.sites.filter(site => !state.value || site.state === state.value)
   const places = sites.map(site => site.name + ' (' + site.state + ')')
   element(article, 'p', places.join(' · '), 'places')
   element(article, 'small', study.id + '  ·  Listing checked ' + date.format(new Date(study.listingChecked)))
   const actions = element(article, 'div', '', 'actions')
-  const guide = element(actions, 'a', 'Study details →')
+  const guide = element(actions, 'a', 'Cancer guide →')
   guide.href = study.citationURL.replace('https://trialwise.com.au/', '../')
   const source = element(actions, 'a', 'Original source →')
   source.href = study.sourceURL
