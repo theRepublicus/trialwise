@@ -19,8 +19,20 @@ class TravelSupport(unittest.TestCase):
         for r in rows:
             help_row = source.split('data-home="' + r['home'] + '"')[1].split('</li>')[0]
             links = [r['help_url']]
-            if r['home'] in ('SA', 'NT'):
+            if r['home'] == 'WA':
+                links.append(r['official_url'])
+                self.assertEqual(r['forms_review'], '2026-12-21')
+                self.assertIn('Form B', r['medical_reimbursement'])
+                self.assertIn('Form C and', r['medical_advance'])
+                self.assertIn('If approved, get Form C2 signed', r['medical_advance'])
+                self.assertIn('regional PATS office', r['language_steps'])
+                for field in ('medical_reimbursement', 'medical_advance'):
+                    self.assertIn(r[field], help_row)
+            else:
+                self.assertFalse(r['medical_reimbursement'] or r['medical_advance'] or r['forms_review'])
+            if r['home'] in ('SA', 'NT', 'WA'):
                 number, host = {
+                    'WA': ('131 450', 'www.tisnational.gov.au'),
                     'SA': ('131 450', 'www.tisnational.gov.au'),
                     'NT': ('08 8999 8506', 'nt.gov.au')
                 }[r['home']]
@@ -31,7 +43,7 @@ class TravelSupport(unittest.TestCase):
                 for key in ['language_service', 'language_phone', 'language_steps']:
                     self.assertTrue(r[key])
                     self.assertIn(r[key], help_row)
-                self.assertEqual(r['language_review'], '2026-12-20')
+                self.assertEqual(r['language_review'], '2026-12-21' if r['home'] == 'WA' else '2026-12-20')
                 links.extend(['tel:' + number.replace(' ', ''), r['language_url']])
             else:
                 self.assertFalse(any(v for k, v in r.items() if k.startswith('language_')))

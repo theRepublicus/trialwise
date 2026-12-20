@@ -351,11 +351,14 @@ def catalogue(site):
             'help_label': 'Help available or office to contact.',
             'help_text': 'Form options or questions to ask.',
             'help_url': 'Official help page for the home jurisdiction.',
-            'language_service': 'Additional general interpreter information for SA and NT. Blank elsewhere means no separate route recorded.',
+            'language_service': 'Additional general interpreter information for SA, NT and WA. Blank elsewhere means no separate route recorded.',
             'language_phone': 'General interpreter contact in Australia. In NT this number is for the Interpreting and Translating Service NT only. Direct claim questions to the travel office.',
             'language_steps': 'Suggested steps for requesting language help. Availability and costs require confirmation.',
             'language_url': 'Official source for general interpreter help.',
-            'language_review': 'Date the additional language route was checked.'})
+            'language_review': 'Date the additional language route was checked.',
+            'medical_reimbursement': 'WA specialist medical reimbursement steps from official_url. Blank where not reviewed.',
+            'medical_advance': 'WA specialist medical advance application steps from official_url. Approval is not guaranteed.',
+            'forms_review': 'Date the separate medical form steps were checked.'})
     add(evidence, 'cancer-research.json', 'Evidence behind the cancer guides', 'cancer guides',
         'pages', 'checked', 'Guides checked', {
             'trials': 'Selected study summaries.', 'markers': 'Biomarker explanations.',

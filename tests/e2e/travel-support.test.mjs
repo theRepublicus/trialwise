@@ -19,13 +19,19 @@ test('Travel plan keeps home, costs and print selection local and independent of
    assert.equal(await help.count(),1)
    assert.equal(await help.getAttribute('data-home'),code)
    for(const link of await help.locator('a').all()) assert.equal(await link.getAttribute('rel'),'noreferrer')
-   const number={SA:'131450',NT:'0889998506'}[code]
+   const number={SA:'131450',WA:'131450',NT:'0889998506'}[code]
    const calls=p.locator('#travel-help a[href^="tel:"]:visible')
    assert.equal(await calls.count(),number?1:0)
    if(number){
     assert.equal(await calls.getAttribute('href'),'tel:'+number)
     await help.locator(':scope > a').focus()
     await p.keyboard.press('Tab')
+    if(code==='WA'){
+     const forms=help.locator('.wa-forms a')
+     assert.ok(await forms.evaluate(el=>el===document.activeElement))
+     assert.equal(await forms.getAttribute('href'),await p.getAttribute('#scheme a','href'))
+     await p.keyboard.press('Tab')
+    }
     assert.ok(await calls.evaluate(el=>el===document.activeElement && el.offsetHeight>=44))
     await p.keyboard.press('Tab')
     assert.ok(await help.locator('.language-help a[href^="https:"]').evaluate(el=>el===document.activeElement))
@@ -36,6 +42,14 @@ test('Travel plan keeps home, costs and print selection local and independent of
    assert.equal(await p.innerText('#scheme span'),await source.locator('span').textContent())
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
   }
+  await p.press('#print-trip','Enter')
+  await p.emulateMedia({media:'print'})
+  const wa=p.locator('#travel-help li:visible')
+  assert.equal(await wa.getAttribute('data-home'),'WA')
+  assert.match(await wa.innerText(),/Form B[\s\S]*Form C and[\s\S]*If approved, get Form C2 signed/)
+  assert.ok(await wa.locator('a[href="tel:131450"]').isVisible())
+  await p.evaluate(()=>dispatchEvent(new Event('afterprint')))
+  await p.emulateMedia({media:'screen'})
   await p.press('#home-state','Home')
   assert.equal(await p.locator('#scheme a').count(),0)
   await p.press('#travel-help summary','Enter')
@@ -47,7 +61,7 @@ test('Travel plan keeps home, costs and print selection local and independent of
   await p.press('#travel-help summary','Space')
   await p.evaluate(()=>dispatchEvent(new Event('beforeprint')))
   await p.press('#print-trip','Enter')
-  assert.equal(await p.evaluate(()=>window.__printed),1)
+  assert.equal(await p.evaluate(()=>window.__printed),2)
   await p.emulateMedia({media:'print'})
   for(const id of ['#scheme a','#estimate','#travel-questions'])assert.ok(await p.isVisible(id),id)
   for(const id of ['#budget','#travel-directory','#checklist','#map','#observatory'])assert.ok(await p.isHidden(id),id)
@@ -69,7 +83,7 @@ test('Travel plan keeps home, costs and print selection local and independent of
   assert.equal(await p.locator('.travel a:visible').count(),8)
   await p.press('#travel-help summary','Enter')
   assert.equal(await p.locator('#travel-help li:visible').count(),8)
-  assert.equal(await p.locator('#travel-help a[href^="tel:"]:visible').count(),2)
+  assert.equal(await p.locator('#travel-help a[href^="tel:"]:visible').count(),3)
   assert.ok(await p.isHidden('#print-trip'))
  }finally{await browser.close()}
 })

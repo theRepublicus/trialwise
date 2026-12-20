@@ -240,7 +240,7 @@
       "url": "https://trialwise.com.au/australian-clinical-trials-report/travel-support.csv",
       "filename": "travel-support.csv",
       "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#data-library-travel-support-csv",
-      "sha256": "bcef707bb8b9a703f1c3529b20ab203137ea0f684ed12e834132ec8096378822",
+      "sha256": "dd48786ac6c30c39aa8917d24d149309c4cf9780a015a40dfe682f7e519d8cfb",
       "collection": "CSV rows excluding header",
       "count": 8,
       "unit": "home jurisdictions",
@@ -257,11 +257,14 @@
         "help_label": "Help available or office to contact.",
         "help_text": "Form options or questions to ask.",
         "help_url": "Official help page for the home jurisdiction.",
-        "language_service": "Additional general interpreter information for SA and NT. Blank elsewhere means no separate route recorded.",
+        "language_service": "Additional general interpreter information for SA, NT and WA. Blank elsewhere means no separate route recorded.",
         "language_phone": "General interpreter contact in Australia. In NT this number is for the Interpreting and Translating Service NT only. Direct claim questions to the travel office.",
         "language_steps": "Suggested steps for requesting language help. Availability and costs require confirmation.",
         "language_url": "Official source for general interpreter help.",
-        "language_review": "Date the additional language route was checked."
+        "language_review": "Date the additional language route was checked.",
+        "medical_reimbursement": "WA specialist medical reimbursement steps from official_url. Blank where not reviewed.",
+        "medical_advance": "WA specialist medical advance application steps from official_url. Approval is not guaranteed.",
+        "forms_review": "Date the separate medical form steps were checked."
       }
     },
     {
