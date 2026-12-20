@@ -148,7 +148,11 @@ def catalogue(site):
     add(evidence, REPORT+'travel-support.csv', 'Travel assistance', 'home jurisdictions', None,
         'source_review', 'Routes checked', {
             'home': 'Where you live.', 'official_url': 'Government scheme page.',
-            'first_step': 'Starting point. Confirm coverage before booking.'})
+            'first_step': 'Starting point. Confirm coverage before booking.',
+            'help_review': 'Date the separate help route was reviewed.',
+            'help_label': 'Help available or office to contact.',
+            'help_text': 'Form options or questions to ask.',
+            'help_url': 'Official help page for the home jurisdiction.'})
     add(evidence, 'cancer-research.json', 'Evidence behind the cancer guides', 'cancer guides',
         'pages', 'checked', 'Guides checked', {
             'trials': 'Selected study summaries.', 'markers': 'Biomarker explanations.',

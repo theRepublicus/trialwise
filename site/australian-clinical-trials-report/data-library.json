@@ -208,7 +208,7 @@
       "url": "https://trialwise.com.au/australian-clinical-trials-report/travel-support.csv",
       "filename": "travel-support.csv",
       "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#data-library-travel-support-csv",
-      "sha256": "d9269a0c417b5c7bd628e4160ec75bd76f8d1d51f69e16ad60ba46edc6c2a0d4",
+      "sha256": "eb5de31e75a93cd6055f738eaedf177997252a8830968fea6fd159666207fdf7",
       "collection": "CSV rows excluding header",
       "count": 8,
       "unit": "home jurisdictions",
@@ -220,7 +220,11 @@
       "fields": {
         "home": "Where you live.",
         "official_url": "Government scheme page.",
-        "first_step": "Starting point. Confirm coverage before booking."
+        "first_step": "Starting point. Confirm coverage before booking.",
+        "help_review": "Date the separate help route was reviewed.",
+        "help_label": "Help available or office to contact.",
+        "help_text": "Form options or questions to ask.",
+        "help_url": "Official help page for the home jurisdiction."
       }
     },
     {

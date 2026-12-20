@@ -17,6 +17,10 @@ class TravelSupport(unittest.TestCase):
         self.assertIn('travel-support.csv', Document(source).links)
         self.assertIn(ROOT + report + 'travel-support.csv', (SITE / 'llms.txt').read_text())
         for r in rows:
+            help_row = source.split('data-home="' + r['home'] + '"')[1].split('</li>')[0]
+            self.assertEqual(Document(help_row).links, [r['help_url']])
+            self.assertIn(r['help_label'], help_row)
+            self.assertIn(r['help_text'], help_row)
             dest = urlsplit(r['official_url'])
             self.assertEqual(dest.scheme, 'https')
             self.assertTrue(('.' + dest.hostname).endswith('.' + r['home'].lower() + '.gov.au'))

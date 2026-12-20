@@ -18,6 +18,14 @@ const studyTools=(()=>{
    const chosen=schemes[home.value]
    $('scheme').replaceChildren()
    if(chosen) $('scheme').append(chosen.cloneNode(true))
+   const code=chosen ? home.selectedOptions[0].text : ''
+   const help=$('travel-help')
+   for(const item of help.querySelectorAll('[data-home]')){
+     item.hidden=!!code && item.dataset.home!==code
+   }
+   help.querySelector('summary').textContent=code ? code+' · Help with forms and language' : 'Need help with forms or language?'
+   help.toggleAttribute('data-selected',!!code)
+   help.open=!!code
  }
  home.onchange=showScheme
  showScheme()
