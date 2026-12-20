@@ -35,9 +35,9 @@ function createShortlist(container) {
     for (const button of container.querySelectorAll('[data-shortlist]')) {
       const selected = chosen.has(button.dataset.shortlist);
       button.setAttribute('aria-pressed', String(selected));
-      button.setAttribute('aria-label', (selected ? 'On list · Remove ' : 'Add to list · ') + button.closest('article').querySelector('h3').textContent);
+      button.setAttribute('aria-label', (selected ? 'On list · Remove ' : 'Compare · ') + button.closest('article').querySelector('h3').textContent);
       button.disabled = !selected && chosen.size === 2;
-      button.textContent = selected ? '✓ On list' : 'Add to list';
+      button.textContent = selected ? 'On list' : 'Compare';
     }
     bar.hidden = !chosen.size;
     count.textContent = chosen.size === 2 ? '2 of 2 · List full' : '1 of 2 selected';
@@ -89,9 +89,9 @@ function createShortlist(container) {
   }
   review.onclick = () => { render(); dialog.showModal(); dialog.scrollTop = 0; };
   return function attach(actions, study) {
-    const button = add(actions, 'button', 'Add to list', 'tw-pick');
+    const button = add(actions, 'button', 'Compare', 'tw-pick');
     button.dataset.shortlist = study.id;
-    button.setAttribute('aria-label', 'Add to list · ' + study.name);
+    button.setAttribute('aria-label', 'Compare · ' + study.name);
     button.onclick = () => {
       lastPick = button;
       if (chosen.has(study.id)) chosen.delete(study.id);

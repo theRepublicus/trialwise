@@ -10,8 +10,6 @@
 .public-card .row-actions, #results .actions {gap:10px;align-items:center}
 #results .actions button {margin:0}
 .public-card .row-actions button, #results .actions button {font-weight:600;font-size:15px;padding:10px 15px;min-height:44px}
-.public-card .row-actions .tw-pick, #results .actions .tw-pick {background:white;color:#843452;border:1px solid #843452;border-radius:28px}
-.public-card .row-actions .tw-pick[aria-pressed=true], #results .actions .tw-pick[aria-pressed=true] {background:#e4f3ed;border-color:#105f55;color:#105f55}
 .tw-pick:disabled {opacity:.58;cursor:default}
 .tw-tray:not([hidden]) {
  position:sticky;bottom:10px;z-index:4;margin:16px auto;max-width:510px;
@@ -78,3 +76,42 @@ dialog.tw-review .tw-review-top button:not(#close),dialog.tw-review .tw-review-r
 #results .brief-panel[open]{padding-bottom:8px}
 #results .brief-panel[open] summary{border-bottom:1px solid var(--border)}
 #browse-list .brief-panel h4,#results .brief-panel h4{margin:15px 0 6px;font-size:17px;letter-spacing:normal;line-height:1.3}
+
+/* Keep the two main actions together. Details and comparison stay below. */
+.study-choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.study-choices button,.minor-actions button,#map-toggle,#edit-search{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#results .study-choices button,#browse-list .study-choices button{border-radius:26px;padding:10px 13px;font-size:15px;min-height:46px;flex:1 0 auto;margin:0}
+#results .study-choices .find-more,#browse-list .study-choices .find-more{background:#843452;color:white;border:1px solid #843452;flex-grow:2}
+#results .study-choices .secondary,#browse-list .study-choices .secondary{background:white;color:#742944;border:1px solid #bd91a2}
+#results .study-choices button:hover,#browse-list .study-choices button:hover{background:#602039;color:white}
+#results .minor-actions,#browse-list .minor-actions{display:flex;align-items:center;flex-wrap:wrap;gap:0 16px;margin:5px 0 0;border:0;padding:0}
+#results .minor-actions button,#browse-list .minor-actions button{color:#742944;background:transparent;padding:6px 0;font-size:14px;border:0;min-height:44px;flex:none;width:auto}
+#results .minor-actions a{font-size:14px}
+.minor-actions button:hover{text-decoration:underline}
+.minor-actions .tw-pick[aria-pressed=true]{text-decoration:underline}
+.more-paths{background:#faf5f1;border-radius:14px;padding:16px;margin:12px 0;font-size:15px}
+.more-paths strong{display:block;margin-bottom:10px}
+.more-paths .widen{min-height:44px;padding:8px 14px;font-size:14px;border-radius:24px}
+#results>article,.public-card,.more-paths strong{scroll-margin-top:88px}
+.study-choices button:active{transform:translateY(1px)}
+@media(max-width:410px){
+ #results .study-choices button,#browse-list .study-choices button{font-size:14px;padding:9px}
+ .listing-meta time{font-size:13px}
+}
+.find-more::before,#quick-find button::before{--glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%227%22/%3E%3Cpath%20d%3D%22m15%2015%206%206%22/%3E%3C/svg%3E")}
+.hospital-name::before,#quick-find label:last-of-type span::before{--glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2010c0%205-8%2012-8%2012S4%2015%204%2010a8%208%200%201%201%2016%200Z%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2210%22%20r%3D%222.6%22/%3E%3C/svg%3E")}
+.study-choices .secondary::before{--glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2021V5q0-2%202-2h10q2%200%202%202v16l-7-5Z%22/%3E%3C/svg%3E")}
+.listing-meta time::before{--glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%223%22/%3E%3Cpath%20d%3D%22M7%203v4m10-4v4M3%2010h18m-13%205h2m4%200h2%22/%3E%3C/svg%3E")}
+#map-toggle::before{--glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206l6-3%206%203%206-3v15l-6%203-6-3-6%203ZM9%203v15m6-12v15%22/%3E%3C/svg%3E")}
+#edit-search::before{--glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%207h9m4%200h3M4%2017h3m4%200h9%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%227%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2217%22%20r%3D%222%22/%3E%3C/svg%3E")}
+.minor-actions button[aria-expanded]::before{--glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22/%3E%3C/svg%3E")}
+.minor-actions .tw-pick::before{--glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%205h11M10%2012h11M10%2019h11M3%205h1M3%2012h1M3%2019h1%22/%3E%3C/svg%3E")}
+.minor-actions .tw-pick[aria-pressed=true]::before{--glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m4%2012%205%205%2011-11%22/%3E%3C/svg%3E")}
+:is(#quick-find label span,.find-more,#quick-find button,.hospital-name,.study-choices .secondary,.listing-meta time,#map-toggle,#edit-search,.minor-actions button[aria-expanded],.minor-actions .tw-pick,.minor-actions .tw-pick[aria-pressed=true])::before{content:"";display:inline-block;vertical-align:-.17em;width:1.15em;height:1.15em;flex:none;background:currentColor;-webkit-mask:var(--glyph) center/contain no-repeat;mask:var(--glyph) center/contain no-repeat}
+#quick-find label span::before,.hospital-name::before,.listing-meta time::before{margin-right:5px;color:#843452}
+.minor-actions button[aria-expanded=true]::before{transform:rotate(180deg)}
+#quick-find button::before{margin-right:9px}
+#quick-find button span{margin-left:auto}
+#quick-find label:first-of-type span::before{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' fill='none' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 3h6M10 3v7L4 20q0 1 2 1h12q2 0 2-1L14 10V3M8 14h8'/%3E%3C/svg%3E")}
+.listing-meta .listing-status{font-size:13px;padding:5px 8px}
+#results .minor-actions button.tw-pick{border:none}

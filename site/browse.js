@@ -64,6 +64,19 @@
    const list=by('browse-list');list.replaceChildren()
    by('filter-note').hidden=!by('recruiting').checked
    if(!results.length)emptyResults(list,selected,term,rows.length)
+   const all=matching('',false)
+   const wider=results.length<all.length?{
+     label:'All states and statuses · '+all.length+' studies',
+     run:()=>{region.value='';by('place').value='';by('recruiting').checked=false;limit=6;render(true)}
+   }:null
+   function showMore(){
+     const last=limit
+     limit+=6
+     render()
+     const title=list.children[last].querySelector('h3')
+     title.tabIndex=-1
+     title.focus()
+   }
    for(const r of results.slice(0,limit)){
      const card=text(list,'article','','public-card')
      const meta=text(card,'div','','listing-meta')
@@ -75,8 +88,12 @@
      else text(card,'p',r.summary,'plain-summary')
      const first=r.sites[0]
      text(card,'p',first.name+' · '+first.state+(r.sites.length>1?'  + '+(r.sites.length-1)+' more':''),'hospital-name')
-     text(card,'small','Hospital places and eligibility unconfirmed.')
-     const actions=text(card,'div','','row-actions')
+     resultActions(card,r,bookmark,wider,()=>{
+       if(limit>=results.length)return false
+       showMore()
+       return true
+     })
+     const actions=text(card,'div','','minor-actions')
      const open=button(actions,'View study',()=>{
        const expanding=detail.hidden
        detail.hidden=!expanding;open.setAttribute('aria-expanded',String(expanding));open.textContent=expanding?'Hide details':'View study'
@@ -88,7 +105,6 @@
        else if(active===open){active=null;if(history.state?.browse)history.back()}
      })
      open.setAttribute('aria-expanded','false')
-     button(actions,'Save',()=>bookmark(r),'secondary').setAttribute('aria-label','Save '+r.name)
      shortlist(actions,r)
      const detail=text(card,'div','','study-body');detail.hidden=true
      window.studyBrief?.steps(detail,r,false)
@@ -101,7 +117,7 @@
      const a=link(detail,'Original study source →',r.sourceURL);a.rel='noreferrer';a.target='_blank'
      link(detail,'Cancer guide →','./'+r.slug+'-clinical-trials/#studies')
    }
-   if(results.length>limit)button(list,'Show more studies',()=>{const last=limit;limit+=6;render();list.children[last]?.querySelector('button')?.focus()})
+   if(results.length>limit)button(list,'Show more studies',showMore)
    by('guide-links').replaceChildren()
    text(by('guide-links'),'h3','Helpful next steps')
    if(slug){

@@ -187,7 +187,7 @@ function topicResults(rows) {
   return focused ? related : rows
 }
 
-function card(study) {
+function card(study, wider) {
   const article = element(by('results'), 'article', '')
   const notes = selected.filter(q => q.ids.includes(study.id))
   const cautions = notes.filter(q => q.section)
@@ -220,7 +220,12 @@ function card(study) {
   const places = sites.map(site => site.name + ' (' + site.state + ')')
   element(article, 'p', places.join(' · '), 'places')
   element(article, 'small', study.id + '  ·  Listing checked ' + date.format(new Date(study.listingChecked)))
-  const actions = element(article, 'div', '', 'actions')
+  resultActions(article,study,save,wider,()=>{
+    if(by('more').hidden)return false
+    by('more').click()
+    return true
+  })
+  const actions = element(article, 'div', '', 'actions minor-actions')
   const guide = element(actions, 'a', 'Cancer guide →')
   guide.href = study.citationURL.replace('https://trialwise.com.au/', '../')
   const source = element(actions, 'a', 'Original source →')
@@ -230,9 +235,6 @@ function card(study) {
     link.rel = 'noopener noreferrer'
     link.setAttribute('aria-label', link.textContent + ' for ' + study.name + ' (new tab)')
   }
-  const button = element(actions, 'button', 'Save study')
-  button.setAttribute('aria-label','Save study ' + study.name)
-  button.onclick = () => save(study)
   shortlist(actions, {...study, sites})
 }
 
@@ -293,13 +295,18 @@ function update(keepTopics = false) {
   by('context').textContent = [cancer.selectedOptions[0].text, state.selectedOptions[0].text,
     recruiting.checked ? 'Listed as recruiting' : 'All statuses'].join(' · ')
   if (!matches.length) empty()
-  matches.slice(0, limit).forEach(card)
+  const all=studies.filter(s=>!cancer.value||s.cancer===cancer.value)
+  const wider=matches.length<all.length?{
+    label:'All states and statuses · '+total(all.length),
+    run:()=>{state.value='';recruiting.checked=false;update();by('count').focus()}
+  }:null
+  matches.slice(0, limit).forEach(s=>card(s,wider))
   const more = by('more')
   more.hidden = matches.length <= limit
   more.onclick = () => {
     const first = limit
     limit += 6
-    matches.slice(first, limit).forEach(card)
+    matches.slice(first, limit).forEach(s=>card(s,wider))
     more.hidden = matches.length <= limit
     const heading = by('results').children[first].querySelector('h3')
     heading.tabIndex = -1

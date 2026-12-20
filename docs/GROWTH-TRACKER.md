@@ -22,12 +22,12 @@ This is the operating roadmap for [the 90-day growth playbook](SEARCH-AND-AI.md)
 
 **Last verified tools** · [Patient tools release](https://github.com/theRepublicus/trialwise/actions/runs/50476241379). Production RSS, patient tools, hospital evidence CSV and study index matched the tested files.
 
-**Last verified lane — TOOL USEFULNESS** · [Travel support](https://trialwise.com.au/australian-clinical-trials-report/#travel) on [Pages 50564098815](https://github.com/theRepublicus/trialwise/actions/runs/50564098815). Verified all eight home selections, the NSW printout and the CSV.
+**Last verified lane — CONTENT DEPTH** · [Breast cancer finder previews](https://trialwise.com.au/partners/) on [Pages 50570143275](https://github.com/theRepublicus/trialwise/actions/runs/50570143275). Verified both source records without scripts.
 
-**Current candidate — CONTENT DEPTH** · [Breast cancer finder previews](https://trialwise.com.au/partners/). Check direct study records and questions in standalone pages and embeds with scripts or data unavailable.
+**Current candidate — TOOL USEFULNESS** · [Home](https://trialwise.com.au/) and [finder](https://trialwise.com.au/find-trials/). Verify result navigation, browser saves and mobile icons.
 
-1. TOOL USEFULNESS — Open Trialwise Data Library. Help readers verify downloads locally against published checksums.
-2. CONTENT DEPTH — Observatory. Compare missing area and postcode counts in the dated map file and explain how each affects location searches.
+1. CONTENT DEPTH — Observatory. Compare missing area and postcode counts in the dated map file and explain how each affects location searches.
+2. TOOL USEFULNESS — Open Trialwise Data Library. Help readers verify downloads locally against published checksums.
 
 ## Patient tools sprint
 
@@ -181,3 +181,5 @@ Newly confirmed since baseline, each reported “Submitted and indexed” with i
 | 20 Dec 2026 | TOOL USEFULNESS prepared · [Travel help](https://trialwise.com.au/australian-clinical-trials-report/#travel). Eight government help routes, including NSW translations, QLD Word forms and VIC portal guidance. Use office contacts where translated forms were unconfirmed. Separate help review field in [CSV](https://trialwise.com.au/australian-clinical-trials-report/travel-support.csv). | 42 Python and nine browser tests passed locally. Checked 320px without scripts, 375px state changes without requests and NSW print output. Confirm live, then test embed fallback. |
 | 20 Dec 2026 | TOOL USEFULNESS verified · [ded42d0](https://github.com/theRepublicus/trialwise/commit/ded42d0eda4313de186d93e6bc04c64b6d1eeeca). Travel support help by home jurisdiction. | 114 production checks passed again. Matched all 27 sitemap URLs to tracking. Fresh inspections showed melanoma and Concierge discovered but unindexed. Weekly cohort recorded 19 Dec. |
 | 20 Dec 2026 | CONTENT DEPTH prepared · [Finder previews](https://trialwise.com.au/partners/). All four routes previously showed inactive controls and a loading message without JavaScript. Provide [ROSALIE](https://www.breastcancertrials.org.au/trials/rosalie/) and [BREnnA](https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25020&isClinicalTrial=True) records until results load. Embeds share the existing study summaries. | 42 Python and nine browser tests passed. Checked four modes per route, keyboard, mobile, print and temporary saves. Verify production before moving to the Data Library. |
+| 20 Dec 2026 | CONTENT DEPTH verified · [2b50301](https://github.com/theRepublicus/trialwise/commit/2b503012c457a0de686ccffc961247af4831e792). Embedded and standalone study records. | 16 live scenarios and 122 public checks passed. |
+| 20 Dec 2026 | TOOL USEFULNESS prepared · [Home](https://trialwise.com.au/) and [finder](https://trialwise.com.au/find-trials/) prioritise more results and password-protected browser saves. Comparison stays temporary. | 42 Python tests and 19 targeted browser tests passed. Checked result progression, broader searches, saved study recovery and five viewport widths. Verify live, then resume Observatory work. |
