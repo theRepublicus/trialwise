@@ -4,7 +4,7 @@ import json
 import unittest
 from urllib.parse import urljoin
 
-from scripts.data_library import finder_counts, area_coverage, checksum_list, catalogue, render, START, END, REPORT
+from scripts.data_library import finder_counts, directory_coverage, area_coverage, checksum_list, catalogue, render, START, END, REPORT
 from test_discovery import Document, SITE, ROOT
 
 
@@ -124,7 +124,7 @@ class DataLibrary(unittest.TestCase):
 
     def test_finder_state_counts_and_directory_links(self):
         counts = self.manifest['finderCounts']
-        self.assertEqual(counts['inputs'], ['study-index.json', 'finder-locations.csv'])
+        self.assertEqual(counts['inputs'], ['study-index.json', 'finder-locations.csv', 'trial-sites.json'])
         self.assertEqual(counts['citationURL'], ROOT + REPORT + '#finder-counts')
         folder = SITE / 'cancer-trial-hospitals'
         directory = (folder / 'index.html').read_text()
@@ -141,6 +141,40 @@ class DataLibrary(unittest.TestCase):
             self.assertEqual(group['studies'], len(set(r['trialId'] for r in local)))
             self.assertEqual(group['entries'], len(local))
             self.assertEqual(group['siteNames'], len(set((r['state'], r['listedName']) for r in local)))
+
+    def test_interstate_list_counts_studies_once_and_links_to_each_guide(self):
+        directory = self.manifest['finderCounts']['directory']
+        studies = json.loads((SITE / 'study-index.json').read_text())['studies']
+        states = {s['id']: sorted({site['state'] for site in s['sites']}) for s in studies}
+        self.assertEqual(directory['studyStatePairs'], sum(map(len, states.values())))
+        self.assertEqual(directory['singleStateStudies'], sum(len(v) == 1 for v in states.values()))
+        expected = {k: v for k, v in states.items() if len(v) > 1}
+        self.assertEqual(directory['multiStateStudies'], len(expected))
+        self.assertEqual(len(directory['listings']), len(expected))
+        self.assertEqual({r['id']: r['states'] for r in directory['listings']}, expected)
+        self.assertIn(directory['citationURL'], (SITE / 'llms.txt').read_text())
+        for row in directory['listings']:
+            path, anchor = row['citationURL'].removeprefix(ROOT).split('#')
+            self.assertIn('id="' + anchor + '"', (SITE / path / 'index.html').read_text())
+
+    def test_directory_cross_check_rejects_drift_even_if_row_totals_match(self):
+        studies = json.loads((SITE / 'study-index.json').read_text())['studies']
+        records = json.loads((SITE / 'trial-sites.json').read_text())['records']
+        with (SITE / 'cancer-trial-hospitals/locations.csv').open(newline='') as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(directory_coverage(studies, rows, records[::-1]),
+                         self.manifest['finderCounts']['directory'])
+        first = records[0]
+        for broken in [records[1:], [first, first, *records[2:]],
+                       [dict(first, sites=first['sites']*2), *records[1:]],
+                       [dict(first, sites=['Other']), *records[1:]],
+                       [dict(first, listingChecked='2000-01-01'), *records[1:]],
+                       [dict(first, source='wrong'), *records[1:]],
+                       [dict(first, link='wrong'), *records[1:]]]:
+            with self.assertRaises(ValueError):
+                directory_coverage(studies, rows, broken)
+        with self.assertRaises(ValueError):
+            directory_coverage(studies, [dict(rows[0], link='wrong'), *rows[1:]], records)
 
     def test_join_preserves_repeated_names_and_rejects_mismatches(self):
         stamp = '2026-12-18'

@@ -78,3 +78,36 @@ test('Finder counts lead to state listings with or without scripts',async()=>{
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('Interstate study links work by keyboard and keep study status visible without scripts',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#data-library',signedIn:false,viewport:{width:320,height:740}})
+  await p.waitForSelector('#chooser')
+  await p.press('a[href="#interstate-listings"]','Enter')
+  await p.waitForURL('**/#interstate-listings')
+  const panel=p.locator('#interstate-listings')
+  const rows=await p.evaluate(async()=> (await (await fetch('data-library.json')).json()).finderCounts.directory.listings)
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  for(const summary of await panel.locator('summary').all()) await summary.press('Space')
+  const links=panel.locator('dt a:visible')
+  assert.equal(await links.count(),rows.length)
+  assert.deepEqual(await links.evaluateAll(items=>items.map(a=>{
+   const dd=a.parentElement.nextElementSibling
+   return [a.textContent,a.getAttribute('href'),dd.innerText]
+  })),rows.map(r=>[r.name,r.citationURL.replace('https://trialwise.com.au/','../'),r.states.join(', ')+' · '+r.studyStatus+'\n'+r.id]))
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  await p.context().route('**/*.js',r=>r.abort())
+  await p.reload()
+  const brain=panel.locator('details').filter({hasText:'Brain cancer'})
+  if(!await brain.locator('dl').isVisible()) await brain.locator('summary').press('Enter')
+  await brain.getByRole('link',{name:/LUMOS2/}).press('Enter')
+  await p.waitForURL('**/brain-cancer-clinical-trials/#actrn12623000096651')
+  assert.ok(await p.locator('#actrn12623000096651 a[rel=noreferrer]').isVisible())
+  assert.deepEqual(p.reg.external,[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})

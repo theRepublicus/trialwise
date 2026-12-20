@@ -313,10 +313,11 @@
     "lastListingCheck": "2026-12-18",
     "inputs": [
       "study-index.json",
-      "finder-locations.csv"
+      "finder-locations.csv",
+      "trial-sites.json"
     ],
-    "join": "Match each finder-locations.csv trialId to study-index.json studies[].id.",
-    "method": "Count distinct IDs with locations, all location rows and exact (state, listedName) pairs. Recount IDs across the file for the total.",
+    "join": "Match each finder-locations.csv trialId to study-index.json studies[].id. Group by trialId and state. Match each group to one trial-sites.json record with the same site names.",
+    "method": "Count distinct IDs with locations, all location rows and exact (state, listedName) pairs. Recount IDs across the file for the total. Count IDs in two or more jurisdictions once each for multiStateStudies.",
     "scope": "Selected finder listings across all statuses. Site names may vary. Zero means no rows in this selection. No local availability or national coverage implied. Excludes the separate map sample.",
     "totals": {
       "studies": 32,
@@ -380,6 +381,296 @@
         "entries": 10,
         "siteNames": 4
       }
-    ]
+    ],
+    "directory": {
+      "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#interstate-listings",
+      "studyStatePairs": 84,
+      "multiStateStudies": 23,
+      "singleStateStudies": 9,
+      "listings": [
+        {
+          "id": "NCT07221357",
+          "name": "ROSETTA CRC-203 · First treatment for advanced bowel cancer",
+          "cancer": "Bowel cancer",
+          "studyStatus": "Listed as recruiting",
+          "citationURL": "https://trialwise.com.au/bowel-cancer-clinical-trials/#nct07221357",
+          "states": [
+            "NSW",
+            "QLD"
+          ]
+        },
+        {
+          "id": "NCT07659795",
+          "name": "VS-7375 for bowel cancer with KRAS G12D",
+          "cancer": "Bowel cancer",
+          "studyStatus": "Listed as recruiting",
+          "citationURL": "https://trialwise.com.au/bowel-cancer-clinical-trials/#nct07659795",
+          "states": [
+            "NSW",
+            "QLD",
+            "SA",
+            "TAS"
+          ]
+        },
+        {
+          "id": "ACTRN12619001735145",
+          "name": "FIG · FET-PET imaging for glioblastoma",
+          "cancer": "Brain cancer",
+          "studyStatus": "Listed as recruiting",
+          "citationURL": "https://trialwise.com.au/brain-cancer-clinical-trials/#actrn12619001735145",
+          "states": [
+            "ACT",
+            "NSW",
+            "SA",
+            "VIC"
+          ]
+        },
+        {
+          "id": "ACTRN12623000096651",
+          "name": "LUMOS2 · Treatment for recurrent glioma",
+          "cancer": "Brain cancer",
+          "studyStatus": "Listed as recruiting",
+          "citationURL": "https://trialwise.com.au/brain-cancer-clinical-trials/#actrn12623000096651",
+          "states": [
+            "NSW",
+            "QLD",
+            "TAS",
+            "VIC",
+            "WA"
+          ]
+        },
+        {
+          "id": "NCT05866458",
+          "name": "ROSALIE",
+          "cancer": "Breast cancer",
+          "studyStatus": "Check with team",
+          "citationURL": "https://trialwise.com.au/breast-cancer-clinical-trials/#nct05866458",
+          "states": [
+            "NSW",
+            "QLD",
+            "VIC",
+            "WA"
+          ]
+        },
+        {
+          "id": "NCT06330064",
+          "name": "IDeate-PanTumor02 · Cancer that has returned or spread",
+          "cancer": "Cervical cancer",
+          "studyStatus": "Listed as recruiting",
+          "citationURL": "https://trialwise.com.au/cervical-cancer-clinical-trials/#nct06330064",
+          "states": [
+            "NSW",
+            "QLD",
+            "WA"
+          ]
+        },
+        {
+          "id": "NCT03635567",
+          "name": "KEYNOTE-826 · Immunotherapy with chemotherapy",
+          "cancer": "Cervical cancer",
+          "studyStatus": "Completed",
+          "citationURL": "https://trialwise.com.au/cervical-cancer-clinical-trials/#nct03635567",
+          "states": [
+            "NSW",
+            "QLD",
+            "SA",
+            "WA"
+          ]
+        },
+        {
+          "id": "NCT07489495",
+          "name": "LITESPARK-034 · A medicine combination for advanced kidney cancer",
+          "cancer": "Kidney cancer",
+          "studyStatus": "Listed as recruiting",
+          "citationURL": "https://trialwise.com.au/kidney-cancer-clinical-trials/#nct07489495",
+          "states": [
+            "QLD",
+            "VIC",
+            "WA"
+          ]
+        },
+        {
+          "id": "ANZUP 1606",
+          "name": "RAMPART · Immunotherapy after kidney cancer surgery",
+          "cancer": "Kidney cancer",
+          "studyStatus": "In follow-up, not recruiting",
+          "citationURL": "https://trialwise.com.au/kidney-cancer-clinical-trials/#anzup-1606",
+          "states": [
+            "NSW",
+            "QLD",
+            "SA",
+            "VIC"
+          ]
+        },
+        {
+          "id": "ACTRN12621001444875",
+          "name": "SOCRATES HCC · Focused radiotherapy for early liver cancer",
+          "cancer": "Liver cancer",
+          "studyStatus": "Listed as recruiting",
+          "citationURL": "https://trialwise.com.au/liver-cancer-clinical-trials/#actrn12621001444875",
+          "states": [
+            "NSW",
+            "QLD",
+            "SA",
+            "WA"
+          ]
+        },
+        {
+          "id": "NCT07135882",
+          "name": "PRIME-Lung",
+          "cancer": "Lung cancer",
+          "studyStatus": "Listed as recruiting",
+          "citationURL": "https://trialwise.com.au/lung-cancer-clinical-trials/#nct07135882",
+          "states": [
+            "NSW",
+            "QLD"
+          ]
+        },
+        {
+          "id": "NCT07222566",
+          "name": "Symbiotic-Lung-01",
+          "cancer": "Lung cancer",
+          "studyStatus": "Listed as recruiting",
+          "citationURL": "https://trialwise.com.au/lung-cancer-clinical-trials/#nct07222566",
+          "states": [
+            "ACT",
+            "NSW",
+            "WA"
+          ]
+        },
+        {
+          "id": "NCT05421663",
+          "name": "JNJ-90014496 · CAR T-cell therapy for B-cell lymphoma",
+          "cancer": "Lymphoma",
+          "studyStatus": "Active, not recruiting",
+          "citationURL": "https://trialwise.com.au/lymphoma-clinical-trials/#nct05421663",
+          "states": [
+            "NSW",
+            "VIC",
+            "WA"
+          ]
+        },
+        {
+          "id": "NCT07082803",
+          "name": "TLN-121 for relapsed or refractory non-Hodgkin lymphoma",
+          "cancer": "Lymphoma",
+          "studyStatus": "Listed as recruiting",
+          "citationURL": "https://trialwise.com.au/lymphoma-clinical-trials/#nct07082803",
+          "states": [
+            "NSW",
+            "QLD",
+            "VIC"
+          ]
+        },
+        {
+          "id": "NCT07070232",
+          "name": "BNT326-01",
+          "cancer": "Melanoma",
+          "studyStatus": "Listed as recruiting",
+          "citationURL": "https://trialwise.com.au/melanoma-clinical-trials/#nct07070232",
+          "states": [
+            "NSW",
+            "VIC"
+          ]
+        },
+        {
+          "id": "NCT06297226",
+          "name": "QUINTESSENTIAL · CAR T-cell therapy for myeloma",
+          "cancer": "Multiple myeloma",
+          "studyStatus": "Listed as recruiting",
+          "citationURL": "https://trialwise.com.au/multiple-myeloma-clinical-trials/#nct06297226",
+          "states": [
+            "NSW",
+            "QLD",
+            "VIC"
+          ]
+        },
+        {
+          "id": "ACTRN12620000291987",
+          "name": "SeaLAND · Maintenance treatment after transplant",
+          "cancer": "Multiple myeloma",
+          "studyStatus": "Stopped early",
+          "citationURL": "https://trialwise.com.au/multiple-myeloma-clinical-trials/#actrn12620000291987",
+          "states": [
+            "QLD",
+            "VIC"
+          ]
+        },
+        {
+          "id": "NCT07213804",
+          "name": "FRAmework-01 · Treatment after platinum chemotherapy",
+          "cancer": "Ovarian cancer",
+          "studyStatus": "Listed as recruiting",
+          "citationURL": "https://trialwise.com.au/ovarian-cancer-clinical-trials/#nct07213804",
+          "states": [
+            "NSW",
+            "QLD",
+            "TAS",
+            "VIC"
+          ]
+        },
+        {
+          "id": "NCT06682988",
+          "name": "Mirvetuximab · Comparing dose schedules",
+          "cancer": "Ovarian cancer",
+          "studyStatus": "Listed as recruiting",
+          "citationURL": "https://trialwise.com.au/ovarian-cancer-clinical-trials/#nct06682988",
+          "states": [
+            "NSW",
+            "QLD",
+            "VIC"
+          ]
+        },
+        {
+          "id": "ANZUP 2205",
+          "name": "DARO-LIPID",
+          "cancer": "Prostate cancer",
+          "studyStatus": "Listed as recruiting",
+          "citationURL": "https://trialwise.com.au/prostate-cancer-clinical-trials/#anzup-2205",
+          "states": [
+            "NSW",
+            "QLD",
+            "VIC",
+            "WA"
+          ]
+        },
+        {
+          "id": "ANZUP 2102",
+          "name": "GenI-AIRSPACE",
+          "cancer": "Prostate cancer",
+          "studyStatus": "Listed as recruiting",
+          "citationURL": "https://trialwise.com.au/prostate-cancer-clinical-trials/#anzup-2102",
+          "states": [
+            "QLD",
+            "VIC"
+          ]
+        },
+        {
+          "id": "ACTRN12621000901808",
+          "name": "Pembrolizumab before skin cancer surgery",
+          "cancer": "Skin cancer",
+          "studyStatus": "Listed as recruiting",
+          "citationURL": "https://trialwise.com.au/skin-cancer-clinical-trials/#actrn12621000901808",
+          "states": [
+            "NSW",
+            "QLD"
+          ]
+        },
+        {
+          "id": "NCT06731478",
+          "name": "DESTINY-Gastric05",
+          "cancer": "Stomach cancer",
+          "studyStatus": "Listed as recruiting",
+          "citationURL": "https://trialwise.com.au/stomach-cancer-clinical-trials/#nct06731478",
+          "states": [
+            "NSW",
+            "QLD",
+            "SA",
+            "VIC",
+            "WA"
+          ]
+        }
+      ]
+    }
   }
 }

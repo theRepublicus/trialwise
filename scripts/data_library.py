@@ -3,6 +3,7 @@ import csv
 import hashlib
 import json
 import os
+from collections import defaultdict
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -90,6 +91,49 @@ def area_coverage(site):
     return totals, section
 
 
+def directory_coverage(studies, rows, records):
+    """Compare each study and jurisdiction before counting listings across states."""
+    index = {s['id']: s for s in studies}
+    directory_links = {}
+    for study in studies:
+        for loc in study['sites']:
+            key = study['id'], loc['state']
+            if directory_links.setdefault(key, loc['directoryURL']) != loc['directoryURL']:
+                raise ValueError(f'Conflicting directory links for {key}')
+    expected = defaultdict(list)
+    for row in rows:
+        key = row['trialId'], row['state']
+        if (row['link'] != directory_links.get(key) or
+                row['source'] != index[key[0]]['sourceURL']):
+            raise ValueError(f'Finder CSV link or source mismatch for {key}')
+        expected[key].append(row['listedName'])
+
+    regions = defaultdict(list)
+    for record in records:
+        key = record['trialId'], record['state']
+        trial, state = key
+        names = expected.pop(key, None)
+        if names is None or sorted(names) != sorted(record['sites']):
+            raise ValueError(f'Unexpected, repeated or changed directory listing for {key}')
+        study = index[trial]
+        if (record['source'] != study['sourceURL'] or record['study'] != study['citationURL']
+                or record['link'] != directory_links[key]
+                or any(record[k] != study[k] for k in ('listingChecked', 'studyStatus', 'cancer', 'name'))):
+            raise ValueError(f'Directory metadata mismatch for {key}')
+        regions[trial].append(state)
+    if expected:
+        raise ValueError(f'Missing directory listings for {sorted(expected)}')
+
+    multiple = [dict(id=trial, name=index[trial]['name'], cancer=index[trial]['cancer'],
+                     studyStatus=index[trial]['studyStatus'], citationURL=index[trial]['citationURL'],
+                     states=sorted(states))
+                for trial, states in regions.items() if len(states) > 1]
+    multiple.sort(key=lambda item: (item['cancer'], item['name'], item['id']))
+    return dict(citationURL=BASE+REPORT+'#interstate-listings',
+                studyStatePairs=len(records), multiStateStudies=len(multiple),
+                singleStateStudies=len(regions)-len(multiple), listings=multiple)
+
+
 def finder_counts(studies, rows):
     """Validate the one-to-many join without expanding the dated report sample."""
     states = ('ACT', 'NSW', 'NT', 'QLD', 'SA', 'TAS', 'VIC', 'WA')
@@ -111,13 +155,33 @@ def finder_counts(studies, rows):
     dates = sorted({r['listingChecked'] for r in rows})
     return dict(citationURL=BASE+REPORT+'#finder-counts',
                 firstListingCheck=dates[0], lastListingCheck=dates[-1],
-                inputs=['study-index.json', 'finder-locations.csv'],
-                join='Match each finder-locations.csv trialId to study-index.json studies[].id.',
-                method='Count distinct IDs with locations, all location rows and exact (state, listedName) pairs. Recount IDs across the file for the total.',
+                inputs=['study-index.json', 'finder-locations.csv', 'trial-sites.json'],
+                join='Match each finder-locations.csv trialId to study-index.json studies[].id. Group by trialId and state. Match each group to one trial-sites.json record with the same site names.',
+                method='Count distinct IDs with locations, all location rows and exact (state, listedName) pairs. Recount IDs across the file for the total. Count IDs in two or more jurisdictions once each for multiStateStudies.',
                 scope='Selected finder listings across all statuses. Site names may vary. Zero means no rows in this selection. No local availability or national coverage implied. Excludes the separate map sample.',
                 totals=counts(rows), byState=[
                     dict(state=state, directoryURL=BASE+'cancer-trial-hospitals/#'+state.lower(),
                          **counts([r for r in rows if r['state'] == state])) for state in states])
+
+
+def render_interstate(counts, dates):
+    directory = counts['directory']
+    groups = defaultdict(list)
+    for item in directory['listings']:
+        url = escape(item['citationURL'].removeprefix(BASE))
+        groups[item['cancer']].append(
+            f'<dt><a href="../{url}">{escape(item["name"])}</a></dt>'
+            f'<dd><strong>{", ".join(item["states"])}</strong> · {escape(item["studyStatus"])}'
+            f'<br>{escape(item["id"])}</dd>')
+    panels = '\n'.join(f'<details><summary>{escape(cancer)} ({len(items)})</summary>'
+                       f'<dl>{"".join(items)}</dl></details>' for cancer, items in groups.items())
+    return f"""<div id="interstate-listings" tabindex="-1">
+<h3>Which studies list sites in more than one state or territory?</h3>
+<p><strong>{directory['multiStateStudies']} of {counts['totals']['studies']} studies</strong> in this selection list sites in more than one state or territory. Listings checked {dates}. Includes closed studies.</p>
+<p>Choose a cancer type, then a study to see the hospitals and original source. Status applies to the whole study. Ask the team whether your group is open at a site closer to home.</p>
+{panels}
+<p><a href="../interstate-cancer-trials/">Questions to ask before travelling interstate</a> · <a href="{directory['citationURL']}">Cite this list</a></p>
+</div>"""
 
 
 def render_finder_counts(data):
@@ -147,10 +211,12 @@ def render_finder_counts(data):
 <tfoot>{row('Overall', total)}</tfoot>
 </table>
 <p>One study can list several sites and appear in several states. Count it once overall. {note}Names can vary across listings. Only the study team can confirm local places.</p>
+{render_interstate(counts, dates)}
 <h4>How to reproduce the totals</h4>
 <ol>
-<li>Check the two finder files against the <a href="#library-checklist">SHA-256 checklist</a>. Keep the separate map sample out of this calculation.</li>
+<li>Check the three finder files against the <a href="#library-checklist">SHA-256 checklist</a>. Keep the separate map sample out of this calculation.</li>
 <li>Match each <code>trialId</code> in <a href="#data-library-finder-locations-csv">finder-locations.csv</a> to one <code>id</code> under <code>studies</code> in <a href="#data-library-study-index-json">study-index.json</a>. Keep every location row.</li>
+<li>Group the CSV by study ID and state. Each group matches one of the {counts['directory']['studyStatePairs']} records in <a href="#data-library-trial-sites-json">trial-sites.json</a>. Count an ID once in the interstate list if it appears in at least two states or territories.</li>
 <li>For each state, count distinct IDs, all rows and distinct <code>listedName</code> values. For the overall row, count IDs across the whole CSV and pair each exact name with its state.</li>
 </ol>
 <p><a href="{counts['citationURL']}">Cite this table</a> · <a href="#library-manifest">Get counts and method in JSON</a></p>
@@ -172,7 +238,7 @@ def catalogue(site):
         else:
             data = json.loads(file.read_text(encoding='utf-8'))
             rows = data[collection]
-        if path in ('study-index.json', 'cancer-trial-hospitals/locations.csv'):
+        if path in ('study-index.json', 'cancer-trial-hospitals/locations.csv', 'trial-sites.json'):
             inputs[path] = rows
         values = list(rows.values()) if isinstance(rows, dict) else rows
         if not values:
@@ -298,9 +364,11 @@ def catalogue(site):
         'updated', 'Page updates where supplied', {
             'url': 'Canonical page.', 'sources': 'References listed for the page.',
             'updated': 'Optional page date. Missing dates are unknown.'})
-    return dict(version=1, url=LIBRARY, scope=LIMIT, reuse=REUSE, files=files,
-                finderCounts=finder_counts(inputs['study-index.json'],
-                                           inputs['cancer-trial-hospitals/locations.csv']))
+    studies = inputs['study-index.json']
+    rows = inputs['cancer-trial-hospitals/locations.csv']
+    counts = finder_counts(studies, rows)
+    counts['directory'] = directory_coverage(studies, rows, inputs['trial-sites.json'])
+    return dict(version=1, url=LIBRARY, scope=LIMIT, reuse=REUSE, files=files, finderCounts=counts)
 
 
 def checksum_list(data):
@@ -320,6 +388,7 @@ def render(data):
            'The samples overlap.</p>',
            '<p>'+LIMIT+'</p>',
            '<nav aria-label="Data library shortcuts"><a href="#finder-counts">Compare finder studies by state</a>'
+           '<a href="#interstate-listings">Find studies listed across states</a>'
            '<a href="#check-downloads">Check your downloads offline</a></nav>']
     current = None
     for f in data['files']:
