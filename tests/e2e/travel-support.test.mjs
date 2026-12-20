@@ -18,8 +18,19 @@ test('Travel plan keeps home, costs and print selection local and independent of
    const help=p.locator('#travel-help li:visible')
    assert.equal(await help.count(),1)
    assert.equal(await help.getAttribute('data-home'),code)
-   assert.equal(await help.locator('a').getAttribute('rel'),'noreferrer')
-   assert.ok(('.'+new URL(await help.locator('a').getAttribute('href')).hostname).endsWith('.'+code.toLowerCase()+'.gov.au'))
+   for(const link of await help.locator('a').all()) assert.equal(await link.getAttribute('rel'),'noreferrer')
+   const number={SA:'131450',NT:'0889998506'}[code]
+   const calls=p.locator('#travel-help a[href^="tel:"]:visible')
+   assert.equal(await calls.count(),number?1:0)
+   if(number){
+    assert.equal(await calls.getAttribute('href'),'tel:'+number)
+    await help.locator(':scope > a').focus()
+    await p.keyboard.press('Tab')
+    assert.ok(await calls.evaluate(el=>el===document.activeElement && el.offsetHeight>=44))
+    await p.keyboard.press('Tab')
+    assert.ok(await help.locator('.language-help a[href^="https:"]').evaluate(el=>el===document.activeElement))
+   }
+   assert.ok(('.'+new URL(await help.locator(':scope > a').getAttribute('href')).hostname).endsWith('.'+code.toLowerCase()+'.gov.au'))
    const source=p.locator('.travel a').nth(i)
    assert.equal(await p.getAttribute('#scheme a','href'),await source.getAttribute('href'))
    assert.equal(await p.innerText('#scheme span'),await source.locator('span').textContent())
@@ -58,6 +69,7 @@ test('Travel plan keeps home, costs and print selection local and independent of
   assert.equal(await p.locator('.travel a:visible').count(),8)
   await p.press('#travel-help summary','Enter')
   assert.equal(await p.locator('#travel-help li:visible').count(),8)
+  assert.equal(await p.locator('#travel-help a[href^="tel:"]:visible').count(),2)
   assert.ok(await p.isHidden('#print-trip'))
  }finally{await browser.close()}
 })

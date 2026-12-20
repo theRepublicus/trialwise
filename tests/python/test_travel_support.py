@@ -18,7 +18,24 @@ class TravelSupport(unittest.TestCase):
         self.assertIn(ROOT + report + 'travel-support.csv', (SITE / 'llms.txt').read_text())
         for r in rows:
             help_row = source.split('data-home="' + r['home'] + '"')[1].split('</li>')[0]
-            self.assertEqual(Document(help_row).links, [r['help_url']])
+            links = [r['help_url']]
+            if r['home'] in ('SA', 'NT'):
+                number, host = {
+                    'SA': ('131 450', 'www.tisnational.gov.au'),
+                    'NT': ('08 8999 8506', 'nt.gov.au')
+                }[r['home']]
+                self.assertEqual(r['language_phone'], number)
+                self.assertEqual(urlsplit(r['language_url']).hostname, host)
+                self.assertEqual(urlsplit(r['language_url']).scheme, 'https')
+                self.assertIn('General interpreter help', help_row)
+                for key in ['language_service', 'language_phone', 'language_steps']:
+                    self.assertTrue(r[key])
+                    self.assertIn(r[key], help_row)
+                self.assertEqual(r['language_review'], '2026-12-20')
+                links.extend(['tel:' + number.replace(' ', ''), r['language_url']])
+            else:
+                self.assertFalse(any(v for k, v in r.items() if k.startswith('language_')))
+            self.assertEqual(Document(help_row).links, links)
             self.assertIn(r['help_label'], help_row)
             self.assertIn(r['help_text'], help_row)
             dest = urlsplit(r['official_url'])

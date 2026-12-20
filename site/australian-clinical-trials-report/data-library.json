@@ -240,7 +240,7 @@
       "url": "https://trialwise.com.au/australian-clinical-trials-report/travel-support.csv",
       "filename": "travel-support.csv",
       "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#data-library-travel-support-csv",
-      "sha256": "eb5de31e75a93cd6055f738eaedf177997252a8830968fea6fd159666207fdf7",
+      "sha256": "bcef707bb8b9a703f1c3529b20ab203137ea0f684ed12e834132ec8096378822",
       "collection": "CSV rows excluding header",
       "count": 8,
       "unit": "home jurisdictions",
@@ -256,7 +256,12 @@
         "help_review": "Date the separate help route was reviewed.",
         "help_label": "Help available or office to contact.",
         "help_text": "Form options or questions to ask.",
-        "help_url": "Official help page for the home jurisdiction."
+        "help_url": "Official help page for the home jurisdiction.",
+        "language_service": "Additional general interpreter information for SA and NT. Blank elsewhere means no separate route recorded.",
+        "language_phone": "General interpreter contact in Australia. In NT this number is for the Interpreting and Translating Service NT only. Direct claim questions to the travel office.",
+        "language_steps": "Suggested steps for requesting language help. Availability and costs require confirmation.",
+        "language_url": "Official source for general interpreter help.",
+        "language_review": "Date the additional language route was checked."
       }
     },
     {
