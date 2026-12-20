@@ -182,3 +182,42 @@ test("Campus examples open the right source listings and keep travel questions i
     await browser.close();
   }
 });
+
+test("St Vincent’s links distinguish state and source locality, even with a conflicting filter", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry:"cancer-trial-hospitals/", signedIn:false,
+      hash:"#st-vincents", viewport:{width:320,height:800}, reducedMotion:"reduce"});
+    const panel = p.locator("#st-vincents");
+    await panel.locator("ul").waitFor();
+    const requests = [];
+    p.on("request", req => requests.push(req.url()));
+    const cases = [
+      ["nsw-nct07070232", "Sydney", "Darlinghurst", "www.svhs.org.au"],
+      ["vic-nct05421663", "Melbourne", "Fitzroy", "www.svhm.org.au"],
+      ["vic-nct05866458", "Melbourne", "Melbourne only", "www.svhm.org.au"],
+      ["vic-nct06297226", "Melbourne", "Melbourne only", "www.svhm.org.au"]
+    ];
+    assert.equal(await panel.locator("li p").count(), cases.length);
+    for (const [id,city,place,host] of cases) {
+      const card = p.locator("article#" + id);
+      const block = panel.locator("li").filter({hasText:city});
+      const line = block.locator("p").filter({hasText:id.slice(4).toUpperCase()});
+      assert.ok((await line.innerText()).includes("lists " + place));
+      assert.equal(new URL(await block.locator(":scope > a").getAttribute("href")).host,host);
+      assert.equal(await line.locator("a[rel]").getAttribute("href"),await card.locator("small a").getAttribute("href"));
+      await p.fill("#find",city === "Sydney" ? "VIC" : "NSW");
+      await line.locator('a[href^="#"]').press("Enter");
+      await p.waitForURL(BASE + "cancer-trial-hospitals/#" + id);
+      assert.ok(await card.isVisible());
+      await panel.locator("summary").press("Enter");
+      await card.locator('a[href="#st-vincents"]').press("Enter");
+      await p.waitForURL(BASE + "cancer-trial-hospitals/#st-vincents");
+      assert.ok(await block.isVisible());
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    }
+    assert.deepEqual(requests, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally { await browser.close(); }
+});

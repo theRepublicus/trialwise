@@ -62,18 +62,24 @@
   q.oninput = () => filter(!q.value.trim());
   function resetSearch() { q.value = ''; filter(); }
   document.querySelector('.regions').onclick = resetSearch;
-  for (const panel of [by('location-evidence'), by('campus-check')]) {
+  for (const panel of [by('location-evidence'), by('campus-check'), by('st-vincents')]) {
     panel?.addEventListener('click', event => {
       if (event.target.closest('a[href^="#"]')) resetSearch();
     });
   }
+  // A second click on the same fragment does not fire hashchange.
+  document.addEventListener('click', event => {
+    if (event.target.closest('a[href="#st-vincents"]')) by('st-vincents').open = true;
+  });
   function revealCampusCheck() {
-    if (location.hash === '#campus-check' && by('campus-check')) by('campus-check').open = true;
+    for (const id of ['campus-check', 'st-vincents']) {
+      if (location.hash === '#' + id && by(id)) by(id).open = true;
+    }
   }
   revealCampusCheck();
   addEventListener('hashchange', () => {
     revealCampusCheck();
-    resetSearch();
+    if (location.hash !== '#st-vincents') resetSearch();
   });
   filter(!location.hash && !q.value);
   let collapsed = [];

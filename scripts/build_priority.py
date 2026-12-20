@@ -89,6 +89,40 @@ def campus_check(rows):
     <small>Registry wording and maps reviewed 20 December 2026. Study listing dates appear separately.</small>
     </details>"""
 
+ST_VINCENTS = {
+    'NSW': ('St Vincent’s Hospital Sydney', 'Darlinghurst',
+            'https://www.svhs.org.au/patients-visitors/coming-to-st-vincents/on-site-services/location',
+            {'NCT07070232': 'Darlinghurst'}),
+    'VIC': ('St Vincent’s Hospital Melbourne', 'Fitzroy',
+            'https://www.svhm.org.au/about-us/campus-information/st-vincents-hospital-melbourne',
+            {'NCT05421663': 'Fitzroy', 'NCT05866458': 'Melbourne only', 'NCT06297226': 'Melbourne only'}),
+}
+
+
+def st_vincents_check(rows):
+    """Keep each source's locality separate from the general campus directions."""
+    cards = []
+    for state, (name, campus, url, localities) in ST_VINCENTS.items():
+        matches = [r for r in rows if r['state'] == state and name in r['sites']]
+        if sorted(r['trialId'] for r in matches) != sorted(localities):
+            raise ValueError('Review source locations for ' + name)
+        links = []
+        for row in matches:
+            trial = row['trialId']
+            target = h(row['link'].split('#')[1])
+            links.append(f"""<p><a href="#{target}">{h(row['cancer'])} · {trial}</a><br>
+            <a href="{h(row['source'])}" rel="noreferrer" aria-label="Source for {trial}">Source</a> lists {localities[trial]}.</p>""")
+        cards.append(f"""<li><strong>{name} · {state}</strong>{''.join(links)}
+        <a href="{url}" rel="noreferrer">{campus} campus directions</a></li>""")
+    return f"""<details id="st-vincents">
+    <summary>St Vincent’s Hospital in Sydney or Melbourne?</summary>
+    <p>Match the study ID and state first. If the source says only Melbourne, ask which campus to visit before using the Fitzroy directions.</p>
+    <ul>{''.join(cards)}</ul>
+    <p class="campus-question">“For this study ID, which suburb, building and entrance should I go to?”</p>
+    <small>Sources and hospital directions checked 20 December 2026. Only the study team can confirm a visit address or an open place.</small>
+    </details>"""
+
+
 def hospitals(data,index):
     directory='cancer-trial-hospitals/'
     url=BASE+directory
@@ -128,7 +162,9 @@ def hospitals(data,index):
             body+='<p>Our sample has no sites here. Ask your care team about local trials or <a href="../interstate-cancer-trials/">explore interstate options</a>.</p>'
         for x in items:
             when=date.fromisoformat(x['listingChecked']).strftime('%d %b %Y')
-            names=' · '.join(map(h,x['sites']))
+            names=' · '.join(
+                f'<a href="#st-vincents">{h(site)}</a>' if code in ST_VINCENTS and site == ST_VINCENTS[code][0]
+                else h(site) for site in x['sites'])
             body+=f"""<article tabindex="-1" id="{x['link'].split('#')[1]}">
             <div class="meta"><b>{h(x['cancer'])}</b><span>{h(x['studyStatus'])}</span></div>
             <h3><a href="{h('../'+x['study'][len(BASE):])}">{h(x['name'])} →</a></h3>
@@ -150,6 +186,7 @@ def hospitals(data,index):
     <div role="status" id="count"></div></div>
     {location_index(rows, folder)}
     {campus_check(rows)}
+    {st_vincents_check(rows)}
     <details id="appointment-list" hidden>
       <summary>Appointment list (<span id="appointment-count">0</span>)</summary>
       <p>Choose listings for your care team. No account needed; selections clear on reload.</p>

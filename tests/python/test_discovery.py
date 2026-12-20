@@ -111,6 +111,22 @@ class Discovery(unittest.TestCase):
         with self.assertRaises(ValueError):
             campus_check([r for r in rows if r['trialId'] != 'NCT07070232'])
 
+    def test_st_vincents_locations_stay_tied_to_their_study_and_state(self):
+        from scripts.build_priority import st_vincents_check
+        rows = json.loads((SITE/'trial-sites.json').read_text())['records']
+        panel = st_vincents_check(rows)
+        self.assertIn(panel, (SITE/'cancer-trial-hospitals/index.html').read_text())
+        links = Document(panel).links
+        examples = [r for r in rows if any('St Vincent' in name for name in r['sites'])]
+        self.assertEqual(len(examples), 4)
+        for row in examples:
+            self.assertIn(row['source'], links)
+            self.assertIn('#'+urldefrag(row['link'])[1], links)
+            with self.assertRaises(ValueError):
+                st_vincents_check([r for r in rows if r != row])
+        self.assertEqual(panel.count('lists Melbourne only.'), 2)
+        self.assertIn(ROOT+'cancer-trial-hospitals/#st-vincents', (SITE/'llms.txt').read_text())
+
     def test_hospital_directory(self):
         from html import unescape
         directory=json.loads((SITE/'trial-sites.json').read_text())

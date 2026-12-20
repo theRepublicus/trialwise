@@ -107,7 +107,7 @@
   border-block: 1px solid #decfc4;
   padding: 4px 0;
 }
-#location-evidence summary, #campus-check summary {
+#location-evidence summary, :is(#campus-check, #st-vincents) summary {
   padding: 13px 4px;
   font-weight: 650;
   cursor: pointer;
@@ -123,11 +123,14 @@
 .hospitals article:focus-visible {outline:3px solid #843452}
 @media print {.hospitals .more-locations {display:none!important}}
 
-#campus-check { border-bottom: 1px solid #decfc4; scroll-margin-top: 6rem; overflow-wrap: anywhere }
-#campus-check ul { list-style: none; display: grid; gap: .75rem; padding: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)) }
-#campus-check li, #campus-check .campus-question { margin: 0; padding: 1rem; border-radius: .75rem; background: #f8f3ef }
-#campus-check li { display: flex; flex-direction: column }
-#campus-check li p { margin: .5rem 0 }
-#campus-check li > a { margin-top: auto }
-#campus-check a { text-decoration: underline; text-underline-offset: .18em }
-#campus-check small { display: block; margin-bottom: 1rem; line-height: 1.5 }
+:is(#campus-check, #st-vincents) { border-bottom: 1px solid #decfc4; scroll-margin-top: 6rem; overflow-wrap: anywhere }
+:is(#campus-check, #st-vincents) ul { list-style: none; display: grid; gap: .75rem; padding: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)) }
+:is(#campus-check, #st-vincents) li, :is(#campus-check, #st-vincents) .campus-question { margin: 0; padding: 1rem; border-radius: .75rem; background: #f8f3ef }
+:is(#campus-check, #st-vincents) li { display: flex; flex-direction: column }
+:is(#campus-check, #st-vincents) li p { margin: .5rem 0 }
+:is(#campus-check, #st-vincents) li > a { margin-top: auto }
+:is(#campus-check, #st-vincents) a { text-decoration: underline; text-underline-offset: .18em }
+:is(#campus-check, #st-vincents) small { display: block; margin-bottom: 1rem; line-height: 1.5 }
+
+#st-vincents li a { display: inline-block; padding-block: .5rem; min-height: 44px }
+.hospitals a[href="#st-vincents"] { text-decoration: underline; text-underline-offset: .18em }
