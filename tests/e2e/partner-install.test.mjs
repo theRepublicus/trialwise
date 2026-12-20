@@ -88,3 +88,72 @@ test('Copied snippets keep the guide accessible on a separate host, including wh
   assert.deepEqual(p.reg.external,[])
  }finally{await browser.close()}
 })
+
+test('Narrow frames keep sources reachable and print only explicitly saved studies from the finder',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'partners/',hash:'',signedIn:false,viewport:{width:320,height:740}})
+  const snippets={}
+  for(const slug of ['sobrave','mbcaction']){
+   snippets[slug]=(await p.inputValue('.'+slug+' textarea')).replaceAll(root,BASE)
+  }
+  await p.context().route(host+'**',route=>{
+   const slug=new URL(route.request().url()).pathname.split('/')[1]
+   return route.fulfill({contentType:'text/html',body:'<!doctype html><body style="margin:0">'+snippets[slug]+'</body>'})
+  })
+  for(const slug of Object.keys(snippets)){
+   await p.goto(host+slug+'/saved')
+   const frame=p.frameLocator('iframe')
+   const saved=frame.locator('#saved'),print=frame.locator('#print-saved'),paper=frame.locator('#paper')
+   await saved.waitFor()
+   const calls=[]
+   const record=req=>calls.push(req.url())
+   p.on('request',record)
+   await frame.locator('#focus').selectOption('')
+   const cards=frame.locator('#list article')
+   const registry='https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25020&isClinicalTrial=True'
+   const brenna=cards.filter({hasText:'BREnnA'})
+   await brenna.locator('button').first().press('Enter')
+   assert.equal(await brenna.getByRole('link',{name:/ANZCTR record/}).getAttribute('href'),registry)
+   await brenna.locator('.actions button+button').press('Enter')
+   assert.ok(await print.isHidden())
+   await saved.press('Enter')
+   await p.keyboard.press('Tab')
+   assert.ok(await print.evaluate(button=>button===document.activeElement))
+   await paper.evaluate(()=>{
+    window.print=()=>window.dispatchEvent(new Event('beforeprint'))
+    window.dispatchEvent(new Event('beforeprint'))
+   })
+   assert.equal(await paper.innerHTML(),'')
+   await p.keyboard.press('Enter')
+   await p.emulateMedia({media:'print'})
+   assert.ok(await paper.isVisible())
+   assert.equal(await paper.locator('li').count(),3)
+   assert.equal(await paper.locator('article').count(),1)
+   assert.match(await paper.innerText(),/BREnnA · NCT07413939/)
+   assert.doesNotMatch(await paper.innerText(),/ROSALIE/)
+   assert.equal(await paper.locator('a').first().getAttribute('href'),registry)
+   assert.ok(await paper.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   await paper.evaluate(()=>dispatchEvent(new Event('afterprint')))
+   await p.emulateMedia({media:'screen'})
+   assert.equal(await paper.innerHTML(),'')
+   await brenna.locator('.actions button+button').press('Enter')
+   assert.ok(await print.isHidden())
+   assert.deepEqual(await paper.evaluate(()=>window.__storageWrites),[])
+   assert.deepEqual(calls,[])
+   p.off('request',record)
+   await p.context().route('**/study-index.json',r=>r.abort())
+   await p.goto(host+slug+'/failed')
+   await frame.locator('#records-heading:text("Search unavailable")').waitFor()
+   const links=frame.locator('#records li a')
+   assert.equal(await links.count(),2)
+   await frame.locator('#records p a').focus()
+   for(const link of await links.all()){
+    await p.keyboard.press('Tab')
+    assert.ok(await link.evaluate(a=>a===document.activeElement&&a.rel.includes('noreferrer')))
+   }
+   await p.context().unroute('**/study-index.json')
+  }
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})

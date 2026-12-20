@@ -1,6 +1,9 @@
 'use strict'
 const el=id=>document.getElementById(id)
 const groups={NCT05866458:['early','Early breast cancer · Radiotherapy'],NCT07413939:['advanced','Advanced HER2-positive breast cancer']}
+// Reuse the same primary records shown when the search cannot load.
+const records=new Map(Array.from(document.querySelectorAll('#records a[data-study-id]'),
+ a=>[a.dataset.studyId,a.href]))
 const selected=new Set()
 let studies=[],savedOnly=false
 const date=value=>new Date(value+'T00:00:00Z').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
@@ -25,6 +28,7 @@ function render(move=false){
  (!focus||groups[t.id][0]===focus)&&(!state||t.sites.some(s=>s.state===state)))
  el('saved').textContent=savedOnly?'Back to search':'Saved ('+selected.size+')'
  el('saved').setAttribute('aria-pressed',String(savedOnly))
+ el('print-saved').hidden=!savedOnly||!rows.length
  const list=el('list')
  list.replaceChildren()
  el('count').textContent=rows.length+(savedOnly?' saved': '')+(rows.length===1?' study':' studies')
@@ -75,23 +79,35 @@ function render(move=false){
   const locations=node(detail,'ul','')
   t.sites.forEach(s=>node(locations,'li',place(s)))
   link(detail,'Original source · '+t.id+' ↗',t.sourceURL)
+  const record=records.get(t.id)
+  if(record&&record!==t.sourceURL)link(detail,'ANZCTR record · '+t.id+' ↗',record)
   link(detail,'Trialwise summary ↗',t.citationURL)
  }
 }
 document.querySelector('form').onsubmit=e=>{e.preventDefault();savedOnly=false;render(true)}
 for(const id of ['state','focus'])el(id).onchange=()=>{savedOnly=false;render()}
 el('saved').onclick=()=>{savedOnly=!savedOnly;render(true)}
-el('print').onclick=()=>window.print()
+// Do not include saved selections when a containing page initiates printing.
+let printingFinder=false
+function printFinder(){
+ printingFinder=true
+ try{window.print()}finally{printingFinder=false}
+}
+el('print').onclick=el('print-saved').onclick=printFinder
 window.onbeforeprint=()=>{
  const paper=el('paper');paper.replaceChildren()
+ if(!document.body.classList.contains('finder-ready')||(window.top!==window&&!printingFinder))return
  node(paper,'h2','Questions for my appointment')
  paper.append(document.querySelector('.questions ul').cloneNode(true))
  for(const t of studies.filter(t=>selected.has(t.id))){
-  node(paper,'h3',t.name+' · '+t.id)
-  node(paper,'p',t.studyStatus+' · Listing checked '+date(t.listingChecked)+' · Hospital openings and eligibility unconfirmed.')
-  node(paper,'p',t.sites.map(s=>s.name+' ('+s.state+')').join(', '))
-  node(paper,'p',t.citationURL)
+  const entry=node(paper,'article','')
+  node(entry,'h3',t.name+' · '+t.id)
+  node(entry,'p',t.studyStatus+' · Listing checked '+date(t.listingChecked)+' · Hospital openings and eligibility unconfirmed.')
+  node(entry,'p','Listed sites · '+t.sites.map(s=>s.name+' ('+s.state+')').join(', '))
+  link(entry,'Study record',records.get(t.id)||t.sourceURL)
+  link(entry,'Trialwise summary',t.citationURL)
  }
+ if(selected.size)node(paper,'small','Selected studies only. Keep this copy private.')
 }
 window.onafterprint=()=>el('paper').replaceChildren()
 // Keep the source links and appointment questions usable until search is ready.

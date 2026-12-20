@@ -50,7 +50,11 @@ footer{font-size:14px;gap:0 20px}
 #list .brief-points li{margin:6px 0}
 #list .brief-panel h4{margin:16px 0 6px}
 @media print{
- .finder-ready main{display:none}
+ .finder-ready main,.finder-ready header{display:none}
+ #paper article{padding:10pt;margin:10pt 0}
+ #paper h3{font-size:14pt}
+ #paper a{display:block;margin:0;padding:2pt 0;font-size:10pt}
+ #paper a:after{content:" · " attr(href);overflow-wrap:anywhere}
  .finder-ready #paper{display:block;overflow-wrap:anywhere}
  body{background:white}
  body:not(.finder-ready) header,body:not(.finder-ready) footer{display:none}
