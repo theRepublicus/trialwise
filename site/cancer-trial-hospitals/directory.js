@@ -69,7 +69,8 @@
   }
   // A second click on the same fragment does not fire hashchange.
   document.addEventListener('click', event => {
-    if (event.target.closest('a[href="#st-vincents"]')) by('st-vincents').open = true;
+    const link = event.target.closest('a[href="#st-vincents"], a[href="#campus-check"]');
+    if (link) by(link.hash.slice(1)).open = true;
   });
   function revealCampusCheck() {
     for (const id of ['campus-check', 'st-vincents']) {
@@ -79,7 +80,7 @@
   revealCampusCheck();
   addEventListener('hashchange', () => {
     revealCampusCheck();
-    if (location.hash !== '#st-vincents') resetSearch();
+    if (!['#st-vincents', '#campus-check'].includes(location.hash)) resetSearch();
   });
   filter(!location.hash && !q.value);
   let collapsed = [];
@@ -111,6 +112,21 @@
       for (const selector of ['.meta', 'h3', 'p', 'small']) {
         item.append(row.a.querySelector(selector).cloneNode(true));
       }
+      // Add the source wording beside its hospital, never to the whole state row.
+      for (const site of item.querySelectorAll('[data-locality]')) {
+        const note = document.createElement('span');
+        note.className = 'source-locality';
+        note.textContent = ' (source lists ' + site.dataset.locality + ')';
+        site.after(note);
+      }
+      const notes = document.createElement('div');
+      notes.className = 'visit-notes';
+      for (const label of ['Campus and street address', 'Building and entrance']) {
+        const line = document.createElement('div');
+        line.textContent = label;
+        notes.append(line);
+      }
+      item.append(notes);
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'remove-appointment';

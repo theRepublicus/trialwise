@@ -133,4 +133,13 @@
 :is(#campus-check, #st-vincents) small { display: block; margin-bottom: 1rem; line-height: 1.5 }
 
 #st-vincents li a { display: inline-block; padding-block: .5rem; min-height: 44px }
-.hospitals a[href="#st-vincents"] { text-decoration: underline; text-underline-offset: .18em }
+.hospitals :is(a[href="#st-vincents"], a[href="#campus-check"]) { text-decoration: underline; text-underline-offset: .18em }
+
+.hospitals .source-locality { font-weight: 600 }
+.hospitals .visit-notes { display: none }
+@media print {
+  .hospitals #appointment-rows li { padding: 8pt 0; line-height: 1.3 }
+  .hospitals .visit-notes { display: block; font-size: 10pt }
+  .hospitals .visit-notes div { display: flex; gap: 8pt; padding-top: 12pt }
+  .hospitals .visit-notes div::after { content: ""; flex: 1; border-bottom: 1px solid #777 }
+}

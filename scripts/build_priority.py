@@ -82,17 +82,19 @@ def location_index(rows, folder):
     <small>{total} location entries across {studies} selected studies. Each row pairs a study with a listed name and state or territory. Names are kept as recorded in the directory. These totals do not count unique hospitals or available places.</small>
     </details>"""
 
-CAMPUS_QUESTION = ('Which campus, building and entrance should I use for the first visit? '
+CAMPUS_QUESTION = ('Which campus, street address, building and entrance should I use for the first visit? '
                    'Would later visits or scans be at another address?')
+
+AUSTIN_SITES = {
+    'NCT07070232': ('Austin Health', 'Austin Health - Heidelberg'),
+    'ACTRN12623000900617': ('Austin Hospital', 'Austin Health - Austin Hospital - Heidelberg'),
+}
+
 
 def campus_check(rows):
     """Tie the two dated ANZCTR examples to their existing Victorian listings."""
-    examples = [
-        ('NCT07070232', 'Austin Health', 'Austin Health - Heidelberg'),
-        ('ACTRN12623000900617', 'Austin Hospital', 'Austin Health - Austin Hospital - Heidelberg'),
-    ]
     items = []
-    for trial, label, wording in examples:
+    for trial, (label, wording) in AUSTIN_SITES.items():
         matches = [r for r in rows if r['state'] == 'VIC' and r['trialId'] == trial and label in r['sites']]
         if len(matches) != 1:
             raise ValueError('Review the hospital name example for ' + trial)
@@ -148,6 +150,18 @@ def st_vincents_check(rows):
     </details>"""
 
 
+def listed_site(row, site):
+    """Keep locality evidence tied to a study, state and exact directory label."""
+    state, trial = row['state'], row['trialId']
+    if state in ST_VINCENTS and site == ST_VINCENTS[state][0]:
+        locality = ST_VINCENTS[state][3][trial]
+        return f'<a href="#st-vincents" data-locality="{h(locality)}">{h(site)}</a>'
+    if state == 'VIC' and trial in AUSTIN_SITES and site == AUSTIN_SITES[trial][0]:
+        locality = AUSTIN_SITES[trial][1].rsplit(' - ', 1)[1]
+        return f'<a href="#campus-check" data-locality="{h(locality)}">{h(site)}</a>'
+    return h(site)
+
+
 def hospitals(data,index):
     directory='cancer-trial-hospitals/'
     url=BASE+directory
@@ -187,9 +201,7 @@ def hospitals(data,index):
             body+='<p>Our sample has no sites here. Ask your care team about local trials or <a href="../interstate-cancer-trials/">explore interstate options</a>.</p>'
         for x in items:
             when=date.fromisoformat(x['listingChecked']).strftime('%d %b %Y')
-            names=' · '.join(
-                f'<a href="#st-vincents">{h(site)}</a>' if code in ST_VINCENTS and site == ST_VINCENTS[code][0]
-                else h(site) for site in x['sites'])
+            names=' · '.join(listed_site(x, site) for site in x['sites'])
             body+=f"""<article tabindex="-1" id="{x['link'].split('#')[1]}">
             <div class="meta"><b>{h(x['cancer'])}</b><span>{h(x['studyStatus'])}</span></div>
             <h3><a href="{h('../'+x['study'][len(BASE):])}">{h(x['name'])} →</a></h3>
@@ -218,7 +230,7 @@ def hospitals(data,index):
       <p id="appointment-empty">Select a listing below to start.</p>
       <div id="appointment-sheet" hidden>
         <h2>Trialwise Australia · Trial appointment list</h2>
-        <p>Study-wide status only. Confirm places, study group and eligibility with the hospital.</p>
+        <p>Study-wide status only. Confirm places, study group and eligibility with the hospital. Ask the team for the exact visit address before you travel.</p>
         <div class="appointment-actions"><button id="print-appointment" type="button">Print list</button><button id="clear-appointment" type="button">Clear list</button></div>
         <small>Keep printed copies private.</small>
         <ol id="appointment-rows"></ol>

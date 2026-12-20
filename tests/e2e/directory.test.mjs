@@ -221,3 +221,58 @@ test("St Vincent’s links distinguish state and source locality, even with a co
     assert.deepEqual(p.errors, []);
   } finally { await browser.close(); }
 });
+
+test("Appointment sheets keep each locality with its source hospital and leave visit addresses blank", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry:"cancer-trial-hospitals/", signedIn:false,
+      hash:"#campus-check", viewport:{width:320,height:800}, reducedMotion:"reduce"});
+    await p.waitForSelector("#filter");
+    const requests = [];
+    p.on("request", req => requests.push(req.url()));
+    const expected = {
+      "nsw-nct07070232": ["St Vincent’s Hospital Sydney", "Darlinghurst"],
+      "vic-nct05421663": ["St Vincent’s Hospital Melbourne", "Fitzroy"],
+      "vic-nct05866458": ["St Vincent’s Hospital Melbourne", "Melbourne only"],
+      "vic-nct06297226": ["St Vincent’s Hospital Melbourne", "Melbourne only"],
+      "vic-nct07070232": ["Austin Health", "Heidelberg"],
+      "vic-actrn12623000900617": ["Austin Hospital", "Heidelberg"],
+      "nsw-actrn12619001735145": null
+    };
+    for (const id of Object.keys(expected)) await p.press("#" + id + " input", "Space");
+    await p.fill("#find", "Austin");
+    await p.press("#campus-check summary", "Enter");
+    await p.press('#vic-nct07070232 a[href="#campus-check"]', "Enter");
+    assert.ok(await p.locator("#campus-check[open]").isVisible());
+    assert.equal(await p.inputValue("#find"), "Austin");
+    await p.press("#appointment-list summary", "Enter");
+    const rows = p.locator("#appointment-rows li");
+    assert.equal(await rows.count(), 7);
+    assert.equal(await rows.locator("input, textarea, .visit-notes:visible").count(), 0);
+    for (const [id, evidence] of Object.entries(expected)) {
+      const row = rows.filter({has:p.locator("strong", {hasText:id.slice(0,3).toUpperCase()})})
+        .filter({has:p.locator("small", {hasText:id.slice(4).toUpperCase()})});
+      assert.equal(await row.locator("small a").getAttribute("href"),
+        await p.locator("#" + id + " small a").getAttribute("href"));
+      const note = row.locator(".source-locality");
+      assert.equal(await note.count(), evidence ? 1 : 0);
+      if (evidence) {
+        assert.equal(await note.evaluate(el => el.previousElementSibling.textContent), evidence[0]);
+        assert.equal(await note.innerText(), " (source lists " + evidence[1] + ")");
+      }
+    }
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await p.press("#print-appointment", "Enter");
+    await p.emulateMedia({media:"print"});
+    assert.equal(await rows.locator(".source-locality:visible").count(), 6);
+    for (const label of ["Campus and street address", "Building and entrance"]) {
+      assert.equal(await rows.locator(".visit-notes div:visible").filter({hasText:label}).count(), 7);
+    }
+    assert.ok(await p.locator("#appointment-sheet p").filter({hasText:"exact visit address"}).isVisible());
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(requests, []);
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});
