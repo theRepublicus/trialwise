@@ -44,3 +44,8 @@
 .focus .demo-more summary{font-size:19px;cursor:pointer}.focus .demo-more small{opacity:1}.focus .demo-more article{padding:16px 0;background:none}.focus .demo-more article a{padding:14px 0;border-top:1px solid var(--line)}
 .focus .jump{padding:8px 0;gap:4px 22px}.focus .jump a{padding:10px 0}.focus .hub{padding-top:20px;scroll-margin-top:12px}
 @media(max-width:600px){.focus .detail{padding:20px 0 14px}.focus .detail p{font-size:16px}.focus .jump{display:flex;flex-wrap:wrap;gap:2px 14px}.focus .jump a{font-size:14px}.focus .hub h2{margin-top:5px}.focus .record{padding:16px}}
+.focus .paper-context{background:var(--wash);border:0;border-radius:14px;padding:0 16px;margin:0 0 16px}
+.focus .paper-context summary{line-height:1.4;color:var(--accent)}
+.focus .paper-context a{text-decoration:underline;text-underline-offset:3px}
+.focus .paper-context p:last-child{padding-bottom:16px}
+.focus .paper-context :target{scroll-margin-top:12rem}

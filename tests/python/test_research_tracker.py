@@ -77,3 +77,27 @@ class ResearchTracker(unittest.TestCase):
         self.assertEqual([r["first_edition_date"] for r in rows if r["first_edition_date"]], ["2025-07-24"])
         self.assertIn("PMC12550153", by_id["40706052"]["first_edition_source_url"])
         self.assertIn("First Edition, 24 Jul 2025", html)
+
+    def test_agile_reports_share_one_trial_but_have_distinct_citations(self):
+        from scripts.build_priority import paper, paper_schema
+        from test_discovery import Document
+        guide = 'leukaemia-clinical-trials/'
+        html = (SITE / guide / 'index.html').read_text()
+        hub = (SITE / HUB / 'index.html').read_text()
+        papers = json.loads((SITE / 'cancer-research.json').read_text())['pages']['leukaemia']['papers']
+        primary = 'https://pubmed.ncbi.nlm.nih.gov/35443108/'
+        followup = 'https://pubmed.ncbi.nlm.nih.gov/40706052/'
+        full_text = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/'
+        article = next(r for r in papers if r['url'] == followup)
+        self.assertIn(paper(article), html)
+        self.assertIn(paper_schema(BASE + guide, article), Document(html).schemas[0]['mentions'])
+        schema = paper_schema(BASE + guide, article)
+        self.assertEqual(schema['sameAs'], full_text)
+        self.assertEqual(schema['citation'], primary)
+        self.assertEqual(schema['url'], followup)
+        for source in (primary, full_text, followup):
+            self.assertIn(source, Document(paper(article)).links)
+        self.assertIn('../' + guide + '#agile-reports', Document(hub).links)
+        self.assertEqual(html.count('id="agile-reports"'), 1)
+        self.assertIn('NCT03173248', paper(article))
+        self.assertNotIn(primary, (SITE / HUB / 'research.csv').read_text())

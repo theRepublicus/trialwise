@@ -21,9 +21,34 @@ def trial(t):
     <b class="siteLabel">Selected Australian sites from our source snapshot</b><ul>{hospitals}</ul>{ref(t,'View study listing')}</div>"""
 def marker(m):
     return f"""<div class="record marker" id="marker-{anchor(m['name'])}"><h3>{h(m['name'])}</h3><p>{h(m['text'])}</p>{ref(m,'Read the source')}</div>"""
+# AGILE has two analyses. The July and October dates refer to one follow-up paper.
+AGILE_FOLLOWUP = "https://pubmed.ncbi.nlm.nih.gov/40706052/"
+AGILE_PRIMARY = "https://pubmed.ncbi.nlm.nih.gov/35443108/"
+AGILE_FULL_TEXT = "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/"
+
+def paper_context(url):
+    if url != AGILE_FOLLOWUP:
+        return ""
+    return f"""<details class="paper-context">
+<summary>Why do AGILE papers report 146 or 148 people?</summary>
+<p id="agile-reports">Both reports describe one trial (NCT03173248). They include many of the same people, so don’t add the counts together.</p>
+<ul>
+<li><a href="{AGILE_PRIMARY}" rel="external noreferrer">2022 first report</a> · Researchers included 146 people in the first analysis.</li>
+<li><a href="{AGILE_FULL_TEXT}" rel="external noreferrer">2025 follow-up (free full text)</a> · The researchers counted 148 people because two more were assigned to study groups after the first analysis. See the Results section.</li>
+</ul>
+<p>This guide uses the 2025 follow-up. Its July First Edition and October journal issue are versions of the same paper.</p>
+<p><strong>A question for your care team</strong><br>“Which report are we looking at, and how long did the researchers follow people?”</p>
+</details>"""
+
+def paper_schema(url, paper):
+    article={'@type':'ScholarlyArticle','@id':url+'#paper-'+anchor(paper['name']),'name':paper['name'],'url':paper['url'],'description':paper['result']}
+    if paper['url'] == AGILE_FOLLOWUP:
+        article.update(sameAs=AGILE_FULL_TEXT, citation=AGILE_PRIMARY)
+    return article
+
 def paper(r):
     lines=''.join(f'<h4>{label}</h4><p>{h(r[key])}</p>' for label,key in [('What did researchers test?','experiment'),('What did they find?','result'),('What could this mean for my care?','meaning')])
-    return f"""<div class="record paper" id="paper-{anchor(r['name'])}"><span class="eyeline">Published {int(r['year'])}</span><h3>{h(r['name'])}</h3>{lines}{ref(r,'Read the paper')}</div>"""
+    return f"""<div class="record paper" id="paper-{anchor(r['name'])}"><span class="eyeline">Published {int(r['year'])}</span><h3>{h(r['name'])}</h3>{lines}{paper_context(r['url'])}{ref(r,'Read the paper')}</div>"""
 def location_index(rows, folder):
     """Group by exact public label and state. A service may span campuses."""
     groups = {}
@@ -274,7 +299,7 @@ def build():
         schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',s)[1])
         schema.update({'@type':'MedicalWebPage','dateModified':d['checked'],'description':d['description'],'about':{'@type':'MedicalCondition','name':name.capitalize()},'audience':{'@type':'PeopleAudience','audienceType':'Patients and carers in Australia'},'citation':refs,
         'mainEntity':{'@type':'ItemList','name':'Selected Australian '+name+' trials','itemListElement':[{'@type':'ListItem','position':i+1,'item':{'@type':'MedicalTrial','@id':url+'#'+anchor(x['id']),'name':x['name'],'identifier':x['id'],'url':x['url'],'description':x['summary'],'studyLocation':[{'@type':'AdministrativeArea','name':states[code]} for code in sorted({site.split(', ')[-1] for site in x['sites']})]}} for i,x in enumerate(d['trials'])]},
-        'mentions':[{'@type':'DefinedTerm','@id':url+'#marker-'+anchor(x['name']),'name':x['name'],'description':x['text']} for x in d['markers']]+[{'@type':'ScholarlyArticle','@id':url+'#paper-'+anchor(x['name']),'name':x['name'],'url':x['url'],'description':x['result']} for x in d['papers']]+[{'@type':'Hospital','name':site.rsplit(', ',1)[0],'address':{'@type':'PostalAddress','addressRegion':site.split(', ')[-1],'addressCountry':'AU'}} for site in sorted({site for t in d['trials'] for site in t['sites']})]})
+        'mentions':[{'@type':'DefinedTerm','@id':url+'#marker-'+anchor(x['name']),'name':x['name'],'description':x['text']} for x in d['markers']]+[paper_schema(url,x) for x in d['papers']]+[{'@type':'Hospital','name':site.rsplit(', ',1)[0],'address':{'@type':'PostalAddress','addressRegion':site.split(', ')[-1],'addressCountry':'AU'}} for site in sorted({site for t in d['trials'] for site in t['sites']})]})
         s=re.sub(r'<script type="application/ld\+json">.*?</script>',lambda m:'<script type="application/ld+json">'+dump(schema)+'</script>',s,count=1)
         page.write_text(public_entry(s,slug))
     hospitals(data,index)

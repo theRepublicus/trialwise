@@ -104,3 +104,33 @@ test("Online sort changes years, retains undated papers and keeps selection loca
     await browser.close();
   }
 });
+
+test("AGILE links the two reports separately and opens the count explanation by keyboard", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry: "cancer-clinical-trials/", hash: "#research-tracker",
+      signedIn: false, viewport: {width: 320, height: 780}});
+    await p.selectOption("#paper-filter", "Leukaemia");
+    await p.selectOption("#paper-order", "online");
+    const item = p.locator("#paper-years li:visible").filter({hasText: "AGILE ·"});
+    assert.equal(await item.count(), 1);
+    assert.equal(await item.locator("a[rel=noreferrer]").getAttribute("href"), "https://pubmed.ncbi.nlm.nih.gov/40706052/");
+    await item.locator('a[href$="#agile-reports"]').press("Enter");
+    await p.waitForURL(BASE + "leukaemia-clinical-trials/#agile-reports");
+    await p.waitForSelector(".paper-context[open] #agile-reports");
+    const note = p.locator(".paper-context");
+    assert.match(await note.innerText(), /NCT03173248/);
+    assert.match(await note.innerText(), /146 people/);
+    assert.match(await note.innerText(), /148 people/);
+    assert.deepEqual(await note.locator("a").evaluateAll(links => links.map(a => a.href)), [
+      "https://pubmed.ncbi.nlm.nih.gov/35443108/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/"]);
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await note.locator("summary").press("Enter");
+    assert.ok(await p.locator("#agile-reports").isHidden());
+    assert.deepEqual(p.reg.external, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});

@@ -98,8 +98,11 @@ def item(row):
                         f'Online date from {escape(row["online_date_source"])}</a>')
     if row["first_edition_date"]:
         early = date.fromisoformat(row["first_edition_date"]).strftime("%d %b %Y")
-        evidence += (f'<br>Earlier version · <a href="{escape(row["first_edition_source_url"])}" '
+        evidence += (f'<br>Publication history · <a href="{escape(row["first_edition_source_url"])}" '
                      f'rel="external noreferrer">Blood Advances First Edition, {early} (PDF)</a>')
+    if row["doi"] == AGILE:
+        evidence += ('<br>July and October refer to the same follow-up paper. '
+                     '<a href="../leukaemia-clinical-trials/#agile-reports">Why do AGILE reports count 146 or 148 people?</a>')
     pmid = "PMID " + row["pmid"]
     if row["pubmed_url"] != row["publication_url"]:
         pmid = f'<a href="{row["pubmed_url"]}" rel="external noreferrer">{pmid}</a>'
@@ -107,10 +110,11 @@ def item(row):
     cancer = escape(row["cancer"])
     topic = escape(row["guide_topic"])
     link = escape(row["guide_url"].removeprefix(BASE))
+    paper_label = "2025 follow-up on PubMed" if row["doi"] == AGILE else "Original paper"
     return f'''<li data-cancer="{cancer}">
 <small>{cancer} · Issue <time datetime="{month}">{label}</time> · {online_label}</small>
 <a href="../{link}">{topic}</a>
-<a href="{escape(row["publication_url"])}" rel="noreferrer" aria-label="Original paper for {topic}">Original paper</a>
+<a href="{escape(row["publication_url"])}" rel="noreferrer" aria-label="{paper_label} for {topic}">{paper_label}</a>
 <small class="paper-ids">{pmid} · <a href="https://doi.org/{doi}" rel="external noreferrer">DOI {doi}</a>{evidence}</small></li>'''
 
 
