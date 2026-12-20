@@ -67,6 +67,9 @@
      if(r.id==='NCT07221357'&&['MSI-high','dMMR'].includes(marker.value)){
        add(card,'a','What “no known” means in this study’s '+marker.value+' rule').href='#marker-nct07221357'
      }
+     if(r.id==='NCT07659795'&&marker.value==='KRAS G12D'){
+       add(card,'a','KRAS G12D testing and tissue confirmation').href='#marker-nct07659795'
+     }
      const places=sites(r)
      const detail=add(card,'details','')
      add(detail,'summary',places.length===1?places[0].name+' · '+places[0].state:places.length+' listed sites · '+[...new Set(places.map(s=>s.state))].join(', '))

@@ -20,7 +20,10 @@ def trial(t):
     <h3>{h(t['name'])}</h3><p>{h(t['summary'])}</p>
     <b class="siteLabel">Selected Australian sites from our source snapshot</b><ul>{hospitals}</ul>{ref(t,'View study listing')}</div>"""
 def marker(m):
-    return f"""<div class="record marker" id="marker-{anchor(m['name'])}"><h3>{h(m['name'])}</h3><p>{h(m['text'])}</p>{ref(m,'Read the source')}</div>"""
+    example = ''
+    if m['name'] == 'KRAS G12D' and m['url'] == 'https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25142&isClinicalTrial=True':
+        example = '<p><a href="../australian-clinical-trials-report/#marker-nct07659795">What to ask about testing and tissue for VS-7375</a></p>'
+    return f"""<div class="record marker" id="marker-{anchor(m['name'])}"><h3>{h(m['name'])}</h3><p>{h(m['text'])}</p>{example}{ref(m,'Read the source')}</div>"""
 # AGILE has two analyses. The July and October dates refer to one follow-up paper.
 AGILE_FOLLOWUP = "https://pubmed.ncbi.nlm.nih.gov/40706052/"
 AGILE_PRIMARY = "https://pubmed.ncbi.nlm.nih.gov/35443108/"

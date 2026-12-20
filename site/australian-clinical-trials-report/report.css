@@ -132,7 +132,7 @@
 
 #msi-mmr,#marker-evidence,.marker-cards article{scroll-margin-top:100px}
 #msi-mmr:target{border-left:4px solid #155c52;padding-left:14px}
-#choices a[href="#marker-nct07221357"]{display:block;min-height:44px;padding-block:10px}
+#choices a[href^="#marker-nct"]{display:block;min-height:44px;padding-block:10px}
 #marker-evidence summary{color:#155c52;padding:12px 0}
 #marker-evidence p{max-width:70ch}
 #marker-evidence a,#markers a{font-size:inherit}
