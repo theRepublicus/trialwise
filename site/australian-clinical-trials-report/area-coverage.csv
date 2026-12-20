@@ -1,0 +1,23 @@
+snapshot_date,state,map_area,location_rows,rows_without_postcode,distinct_studies,studies_without_postcode,source,method
+2026-12-19,SA,Adelaide,16,2,14,2,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,NSW,Albury,1,0,1,0,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,VIC,Ballarat,4,0,4,0,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,QLD,Brisbane,26,0,17,0,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,ACT,Canberra,4,0,4,0,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,NT,Darwin,1,0,1,0,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,VIC,Geelong,4,0,4,0,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,QLD,Gold Coast,5,0,5,0,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,QLD,Gympie,1,0,1,0,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,TAS,Hobart,5,0,5,0,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,TAS,Launceston,2,0,2,0,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,NSW,Lismore,1,0,1,0,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,VIC,Melbourne,54,6,22,2,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,NSW,Newcastle,7,0,7,0,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,NSW,Orange,1,0,1,0,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,WA,Perth,21,1,18,1,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,VIC,Shepparton,2,0,2,0,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,QLD,Sunshine Coast,7,1,6,1,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,NSW,Sydney,46,4,22,2,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,QLD,Townsville,4,1,4,1,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,VIC,Traralgon,1,0,1,0,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps
+2026-12-19,NSW,Wollongong,2,1,2,1,https://trialwise.com.au/australian-clinical-trials-report/locations.csv,https://trialwise.com.au/australian-clinical-trials-report/#area-gaps

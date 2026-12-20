@@ -206,3 +206,13 @@
  #travel-help li a{padding:0;min-height:0}
  #travel-help li a:after{display:block;content:attr(href);font-size:9pt;font-weight:400}
 }
+
+#area-gaps{scroll-margin-top:100px}
+.gap-areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.gap-areas>div{background:#f6f3ec;border-radius:16px;padding:18px;break-inside:avoid;overflow-wrap:anywhere}
+.gap-areas h4{margin:0;font-size:19px}
+.gap-areas p{margin:6px 0 12px}
+.gap-areas ul{margin:0;padding:0;list-style:none}
+.gap-areas li{border-top:1px solid #ded7ce;padding:0 0 10px}
+.gap-areas li a{display:inline-block;padding:10px 0;font-size:16px;min-height:44px}
+.gap-areas small{display:block;color:#504439}

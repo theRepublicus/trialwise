@@ -44,6 +44,52 @@ def coverage_rows(counts):
         for r in counts)
 
 
+def area_coverage(site):
+    """Measure area-level loss if only rows with a postcode were searchable."""
+    folder = site / REPORT
+    sample = json.loads((folder / 'snapshot.json').read_text())
+    with (folder / 'locations.csv').open(encoding='utf-8', newline='') as stream:
+        locations = list(csv.DictReader(stream))
+    if any(not r['map_area'].strip() for r in locations):
+        raise ValueError('Review unmapped rows before describing area coverage')
+    totals, cards = [], []
+    for area in sorted({r['map_area'] for r in locations}):
+        local = [r for r in locations if r['map_area'] == area]
+        state, = {r['state'] for r in local}
+        ids = {r['study_id'] for r in local}
+        coded = {r['study_id'] for r in local if r['reported_postcode'].strip()}
+        blanks = [r for r in local if not r['reported_postcode'].strip()]
+        missing = ids - coded
+        totals.append(dict(snapshot_date=sample['date'], state=state, map_area=area,
+                           location_rows=len(local), rows_without_postcode=len(blanks),
+                           distinct_studies=len(ids), studies_without_postcode=len(missing),
+                           source=BASE+REPORT+'locations.csv', method=BASE+REPORT+'#area-gaps'))
+        if not blanks:
+            continue
+        links = []
+        for study_id in sorted({r['study_id'] for r in blanks}):
+            record = sample['studies'][study_id]
+            label = 'No postcode in this area' if study_id in missing else 'Some locations have postcodes'
+            links.append(f'<li>{escape(record["cancer"])} · <a href="{escape(record["source"])}" '
+                         f'rel="noreferrer">{escape(study_id)}</a><small>{label}</small></li>')
+        cards.append(f'<div><h4>{escape(area)} · {escape(state)}</h4>'
+                     f'<p>{len(blanks)} of {len(local)} entries without a postcode</p>'
+                     f'<ul>{"".join(links)}</ul></div>')
+    gaps = [r for r in locations if not r['reported_postcode'].strip()]
+    stamp = date.fromisoformat(sample['date']).strftime('%d %B %Y')
+    section = f"""<details id="area-gaps">
+<summary>Which {len(cards)} areas have gaps in postcode searches?</summary>
+<p>All {len(locations)} entries in the {stamp} sample have a map area. A postcode search misses {len(gaps)} entries across {len({r['study_id'] for r in gaps})} studies because their postcodes were missing or uncertain. Some of those studies still appear under another postcode.</p>
+<p>Find your area below and open a study ID to check its ANZCTR record. Ask the study team to confirm the exact campus and whether it has places before you travel.</p>
+<div class="gap-areas">
+{chr(10).join(cards)}
+</div>
+<p>To check the counts, group the <a href="locations.csv" download="report-locations.csv">map file</a> by <code>map_area</code>. Compare distinct study IDs before and after removing rows with a blank <code>reported_postcode</code>. Areas group nearby suburbs. A study can appear in several areas.</p>
+<p><a href="area-coverage.csv" download>Download all {len(totals)} areas (CSV)</a> · <a href="{BASE}{REPORT}#area-gaps">Cite this comparison</a></p>
+</details>"""
+    return totals, section
+
+
 def catalogue(site):
     files = []
     snapshot_date = json.loads((site / REPORT / 'snapshot.json').read_text())['date']
@@ -127,6 +173,15 @@ def catalogue(site):
             'studies_without_postcode': 'IDs with no reported postcode here. Do not sum across areas.',
             'source': 'Original map CSV with registry links.', 'method': 'Worked NSW example.'})
 
+    add(report, REPORT+'area-coverage.csv', 'Postcode coverage by map area',
+        'map areas', None, 'snapshot_date', 'Snapshot', {
+            'map_area': 'Approximate grouping of localities in the dated map.',
+            'location_rows': 'All location entries in this area, including repeats.',
+            'rows_without_postcode': 'Entries with missing or uncertain postcodes.',
+            'distinct_studies': 'Unique IDs in this area across all statuses.',
+            'studies_without_postcode': 'IDs with no postcode anywhere in this area. Do not sum across areas.',
+            'source': 'Map file with registry links.', 'method': 'Area comparison and counting steps.'})
+
     evidence = 'Research and travel resources'
     add(evidence, 'cancer-clinical-trials/research.csv', 'Research papers', 'papers', None,
         'guide_prepared', 'Guides prepared', {
@@ -209,9 +264,16 @@ def build_library(site):
         writer = csv.DictWriter(stream, fieldnames=counts[0].keys(), lineterminator='\n')
         writer.writeheader()
         writer.writerows(counts)
+    areas, section = area_coverage(site)
+    with (folder / 'area-coverage.csv').open('w', encoding='utf-8', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=areas[0].keys(), lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(areas)
     data = catalogue(site)
     page = folder / 'index.html'
     before, body = page.read_text(encoding='utf-8').split(START)
+    head, tail = before.split('<!-- gaps:start -->')
+    before = head+'<!-- gaps:start -->\n'+section+'\n<!-- gaps:end -->'+tail.split('<!-- gaps:end -->')[1]
     intro, table = before.split('<!-- counts:start -->')
     _, rest = table.split('<!-- counts:end -->')
     before = intro+'<!-- counts:start -->\n'+coverage_rows(counts)+'\n<!-- counts:end -->'+rest

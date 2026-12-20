@@ -4,7 +4,7 @@ import json
 import unittest
 from urllib.parse import urljoin
 
-from scripts.data_library import catalogue, render, START, END, REPORT
+from scripts.data_library import area_coverage, catalogue, render, START, END, REPORT
 from test_discovery import Document, SITE, ROOT
 
 
@@ -88,3 +88,23 @@ class DataLibrary(unittest.TestCase):
                 self.assertEqual(len({r[0] for r in brain if r[5] == 'Liverpool Hospital'}), 2)
                 for study in {r[0] for r in brain}:
                     self.assertIn('href="'+snapshot['studies'][study]['source']+'">'+study+'</a>', page)
+
+    def test_area_coverage_counts_rows_and_distinct_studies_separately(self):
+        snapshot = json.loads((self.folder / 'snapshot.json').read_text())
+        locations = snapshot['locations']
+        gaps = [r for r in locations if not r[4]]
+        self.assertEqual((len(gaps), len({r[0] for r in gaps}), len({r[2] for r in gaps})), (16, 6, 7))
+        with (self.folder / 'area-coverage.csv').open(newline='', encoding='utf-8') as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(len(rows), 22)
+        self.assertEqual([r['map_area'] for r in rows], sorted({loc[2] for loc in locations}))
+        for row in rows:
+            local = [r for r in locations if r[2] == row['map_area']]
+            self.assertEqual({r[1] for r in local}, {row['state']})
+            self.assertEqual(snapshot['date'], row['snapshot_date'])
+            ids = {r[0] for r in local}
+            missing = {i for i in ids if not any(r[4] for r in local if r[0] == i)}
+            self.assertEqual([int(row[k]) for k in ('location_rows', 'rows_without_postcode',
+                              'distinct_studies', 'studies_without_postcode')],
+                             [len(local), sum(not r[4] for r in local), len(ids), len(missing)])
+        self.assertIn(area_coverage(SITE)[1], (self.folder / 'index.html').read_text())

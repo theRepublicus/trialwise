@@ -91,3 +91,46 @@ test("Postcode gaps stay fixed across chart filters and work by keyboard on mobi
     await browser.close();
   }
 });
+
+test("Postcode search leads to the relevant registry records by area on mobile", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, { entry: "australian-clinical-trials-report/", hash: "#postcode",
+      signedIn: false, viewport: { width: 320, height: 740 } });
+    await p.waitForSelector("#chooser");
+    const requests = [];
+    p.on("request", req => requests.push(req.url()));
+    await p.press('#postcode a[href="#area-gaps"]', "Enter");
+    await p.waitForURL("**/#area-gaps");
+    const cards = p.locator("#area-gaps .gap-areas > div:visible");
+    assert.equal(await cards.count(), 7);
+    const { studies, locations } = await p.evaluate(() => JSON.parse(document.querySelector("#dataset").textContent));
+    for (const card of await cards.all()) {
+      const area = (await card.locator("h4").innerText()).split(" · ")[0];
+      const local = locations.filter(r => r[2] === area);
+      const ids = [...new Set(local.filter(r => !r[4]).map(r => r[0]))].sort();
+      assert.deepEqual(await card.locator("a").allTextContents(), ids);
+      for (const id of ids) {
+        const link = card.getByRole("link", {name: id, exact: true});
+        assert.equal(await link.getAttribute("href"), studies[id].source);
+        assert.equal(await link.locator("..").locator("small").innerText(),
+          local.some(r => r[0] === id && r[4]) ? "Some locations have postcodes" : "No postcode in this area");
+      }
+    }
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await p.press("#area-gaps summary", "Space");
+    assert.equal(await cards.count(), 0);
+    await p.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+    assert.equal(await cards.count(), 7);
+    await p.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+    assert.equal(await cards.count(), 0);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(requests, []);
+    await p.reload();
+    await p.waitForSelector("#chooser");
+    assert.equal(await cards.count(), 7);
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});
