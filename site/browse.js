@@ -41,7 +41,7 @@
  function matching(term,onlyRecruiting){
    const slug=pick.value.split('/')[1]?.replace('-clinical-trials','')||''
    return data.filter(r=>(!slug||r.slug===slug)&&(!onlyRecruiting||r.studyStatus==='Listed as recruiting'))
-     .map(r=>({...r,sites:r.sites.filter(s=>!term||norm(s.name).includes(term)||norm(r.id).includes(term)||norm(r.name).includes(term))}))
+     .map(r=>({...r,sites:r.sites.filter(s=>!term||norm(s.name).includes(term)||norm(r.id).includes(term)||norm(r.name).includes(term)||norm(window.studyBrief?.title(r)||'').includes(term))}))
      .filter(r=>r.sites.length)
  }
  function render(scroll=false){
@@ -83,7 +83,7 @@
      text(meta,'span',r.studyStatus,'listing-status')
      const stamp=text(meta,'time','Reviewed '+dateFormat.format(new Date(r.listingChecked)))
      stamp.dateTime=r.listingChecked
-     text(card,'h3',r.name)
+     text(card,'h3',window.studyBrief?.title(r)||r.name)
      if(window.studyBrief) studyBrief.summary(card,r)
      else text(card,'p',r.summary,'plain-summary')
      const first=r.sites[0]

@@ -3,7 +3,33 @@
 ;(() => {
  const base=new URL('.',document.currentScript.src)
  const trigger=document.querySelector('[data-finder]')
+ // Keep the original linked record usable when the reading aids cannot load.
+ const readingAids=()=>window.studyBrief || import(new URL('study-briefs.js',base).href).catch(()=>null)
+ async function guideTitles(){
+   await readingAids()
+   if(!window.studyBrief)return
+   for(const card of document.querySelectorAll('.exampleTrial')){
+     const id=card.querySelector('.panelhead span:last-child')?.textContent
+     const heading=card.querySelector('h3'), original=card.querySelector('h3 + p')
+     const title=studyBrief.title({id})
+     if(!title||!heading||!original)continue
+     const reference=document.createElement('details')
+     reference.className='study-reference'
+     const summary=document.createElement('summary')
+     summary.textContent='Study name and details for your doctor'
+     const name=document.createElement('strong')
+     name.textContent=heading.textContent
+     heading.textContent=title
+     const points=document.createDocumentFragment()
+     studyBrief.summary(points,{id})
+     original.before(points,reference)
+     reference.append(summary,name,original)
+     const link=card.querySelector('.refline a')
+     if(link)link.setAttribute('aria-label','View study listing · '+title+' (opens in new tab)')
+   }
+ }
  if(trigger){
+   guideTitles()
    trigger.hidden=false
    trigger.onclick=()=>openStudyFinder(trigger.dataset.finder)
  }
@@ -31,7 +57,7 @@
    try{
      const [response]=await Promise.all([
        fetch(new URL('study-index.json',base)),
-       window.studyBrief || import(new URL('study-briefs.js',base).href).catch(()=>null)
+       readingAids()
      ])
      if(!response.ok)throw Error()
      const rows=(await response.json()).studies.filter(r=>r.slug===slug)
@@ -68,7 +94,7 @@
        for(const r of matches){
          const card=document.createElement('article')
          function add(tag,value){const node=document.createElement(tag);node.textContent=value;card.append(node);return node}
-         add('strong',r.name)
+         add('strong',window.studyBrief?.title(r)||r.name)
          if(window.studyBrief){
            studyBrief.summary(card,r)
            studyBrief.steps(card,r)

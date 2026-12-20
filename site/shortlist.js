@@ -49,9 +49,9 @@ function createShortlist(container) {
     const entries = [...chosen.values()];
     entries.forEach((study, i) => {
       const row = add(content, 'div', '', 'tw-review-row');
-      add(row, 'strong', (i+1) + '. ' + study.name);
+      add(row, 'strong', (i+1) + '. ' + (window.studyBrief?.title(study) || study.name));
       const remove = add(row, 'button', 'Remove');
-      remove.setAttribute('aria-label', 'Remove ' + study.name);
+      remove.setAttribute('aria-label', 'Remove ' + (window.studyBrief?.title(study) || study.name));
       remove.onclick = () => {
         chosen.delete(study.id);
         sync();
@@ -68,14 +68,14 @@ function createShortlist(container) {
     for (const [label, value] of [
       ['Listed locations', r => r.sites.map(s => s.name + ' (' + s.state + ')').join(' · ')],
       ['Study status', r => r.studyStatus + ' · Local places unconfirmed'],
-      ['What is being studied?', r => r.summary],
+      ['What is being studied?', r => window.studyBrief?.overview(r) || r.summary],
       ['Source and date', r => r.id + ' · Listing checked ' + r.listingChecked]
     ]) {
       add(content, 'h3', label);
       const pair = add(content, 'div', '', 'tw-review-pair');
       entries.forEach((study, i) => {
         const cell = add(pair, 'div', '');
-        add(cell, 'strong', (i+1) + '. ' + study.name.split(' · ')[0]);
+        add(cell, 'strong', (i+1) + '. ' + (window.studyBrief?.title(study) || study.name));
         add(cell, 'div', value(study));
         if (label === 'Source and date') {
           const a = add(cell, 'a', 'Original study source ↗');
@@ -91,7 +91,7 @@ function createShortlist(container) {
   return function attach(actions, study) {
     const button = add(actions, 'button', 'Compare', 'tw-pick');
     button.dataset.shortlist = study.id;
-    button.setAttribute('aria-label', 'Compare · ' + study.name);
+    button.setAttribute('aria-label', 'Compare · ' + (window.studyBrief?.title(study) || study.name));
     button.onclick = () => {
       lastPick = button;
       if (chosen.has(study.id)) chosen.delete(study.id);

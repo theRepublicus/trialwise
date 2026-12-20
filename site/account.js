@@ -27,7 +27,7 @@ async function removeBookmark(index){
 function publicSaved(){
  if(!reading.length)return ''
  return '<h2>From the public guides</h2>'+reading.map((t,i)=>
-   '<article class="study publicSaved"><h3>'+safeText(t.name)+'</h3><p>'+safeText(t.id)+' · '+safeText(t.cancer)+'</p><a class="source" href="'+safeText(t.citationURL.replace('https://trialwise.com.au/','../'))+'">View study and sites →</a> '+btn('Remove','removeBookmark('+i+')','plain')+'</article>'
+   '<article class="study publicSaved"><h3>'+safeText(window.studyBrief?.title(t)||t.name)+'</h3><p>'+safeText(t.id)+' · '+safeText(t.cancer)+'</p><a class="source" href="'+safeText(t.citationURL.replace('https://trialwise.com.au/','../'))+'">View study and sites →</a> '+btn('Remove','removeBookmark('+i+')','plain')+'</article>'
  ).join('')
 }
 function library(){
@@ -84,7 +84,7 @@ function account(){
  if(!login&&!embedding)return '<div class="access"><div class="quiz account"><h1>Saved studies</h1><p>No studies saved in this browser. If you saved a study before, try the browser and device you used.</p><a class="resume" href="../find-trials/">Find trials →</a></div></div>'
  return `<div class="access"><form class="quiz account" onsubmit="unlock(event)" autocomplete="off">
  <h1>${embedding?'Save study':login?'Welcome back':'Save your progress'}</h1>
- ${embedding?'<p>'+safeText(bookmark.name)+'</p>':''}
+ ${embedding?'<p>'+safeText(window.studyBrief?.title(bookmark)||bookmark.name)+'</p>':''}
  <p>${login?'Enter the password you created in this browser.':'Create a password to save on this browser only. Clearing browser data removes your list. There’s no password recovery.'}</p>
  ${accountPicker()}
  <label for="secret">${login?'Password':'Create password'}</label>

@@ -29,7 +29,7 @@ def render(page):
         active = ' aria-current="page"' if (path,name) in [('.', 'Home'), ('concierge','Concierge')] else ''
         nav += f'<a href="{base}{href}"{active}>{name}</a>'
     cta, label = ('my-trials/#resume', 'Saved trials') if path == 'find-trials' else ('find-trials/', 'Find trials')
-    if path == ".": label = "Guided search"
+    if path == ".": cta, label = "find-trials/#guided", "Guided search"
     header = f"""<header class="site-head" id="top"><div class="site-bar">{logo}
       <nav aria-label="Main">{nav}</nav>
       <a class="quiz-link" href="{base}{cta}">{label} <span aria-hidden="true">→</span></a>

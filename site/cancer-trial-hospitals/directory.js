@@ -12,10 +12,16 @@
       why.hidden = true;
       a.querySelector('h3').after(why);
       const names = a.querySelector('p').textContent.split(' · ');
-      const title = normalise(a.querySelector('h3').textContent);
+      const link = a.querySelector('h3 a');
+      const id = a.querySelector('small').textContent.split(' · ')[0];
+      const original = link.textContent;
+      const plain = window.studyBrief?.title({id});
+      if (plain) link.textContent = plain + ' →';
+      // Search both names. Keep the registry name on the appointment sheet.
+      const title = normalise(original + ' ' + link.textContent);
       const common = region + ' ' + normalise(a.querySelector('.meta b').textContent + ' ' +
         a.querySelector('small').textContent.split(' · ')[0]);
-      return {a, why, names, title, common, state: section.id.toUpperCase(),
+      return {a, why, names, title, original, common, state: section.id.toUpperCase(),
         check: a.querySelector('.appointment-choice input')};
     });
     const more = document.createElement('button');
@@ -112,6 +118,7 @@
       for (const selector of ['.meta', 'h3', 'p', 'small']) {
         item.append(row.a.querySelector(selector).cloneNode(true));
       }
+      item.querySelector('h3 a').textContent = row.original;
       // Add the source wording beside its hospital, never to the whole state row.
       for (const site of item.querySelectorAll('[data-locality]')) {
         const note = document.createElement('span');

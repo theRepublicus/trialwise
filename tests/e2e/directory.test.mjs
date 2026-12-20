@@ -13,6 +13,9 @@ test("Mobile hospital search respects state codes, punctuation and full trial ID
       const ids = await p.locator("article:visible").evaluateAll(rows => rows.map(row => row.id));
       assert.deepEqual(ids, records.filter(matches).map(r => new URL(r.link).hash.slice(1)), query);
     };
+    await check('FIG', r => r.name.startsWith('FIG '));
+    assert.ok((await p.locator('article:visible h3').allInnerTexts()).every(t=>t.startsWith('Extra scans to plan treatment')));
+    await check('Extra scans to plan treatment', r => r.name.startsWith('FIG '));
     for (const code of ["NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT"]) {
       await check(code, r => r.state === code);
     }

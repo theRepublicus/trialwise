@@ -28,53 +28,53 @@ topic('NCT07413939', 'HER2', 'Does your report say HER2-positive?', 'How would t
 topic('NCT07413939', 'Previous treatment', 'Have you had treatment targeting HER2 for advanced breast cancer?', 'Which previous HER2 treatments count for this study?')
 topic('NCT05866458', 'Breast surgery', 'Did you have breast surgery after chemotherapy?', 'What does the surgery report need to show?')
 
-topic('ACTRN12619001735145', 'Glioblastoma', 'Has your team called the tumour a glioblastoma?', 'When would imaging take place in relation to treatment?')
-topic('ACTRN12623000096651', 'Recurrence', 'Has your team said the glioma has come back?', 'How does the study confirm that the glioma has returned?')
-topic('ACTRN12623000096651', 'Glioma grade', 'Was the glioma grade 2 or 3 when first diagnosed?', 'Which pathology report should I bring to confirm the original grade?')
-topic('ACTRN12623000096651', 'IDH', 'Does the glioma report say IDH-mutant?', 'How does the team check the IDH result?')
+topic('ACTRN12619001735145', 'Glioblastoma', 'Has your team called the brain tumour a glioblastoma?', 'When would I have scans during treatment?')
+topic('ACTRN12623000096651', 'Cancer came back', 'Has your team said the brain tumour called a glioma has come back?', 'How does the study confirm that the glioma has returned?')
+topic('ACTRN12623000096651', 'Glioma grade', 'Was the glioma grade 2 or 3 when first diagnosed?', 'Which report shows the grade when the tumour was first found?')
+topic('ACTRN12623000096651', 'IDH', 'Does your brain tumour report say “IDH-mutant”?', 'How does the team check the IDH result?')
 
 const lungIDs = 'NCT07135882|NCT07222566'
 topic(lungIDs, 'NSCLC', 'Has your team said this is non-small cell lung cancer (NSCLC)?', 'Which lung cancer types does the study cover?')
-topic(lungIDs, 'EGFR', 'Has your team identified an EGFR mutation?', 'EGFR appears in exclusion criteria. How do the full rules apply?', 'Key exclusion criteria')
-topic(lungIDs, 'ALK', 'Has your team identified an ALK gene change?', 'ALK appears in exclusion criteria. What does the team need to check?', 'Key exclusion criteria')
+topic(lungIDs, 'EGFR', 'Has your team found a change in the EGFR gene?', 'Some EGFR changes can rule out joining. What does my result mean for this study?', 'Key exclusion criteria')
+topic(lungIDs, 'ALK', 'Has your team found a change in the ALK gene?', 'Some ALK changes can rule out joining. What does the team need to check?', 'Key exclusion criteria')
 topic('NCT07222566', 'PD-L1', 'Do you have a PD-L1 test result?', 'Can the team use my local PD-L1 report?')
 
 topic('NCT07659795', 'KRAS G12D', 'Does your report specifically say KRAS G12D?', 'How would the team confirm the exact KRAS change?')
-topic('NCT07221357', 'BRAF V600E', 'Has your team found a BRAF V600E mutation?', 'The study specifies no known BRAF V600E mutation. How is this checked?', 'Key inclusion criteria')
+topic('NCT07221357', 'BRAF V600E', 'Has your team found a gene change called BRAF V600E?', 'The study specifies no known BRAF V600E mutation. How is this checked?', 'Key inclusion criteria')
 topic('NCT07221357', 'MSI / MMR', 'Has your team described the tumour as MSI-high or dMMR?', 'The study specifies no known MSI-high or dMMR cancer. Which test report is needed?', 'Key inclusion criteria')
 
-topic('NCT07213804|NCT06682988', 'Platinum response', 'Has your team called the cancer platinum-resistant?', 'How does the time since platinum treatment affect the study group?')
-topic('NCT07213804', 'Ovarian subtype', 'Does your report mention high-grade serous or endometrioid ovarian cancer?', 'Which ovarian cancer subtypes are included in each group?')
-topic('NCT07213804', 'BRCA', 'Has your team identified a BRCA1 or BRCA2 mutation?', 'Part C has a BRCA exclusion. Which study group and previous treatment rules should I ask about?', 'Key exclusion criteria, Part C')
+topic('NCT07213804|NCT06682988', 'Platinum response', 'Has your team said the cancer resists platinum chemotherapy (“platinum-resistant”)?', 'How does the time since platinum treatment affect the study group?')
+topic('NCT07213804', 'Type of ovarian cancer', 'Does your report mention high-grade serous or endometrioid ovarian cancer?', 'Which types of ovarian cancer are included in each group?')
+topic('NCT07213804', 'BRCA', 'Has your team found a change in the BRCA1 or BRCA2 gene?', 'Some BRCA results can rule out Part C. Which group and past treatments should I ask about?', 'Key exclusion criteria, Part C')
 topic('NCT06682988', 'Folate receptor', 'Has your team mentioned a high folate receptor alpha (FRα) result?', 'Which FRα test and result does the team need?')
 
-topic('ANZUP 2205', 'Metastatic disease', 'Has your team said the prostate cancer has spread to distant parts of the body?', 'How does the team check where the cancer has spread?')
-topic('ANZUP 2205', 'Hormone resistance', 'Has your team used the term “castration-resistant” for the prostate cancer?', 'How is resistance to hormone treatment assessed in this study?')
-topic('ANZUP 2102', 'Active surveillance', 'Are you discussing active surveillance with your team?', 'Which risk group is the study looking at?')
+topic('ANZUP 2205', 'Cancer spread', 'Has your team said the prostate cancer has spread to distant parts of the body?', 'How does the team check where the cancer has spread?')
+topic('ANZUP 2205', 'Hormone resistance', 'Has your team said the prostate cancer keeps growing despite low testosterone (“castration-resistant”)?', 'How do you check if hormone treatment is still working?')
+topic('ANZUP 2102', 'Active surveillance', 'Has your team discussed regular checks instead of treatment right away (active surveillance)?', 'Which risk group is the study looking at?')
 
-topic('NCT06163820', 'Brain metastases', 'Has your team said the melanoma has spread to the brain?', 'What symptoms and prior treatment does the team need to review?')
-topic('NCT07070232', 'BRAF', 'Has your team found a BRAF mutation in the melanoma?', 'How does the prior treatment rule for BRAF in group 1A apply?')
-topic('NCT07070232', 'Previous immunotherapy', 'Have you had a PD-1 or PD-L1 immunotherapy for melanoma?', 'Which earlier immunotherapies count for group 1A?')
+topic('NCT06163820', 'Spread to the brain', 'Has your team said the melanoma has spread to the brain?', 'What symptoms and past treatment does the team need to review?')
+topic('NCT07070232', 'BRAF', 'Has your team found a change in the BRAF gene in the melanoma?', 'If I have a BRAF gene change, which treatments must I have had for group 1A?')
+topic('NCT07070232', 'Earlier immune treatment', 'Have you had a PD-1 or PD-L1 immunotherapy for melanoma?', 'Which earlier immunotherapies count for group 1A?')
 
-topic('NCT06330064', 'Return or spread', 'Has your team said the cervical cancer has come back or spread?', 'Is the cervical cancer group open, and which previous treatments count?')
-topic('NCT07489495', 'Clear cell', 'Does the kidney cancer report mention a clear cell component?', 'How is the clear cell component confirmed?')
+topic('NCT06330064', 'Return or spread', 'Has your team said the cervical cancer has come back or spread?', 'Is the cervical cancer group open, and which past treatments count?')
+topic('NCT07489495', 'Clear cell', 'Does your report say that some or all of the kidney cancer is “clear cell”?', 'How do you check for clear cell cancer?')
 topic('ACTRN12623000900617', 'AML treatment', 'Has your team discussed venetoclax and azacitidine for acute myeloid leukaemia (AML)?', 'At what stage of treatment is the study discussed?')
-topic('ACTRN12625000824460', 'FLT3', 'Has your team found an FLT3 mutation in the leukaemia?', 'Which FLT3 and residual disease results should the team review?')
-topic('ACTRN12621001444875', 'Early HCC', 'Has your team described the liver cancer as early hepatocellular carcinoma (HCC)?', 'What scans does the team need to check the stage?')
-topic('NCT07082803', 'Non-Hodgkin lymphoma', 'Has your non-Hodgkin lymphoma come back or stopped responding to treatment?', 'Which lymphoma subtypes and prior treatments does this study cover?')
+topic('ACTRN12625000824460', 'FLT3', 'Has your team found a change in the FLT3 gene in the leukaemia?', 'Which tests show the FLT3 result and any leukaemia left after treatment?')
+topic('ACTRN12621001444875', 'Early HCC', 'Has your team described the liver cancer as early hepatocellular carcinoma (HCC)?', 'Which scans show the stage of the cancer?')
+topic('NCT07082803', 'Non-Hodgkin lymphoma', 'Has your non-Hodgkin lymphoma come back or stopped responding to treatment?', 'Which lymphoma types and past treatments does this study cover?')
 topic('NCT06297226', 'Myeloma treatment', 'Has your myeloma come back or stopped responding to treatment?', 'Which treatments should I list when asking about the CAR T-cell study?')
-topic('NCT06673017', 'Pancreatic subtype', 'Does your report say pancreatic ductal adenocarcinoma (PDAC)?', 'How does the team assess whether surgery is possible?')
+topic('NCT06673017', 'Type of pancreatic cancer', 'Does your report say pancreatic ductal adenocarcinoma (PDAC)?', 'How does the team assess whether surgery is possible?')
 topic('ACTRN12621000901808', 'Skin cancer surgery', 'Has your team discussed surgery for cutaneous squamous cell carcinoma (cSCC)?', 'When would the study treatment take place in relation to surgery?')
 topic('NCT06731478', 'HER2', 'Does the stomach cancer report say HER2-positive?', 'How is HER2 status checked for this study?')
 
-topic('NCT06330064', 'Previous treatment', 'Have you already had systemic treatment for advanced cervical cancer?', 'Which previous treatments count for the cervical cancer group?')
-topic('NCT07489495', 'Previous immunotherapy', 'Have you had PD-1 or PD-L1 immunotherapy for kidney cancer?', 'Which earlier immunotherapy and treatment records should I bring?')
-topic('ACTRN12621001444875', 'Number of tumours', 'Has your team described a single liver tumour?', 'Which scan should the team review to check the number of tumours?')
-topic('NCT07082803', 'Lymphoma subtype', 'Does your report mention large B-cell lymphoma?', 'Which lymphoma types does each group include?')
-topic('NCT06297226', 'Previous therapy', 'Have you had a treatment targeting BCMA for myeloma?', 'Which previous BCMA treatments count in this study?')
+topic('NCT06330064', 'Previous treatment', 'Have you had treatment that travels through the body (systemic treatment) for advanced cervical cancer?', 'Which previous treatments count for the cervical cancer group?')
+topic('NCT07489495', 'Earlier immune treatment', 'Have you had PD-1 or PD-L1 immunotherapy for kidney cancer?', 'Which earlier immunotherapy and treatment records should I bring?')
+topic('ACTRN12621001444875', 'Number of tumours', 'Has your team said there is just one liver tumour?', 'Which scan should the team review to check the number of tumours?')
+topic('NCT07082803', 'Type of lymphoma', 'Does your report mention large B-cell lymphoma?', 'Which lymphoma types does each group include?')
+topic('NCT06297226', 'Past treatment', 'Have you had a treatment targeting BCMA for myeloma?', 'Which previous BCMA treatments count in this study?')
 topic('NCT06673017', 'Surgery assessment', 'Has your team used the term “borderline resectable” or “locally advanced” for the pancreatic cancer?', 'Which scans will the team use to assess this?')
-topic('ACTRN12621000901808', 'Cancer extent', 'Has your team described the skin cancer as locally advanced?', 'How does the study team assess the extent of the skin cancer before surgery?')
-topic('NCT06731478', 'Cancer spread', 'Has your team described the stomach cancer as metastatic?', 'How does the team check where the cancer has spread?')
+topic('ACTRN12621000901808', 'Cancer extent', 'Has your team described the skin cancer as locally advanced?', 'How do you check how far the skin cancer has grown before surgery?')
+topic('NCT06731478', 'Cancer spread', 'Has your team said the stomach cancer has spread to distant parts of the body?', 'How does the team check where the cancer has spread?')
 
 // Key by question identity, never by the position in a filtered list.
 const answers = new Map()
@@ -97,7 +97,65 @@ function resetTopics(rows) {
   renderQuestions()
 }
 
+// Only the entry mode is in the link. Reuse the normal filters and question set.
+let guided = location.hash === '#guided' ? 'cancer' : ''
+const layout = document.querySelector('.layout')
+function guideActions() {
+  const last = guided === 'state' && !questions.length
+  by('guide-skip').hidden = last
+  by('guide-next').textContent = last ? 'See studies →' : guided === 'cancer' ? 'Next →' : 'More questions →'
+}
+function guideScreen(screen) {
+  guided = screen
+  layout.dataset.guide = screen
+  const choosing = screen === 'cancer' || screen === 'state'
+  const title = by('guide-heading').querySelector('h2')
+  by('guide-heading').hidden = !choosing
+  by('guide-nav').hidden = !screen
+  by('guide-next').disabled = !choosing
+  by('guide-next').hidden = !choosing
+  by('guide-back').hidden = screen === 'cancer'
+  by('jump').hidden = !!screen
+  by('scope').hidden = !!screen
+  for (const select of [cancer,state]) {
+    if (screen === select.id) select.setAttribute('aria-labelledby','guide-question')
+    else select.removeAttribute('aria-labelledby')
+  }
+  guideActions()
+  if (choosing) {
+    title.textContent = screen === 'cancer' ? 'Which cancer are you looking for?' : 'Which state or territory?'
+    by('guide-heading').querySelector('small').textContent = screen === 'cancer' ? '1 of 2' : '2 of 2 · ' + cancer.selectedOptions[0].text
+    title.focus({preventScroll:true})
+  }
+}
+function showResults() {
+  guideScreen('')
+  by('count').focus()
+  by('count').scrollIntoView()
+}
+by('guide-next').onclick = () => form.requestSubmit()
+by('guide-skip').onclick = () => {
+  // Keep any answers for review without leaving an unanswered question above the results.
+  if (step >= 0 && step < questions.length) {
+    step = -1
+    renderQuestions()
+    update(true)
+  }
+  showResults()
+}
+by('guide-back').onclick = () => {
+  if (guided === 'topics' && step > 0) return moveTo(step - 1)
+  guideScreen(guided === 'topics' ? 'state' : 'cancer')
+}
+
 function moveTo(index) {
+  if (guided && (index === questions.length || index < 0)) {
+    step = index
+    renderQuestions()
+    update(true)
+    showResults()
+    return
+  }
   step = index
   focused = false
   renderQuestions()
@@ -120,7 +178,7 @@ function renderQuestions() {
   }
   if (!questions.length) return
   if (step < 0) {
-    action(panel, questions.length === 1 ? 'Refine with one question' : 'Refine with questions (' + questions.length + ')', () => moveTo(0), 'start-topics')
+    action(panel, questions.some(q => answers.has(q)) ? 'Continue questions' : questions.length === 1 ? 'Refine with one question' : 'Refine with questions (' + questions.length + ')', () => moveTo(nextQuestion()), 'start-topics')
     return
   }
   const done = step === questions.length
@@ -145,8 +203,8 @@ function renderQuestions() {
     })
     button.setAttribute('aria-pressed', answers.get(questions[step]) === answer)
   }
-  element(panel, 'p', 'Yes highlights topics, including possible exclusions. This cannot check eligibility. Answers stay on this page.')
-  if (step) action(panel, '← Back', () => moveTo(step - 1), 'text')
+  element(panel, 'p', 'No need to guess. “Yes” flags things to check. It doesn’t mean you can join.')
+  if (step && !guided) action(panel, '← Back', () => moveTo(step - 1), 'text')
 }
 
 function topicResults(rows) {
@@ -162,14 +220,14 @@ function topicResults(rows) {
     element(tools, 'strong', 'Possible exclusion · ' + cautions.map(q => q.label).join(', '), 'caution-title')
     element(tools, 'p', 'A study can appear because it mentions a reason someone may not be able to join. Check the rule with the study team.')
   } else element(tools, 'p', related.length ?
-    total(related.length) + ' covering at least one topic you marked Yes. A topic can be an exclusion. Only the study team can assess eligibility.' :
+    total(related.length) + ' covering at least one topic you marked Yes. Only the study team can tell you if you can join.' :
     'All studies in your search are still shown. Your answers do not rule out any study.')
   if (unsure.length) {
     const details = element(tools, 'details', '')
     element(details, 'summary', 'Questions to take to your team (' + unsure.length + ')')
     const list = element(details, 'ul', '')
     for (const q of unsure) {
-      const names = rows.filter(s => q.ids.includes(s.id)).map(s => s.name.split(' · ')[0])
+      const names = rows.filter(s => q.ids.includes(s.id)).map(s => window.studyBrief?.title(s) || s.name)
       const item = element(list, 'li', '')
       element(item, 'strong', names.join(' / ') + ' — ' + q.label)
       element(item, 'p', q.check)
@@ -183,16 +241,17 @@ function topicResults(rows) {
       by('count').focus()
     })
   }
-  action(tools, step === questions.length ? 'Edit answers' : 'Continue questions', () => moveTo(step), 'text')
+  if (step >= 0) action(tools, step === questions.length ? 'Edit answers' : 'Continue questions', () => moveTo(step), 'text')
   return focused ? related : rows
 }
 
 function card(study) {
   const article = element(by('results'), 'article', '')
+  const title = window.studyBrief?.title(study) || study.name
   const notes = selected.filter(q => q.ids.includes(study.id))
   const cautions = notes.filter(q => q.section)
   if (cautions.length) {
-    element(article, 'h3', study.name)
+    element(article, 'h3', title)
     const box = element(article, 'div', '', 'topic-note caution')
     element(box, 'strong', 'Possible exclusion · ' + cautions.map(q => q.label).join(', '), 'caution-title')
     for (const q of cautions) element(box, 'p', q.check)
@@ -200,12 +259,12 @@ function card(study) {
     source.href = study.sourceURL
     source.target = '_blank'
     source.rel = 'noopener noreferrer'
-    source.setAttribute('aria-label', source.textContent + ' for ' + study.name + ' (new tab)')
+    source.setAttribute('aria-label', source.textContent + ' for ' + title + ' (new tab)')
   }
   const meta = element(article, 'div', '', 'meta')
   element(meta, 'span', study.studyStatus, isRecruiting(study) ? 'open' : '')
   element(meta, 'small', study.cancer)
-  if (!cautions.length) element(article, 'h3', study.name)
+  if (!cautions.length) element(article, 'h3', title)
   const other = notes.filter(q => !q.section)
   if (other.length) {
     const box = element(article, 'div', '', 'topic-note')
@@ -236,7 +295,7 @@ function card(study) {
   for (const link of [guide, source]) {
     link.target = '_blank'
     link.rel = 'noopener noreferrer'
-    link.setAttribute('aria-label', link.textContent + ' for ' + study.name + ' (new tab)')
+    link.setAttribute('aria-label', link.textContent + ' for ' + title + ' (new tab)')
   }
   shortlist(actions, {...study, sites})
 }
@@ -305,7 +364,7 @@ function update(keepTopics = false) {
   }:null
   matches.slice(0, limit).forEach(s=>card(s))
   function progress() {
-    const refine = questions.length && step < 0 ? () => moveTo(0) : null
+    const refine = questions.length && step < 0 ? () => moveTo(nextQuestion()) : null
     resultProgress(by('more'), Math.min(limit, matches.length), matches.length, wider, () => {
       const first = limit
       limit += 3
@@ -333,7 +392,8 @@ async function load() {
     types.forEach(type => cancer.add(new Option(type, type)))
     update()
     by('scope').textContent = total(studies.length) + ' selected across ' + types.length + ' cancer types. Study teams confirm eligibility and places.'
-    document.querySelector('.layout').hidden = false
+    layout.hidden = false
+    if (guided) guideScreen(guided)
   } catch {
     by('scope').textContent = 'We couldn’t load the study list. Try again or browse the cancer guides below.'
     by('retry').hidden = false
@@ -344,12 +404,14 @@ by('retry').onclick = load
 form.onchange = event => {
   if (event.target === cancer) answers.clear()
   update()
+  if (guided === 'state') guideActions()
 }
 // A browser may restore a page from memory when someone presses Back.
 window.addEventListener('pageshow', event => {
   if (event.persisted && studies.length) {
     answers.clear()
     update()
+    if (guided) guideScreen('cancer')
   }
 })
 form.onreset = event => {
@@ -361,8 +423,12 @@ form.onreset = event => {
 }
 form.onsubmit = event => {
   event.preventDefault()
-  by('count').focus()
-  by('count').scrollIntoView()
+  if (guided === 'cancer') return guideScreen('state')
+  if (guided === 'state' && questions.length) {
+    guideScreen('topics')
+    return moveTo(0)
+  }
+  showResults()
 }
 by('edit').onclick = () => { cancer.focus(); form.scrollIntoView() }
 load()

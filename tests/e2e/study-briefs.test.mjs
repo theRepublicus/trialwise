@@ -64,3 +64,76 @@ test('16 patient journeys open all 32 briefs without sending answers',async()=>{
   assert.deepEqual(p.errors,[])
  }finally{await b.close()}
 })
+
+test('Guided search uses one question at a time and keeps study codes out of patient headings',async()=>{
+ const b=await launch()
+ try {
+  const p=await openPage(b,{entry:'find-trials/',hash:'#guided',signedIn:false,viewport:{width:320,height:700}})
+  const rows=await p.evaluate(async()=> (await (await fetch('../study-index.json')).json()).studies)
+  const titles=new Set()
+  for(const [name,,answers] of scenarios){
+   await p.waitForSelector('#guide-next')
+   const requests=[]
+   const record=r=>requests.push(r.url())
+   p.on('request',record)
+   assert.ok(await p.isHidden('#results'))
+   assert.ok(await p.isHidden('#state'))
+   await p.getByRole('combobox',{name:'Which cancer are you looking for?'}).selectOption({label:name})
+   await p.press('#guide-next','Enter')
+   assert.ok(await p.isHidden('#cancer'))
+   assert.ok(await p.isVisible('#state'))
+   await p.press('#guide-next','Enter')
+   for(let i=0;i<answers.length;i++){
+    assert.ok(await p.isVisible('#deeper h3:focus'))
+    assert.ok(await p.isHidden('#results'))
+    assert.deepEqual(await p.locator('.answer-options button').allTextContents(),['Yes','No','I’m not sure'])
+    await p.locator('.answer-options button').last().press('Enter')
+   }
+   assert.ok(await p.isVisible('#count:focus'))
+   assert.equal(await p.locator('#results article').count(),2)
+   for(const row of rows.filter(r=>r.cancer===name)){
+    const card=p.locator('#results article').filter({hasText:row.id})
+    const title=await card.locator('h3').innerText()
+    assert.ok(!titles.has(title) && !title.includes(row.name.split(' · ')[0]))
+    titles.add(title)
+    assert.doesNotMatch(title,/\b[A-Z0-9-]{3,}\b|[0-9]| · /)
+    const bullets=await card.locator(':scope > .brief-points li').allInnerTexts()
+    assert.equal(bullets.length,2)
+    for(const line of [title,...bullets]){
+     assert.ok(line.split(/\s+/).length<=18,line)
+     assert.doesNotMatch(line,/\b(eligible|qualify|guaranteed|vacancies|enrol now|you can join)\b/i)
+     assert.ok(!line.includes(row.id))
+    }
+    await card.locator('.view-study').press('Enter')
+    assert.ok(await card.locator('.study-reference strong').isHidden())
+    await card.locator('.study-reference summary').press('Enter')
+    assert.equal(await card.locator('.study-reference strong').innerText(),row.name)
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+   }
+   assert.deepEqual(requests,[])
+   assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+   assert.equal(p.url(),BASE+'find-trials/#guided')
+   p.off('request',record)
+   await p.reload()
+  }
+  assert.equal(titles.size,rows.length)
+  await p.waitForSelector('#guide-next')
+  await p.press('#guide-next','Enter')
+  assert.ok(await p.isHidden('#guide-skip'))
+  await p.press('#guide-back','Enter')
+  await p.selectOption('#cancer',{label:'Brain cancer'})
+  await p.press('#guide-next','Enter')
+  await p.press('#guide-back','Enter')
+  assert.equal(await p.inputValue('#cancer'),'Brain cancer')
+  await p.press('#guide-next','Enter')
+  await p.press('#guide-next','Enter')
+  await p.locator('.answer-options button').last().press('Enter')
+  const question=await p.innerText('#deeper h3')
+  await p.press('#guide-skip','Enter')
+  assert.ok(await p.isVisible('#count:focus'))
+  assert.ok(await p.isHidden('.answer-options'))
+  await p.press('.start-topics','Enter')
+  assert.equal(await p.innerText('#deeper h3'),question)
+  assert.deepEqual(p.errors,[])
+ } finally {await b.close()}
+})

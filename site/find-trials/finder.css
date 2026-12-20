@@ -96,3 +96,17 @@ section:has(#results .registry) .list-note{display:none}
 #results article:has(.registry) > *{margin:0}
 #results article:has(.registry) > p{order:1}
 #results article:has(.registry) > .registry{order:2}
+
+/* Only the guided entry shows a single prompt before the results. */
+.layout[data-guide]:not([data-guide=""]){display:block;max-width:560px;margin:auto}
+.layout[data-guide]:not([data-guide=""]) :is(section,form>.row,form>label),
+[data-guide=cancer] :is(#state,#deeper),
+[data-guide=state] :is(#cancer,#deeper),
+[data-guide=topics] form>select{display:none}
+main:has(.layout[data-guide]:not([data-guide=""])) h1{font-size:20px;text-align:center;margin-bottom:20px}
+#guide-heading small{margin:0 0 12px;text-align:left}
+#guide-heading h2{margin-bottom:18px}
+#guide-nav{margin:12px 0}
+#guide-nav .row{justify-content:space-between}
+#guide-skip{margin-left:auto}
+[data-guide=topics] #deeper{border:0;padding:0;margin:0}

@@ -35,7 +35,7 @@ test("Home search, trial risks and printable questions remain reachable on small
     assert.ok(await button.isVisible());
     const box = await button.boundingBox();
     assert.ok(box.y + box.height < (await p.locator('.patient-nav').boundingBox()).y);
-    assert.equal(await p.getByRole("link",{name:"Guided search",exact:true}).getAttribute('href'),'./find-trials/');
+    assert.equal(await p.getByRole("link",{name:"Guided search",exact:true}).getAttribute('href'),'./find-trials/#guided');
     const risk = p.locator('#questions details').filter({hasText:'What are the risks?'});
     await risk.locator('summary').press('Enter');
     assert.ok(await risk.locator('p').isVisible());

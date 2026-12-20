@@ -39,7 +39,7 @@ function studyControls(card, study, save, detail, onToggle){
  view.setAttribute('aria-controls',detail.id)
  function label(){
    view.textContent=detail.hidden?'View study':'Hide details'
-   view.setAttribute('aria-label',view.textContent+' '+study.name)
+   view.setAttribute('aria-label',view.textContent+' '+(window.studyBrief?.title(study)||study.name))
    view.setAttribute('aria-expanded',String(!detail.hidden))
  }
  label()
@@ -50,7 +50,7 @@ function studyControls(card, study, save, detail, onToggle){
  }
  keep.className='secondary'
  keep.textContent='Save study'
- keep.setAttribute('aria-label','Save study '+study.name)
+ keep.setAttribute('aria-label','Save study '+(window.studyBrief?.title(study)||study.name))
  keep.onclick=()=>save(study)
  row.append(view,keep)
  card.insertBefore(row,detail)

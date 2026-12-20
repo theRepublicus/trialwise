@@ -54,7 +54,8 @@ function render(move=false){
   const top=node(card,'div','');top.className='top'
   node(top,'span',t.studyStatus)
   node(top,'small','Listing checked '+date(t.listingChecked))
-  node(card,'h3',t.name)
+  const title=window.studyBrief?.title(t)||t.name
+  node(card,'h3',title)
   node(card,'strong',groups[t.id][1])
   const sites=t.sites.filter(s=>savedOnly||!state||s.state===state)
   const place=s=>s.name+' · '+s.state
@@ -66,7 +67,7 @@ function render(move=false){
    const isSaved=selected.has(t.id)
    save.textContent=savedOnly?'Remove':isSaved?'✓ Saved':'Save'
    if(!savedOnly)save.setAttribute('aria-pressed',String(isSaved))
-   save.setAttribute('aria-label',(isSaved?'Remove from saved: ':'Save ')+t.name)
+   save.setAttribute('aria-label',(isSaved?'Remove from saved: ':'Save ')+title)
   }
   mark()
   save.onclick=()=>{

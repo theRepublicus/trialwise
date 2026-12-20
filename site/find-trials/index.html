@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-AU"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRyaWFsd2lzZSI+PHBhdGggZmlsbD0iIzg0MzQ1MiIgZD0iTTUgMTZRNSA5IDEyIDExTDMyIDE4UTQ2IDIzIDQ2IDM3VjkxTDE3IDgwUTUgNzYgNSA2NFoiLz48cGF0aCBmaWxsPSIjQjk1MjZCIiBkPSJNOTUgMTZROTUgOSA4OCAxMUw2OCAxOFE1NCAyMyA1NCAzN1Y5MUw4MyA4MFE5NSA3NiA5NSA2NFoiLz48cGF0aCBmaWxsPSIjRjZCMTkwIiBkPSJNNTQgNjZRNjUgMzkgOTUgMzRWNTFRNjkgNTQgNTQgODdaIi8+PC9zdmc+"><title>Find cancer trials in Australia | Trialwise</title>
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="finder.css">
-<link rel="stylesheet" href="../patient-actions.css"><body><header class="site-head" id="top"><div class="site-bar"><a class="brand" href="../"><img src="../trialwise.svg" width="438" height="100" alt="Trialwise"></a>
+<link rel="stylesheet" href="../patient-actions.css"><body id="guided"><header class="site-head" id="top"><div class="site-bar"><a class="brand" href="../"><img src="../trialwise.svg" width="438" height="100" alt="Trialwise"></a>
       <nav aria-label="Main"><a href="../">Home</a><a href="../cancer-clinical-trials/#research-tracker">Research</a><a href="../concierge/">Concierge</a></nav>
       <a class="quiz-link" href="../my-trials/#resume">Saved trials <span aria-hidden="true">→</span></a>
     </div></header><script defer src="../patient-nav.js"></script>
@@ -13,6 +13,7 @@
   <div class="layout" hidden>
     <form autocomplete="off">
       <div class="row"><h2>Your search</h2><button type="reset" class="text">Clear all</button></div>
+      <div id="guide-heading" hidden><small></small><h2 id="guide-question" tabindex="-1"></h2></div>
       <label for="cancer">Cancer type</label>
       <select id="cancer"><option value="">All cancer types</option></select>
       <label for="state">State or territory</label>
@@ -29,8 +30,13 @@
       </select>
       <label class="check"><input type="checkbox" id="recruiting">Only show studies listed as recruiting</label>
       <div id="deeper" hidden></div>
+      <div id="guide-nav" hidden>
+        <button class="primary" id="guide-next" type="button">Next →</button>
+        <div class="row"><button class="text" id="guide-back" type="button">← Back</button>
+        <button class="text" id="guide-skip" type="button">See studies now</button></div>
+      </div>
       <button class="primary" id="jump">View results</button>
-      <small>Your filters stay on this page. No sign-in needed.</small>
+      <small>Your choices stay on this page. No sign-in needed.</small>
     </form>
     <section aria-labelledby="count">
       <div class="row"><h2 id="count" tabindex="-1" aria-live="polite"></h2><button id="edit" class="text">Edit search</button></div>

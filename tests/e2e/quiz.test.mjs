@@ -16,7 +16,8 @@ test("The finder uses published studies, filters sites locally and recovers from
   }
   await p.selectOption('#cancer',{label:'Breast cancer'});
   await p.selectOption('#state','NSW');
-  assert.match(await p.innerText('article'),/ROSALIE/);
+  assert.match(await p.innerText('article'),/Is radiation needed after breast surgery/);
+  assert.match(await p.textContent('article'),/ROSALIE/);
   assert.doesNotMatch(await p.innerText('.places'),/VIC/);
   await p.check('#recruiting');
   await p.waitForSelector('.registry');
@@ -76,6 +77,10 @@ test("All 16 cancer guides work on mobile and open the correct study finder",asy
    await p.getByRole('button',{name:'Show studies'}).click();
    const expected=await p.evaluate(async slug=>(await (await fetch('../study-index.json')).json()).studies.filter(r=>r.slug===slug).map(r=>r.sourceURL),slug);
    assert.equal(expected.length,2);
+   assert.deepEqual(await p.locator('.exampleTrial h3').allTextContents(),
+    await p.locator('.tw-finder article > strong').allTextContents());
+   assert.equal(await p.locator('.exampleTrial .brief-points li').count(),4);
+   assert.equal(await p.locator('.exampleTrial .study-reference:not([open])').count(),2);
    assert.deepEqual(await p.locator('.tw-finder article a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),expected);
    assert.ok(await p.locator('.tw-finder').evaluate(d=>d.scrollWidth<=d.clientWidth+1));
    await p.keyboard.press('Escape');

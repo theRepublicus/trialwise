@@ -1,230 +1,294 @@
 // Public reading aids keyed to the original records in study-index.json.
-// Two summary bullets, two selected criteria and one question. Never used to filter.
+// Two summary bullets, two selected criteria and a question, followed by the patient title and original detail.
 ;(() => {
  const briefs = {
   "ACTRN12619001735145": [
-    "Adds a specialised PET scan to an MRI.",
-    "Tests whether this helps plan radiotherapy and tell tumour growth from treatment effects.",
-    "Adults with newly diagnosed glioblastoma confirmed after surgery.",
-    "The team checks plans for chemotherapy and radiotherapy.",
-    "When would I need the extra scans?"
+    "Adds a second type of brain scan (PET) to an MRI scan.",
+    "Tests if this helps plan radiation treatment and tell tumour growth from changes caused by treatment.",
+    "Adults whose surgery confirmed a new diagnosis of glioblastoma, a type of brain cancer.",
+    "The team checks plans for chemotherapy and radiation treatment.",
+    "When would I need the extra scans?",
+    "Extra scans to plan treatment for a brain tumour",
+    "Adds a specialised PET scan to an MRI. Tests whether this helps plan radiotherapy and tell tumour growth from treatment effects."
   ],
   "ACTRN12623000096651": [
-    "Uses tumour tests to guide treatment for glioma that has come back.",
-    "Checks whether the tumour stays stable for six months.",
-    "Adults with an IDH mutation in the glioma.",
-    "The original tumour grade and evidence of recurrence matter. The record describes grade 2 or 3 at diagnosis.",
-    "Can you review my original pathology report and latest scan?"
+    "Uses tests on a brain tumour called a glioma to help choose treatment.",
+    "Checks whether the tumour is stable after six months.",
+    "Adults whose glioma has a gene change called an IDH mutation.",
+    "The team checks that the tumour was grade 2 or 3 at diagnosis and has come back.",
+    "Can you check my first tumour report and latest scan?",
+    "Choosing treatment when a glioma comes back",
+    "Uses tumour tests to guide treatment for glioma that has come back. Checks whether the tumour stays stable for six months."
   ],
   "NCT05866458": [
-    "Studies whether some women can safely avoid breast radiotherapy.",
-    "Follows women after chemotherapy and surgery.",
-    "Women aged 18 or over with cancer limited to the breast at diagnosis.",
-    "At least eight weeks of chemotherapy before surgery, with no invasive cancer left in the breast at surgery.",
-    "Does my surgery report meet the study requirements?"
+    "Studies whether some women can safely go without radiation treatment.",
+    "Follows women who had chemotherapy before breast surgery.",
+    "Women aged 18 or older whose cancer was only in the breast at diagnosis.",
+    "At least eight weeks of chemotherapy before surgery. Surgery must show no invasive cancer left in the breast.",
+    "What does my surgery report need to show?",
+    "Is radiation needed after breast surgery?",
+    "Studies whether some women can safely avoid breast radiotherapy. Follows women after chemotherapy and surgery."
   ],
   "NCT07413939": [
-    "Compares RO7771950 with tucatinib for advanced breast cancer.",
-    "All groups also receive trastuzumab and capecitabine.",
+    "Compares two medicines for breast cancer that tests positive for HER2.",
+    "Everyone also takes the same two other cancer medicines.",
     "HER2-positive breast cancer that has spread or cannot be removed by surgery.",
-    "The team checks HER2 in a central lab and reviews previous HER2 treatment for advanced disease.",
-    "Which HER2 reports and treatment dates should I bring?"
+    "The study lab checks the HER2 result. The team reviews earlier HER2 treatment for advanced cancer.",
+    "Which test results and treatment dates should I bring?",
+    "Comparing medicines for advanced breast cancer",
+    "Compares RO7771950 with tucatinib for advanced breast cancer. All groups also receive trastuzumab and capecitabine."
   ],
   "NCT07135882": [
-    "Tests radiotherapy to the original lung tumour before drug treatment.",
-    "Compares this with starting drug treatment alone.",
-    "Newly diagnosed stage IV non-small cell lung cancer that cannot be cured with surgery or radiotherapy.",
-    "The tumour must be suitable for radiotherapy. Gene changes and plans for targeted treatment can affect entry.",
-    "How do my gene results and planned treatment affect the study rules?"
+    "Tests giving radiation to the original lung tumour first.",
+    "Compares this with starting medicines alone.",
+    "Newly diagnosed stage 4 non-small cell lung cancer that surgery or radiation cannot cure.",
+    "The tumour must be suitable for radiation. Gene changes and plans for targeted treatment can affect who can join.",
+    "How do my gene tests and treatment plans affect the study rules?",
+    "Radiation before medicines for lung cancer",
+    "Tests radiotherapy to the original lung tumour before drug treatment. Compares this with starting drug treatment alone."
   ],
   "NCT07222566": [
-    "Compares two first treatments for advanced lung cancer.",
-    "Both use chemotherapy, with either PF-08634404 or pembrolizumab.",
-    "Adults with stage IIIB, IIIC or IV non-small cell lung cancer. Surgery and radiotherapy options matter.",
-    "The team needs a PD-L1 result. Some gene changes, including EGFR and ALK changes, can rule out participation.",
-    "Which gene and PD-L1 test reports should I bring?"
+    "Compares two ways to start treatment.",
+    "Both groups get chemotherapy, each with a different extra medicine.",
+    "Adults with stage IIIB, IIIC or IV non-small cell lung cancer. The team checks surgery and radiation options.",
+    "The team needs a test result called PD-L1. Some gene changes, including EGFR and ALK changes, can rule out joining.",
+    "Which gene and PD-L1 test reports should I bring?",
+    "Choosing a first treatment for advanced lung cancer",
+    "Compares two first treatments for advanced lung cancer. Both use chemotherapy, with either PF-08634404 or pembrolizumab."
   ],
   "NCT06163820": [
-    "Tests two immunotherapy medicines with bevacizumab and focused radiotherapy.",
-    "Checks safety and how melanoma in the brain responds.",
-    "Adults with melanoma that has spread to the brain.",
-    "The team checks symptoms, steroid needs and earlier treatment.",
-    "Which brain scans and medication details should I bring?"
+    "Combines focused radiation with three medicines, including two that help the immune system fight cancer.",
+    "Checks side effects and how the melanoma in the brain responds.",
+    "Adults whose melanoma has spread to the brain.",
+    "The team checks symptoms, the need for steroids and previous treatment.",
+    "Which brain scans and medicine details should I bring?",
+    "Treating melanoma that has spread to the brain",
+    "Tests two immunotherapy medicines with bevacizumab and focused radiotherapy. Checks safety and how melanoma in the brain responds."
   ],
   "NCT07070232": [
-    "Tests BNT326 alone or with another medicine.",
-    "Looks at safety and early signs of benefit in different cancer groups.",
-    "The melanoma group is for advanced disease that can be measured.",
-    "Group 1A checks previous PD-1 or PD-L1 treatment. A BRAF mutation can affect which prior treatments are required.",
-    "Which melanoma group is open and what prior treatment does it require?"
+    "Tests a medicine on its own or with another medicine.",
+    "Checks safety and looks for early signs that it helps.",
+    "The melanoma group is for advanced cancer that the team can measure.",
+    "Group 1A checks earlier PD-1 or PD-L1 treatment. A BRAF gene change can affect which past treatments are needed.",
+    "Which melanoma group is open and what treatment must I have had?",
+    "Testing a medicine for advanced melanoma",
+    "Tests BNT326 alone or with another medicine. Looks at safety and early signs of benefit in different cancer groups."
   ],
   "ANZUP 2102": [
-    "Tests whether genetic information helps guide prostate cancer decisions.",
-    "Looks at when to keep monitoring and when to start treatment.",
-    "Prostate cancer that has not spread beyond the prostate.",
-    "The team checks for favourable intermediate risk and whether active surveillance is an option.",
-    "Can you confirm my risk group and explain the monitoring visits?"
+    "Tests whether information from genes can help guide this decision.",
+    "Looks at when to keep watching the cancer and when to start treatment.",
+    "Cancer that has stayed inside the prostate.",
+    "The team checks for a risk level called “favourable intermediate” and whether regular checks without immediate treatment are an option.",
+    "What is my risk level and how often would I need checks?",
+    "When to start treatment for prostate cancer",
+    "Tests whether genetic information helps guide prostate cancer decisions. Looks at when to keep monitoring and when to start treatment."
   ],
   "ANZUP 2205": [
-    "Tests adding opaganib to darolutamide for prostate cancer.",
-    "The comparison group takes darolutamide with a placebo.",
-    "Prostate cancer that has spread and is growing despite low testosterone.",
-    "The study looks for a particular pattern of fats in the blood.",
-    "Where is the study blood test done?"
+    "Everyone takes the same prostate cancer medicine.",
+    "Compares adding a second medicine with adding a lookalike that has no active drug.",
+    "Prostate cancer that has spread and is growing despite low testosterone levels.",
+    "The study checks for a particular pattern of fats in the blood.",
+    "Where can I have the study blood test?",
+    "Adding a medicine for prostate cancer that is still growing",
+    "Tests adding opaganib to darolutamide for prostate cancer. The comparison group takes darolutamide with a placebo."
   ],
   "NCT07659795": [
-    "Tests a tablet called VS-7375 that targets KRAS G12D.",
-    "Some groups also receive antibody treatment or chemotherapy.",
+    "Tests a tablet that targets a change in the cancer called KRAS G12D.",
+    "Some groups also get antibody treatment or chemotherapy.",
     "Bowel cancer that has spread and can be measured.",
-    "Testing must show KRAS G12D. The study group depends on previous treatment.",
-    "Can you confirm the exact KRAS change and whether tissue is available?"
+    "A test must show KRAS G12D. Earlier treatment affects which group the team considers.",
+    "Does my report show this exact change and is a tumour sample available?",
+    "A tablet for bowel cancer with a specific gene change",
+    "Tests a tablet called VS-7375 that targets KRAS G12D. Some groups also receive antibody treatment or chemotherapy."
   ],
   "NCT07221357": [
-    "Compares pumitamig with bevacizumab for advanced bowel cancer.",
-    "Both groups receive chemotherapy.",
-    "Bowel cancer that has returned or spread and cannot be cured by surgery. Previous treatment matters.",
-    "The record specifies no known BRAF V600E mutation, dMMR or MSI-high cancer.",
-    "Can we check my BRAF, MMR and MSI results against the study rules?"
+    "Compares two medicines for advanced bowel cancer.",
+    "Both groups get chemotherapy with one of the two medicines.",
+    "Bowel cancer that has come back or spread and cannot be cured by surgery. Earlier treatment matters.",
+    "The study requires no known BRAF V600E gene change, dMMR or MSI-high result.",
+    "Can we check my tumour test results against these rules?",
+    "Adding different medicines to chemotherapy for bowel cancer",
+    "Compares pumitamig with bevacizumab for advanced bowel cancer. Both groups receive chemotherapy."
   ],
   "NCT06330064": [
-    "Tests a medicine called ifinatamab deruxtecan in several cancers.",
-    "Tracks tumour response and side effects in separate groups.",
-    "The cervical cancer group includes cancer that cannot be removed by surgery or has spread.",
-    "The team checks previous drug treatment and whether a tumour sample is available.",
-    "Is the cervical cancer group open at this hospital?"
+    "Tests the same medicine in several types of cancer.",
+    "Tracks side effects and how tumours respond in each group.",
+    "The cervical cancer group includes cancer that has spread or cannot be removed by surgery.",
+    "The team checks earlier medicines and whether a tumour sample is available.",
+    "Is the cervical cancer group open at this hospital?",
+    "A medicine for cervical cancer that has spread or cannot be removed",
+    "Tests a medicine called ifinatamab deruxtecan in several cancers. Tracks tumour response and side effects in separate groups."
   ],
   "NCT03635567": [
-    "Compared chemotherapy with and without pembrolizumab.",
-    "Studied cervical cancer that persisted, returned or spread.",
-    "The study included specific types of cervical cancer that could not be cured with local treatment.",
-    "Previous chemotherapy and the reason it was given mattered.",
-    "Are there newer studies for this type of cervical cancer?"
+    "Compared adding a medicine to chemotherapy with adding a lookalike without an active drug.",
+    "Studied cancer that did not go away, came back or spread.",
+    "Certain types of cervical cancer that treatment to the affected area could not cure.",
+    "The team checked past chemotherapy and why it was given.",
+    "Are there newer studies for this type of cervical cancer?",
+    "Adding a medicine to chemotherapy for cervical cancer",
+    "Compared chemotherapy with and without pembrolizumab. Studied cervical cancer that persisted, returned or spread."
   ],
   "NCT07489495": [
-    "Tests a combination of zanzalintinib and belzutifan.",
-    "Compares it with belzutifan plus a placebo to see how long the cancer stays controlled.",
-    "Advanced kidney cancer with a clear cell component that cannot be removed by surgery.",
-    "The number and type of earlier treatments matter, including prior PD-1 or PD-L1 therapy.",
-    "Which earlier treatments count towards the study limit?"
+    "Compares adding a second medicine with adding a lookalike that has no active drug.",
+    "Checks how long the cancer stays under control.",
+    "Advanced kidney cancer that includes clear cell cancer and cannot be removed by surgery.",
+    "The team checks how many treatments you have had and which ones, including PD-1 or PD-L1 medicines.",
+    "Which earlier treatments count towards the study limit?",
+    "Combining medicines for advanced kidney cancer",
+    "Tests a combination of zanzalintinib and belzutifan. Compares it with belzutifan plus a placebo to see how long the cancer stays controlled."
   ],
   "ANZUP 1606": [
-    "Studied immunotherapy after kidney cancer surgery.",
-    "Compared monitoring alone with durvalumab alone or with tremelimumab.",
-    "Kidney cancer had been removed by surgery.",
-    "The study focused on people at intermediate or high risk of the cancer returning.",
-    "Are there other studies after kidney cancer surgery?"
+    "Studied medicines that help the immune system fight cancer.",
+    "Compared regular checks alone with taking one or two medicines.",
+    "People whose kidney cancer had been removed by surgery.",
+    "The study focused on people with a medium or high risk of the cancer coming back.",
+    "Are other studies open after kidney cancer surgery?",
+    "Treatment after kidney cancer surgery",
+    "Studied immunotherapy after kidney cancer surgery. Compared monitoring alone with durvalumab alone or with tremelimumab."
   ],
   "ACTRN12623000900617": [
-    "Studies how treatment can be adjusted for acute myeloid leukaemia (AML).",
-    "Looks at whether changes during treatment can help remission last longer.",
-    "The team checks the exact leukaemia diagnosis and trial registration requirements.",
-    "The study focuses on people starting azacitidine and venetoclax.",
-    "When would I need to be assessed in relation to my first treatment?"
+    "Studies changes to treatment for acute myeloid leukaemia (AML).",
+    "Tests whether these changes help remission last longer after signs of leukaemia have reduced or gone away.",
+    "The team checks the exact type of leukaemia and the rules for joining.",
+    "The study focuses on people starting two medicines called azacitidine and venetoclax.",
+    "When do I need to see the study team before starting treatment?",
+    "Adjusting the first treatment for leukaemia",
+    "Studies how treatment can be adjusted for acute myeloid leukaemia (AML). Looks at whether changes during treatment can help remission last longer."
   ],
   "ACTRN12625000824460": [
-    "Tests a medicine called PHI-101 after treatment for acute myeloid leukaemia.",
-    "Uses sensitive tests to track small amounts of remaining disease.",
-    "This group focuses on leukaemia with an FLT3 gene change and signs of remaining disease.",
-    "The wider INTERCEPT study rules also apply, including kidney and liver checks.",
-    "Which FLT3 and residual disease test results do you need?"
+    "Tests a medicine after treatment for acute myeloid leukaemia.",
+    "Uses tests that can find tiny amounts of leukaemia still present.",
+    "This group is for people with an FLT3 gene change and signs of leukaemia still present.",
+    "The wider study also has rules for joining, including kidney and liver checks.",
+    "Which tests for FLT3 and remaining leukaemia do you need?",
+    "When tests still show leukaemia after treatment",
+    "Tests a medicine called PHI-101 after treatment for acute myeloid leukaemia. Uses sensitive tests to track small amounts of remaining disease."
   ],
   "ACTRN12621001444875": [
-    "Tests focused radiotherapy for early liver cancer.",
-    "Compares it with treatments that destroy the tumour or reach it through an artery.",
+    "Tests radiation aimed at the liver tumour.",
+    "Compares it with treatments that destroy the tumour or reach it through a blood vessel called an artery.",
     "A single new liver tumour called hepatocellular carcinoma (HCC).",
-    "The team checks tumour size, stage and any history of liver cancer.",
-    "Which scan will you use to check the size and stage?"
+    "The team checks tumour size, cancer stage and any past liver cancer.",
+    "Which scan shows the size and stage?",
+    "Focused radiation for early liver cancer",
+    "Tests focused radiotherapy for early liver cancer. Compares it with treatments that destroy the tumour or reach it through an artery."
   ],
   "ACTRN12623000762651": [
-    "Follows changes in blood samples around liver cancer treatment.",
-    "Looks for signs that might help predict whether cancer will return.",
-    "Adults receiving treatment for hepatocellular carcinoma (HCC).",
-    "The type and timing of treatment determined which samples were needed.",
-    "Are other blood sample studies open after liver cancer treatment?"
+    "Tracked changes in blood samples around the time of treatment.",
+    "Looked for signs that might help predict whether cancer would come back.",
+    "Adults having treatment for a type of liver cancer called hepatocellular carcinoma (HCC).",
+    "The samples needed depended on the treatment and when it was given.",
+    "Are other blood test studies open after liver cancer treatment?",
+    "Blood tests to study whether liver cancer comes back",
+    "Follows changes in blood samples around liver cancer treatment. Looks for signs that might help predict whether cancer will return."
   ],
   "NCT07082803": [
-    "Tests TLN-121 alone or with other medicines for lymphoma.",
+    "Tests a medicine on its own or with other medicines.",
     "Checks safety and whether the lymphoma shrinks.",
-    "Certain types of non-Hodgkin lymphoma that returned or resisted treatment.",
-    "The team checks whether disease can be measured and which treatments were tried.",
-    "Does the study include my lymphoma subtype?"
+    "Certain types of non-Hodgkin lymphoma that came back or resisted treatment.",
+    "The team checks whether the lymphoma can be measured and which treatments you have tried.",
+    "Does the study include my type of lymphoma?",
+    "A medicine for lymphoma that came back or resisted treatment",
+    "Tests TLN-121 alone or with other medicines for lymphoma. Checks safety and whether the lymphoma shrinks."
   ],
   "NCT05421663": [
-    "Studies CAR T-cell therapy for B-cell lymphoma.",
-    "Researchers change immune cells to recognise two targets on lymphoma cells.",
-    "Adults with selected B-cell lymphomas.",
-    "Tumour testing needed to show CD19, CD20 or both. The specific study group also mattered.",
-    "Are other studies open for my lymphoma type and test results?"
+    "Studied a treatment called CAR T-cell therapy for B-cell lymphoma.",
+    "Researchers changed immune cells to recognise two targets on lymphoma cells.",
+    "Adults with certain types of B-cell lymphoma.",
+    "Tests had to show CD19, CD20 or both on the tumour. Rules also depended on the study group.",
+    "Are other studies open for my lymphoma type and test results?",
+    "Helping immune cells recognise lymphoma",
+    "Studies CAR T-cell therapy for B-cell lymphoma. Researchers change immune cells to recognise two targets on lymphoma cells."
   ],
   "NCT06297226": [
-    "Tests a CAR T-cell treatment made from a person’s immune cells.",
-    "Checks side effects and how often myeloma responds.",
-    "Multiple myeloma that has returned or stopped responding to treatment.",
-    "Several previous treatments are required. The team checks the drug types, including treatment targeting BCMA.",
-    "Can we review my treatment list against the study requirements?"
+    "Tests a treatment made from your immune cells, called CAR T-cell therapy.",
+    "Checks side effects and how often the myeloma responds.",
+    "Multiple myeloma that came back or stopped responding to treatment.",
+    "Several past treatments are needed. The team checks which medicines you had, including any targeting BCMA.",
+    "Can we check my list of past treatments together?",
+    "Using your own immune cells to treat myeloma",
+    "Tests a CAR T-cell treatment made from a person’s immune cells. Checks side effects and how often myeloma responds."
   ],
   "ACTRN12620000291987": [
-    "Compared lenalidomide alone with lenalidomide plus selinexor.",
-    "Studied ongoing treatment after a stem cell transplant.",
-    "Newly diagnosed multiple myeloma.",
-    "The study was for people suitable for a transplant using their own stem cells.",
-    "Are any other maintenance studies open after transplant?"
+    "Compared taking one medicine with taking two.",
+    "Studied treatment after a stem cell transplant.",
+    "People with newly diagnosed multiple myeloma.",
+    "They needed to be able to have a transplant using their own stem cells.",
+    "Are any studies open for ongoing treatment after a transplant?",
+    "Ongoing treatment after a transplant for myeloma",
+    "Compared lenalidomide alone with lenalidomide plus selinexor. Studied ongoing treatment after a stem cell transplant."
   ],
   "NCT07213804": [
-    "Tests sofetabart mipitecan after platinum chemotherapy.",
-    "The comparison treatment depends on when the cancer returned.",
-    "Selected high-grade serous or endometrioid cancers of the ovary, fallopian tube or abdominal lining.",
-    "The timing of recurrence and BRCA rules vary by group. Part C has a BRCA exclusion.",
-    "Which group applies to my treatment dates and BRCA report?"
+    "Tests a medicine after a type of chemotherapy called platinum chemotherapy.",
+    "The treatment it is compared with depends on when the cancer came back.",
+    "Cancer of the ovary, fallopian tube or lining of the abdomen. The report must show one of the high-grade serous or endometrioid types the study covers.",
+    "Groups have different rules about when cancer came back and BRCA test results. Some BRCA results can rule out joining Part C.",
+    "How do my treatment dates and BRCA report affect which group to ask about?",
+    "Treatment after chemotherapy for ovarian cancer",
+    "Tests sofetabart mipitecan after platinum chemotherapy. The comparison treatment depends on when the cancer returned."
   ],
   "NCT06682988": [
-    "Compares two schedules for mirvetuximab.",
+    "Compares two ways of giving the same medicine.",
     "Tests smaller doses every two weeks against a dose every three weeks.",
-    "Platinum-resistant high-grade serous cancer of the ovary, fallopian tube or abdominal lining.",
-    "Tumour testing must show high levels of folate receptor alpha (FRα).",
-    "Can the team use my existing tumour sample for the FRα test?"
+    "High-grade serous cancer of the ovary, fallopian tube or lining of the abdomen that resists platinum chemotherapy.",
+    "Tumour tests must show high levels of a protein called folate receptor alpha (FRα).",
+    "Can you use my existing tumour sample for the FRα test?",
+    "How often to give an ovarian cancer medicine",
+    "Compares two schedules for mirvetuximab. Tests smaller doses every two weeks against a dose every three weeks."
   ],
   "NCT06673017": [
-    "Tests PTM-101 alongside chemotherapy for pancreatic cancer.",
+    "Tests an extra medicine alongside chemotherapy.",
     "Looks for a dose that can be given safely.",
-    "Previously untreated pancreatic ductal adenocarcinoma (PDAC).",
-    "The tumour must be difficult to remove or locally advanced. Scans help the team assess this.",
-    "Which scans should the surgical team review?"
+    "A type of pancreatic cancer called pancreatic ductal adenocarcinoma (PDAC) that has not been treated.",
+    "Scans help the team check if the tumour is hard to remove or has grown into nearby areas.",
+    "Which scans should the surgery team review?",
+    "Finding a dose to use with chemotherapy for pancreatic cancer",
+    "Tests PTM-101 alongside chemotherapy for pancreatic cancer. Looks for a dose that can be given safely."
   ],
   "NCT07555587": [
-    "Plans to test NRT6008 alongside chemotherapy.",
-    "Will check safety and early signs of benefit.",
-    "Pancreatic ductal adenocarcinoma confirmed by a tissue or cell test.",
-    "The cancer must be locally advanced and considered unsuitable for surgery.",
-    "When will the local team know whether screening can start?"
+    "Plans to test an extra medicine with chemotherapy.",
+    "Will check safety and look for early signs that it helps.",
+    "A tissue or cell test must show pancreatic ductal adenocarcinoma, a type of pancreatic cancer.",
+    "The cancer must be locally advanced and the team must consider surgery unsuitable.",
+    "When will the hospital know if it can start checking who can join?",
+    "Testing a combination when pancreatic cancer surgery is not an option",
+    "Plans to test NRT6008 alongside chemotherapy. Will check safety and early signs of benefit."
   ],
   "ACTRN12621000901808": [
-    "Tests pembrolizumab before surgery for skin cancer.",
-    "Looks at whether less surgery or radiotherapy may be needed.",
-    "Locally advanced cutaneous squamous cell carcinoma (cSCC) that can be removed by surgery.",
-    "The team checks whether radiotherapy would normally be needed after surgery.",
-    "When would the team need to review my planned surgery?"
+    "Tests a medicine that helps the immune system fight cancer before surgery.",
+    "Looks at whether people might need less surgery or radiation treatment.",
+    "A locally advanced skin cancer called cutaneous squamous cell carcinoma that can be removed by surgery.",
+    "The team checks if radiation treatment (radiotherapy) would usually be needed after surgery.",
+    "When should the team review my surgery plans?",
+    "A medicine before skin cancer surgery",
+    "Tests pembrolizumab before surgery for skin cancer. Looks at whether less surgery or radiotherapy may be needed."
   ],
   "ACTRN12625000197437": [
-    "Plans to study cemiplimab for skin cancer that has spread along large nerves.",
+    "Plans to give a medicine every three weeks for skin cancer of the head or neck.",
     "Scans will track changes during treatment.",
-    "Stage III or IV cutaneous squamous cell carcinoma of the head or neck.",
-    "The team checks symptoms or scans for spread along named nerves.",
-    "Which local hospital will review scans when screening starts?"
+    "Stage 3 or 4 skin cancer of the head or neck called cutaneous squamous cell carcinoma.",
+    "The team checks symptoms or scans for signs of spread along specific nerves.",
+    "Which hospital will check my scans when the study starts?",
+    "Skin cancer that has spread along large nerves",
+    "Plans to study cemiplimab for skin cancer that has spread along large nerves. Scans will track changes during treatment."
   ],
   "NCT06731478": [
-    "Compares first treatments for advanced stomach cancer.",
-    "Tests trastuzumab deruxtecan combinations against a trastuzumab combination.",
-    "HER2-positive stomach cancer or cancer where the food pipe meets the stomach, which cannot be removed or has spread.",
-    "The team checks prior treatment for advanced disease and arranges HER2 and PD-L1 testing.",
-    "Can the study lab use my existing biopsy sample?"
+    "Compares two medicines given with chemotherapy for cancer that tests positive for HER2.",
+    "Both groups may also get another medicine.",
+    "HER2-positive cancer in the stomach or where the food pipe meets it. It must have spread or be a cancer that surgery cannot remove.",
+    "The team checks earlier treatment for advanced cancer and arranges HER2 and PD-L1 tests.",
+    "Can the study lab use my existing tissue sample?",
+    "Comparing first treatments for advanced stomach cancer",
+    "Compares first treatments for advanced stomach cancer. Tests trastuzumab deruxtecan combinations against a trastuzumab combination."
   ],
   "NCT06921837": [
-    "Tests a medicine called BDC-4182 on its own.",
-    "Checks side effects and looks for a dose for further research.",
-    "Stomach or gastro-oesophageal cancer that has spread or cannot be removed.",
-    "The team checks measurable disease and previous standard treatment or difficulty tolerating it.",
-    "Which treatment records and tumour tests do you need?"
+    "Tests a medicine on its own and checks side effects.",
+    "Looks for a dose to use in future studies.",
+    "Cancer of the stomach or where it meets the food pipe that has spread or cannot be removed.",
+    "The team checks if the cancer can be measured and asks about past standard treatment or trouble tolerating it.",
+    "Which treatment records and tumour tests do you need?",
+    "Finding a dose for a stomach cancer medicine",
+    "Tests a medicine called BDC-4182 on its own. Checks side effects and looks for a dose for further research."
   ]
 }
  function add(parent, tag, value, css='') {
@@ -239,6 +303,8 @@
    for(const item of items) add(list,'li',item)
  }
  window.studyBrief = {
+   title(study) { return briefs[study.id]?.[5] || study.name },
+   overview(study) { return briefs[study.id]?.slice(0,2).join(' ') || study.summary },
    summary(parent, study) {
      const row=briefs[study.id]
      if(row) bullets(parent,row.slice(0,2),'plain-summary brief-points')
@@ -249,21 +315,25 @@
      if(!row) return
      const panel=add(parent,fold?'details':'div','','brief-panel')
      if(fold) {
-       const toggle=add(panel,'summary','Eligibility & next steps')
-       toggle.setAttribute('aria-label','Eligibility & next steps for '+study.name)
+       const toggle=add(panel,'summary','Who might join and what to do next')
+       toggle.setAttribute('aria-label','Who might join and what to do next for '+row[5])
      }
      const closed=['Completed','Stopped early','Active, not recruiting','In follow-up, not recruiting'].includes(study.studyStatus)
      const planned=study.studyStatus==='Not yet recruiting'
-     add(panel,'h4',closed?'Who the study was for':'Eligibility criteria')
+     add(panel,'h4',closed?'Who the study was for':'Who might join?')
      bullets(panel,row.slice(2,4),'brief-points')
-     add(panel,'small',closed?'Selected criteria only. This study is closed to new participants.':'These are some of the criteria. Only the study team can confirm eligibility.')
+     add(panel,'small',closed?'This study has stopped taking new people. Only some rules are shown.':'Other rules apply. Only the study team can confirm if you can join.')
      add(panel,'h4','Next steps')
      const first=closed?'Ask your care team about similar studies that are open.':
-       planned?'Ask your care team to check for a start date. Recruitment has not started.':
-       'Ask your care team to check whether your local hospital is accepting people for this study group.'
+       planned?'Ask your team when the study might open. It has not started taking people yet.':
+       'Ask your care team if your hospital is accepting people for this study group.'
      const list=add(panel,'ol','','brief-points')
      add(list,'li',first)
-     add(list,'li','Quote '+study.id+' and ask “'+row[4]+'”')
+     add(list,'li','Give your team the study number '+study.id+' and ask “'+row[4]+'”')
+     const reference=add(panel,'details','','study-reference')
+     add(reference,'summary','Study name and details for your doctor')
+     add(reference,'strong',study.name)
+     add(reference,'p',row[6])
    }
  }
 })()

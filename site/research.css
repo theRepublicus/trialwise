@@ -49,3 +49,8 @@
 .focus .paper-context a{text-decoration:underline;text-underline-offset:3px}
 .focus .paper-context p:last-child{padding-bottom:16px}
 .focus .paper-context :target{scroll-margin-top:12rem}
+
+.exampleTrial .brief-points{list-style:disc;padding-left:1.25em;margin:8px 0}
+.exampleTrial .brief-points li{border:0;padding:4px 0}
+.exampleTrial .study-reference{margin-bottom:14px;overflow-wrap:anywhere}
+.exampleTrial .study-reference summary{color:#843452;cursor:pointer;font-weight:600;padding:12px 0}

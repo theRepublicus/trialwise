@@ -19,7 +19,11 @@ test('Guide logo, finder, primary navigation and footer tools fit small phones a
       }
     }
     await p.locator('header .quiz-link').click()
-    assert.equal(p.url(), BASE+'find-trials/')
+    assert.equal(p.url(), BASE+'find-trials/#guided')
+    await p.locator("#guide-next").waitFor()
+    assert.ok(await p.locator('#results').isHidden())
+    assert.ok(await p.locator('#cancer').isVisible())
+    await p.locator('#guide-skip').press('Enter')
     await p.locator("#jump").waitFor()
     assert.equal(await p.locator('#cancer option:not(:first-child)').count(),16)
     assert.deepEqual(p.errors, [])
