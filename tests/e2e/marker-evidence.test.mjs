@@ -64,3 +64,39 @@ test('BRAF examples retain registry context independently of the summary filter'
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('MSI-high and dMMR each lead to one ROSETTA record with the registry wording',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry,hash:'#observatory',signedIn:false,viewport:{width:320,height:740},reducedMotion:'reduce'})
+  await p.waitForSelector('#chooser')
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  await p.press('#markers summary','Enter')
+  const card=p.locator('#marker-nct07221357')
+  for(const term of ['MSI-high','dMMR']){
+   await p.selectOption('#marker',term)
+   assert.equal(await p.locator('#choices article').count(),1)
+   const link=p.locator('#choices a[href="#marker-nct07221357"]')
+   assert.ok((await link.innerText()).includes(term))
+   await link.press('Enter')
+   await card.waitFor()
+   assert.match(await card.innerText(),/no known dMMR or MSI-high \(MSI-H\)/)
+   assert.equal(await p.locator('#marker-evidence article').count(),4)
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+   await p.press('#marker-evidence summary','Enter')
+  }
+  await p.press('#clear-choices','Enter')
+  assert.equal(await p.locator('#choices a[href="#marker-nct07221357"]').count(),0)
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  await p.context().route('**/study-index.json',route=>route.abort())
+  await p.goto(p.url().split('#')[0]+'#msi-mmr')
+  await p.reload()
+  await p.waitForSelector('#fallback')
+  assert.ok(await p.isVisible('#msi-mmr'))
+  assert.match(await p.innerText('#msi-mmr'),/microsatellite instability-high/)
+  assert.equal(await p.locator('#msi-mmr a').getAttribute('href'),await card.locator('a[rel=noreferrer]').getAttribute('href'))
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})

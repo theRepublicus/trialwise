@@ -16,7 +16,15 @@ class MarkerEvidence(unittest.TestCase):
         studies = {s['id']: s for s in json.loads((SITE / 'study-index.json').read_text())['studies']}
         with (SITE / report / 'marker-evidence.csv').open(newline='') as f:
             rows = list(csv.DictReader(f))
+        self.assertEqual(len({r['study_id'] for r in rows}), 4)
+        pair = [r for r in rows if r['term'] in ('MSI-high', 'dMMR')]
+        self.assertEqual({r['study_id'] for r in pair}, {'NCT07221357'})
+        self.assertEqual({r['term_guide'] for r in pair}, {ROOT + report + '#msi-mmr'})
+        self.assertEqual(len({r['reading_context'] for r in pair}), 1)
+        self.assertEqual(len({r['team_question'] for r in pair}), 1)
         expected = {
+            ('NCT07221357', 'MSI-high'): ('24365', 'Key inclusion criteria'),
+            ('NCT07221357', 'dMMR'): ('24365', 'Key inclusion criteria'),
             ('NCT07221357', 'BRAF V600E'): ('24365', 'Key inclusion criteria'),
             ('NCT07070232', 'BRAF'): ('24418', 'Key inclusion criteria'),
             ('NCT07413939', 'HER2'): ('25020', 'Key inclusion criteria'),
@@ -38,7 +46,12 @@ class MarkerEvidence(unittest.TestCase):
             card = source.split('<article id="' + anchor + '"')[1].split('</article>')[0]
             self.assertIn(section, card)
             self.assertIn(r['team_question'], card)
-            if term.startswith('BRAF'):
+            if term in ('MSI-high', 'dMMR'):
+                self.assertIn(r['reading_context'], card)
+                self.assertIn('no known dMMR or MSI-high (MSI-H)', r['reading_context'])
+                self.assertEqual(r['sample_date'], '2026-12-20')
+                self.assertIn(r['term_guide'], (SITE / 'llms.txt').read_text())
+            elif term.startswith('BRAF'):
                 self.assertIn(r['reading_context'], card)
                 self.assertIn(r['example_url'], (SITE / 'llms.txt').read_text())
                 self.assertEqual(r['sample_date'], '2026-12-20')

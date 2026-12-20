@@ -29,13 +29,15 @@
 <p>For a wider search, visit the <a href="https://www.anzctr.org.au/TrialSearch.aspx" rel="noreferrer">Australian New Zealand Clinical Trials Registry</a>.</p>
 </div>
 <details id="marker-evidence">
-<summary>How to read BRAF, HER2, EGFR and ALK in study records</summary>
+<summary>How to read biomarker mentions in four study records</summary>
 <p>Check the full sentence and the study group it applies to. Both BRAF examples appear under the same heading, but one describes a test result and the other discusses previous treatment.</p>
 <div class="marker-cards">
 <article id="marker-nct07221357" tabindex="-1">
 <h3>ROSETTA CRC-203 · bowel cancer</h3>
 <p><a href="https://trialwise.com.au/bowel-cancer-clinical-trials/#marker-braf-v600e">BRAF V600E</a> appears under <strong>Key inclusion criteria</strong>. The wording specifies no known BRAF V600E mutation on local testing. A search for the term still finds this summary.</p>
 <p>Ask the team “Which local test report would you need to check this rule?”</p>
+<p><a href="https://trialwise.com.au/australian-clinical-trials-report/#msi-mmr">MSI-high and dMMR</a> also appear under <strong>Key inclusion criteria</strong>. A separate rule covers both terms. It specifies no known dMMR or MSI-high (MSI-H) bowel cancer based on earlier results from a validated test.</p>
+<p>Ask the team “Which earlier test results should I bring so you can check this rule?”</p>
 <a href="https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24365&amp;isClinicalTrial=True" rel="noreferrer">ANZCTR record ↗</a>
 <a href="https://trialwise.com.au/bowel-cancer-clinical-trials/#nct07221357">Study and hospitals · NCT07221357</a>
 </article>
@@ -61,8 +63,12 @@
 <a href="https://trialwise.com.au/lung-cancer-clinical-trials/#nct07135882">Study and hospitals · NCT07135882</a>
 </article>
 </div>
+<div id="msi-mmr" tabindex="-1">
+<h3>What should I look for in the ROSETTA record?</h3>
+<p>Search for <strong>MSI-H</strong> (microsatellite instability-high) if you saw “MSI-high” in the finder. <strong>dMMR</strong> stands for mismatch repair deficient. The <a href="https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24365&amp;isClinicalTrial=True" rel="noreferrer">ANZCTR record for NCT07221357</a> mentions both in one rule. Read the words “no known” before the terms.</p>
+</div>
 <p>Ask whether the study group is open at your hospital. A mention alone cannot confirm eligibility or a place.</p>
-<small>Four examples from the public finder. Breast and lung cancer examples selected <time datetime="2026-12-19">19 December 2026</time>, bowel cancer and melanoma examples selected <time datetime="2026-12-20">20 December 2026</time>. These examples stay the same when you filter. The separate 26-study map uses a different sample.</small>
+<small>Seven term references across four public finder studies. Count each study ID once. Breast and lung cancer examples selected <time datetime="2026-12-19">19 December 2026</time>, bowel cancer and melanoma examples selected <time datetime="2026-12-20">20 December 2026</time>. These examples stay the same when you filter. The separate 26-study map uses a different sample.</small>
 <a href="marker-evidence.csv" download>Download sources and terms (CSV)</a>
 </details>
 <div class="jump-links"><a href="#map">26-study map</a><a href="#areas">Compare areas</a><a href="#checklist">Appointment checklist</a><a href="#coverage">Study coverage</a></div>
@@ -290,9 +296,9 @@
 <details><summary>Key fields and checksum<span> for Research papers</span></summary><dl><dt>journal_issue_month</dt><dd>Journal issue month. Online publication may differ.</dd><dt>pmid</dt><dd>PubMed identifier.</dd><dt>doi</dt><dd>Digital object identifier of the paper.</dd><dt>pubmed_epub_date</dt><dd>PubMed electronic publication date. Blank if absent.</dd><dt>pubmed_url</dt><dd>Source for identifiers and the PubMed date.</dd><dt>online_date</dt><dd>Online sort date. PubMed first, then journal or Crossref. Blank if unconfirmed.</dd><dt>online_date_source</dt><dd>Source used for the online sort date.</dd><dt>online_date_source_url</dt><dd>Evidence for the online sort date.</dd><dt>first_edition_date</dt><dd>Earlier edition where identified. Excluded from sorting.</dd><dt>first_edition_source_url</dt><dd>Evidence for the earlier edition.</dd><dt>publication_url</dt><dd>Original paper.</dd><dt>date_source_url</dt><dd>Issue date evidence.</dd><dt>guide_url</dt><dd>Plain-language summary.</dd><dt>SHA-256</dt><dd><code>4fe7e6f1f9cf83795187bcff5a00c93c95f0c3c6bdc2f65376817da071033c44</code></dd></dl></details></div>
 <div class="library-item" id="data-library-marker-evidence-csv"><div><strong>Biomarker examples</strong>
 <code class="download-name">marker-evidence.csv</code>
-<div>5 term references across 4 studies</div><small>Examples selected · 19 Dec 2026 to 20 Dec 2026</small></div>
+<div>7 term references across 4 studies</div><small>Examples selected · 19 Dec 2026 to 20 Dec 2026</small></div>
 <a href="marker-evidence.csv" download="marker-evidence.csv" aria-label="Download Biomarker examples (CSV)">CSV ↓</a>
-<details><summary>Key fields and checksum<span> for Biomarker examples</span></summary><dl><dt>study_id</dt><dd>A study may contain several terms.</dd><dt>registry_section</dt><dd>Heading in the registry. Read the full rule for the relevant study group.</dd><dt>reading_context</dt><dd>What to check in the record. A mention alone cannot establish eligibility.</dd><dt>team_question</dt><dd>Question to ask the study team.</dd><dt>example_url</dt><dd>Permanent link to the example.</dd><dt>registry_url</dt><dd>Registry record.</dd><dt>in_summary</dt><dd>Term present in the short summary.</dd><dt>SHA-256</dt><dd><code>507843fedd9e9d3d1222c107d821ba1f643e12f2a84730675ad71a3011711268</code></dd></dl></details></div>
+<details><summary>Key fields and checksum<span> for Biomarker examples</span></summary><dl><dt>study_id</dt><dd>Count each study ID once, even if several terms occur in the same rule.</dd><dt>term</dt><dd>Finder wording. The ROSETTA registry record abbreviates MSI-high as MSI-H.</dd><dt>term_guide</dt><dd>Explanation of the term in a cancer guide or the report.</dd><dt>registry_section</dt><dd>Heading in the registry. Read the full rule for the relevant study group.</dd><dt>reading_context</dt><dd>What to check in the record. A mention alone cannot establish eligibility.</dd><dt>team_question</dt><dd>Question to ask the study team.</dd><dt>example_url</dt><dd>Permanent link to the example.</dd><dt>registry_url</dt><dd>Registry record.</dd><dt>in_summary</dt><dd>Term present in the short summary.</dd><dt>SHA-256</dt><dd><code>75ec3c47137ffb6a705fea8fa9d31c348e9f1320d3e6825845baca5d83933020</code></dd></dl></details></div>
 <div class="library-item" id="data-library-travel-support-csv"><div><strong>Travel assistance</strong>
 <code class="download-name">travel-support.csv</code>
 <div>8 home jurisdictions</div><small>Routes checked · 19 Dec 2026</small></div>

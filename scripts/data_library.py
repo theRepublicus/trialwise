@@ -198,7 +198,9 @@ def catalogue(site):
             'guide_url': 'Plain-language summary.'})
     add(evidence, REPORT+'marker-evidence.csv', 'Biomarker examples', 'term references', None,
         'sample_date', 'Examples selected', {
-            'study_id': 'A study may contain several terms.',
+            'study_id': 'Count each study ID once, even if several terms occur in the same rule.',
+            'term': 'Finder wording. The ROSETTA registry record abbreviates MSI-high as MSI-H.',
+            'term_guide': 'Explanation of the term in a cancer guide or the report.',
             'registry_section': 'Heading in the registry. Read the full rule for the relevant study group.',
             'reading_context': 'What to check in the record. A mention alone cannot establish eligibility.',
             'team_question': 'Question to ask the study team.',

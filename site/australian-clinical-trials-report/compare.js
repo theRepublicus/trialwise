@@ -64,6 +64,9 @@
      add(card,'small',r.cancer+' · '+r.studyStatus)
      add(card,'h3',r.name)
      add(card,'p',r.summary)
+     if(r.id==='NCT07221357'&&['MSI-high','dMMR'].includes(marker.value)){
+       add(card,'a','What “no known” means in this study’s '+marker.value+' rule').href='#marker-nct07221357'
+     }
      const places=sites(r)
      const detail=add(card,'details','')
      add(detail,'summary',places.length===1?places[0].name+' · '+places[0].state:places.length+' listed sites · '+[...new Set(places.map(s=>s.state))].join(', '))
