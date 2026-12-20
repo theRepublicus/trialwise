@@ -118,9 +118,29 @@ fetch('../../study-index.json',{credentials:'omit',referrerPolicy:'no-referrer'}
  }).then(data=>{
   studies=data.studies.filter(t=>t.slug==='breast-cancer'&&Object.hasOwn(groups,t.id))
   if(!studies.length)throw Error()
+  const fallback=el('records')
+  const active=document.activeElement
+  const reading=fallback.contains(active)
+  const position=reading && active.getBoundingClientRect()
   render()
   document.querySelectorAll('form,.bar,#print,#save-info').forEach(part=>part.hidden=false)
-  el('records').hidden=true
+  // A slow response can arrive while someone is tabbing through the source links.
+  // Keep those links in the tab order until the reader chooses to move to search.
+  if(reading){
+   // Update the introduction in place so the guide link itself keeps focus.
+   const intro=fallback.querySelector('p').firstChild
+   if(intro.nodeType===Node.TEXT_NODE)intro.data='Study filters are ready. Open a source below or '
+   const jump=node(fallback,'button','Go to study filters')
+   jump.type='button'
+   jump.onclick=()=>{
+    fallback.hidden=true
+    el('state').focus()
+   }
+   // Compensate for results inserted above the link within this document only.
+   if(position.bottom>0 && position.top<innerHeight){
+    window.scrollBy(0,active.getBoundingClientRect().top-position.top)
+   }
+  }else fallback.hidden=true
   document.body.classList.add('finder-ready')
  }).catch(()=>{
   el('list').replaceChildren()

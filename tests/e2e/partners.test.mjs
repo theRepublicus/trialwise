@@ -76,3 +76,46 @@ test('Study records remain usable when preview scripts or the study index fail',
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('Delayed search keeps the active source in view until the reader chooses filters',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'partners/',hash:'',signedIn:false,viewport:{width:320,height:700}})
+  for(const root of ['partners','embed'])for(const slug of ['sobrave','mbcaction']){
+   let release
+   const gate=new Promise(resolve=>{release=resolve})
+   await p.route('**/study-index.json',async route=>{
+    await gate
+    await route.fallback()
+   })
+   await p.goto(BASE+root+'/'+slug+'/')
+   const links=p.locator('#records a')
+   const i=root==='partners'?0:1
+   await links.first().focus()
+   if(i)await p.keyboard.press('Tab')
+   const active=links.nth(i)
+   const before=await active.boundingBox()
+   const href=await active.getAttribute('href')
+   release()
+   await p.waitForSelector('body.finder-ready')
+   await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))))
+   assert.ok(await active.evaluate(link=>link===document.activeElement))
+   assert.equal(await active.getAttribute('href'),href)
+   assert.match(await p.innerText('#records'),/Study filters are ready/)
+   assert.equal(await p.innerText('#records button'),'Go to study filters')
+   assert.ok(Math.abs((await active.boundingBox()).y-before.y)<2)
+   for(let j=i;j<3;j++)await p.keyboard.press('Tab')
+   assert.ok(await p.locator('#records button').evaluate(btn=>btn===document.activeElement))
+   await p.keyboard.press('Enter')
+   assert.ok(await p.isHidden('#records'))
+   assert.equal(await p.evaluate(()=>document.activeElement.id),'state')
+   await p.keyboard.press('Tab')
+   assert.equal(await p.evaluate(()=>document.activeElement.id),'focus')
+   assert.equal(await p.locator('#list article').count(),slug==='sobrave'?2:1)
+   assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+   await p.unroute('**/study-index.json')
+  }
+  assert.deepEqual(p.errors,[])
+  assert.deepEqual(p.reg.external,[])
+ }finally{await browser.close()}
+})
