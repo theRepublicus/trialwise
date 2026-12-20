@@ -227,3 +227,31 @@ test('Return to the previous second area without losing the first area or catego
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('Hospital spelling example links a failed acronym search to both original labels',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#map',signedIn:false,viewport:{width:320,height:740}})
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  for(const [name,n] of [["Royal Brisbane and Women's Hospital",3],['Royal Brisbane & Womens Hospital',6],['RBWH',0]]){
+   await p.fill('#query',name)
+   assert.equal(await p.innerText('#count'),`Australia · ${n} studies · ${n} entries`)
+  }
+  await p.check('#recruit')
+  await p.press('#results a[href="#hospital-names"]','Enter')
+  await p.waitForSelector('#hospital-names[open] table')
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await p.press('#hospital-names [data-hospital]','Enter')
+  assert.equal(await p.inputValue('#query'),'Royal Brisbane')
+  assert.ok(!await p.isChecked('#recruit'))
+  assert.equal(await p.innerText('#count:focus'),'Australia · 9 studies · 9 entries')
+  assert.equal(await p.locator('#results details').count(),9)
+  const sources=await p.evaluate(()=>Object.values(JSON.parse(document.querySelector('#dataset').textContent).studies).map(s=>s.source))
+  const links=await p.locator('#results a').evaluateAll(as=>as.map(a=>a.href))
+  assert.equal(new Set(links).size,9)
+  assert.ok(links.every(url=>sources.includes(url)))
+  assert.deepEqual(requests,[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})

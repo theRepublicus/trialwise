@@ -192,6 +192,27 @@ class DataLibrary(unittest.TestCase):
             with self.assertRaises(ValueError):
                 finder_counts(records, locations)
 
+    def test_hospital_name_example_preserves_registry_labels(self):
+        sample = json.loads((self.folder / 'snapshot.json').read_text())
+        with (self.folder / 'locations.csv').open(newline='') as f:
+            rows = [r for r in csv.DictReader(f) if 'Royal Brisbane' in r['registry_site_label']]
+        self.assertEqual((len(rows), len({r['study_id'] for r in rows})), (9, 9))
+        self.assertEqual({r['reported_postcode'] for r in rows}, {'4029'})
+        panel = (self.folder / 'index.html').read_text().split('<details id="hospital-names">')[1].split('</details>')[0]
+        self.assertIn(f'9 of the {len(sample["studies"])} studies', panel)
+        self.assertEqual(panel.count('<th scope="row">'), 2)
+        for label, suburb, total in [('Royal Brisbane & Womens Hospital', 'Herston', 6),
+                                     ("Royal Brisbane and Women's Hospital", 'Brisbane', 3)]:
+            group = [r for r in rows if r['registry_site_label'] == label]
+            self.assertEqual(len(group), total)
+            self.assertEqual({r['locality'] for r in group}, {suburb})
+            key = label.replace('&', '&amp;') + '<br>' + suburb
+            cell = panel.split(key)[1].split('</tr>')[0]
+            self.assertIn(f'<td>{total}</td>', cell)
+            self.assertTrue(any(r['source'].replace('&', '&amp;') in cell for r in group))
+            for row in group:
+                self.assertIn([row['study_id'], 'QLD', 'Brisbane', suburb, '4029', label], sample['locations'])
+
     def test_unnamed_sites_match_the_dated_map(self):
         sample = json.loads((self.folder / 'snapshot.json').read_text())
         with (self.folder / 'locations.csv').open(newline='') as f:

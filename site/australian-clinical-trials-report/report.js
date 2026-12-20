@@ -42,7 +42,7 @@ function update(expanded=false){
  const t=studies[id],sites=list.filter(r=>r[0]===id).sort((a,b)=>a[1].localeCompare(b[1])||a[3].localeCompare(b[3]))
  return '<details '+(i===0||ids.length<4?'open':'')+'><summary><small>'+t.cancer+' · '+t.status+'</small>'+esc(t.agent)+' ('+sites.length+')</summary><ul>'+sites.map(([,st,area,sub,pc,site])=>'<li><strong>'+esc(site)+'</strong><br>'+esc(sub)+' · '+st+' '+pc+'</li>').join('')+'</ul><a href="'+esc(t.source)+'">'+id+' · Registry & contacts ↗</a>'
    +(sites.some(r=>r[5].startsWith('Unnamed site '))?'<p><a href="#unnamed-sites">How to confirm this location</a></p>':'')+'</details>'
- }).join('')||'<p>No matches in this sample. Clear a filter or search for a nearby area.</p>'
+ }).join('')||'<p>No matches in this sample. Clear a filter or search for a nearby area. <a href="#hospital-names">Try a shorter hospital name</a>.</p>'
  el('results').scrollTop=0
 }
 function clearAll(){city.value=state.value=query.value=cancer.value='';recruit.checked=false}
@@ -62,6 +62,15 @@ el('pins').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pic
 document.querySelectorAll('[data-pc],[data-id],[data-state]').forEach(a=>a.onclick=()=>{
  clearAll();query.value=a.dataset.pc||a.dataset.id||'';state.value=a.dataset.state||'';update()
 })
+const hospitalExample=document.querySelector('#hospital-names [data-hospital]')
+if(hospitalExample){
+ hospitalExample.hidden=false
+ hospitalExample.onclick=()=>{
+  clearAll()
+  query.value=hospitalExample.dataset.hospital
+  update(true)
+ }
+}
 document.querySelector('#unnamed-sites [data-id]')?.removeAttribute('hidden')
 el('pc').oninput=()=>{
  const q=el('pc').value.trim()
@@ -324,7 +333,7 @@ layout();pipeline()
   function reveal(hash) {
     const target = document.getElementById(hash.slice(1))
     if (!target) return
-    const examples = target.closest('#marker-evidence, #area-gaps, #unnamed-sites')
+    const examples = target.closest('#marker-evidence, #area-gaps, #hospital-names, #unnamed-sites')
     if (examples) examples.open = true
     for (const [section, panel] of panels) {
       if (section.contains(target)) panel.open = true
@@ -338,7 +347,7 @@ layout();pipeline()
   })
   const reopen = new Set()
   addEventListener('beforeprint', () => {
-    for (const panel of [...panels.values(), ...document.querySelectorAll("#travel-directory, #travel-help[data-selected], #area-gaps, #unnamed-sites")]) {
+    for (const panel of [...panels.values(), ...document.querySelectorAll("#travel-directory, #travel-help[data-selected], #area-gaps, #hospital-names, #unnamed-sites")]) {
       if (!panel.open) reopen.add(panel)
       panel.open = true
     }

@@ -151,6 +151,21 @@
 </div>
 </section>
 <section id="map"><span class="eyebrow">01 &nbsp; / &nbsp; Hospital map</span><h2>Find a study location</h2><div class="tw-refresh">Study snapshot · <time datetime="2026-12-19">19 Dec 2026</time></div><p class="lead">Search the 26 studies in this snapshot. Each area counts distinct studies. <a href="../#locations">Browse the wider study directory →</a></p>
+<details id="hospital-names">
+<summary>Can’t find a hospital by name?</summary>
+<p>Try the first few words of its name, then check the suburb. For example, searching this map for “RBWH” finds no studies. Searching for <strong>“Royal Brisbane” finds 9 of the 26 studies</strong> across two spellings.</p>
+<a hidden href="#count" data-hospital="Royal Brisbane">Clear filters and show all 9 Royal Brisbane studies</a>
+<table>
+<caption>Hospital names in the 19 December 2026 sample · all study statuses</caption>
+<thead><tr><th scope="col">Name and suburb in the registry</th><th scope="col">Studies</th></tr></thead>
+<tbody>
+<tr><th scope="row">Royal Brisbane &amp; Womens Hospital<br>Herston · <a href="https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=384830" rel="noreferrer">Example brain cancer record</a></th><td>6</td></tr>
+<tr><th scope="row">Royal Brisbane and Women's Hospital<br>Brisbane · <a href="https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24365&amp;isClinicalTrial=True" rel="noreferrer">Example bowel cancer record</a></th><td>3</td></tr>
+</tbody></table>
+<p>Both names appear with postcode 4029. A shared postcode doesn’t confirm the same campus or an open place. Ask the study team, “Is this study taking people at this site? Which building and entrance should I use?”</p>
+<p><a href="https://metronorth.health.qld.gov.au/rbwh/contact-us" rel="noreferrer">Royal Brisbane and Women’s Hospital contacts</a></p>
+<p>To check the numbers, filter <code>registry_site_label</code> in the <a href="locations.csv" download="report-locations.csv">location CSV</a> for “Royal Brisbane”. Count distinct <code>study_id</code> values across the nine rows. We kept the original labels separate. <a href="https://trialwise.com.au/australian-clinical-trials-report/#hospital-names">Cite this example</a></p>
+</details>
 <details id="unnamed-sites">
 <summary>Why does the map say “Unnamed site”?</summary>
 <p>For <strong>5 of 215 location entries</strong> in the 19 December 2026 snapshot, the registry gives a site number and suburb but no hospital name or postcode. All five belong to one of the 26 selected studies, <strong>NCT06921837</strong>.</p>
@@ -283,7 +298,7 @@ For Aboriginal languages, ask staff about the Aboriginal Interpreter Service. Fo
 </form><p id="review-feedback" role="status"></p></section>
 <section id="methods"><div class="eyebrow">Methods &amp; downloads</div><h2>How to read this report</h2>
 <p>Trialwise reviewed Australian location fields for 26 of the 32 study identifiers in its selected <a href="../cancer-trial-hospitals/">hospital directory</a> on 19 December 2026. This snapshot uses studies with ANZCTR records located for this review, including records imported from ClinicalTrials.gov. The six directory studies outside this review are excluded. This is a selected sample, not a national census or a measure of geographic equity.</p>
-<p>We counted each study ID once nationally and once in each jurisdiction where listed. Location entries retain repeated hospitals across studies. Map areas group nearby suburbs by hand, using approximate city centres. For <a href="#unnamed-sites">unnamed sites</a>, ask the study team to confirm the hospital and visit address. Map outlines use <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+<p>We counted each study ID once nationally and once in each jurisdiction where listed. Location entries retain repeated hospitals across studies. Check for <a href="#hospital-names">different spellings of a hospital name</a> before counting studies. Map areas group nearby suburbs by hand, using approximate city centres. For <a href="#unnamed-sites">unnamed sites</a>, ask the study team to confirm the hospital and visit address. Map outlines use <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
 <p>We matched postcodes to the reported locality, preserving leading zeros. We left out 16 missing or uncertain postcode matches, including one conflicting Sydney location. Those entries remain in area totals. Postcodes are reported values, not verified street addresses.</p>
 <p>Study-wide recruitment labels reflect the registry at review. Where the registry title gives a combined drug phase, we use that title. Otherwise we use the phase field. No hospital has confirmed available places for this report. This is an editorial analysis without independent clinical review.</p>
 <p><strong>Suggested citation</strong> · Trialwise Australia (2026). <cite>Australian cancer clinical trials access report</cite>, 19 December snapshot. <a href="https://trialwise.com.au/australian-clinical-trials-report/">Permanent report link</a>.</p><p><a href="../how-trialwise-works/#corrections">Report a correction</a>. Include the public page URL, study ID and conflicting source. Do not include personal or health information.</p>

@@ -246,12 +246,12 @@
  #travel-help li a[href^="https:"]:after{display:block;content:attr(href);font-size:9pt;font-weight:400}
 }
 
-#area-gaps,#unnamed-sites,#count{scroll-margin-top:100px}
-#unnamed-sites{max-width:44rem;overflow-wrap:anywhere}
-#unnamed-sites summary{color:#155c52;padding:10px 0;min-height:44px}
-#unnamed-sites table,#unnamed-sites caption{text-align:left}
-#unnamed-sites caption{font-weight:600;padding:8px 0}
-#unnamed-sites a{font-size:inherit}
+#area-gaps,#hospital-names,#unnamed-sites,#count{scroll-margin-top:100px}
+:is(#hospital-names,#unnamed-sites){max-width:44rem;overflow-wrap:anywhere}
+:is(#hospital-names,#unnamed-sites) summary{color:#155c52;padding:10px 0;min-height:44px}
+#unnamed-sites table,:is(#hospital-names,#unnamed-sites) caption{text-align:left}
+:is(#hospital-names,#unnamed-sites) caption{font-weight:600;padding:8px 0}
+:is(#hospital-names,#unnamed-sites) a{font-size:inherit}
 #unnamed-sites th:first-child{width:31%}
 #unnamed-sites th:nth-child(2){width:28%}
 @media print{#unnamed-sites a[data-id]{display:none}}
@@ -272,3 +272,8 @@
 #check-downloads dd{margin:4px 0 12px}
 #check-downloads dd code{display:block;padding:10px 12px;background:#f7f4ee;border-radius:8px;user-select:all}
 #check-downloads code,.library-item dd code{font-size:15px;overflow-wrap:anywhere}
+
+#hospital-names th,#hospital-names td{font-size:16px;vertical-align:top}
+#hospital-names th[scope=row]{font-weight:400}
+#hospital-names a[data-hospital]:not([hidden]){display:inline-block;padding:10px 0;min-height:44px;font-weight:600}
+@media print{#hospital-names a[data-hospital]:not([hidden]){display:none}#hospital-names{break-inside:avoid;padding:8pt 0}#hospital-names p{font-size:10pt;margin:6pt 0}#hospital-names th,#hospital-names td{font-size:10pt;padding:4pt}}
