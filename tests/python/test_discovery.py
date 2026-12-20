@@ -78,6 +78,19 @@ class Discovery(unittest.TestCase):
         self.assertEqual(doc.schemas[0]["isPartOf"]["@id"],ROOT+"#website")
         self.assertIn(ROOT+"concierge/",(SITE/"llms.txt").read_text())
 
+    def test_public_update_walkthrough(self):
+        methods = Document((SITE / "how-trialwise-works/index.html").read_text())
+        preview = Document((SITE / "concierge/index.html").read_text())
+        self.assertIn("../concierge/#check-updates", methods.links)
+        self.assertIn("check-updates", [a.get("id") for _, a in preview.tags])
+        self.assertIn("../studies.xml", preview.links)
+        target = "melanoma-clinical-trials/#nct07070232"
+        self.assertIn("../" + target, preview.links)
+        feed = ET.parse(SITE / "studies.xml")
+        self.assertIn(ROOT + target, [i.text for i in feed.findall("./channel/item/link")])
+        guide = Document((SITE / "melanoma-clinical-trials/index.html").read_text())
+        self.assertIn("nct07070232", [a.get("id") for _, a in guide.tags])
+
     def test_location_evidence(self):
         import csv
         records = json.loads((SITE/'trial-sites.json').read_text())['records']
