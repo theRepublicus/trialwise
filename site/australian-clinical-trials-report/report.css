@@ -118,6 +118,13 @@
 #area-summary{font-weight:600;color:#155c52}
 #area-lists>div{padding:18px;border:1px solid #dfcfc4;border-radius:16px;overflow-wrap:anywhere}
 #area-lists h3{margin:0 0 10px;line-height:1.2}
+#area-summary{scroll-margin-top:100px}
+#area-summary:focus-visible{outline:3px solid #b94819;outline-offset:3px}
+.area-single,.area-alternatives{grid-column:1/-1}
+.area-alternatives{background:#f6f3ec}
+.area-alternatives>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.area-alternatives button{min-height:44px;text-align:left}
+@media print{.area-alternatives{display:none}}
 #area-lists summary{min-height:44px}
 #area-lists strong,#area-scope{display:block;margin-top:14px}
 #area-lists ul{padding-left:20px}

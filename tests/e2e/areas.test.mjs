@@ -87,3 +87,53 @@ test('Print the selected areas with each source once, then restore the report',a
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('Empty comparisons offer only areas with distinct studies in the same category and snapshot',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#areas',signedIn:false,viewport:{width:320,height:800}})
+  await p.waitForSelector('#area-picker')
+  const {locations,studies}=await p.evaluate(()=>JSON.parse(document.getElementById('dataset').textContent))
+  const requests=[],url=p.url()
+  p.on('request',r=>requests.push(r.url()))
+  const places=[...new Set(locations.map(r=>r[2]))].filter(Boolean).sort()
+  const choices=p.locator('.area-alternatives button')
+  for(const cancer of new Set(Object.values(studies).map(s=>s.cancer))){
+   const rows=locations.filter(r=>studies[r[0]].cancer===cancer)
+   const absent=places.filter(area=>!rows.some(r=>r[2]===area))
+   if(absent.length<2)continue
+   await p.selectOption('#area-one',absent[0])
+   await p.selectOption('#area-two',absent[1])
+   await p.selectOption('#area-cancer',cancer)
+   const expected=places.filter(area=>!absent.includes(area)).map(area=>{
+    const sites=rows.filter(r=>r[2]===area)
+    const n=new Set(sites.map(r=>r[0])).size
+    return area+' · '+sites[0][1]+' · '+n+(n===1?' study':' studies')
+   })
+   assert.deepEqual(await choices.allTextContents(),expected)
+   assert.ok(await p.isHidden('#print-areas'))
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  }
+  await p.selectOption('#area-one','Darwin')
+  await p.selectOption('#area-two','Orange')
+  await p.selectOption('#area-cancer','Brain cancer')
+  await choices.filter({hasText:'Sydney'}).press('Enter')
+  assert.ok(await p.isVisible('#print-areas'))
+  assert.equal(await p.evaluate(()=>document.activeElement.id),'area-summary')
+  assert.equal(await p.inputValue('#area-one'),'Darwin')
+  assert.equal(await p.inputValue('#area-two'),'Sydney')
+  assert.equal(await p.inputValue('#area-cancer'),'Brain cancer')
+  assert.deepEqual(await p.locator('#area-lists h3').allTextContents(),['Sydney listings (2)'])
+  await p.selectOption('#area-one','Sydney')
+  await p.selectOption('#area-two','Darwin')
+  assert.deepEqual(await p.locator('#area-lists h3').allTextContents(),['Sydney listings (2)'])
+  const sources=locations.filter(r=>r[2]==='Sydney'&&studies[r[0]].cancer==='Brain cancer').map(r=>studies[r[0]].source)
+  assert.deepEqual(await p.locator('#area-lists a').evaluateAll(a=>a.map(l=>l.href).sort()),[...new Set(sources)].sort())
+  await p.selectOption('#area-two','Sydney')
+  assert.equal(await choices.count(),0)
+  assert.equal(p.url(),url)
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})

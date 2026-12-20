@@ -211,6 +211,32 @@ layout();pipeline()
    const left=idsFor(a),right=idsFor(b)
    const shared=[...left].filter(id=>right.has(id))
    const count=left.size+right.size-shared.length
+   if(!count){
+     const options=available.map(area=>[area,idsFor(area).size]).filter(([,n])=>n)
+     el('area-summary').textContent='No listings for '+category.value+' in '+a+' or '+b+' in this sample. '+
+       (options.length?'Other areas are listed below.':'Try another cancer category.')
+     if(!options.length)return
+     const panel=item(holder,'div','')
+     panel.className='area-alternatives'
+     item(panel,'h3','Compare '+a+' with another area')
+     item(panel,'p','Choose a new second area. Counts include all study statuses. Check with the study team before travelling.')
+     const choices=item(panel,'div','')
+     for(const [area,n] of options){
+       const label=area+' · '+areas[area][0]+' · '+n+(n===1?' study':' studies')
+       const button=item(choices,'button',label)
+       button.type='button'
+       button.setAttribute('aria-label',label+', compare with '+a)
+       button.onclick=()=>{
+         second.value=area
+         compareAreas()
+         const summary=el('area-summary')
+         summary.tabIndex=-1
+         summary.focus({preventScroll:true})
+         summary.scrollIntoView({block:'start'})
+       }
+     }
+     return
+   }
    el('area-summary').textContent=count+' distinct '+(count===1?'study':'studies')+' across these areas · '+a+' '+left.size+' · '+b+' '+right.size
    function group(title,ids,places){
      const box=item(holder,'div','')
@@ -233,13 +259,17 @@ layout();pipeline()
    }
    const leftOnly=[...left].filter(id=>!right.has(id))
    const rightOnly=[...right].filter(id=>!left.has(id))
-   group('Both areas',shared,[a,b])
-   group(a+' only',leftOnly,[a])
-   group(b+' only',rightOnly,[b])
-   if(count){
-     printButton.hidden=false
-     printButton.onclick=()=>printAreas(a,b,rows,[...shared,...leftOnly,...rightOnly],shared.length)
+   if(!left.size||!right.size){
+     const place=left.size?a:b
+     group(place+' listings',left.size?leftOnly:rightOnly,[place])
+     holder.firstElementChild.className='area-single'
+   }else{
+     group('Both areas',shared,[a,b])
+     group(a+' only',leftOnly,[a])
+     group(b+' only',rightOnly,[b])
    }
+   printButton.hidden=false
+   printButton.onclick=()=>printAreas(a,b,rows,[...shared,...leftOnly,...rightOnly],shared.length)
  }
  for(const select of [first,second,category])select.onchange=compareAreas
  compareAreas()
