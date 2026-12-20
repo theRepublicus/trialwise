@@ -94,14 +94,19 @@ window.onbeforeprint=()=>{
  }
 }
 window.onafterprint=()=>el('paper').replaceChildren()
-const fields=document.querySelectorAll('form select,form button,#saved')
-fields.forEach(f=>f.disabled=true)
+// Keep the source links and appointment questions usable until search is ready.
 fetch('../../study-index.json',{credentials:'omit',referrerPolicy:'no-referrer'})
- .then(r=>r.json()).then(data=>{
+ .then(r=>{
+  if(!r.ok)throw Error()
+  return r.json()
+ }).then(data=>{
   studies=data.studies.filter(t=>t.slug==='breast-cancer'&&Object.hasOwn(groups,t.id))
   if(!studies.length)throw Error()
-  render();fields.forEach(f=>f.disabled=false)
+  render()
+  document.querySelectorAll('form,.bar,#print,#save-info').forEach(part=>part.hidden=false)
+  el('records').hidden=true
+  document.body.classList.add('finder-ready')
  }).catch(()=>{
-  el('count').textContent='Search unavailable'
-  link(el('list'),'Open the breast cancer guide ↗','../../breast-cancer-clinical-trials/#studies')
+  el('list').replaceChildren()
+  el('records-heading').textContent='Search unavailable · Read the study records'
  })

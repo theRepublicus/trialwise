@@ -11,21 +11,29 @@
 <section class="hero"><small>AUSTRALIA &nbsp; / &nbsp; MEMBER PREVIEW</small>
 <h1>Explore advanced breast cancer studies</h1>
 <p>Start with advanced disease research. Ask the team whether a study includes metastatic breast cancer.</p>
-<form><label>State or territory<select id="state"><option value="">All Australia</option><option>ACT</option><option>NSW</option><option>NT</option><option>QLD</option><option>SA</option><option>TAS</option><option>VIC</option><option>WA</option></select></label>
+<form hidden><label>State or territory<select id="state"><option value="">All Australia</option><option>ACT</option><option>NSW</option><option>NT</option><option>QLD</option><option>SA</option><option>TAS</option><option>VIC</option><option>WA</option></select></label>
 <label>Study focus<select id="focus"><option value="">All breast cancer</option><option value="early">Early breast cancer</option><option value="advanced" selected>Advanced · HER2+</option></select></label>
 <button type="submit">Find studies →</button></form>
 </section>
-<div class="bar"><h2 id="count" tabindex="-1" role="status">Loading studies…</h2><button id="saved" aria-pressed="false">Saved (0)</button></div>
+<div class="bar" hidden><h2 id="count" tabindex="-1" role="status"></h2><button id="saved" aria-pressed="false">Saved (0)</button></div>
 <p class="scope">Selected examples only. A listed hospital may have no openings. Only the study team can confirm eligibility.</p>
 <div id="list"></div>
-<noscript>Enable JavaScript to filter these studies or use the breast cancer guide below.</noscript>
+<section id="records" aria-labelledby="records-heading">
+<h2 id="records-heading">Read the study records</h2>
+<p>If filters don’t appear, open a source below or <a href="../../breast-cancer-clinical-trials/#studies" target="_blank" rel="noopener noreferrer">read both study summaries</a>.</p>
+<ul>
+<li><a href="https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25020&amp;isClinicalTrial=True" target="_blank" rel="noopener noreferrer">BREnnA · NCT07413939 ↗</a>Advanced HER2-positive breast cancer · ANZCTR</li>
+<li><a href="https://www.breastcancertrials.org.au/trials/rosalie/" target="_blank" rel="noopener noreferrer">ROSALIE · NCT05866458 ↗</a>Early breast cancer · Breast Cancer Trials</li>
+</ul>
+<p>Take the study ID to your appointment. Ask which hospitals are accepting people for your study group.</p>
+</section>
 <details class="questions"><summary>Questions for my appointment</summary>
 <ul><li>Is this study open at my hospital for my type of cancer?</li><li>How do my previous treatments affect screening?</li><li>Which visits could happen closer to home?</li></ul>
-<button id="print">Print questions and saved studies</button></details>
+<button id="print" hidden>Print questions and saved studies</button></details>
 <footer><a href="../../breast-cancer-clinical-trials/#studies" target="_blank">Breast cancer guide</a>
 <a href="https://www.anzctr.org.au/" target="_blank">Search ANZCTR ↗</a>
 <a href="https://www.mbcaction.org.au/" target="_blank">MBC Action Australia resources ↗</a>
 <a href="../../how-trialwise-works/#privacy" target="_blank">Privacy</a><a href="../../how-trialwise-works/#corrections" target="_blank">Corrections</a>
 </footer>
-<p class="scope">No account needed. Filters and saves stay in this page until you reload or leave.</p>
+<p class="scope" id="save-info" hidden>No account needed. Filters and saves stay in this page until you reload or leave.</p>
 </main><div id="paper"></div></body></html>
