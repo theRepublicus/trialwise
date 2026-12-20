@@ -29,7 +29,21 @@ AGILE_FOLLOWUP = "https://pubmed.ncbi.nlm.nih.gov/40706052/"
 AGILE_PRIMARY = "https://pubmed.ncbi.nlm.nih.gov/35443108/"
 AGILE_FULL_TEXT = "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/"
 
+ABC_PRIMARY = "https://pubmed.ncbi.nlm.nih.gov/29602646/"
+ABC_FOLLOWUP = "https://pubmed.ncbi.nlm.nih.gov/39978375/"
+
 def paper_context(url):
+    if url == ABC_FOLLOWUP:
+        return f"""<details class="paper-context">
+<summary>What do the two ABC reports measure?</summary>
+<p id="abc-reports">Both papers follow the same Australian trial (NCT02374242). Tumour response and survival measure different things.</p>
+<ul>
+<li><a href="{ABC_PRIMARY}" rel="external noreferrer">2018 first report</a> · Did the tumours in the brain shrink or disappear? Researchers saw this in 16 of 35 people on the combination and 5 of 25 on nivolumab alone. Median follow-up was 17 months.</li>
+<li><a href="{ABC_FOLLOWUP}" rel="external noreferrer">2025 follow-up</a> · How many people were alive at seven years? The estimates were 48% for the combination and 26% for nivolumab alone. Median follow-up was 7.6 years.</li>
+</ul>
+<p>Of 76 people who received treatment, 60 were in these two groups. They had no symptoms from the brain metastases and no previous local treatment for them. The other 16 were in a separate group. These estimates can’t predict an individual outcome.</p>
+<p><strong>Ask your care team</strong><br>“Which group are we talking about, and does this number describe tumour shrinkage or survival?”</p>
+</details>"""
     if url != AGILE_FOLLOWUP:
         return ""
     return f"""<details class="paper-context">
@@ -45,6 +59,8 @@ def paper_context(url):
 
 def paper_schema(url, paper):
     article={'@type':'ScholarlyArticle','@id':url+'#paper-'+anchor(paper['name']),'name':paper['name'],'url':paper['url'],'description':paper['result']}
+    if paper['url'] == ABC_FOLLOWUP:
+        article['citation'] = ABC_PRIMARY
     if paper['url'] == AGILE_FOLLOWUP:
         article.update(sameAs=AGILE_FULL_TEXT, citation=AGILE_PRIMARY)
     return article

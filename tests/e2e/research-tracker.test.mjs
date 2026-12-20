@@ -134,3 +134,35 @@ test("AGILE links the two reports separately and opens the count explanation by 
     await browser.close();
   }
 });
+
+test("ABC separates tumour response from survival without counting a second study", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry: "cancer-clinical-trials/", hash: "#research-tracker",
+      signedIn: false, viewport: {width: 320, height: 780}});
+    await p.selectOption("#paper-filter", "Melanoma");
+    const item = p.locator("#paper-years li:visible").filter({hasText: "ABC ·"});
+    assert.equal(await item.count(), 1);
+    const followup = "https://pubmed.ncbi.nlm.nih.gov/39978375/";
+    const primary = "https://pubmed.ncbi.nlm.nih.gov/29602646/";
+    assert.equal(await item.locator("a[rel=noreferrer]").getAttribute("href"), followup);
+    await item.locator('a[href$="#abc-reports"]').press("Enter");
+    await p.waitForSelector(".paper-context[open] #abc-reports");
+    const note = p.locator(".paper-context");
+    assert.match(await note.innerText(), /NCT02374242/);
+    assert.match(await note.locator("li").first().innerText(), /16 of 35.*5 of 25/);
+    assert.match(await note.locator("li").last().innerText(), /alive at seven years.*48%.*26%/);
+    assert.deepEqual(await note.locator("a").evaluateAll(a => a.map(x => x.href)), [primary, followup]);
+    const articles = await p.locator('script[type="application/ld+json"]').first().evaluate(
+      el => JSON.parse(el.textContent).mentions);
+    assert.equal(articles.find(a => a.url === followup).citation, primary);
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await note.locator("summary").press("Enter");
+    assert.ok(await p.locator("#abc-reports").isHidden());
+    assert.deepEqual(p.reg.external, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});
