@@ -90,8 +90,76 @@ def area_coverage(site):
     return totals, section
 
 
+def finder_counts(studies, rows):
+    """Validate the one-to-many join without expanding the dated report sample."""
+    states = ('ACT', 'NSW', 'NT', 'QLD', 'SA', 'TAS', 'VIC', 'WA')
+    index = {s['id']: s for s in studies}
+    if len(index) != len(studies) or not all(index):
+        raise ValueError('Expected one finder record per study ID')
+    expected = [(s['id'], loc['state'], loc['name']) for s in studies for loc in s['sites']]
+    actual = [(r['trialId'], r['state'], r['listedName']) for r in rows]
+    if sorted(expected) != sorted(actual) or len(set(actual)) != len(actual):
+        raise ValueError('Finder locations differ from index or repeat a study and site')
+    if any(r['state'] not in states or not r['listedName'].strip() or
+           r['listingChecked'] != index[r['trialId']]['listingChecked'] for r in rows):
+        raise ValueError('Review finder jurisdiction, site name or listing date')
+
+    def counts(group):
+        return dict(studies=len({r['trialId'] for r in group}), entries=len(group),
+                    siteNames=len({(r['state'], r['listedName']) for r in group}))
+
+    dates = sorted({r['listingChecked'] for r in rows})
+    return dict(citationURL=BASE+REPORT+'#finder-counts',
+                firstListingCheck=dates[0], lastListingCheck=dates[-1],
+                inputs=['study-index.json', 'finder-locations.csv'],
+                join='Match each finder-locations.csv trialId to study-index.json studies[].id.',
+                method='Count distinct IDs with locations, all location rows and exact (state, listedName) pairs. Recount IDs across the file for the total.',
+                scope='Selected finder listings across all statuses. Site names may vary. Zero means no rows in this selection. No local availability or national coverage implied. Excludes the separate map sample.',
+                totals=counts(rows), byState=[
+                    dict(state=state, directoryURL=BASE+'cancer-trial-hospitals/#'+state.lower(),
+                         **counts([r for r in rows if r['state'] == state])) for state in states])
+
+
+def render_finder_counts(data):
+    counts = data['finderCounts']
+    dates = ' to '.join(dict.fromkeys(date.fromisoformat(counts[k]).strftime('%d %b %Y')
+                                      for k in ('firstListingCheck', 'lastListingCheck')))
+
+    def row(label, group):
+        return (f'<tr><th scope="row">{label}</th><td>{group["studies"]}</td>'
+                f'<td>{group["entries"]}</td><td>{group["siteNames"]}</td></tr>')
+
+    body = '\n'.join(row(f'<a href="../{r["directoryURL"].removeprefix(BASE)}">{r["state"]}</a>', r)
+                     for r in counts['byState'])
+    example = next((r for r in counts['byState'] if r['siteNames'] == 1 and r['studies'] > 1), None)
+    note = (f'In the {example["state"]} listings, {example["studies"]} studies share one site name. '
+            if example else 'Different studies can also list the same site. ')
+    total = counts['totals']
+    return f"""<div id="finder-counts" tabindex="-1">
+<h3>How many studies are listed in my state?</h3>
+<p>The <a href="../find-trials/">finder</a> lists <strong>{total['studies']} studies</strong> with {total['entries']} location entries. Choose a state or territory to see its listings. A zero means we have no entries here. Other studies may exist.</p>
+<table>
+<caption>Finder listings checked {dates} · All study statuses</caption>
+<thead><tr><th scope="col">State or territory</th><th scope="col">Studies</th><th scope="col">Location entries</th><th scope="col">Site names</th></tr></thead>
+<tbody>
+{body}
+</tbody>
+<tfoot>{row('Overall', total)}</tfoot>
+</table>
+<p>One study can list several sites and appear in several states. Count it once overall. {note}Names can vary across listings. Only the study team can confirm local places.</p>
+<h4>How to reproduce the totals</h4>
+<ol>
+<li>Check the two finder files against the <a href="#library-checklist">SHA-256 checklist</a>. Keep the separate map sample out of this calculation.</li>
+<li>Match each <code>trialId</code> in <a href="#data-library-finder-locations-csv">finder-locations.csv</a> to one <code>id</code> under <code>studies</code> in <a href="#data-library-study-index-json">study-index.json</a>. Keep every location row.</li>
+<li>For each state, count distinct IDs, all rows and distinct <code>listedName</code> values. For the overall row, count IDs across the whole CSV and pair each exact name with its state.</li>
+</ol>
+<p><a href="{counts['citationURL']}">Cite this table</a> · <a href="#library-manifest">Get counts and method in JSON</a></p>
+</div>"""
+
+
 def catalogue(site):
     files = []
+    inputs = {}
     snapshot_date = json.loads((site / REPORT / 'snapshot.json').read_text())['date']
 
     def add(group, path, title, unit, collection, date_field, date_label, fields,
@@ -104,6 +172,8 @@ def catalogue(site):
         else:
             data = json.loads(file.read_text(encoding='utf-8'))
             rows = data[collection]
+        if path in ('study-index.json', 'cancer-trial-hospitals/locations.csv'):
+            inputs[path] = rows
         values = list(rows.values()) if isinstance(rows, dict) else rows
         if not values:
             raise ValueError(f'Empty download: {path}')
@@ -223,7 +293,9 @@ def catalogue(site):
         'updated', 'Page updates where supplied', {
             'url': 'Canonical page.', 'sources': 'References listed for the page.',
             'updated': 'Optional page date. Missing dates are unknown.'})
-    return dict(version=1, url=LIBRARY, scope=LIMIT, reuse=REUSE, files=files)
+    return dict(version=1, url=LIBRARY, scope=LIMIT, reuse=REUSE, files=files,
+                finderCounts=finder_counts(inputs['study-index.json'],
+                                           inputs['cancer-trial-hospitals/locations.csv']))
 
 
 def checksum_list(data):
@@ -242,7 +314,8 @@ def render(data):
            '<p class="lead">Choose the finder for study listings or the dated report to reproduce the map. '
            'The samples overlap.</p>',
            '<p>'+LIMIT+'</p>',
-           '<a href="#check-downloads">Check your downloads offline</a>']
+           '<nav aria-label="Data library shortcuts"><a href="#finder-counts">Compare finder studies by state</a>'
+           '<a href="#check-downloads">Check your downloads offline</a></nav>']
     current = None
     for f in data['files']:
         if current != f['group']:
@@ -266,15 +339,13 @@ def render(data):
 <div>{count}</div><small>{f['dateMeaning']} · {dates}</small></div>
 <a href="{href}" download="{f['filename']}" aria-label="Download {title} ({fmt})">{fmt} ↓</a>
 <details><summary>Key fields and checksum<span> for {title}</span></summary><dl>{definitions}<dt>SHA-256</dt><dd><code>{f['sha256']}</code></dd></dl></details></div>""")
-    out.extend(['<h3>How to check a count</h3>',
-                '<p>In the finder CSV, count distinct <code>trialId</code> values. In the map CSV, use '
-                '<code>study_id</code>. For a state total, filter by state first. A study can appear '
-                'in several states. Location rows do not count unique hospitals.</p>',
+    out.extend([render_finder_counts(data),
+                '<p>For the separate map CSV, count distinct <code>study_id</code> values.</p>',
                 '<p>'+REUSE+'</p>',
                 f"""<div id="check-downloads">
 <h3>Check your downloads offline</h3>
 <p>Save the checklist with your files before opening them in a spreadsheet. A match means the file is identical to the listed version. It cannot tell you whether a study is still open.</p>
-<a href="SHA256SUMS.txt" download>Download SHA-256 checklist for {len(data['files'])} files (TXT)</a>
+<a id="library-checklist" href="SHA256SUMS.txt" download>Download SHA-256 checklist for {len(data['files'])} files (TXT)</a>
 <details><summary>How to check one file or the whole collection</summary>
 <p>Open a terminal in the folder where you saved the downloads. To check one file, replace <code>report-locations.csv</code> with its download name. Compare all 64 characters with the entry for that name in the checklist. Upper and lower case are equivalent.</p>
 <dl>
@@ -285,7 +356,7 @@ def render(data):
 <p>For the full collection, keep the original filenames and run <code>shasum -a 256 -c SHA256SUMS.txt</code> on macOS or <code>sha256sum -c SHA256SUMS.txt</code> on Linux. Look for OK beside every file.</p>
 <p>If a check fails, check the filename first. The finder and report use different location lists. A later release or saving changes in a spreadsheet can also change a checksum. Download fresh copies of the file and checklist together and try again. Keep earlier versions separate.</p>
 </details>
-<a href="data-library.json" download>Download file list, counts and SHA-256 checksums (JSON)</a>
+<a id="library-manifest" href="data-library.json" download>Download file list, finder counts, method and SHA-256 checksums (JSON)</a>
 </div>""",
                 '</section>'])
     return '\n'.join(out)

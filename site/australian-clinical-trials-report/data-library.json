@@ -301,5 +301,80 @@
         "updated": "Optional page date. Missing dates are unknown."
       }
     }
-  ]
+  ],
+  "finderCounts": {
+    "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#finder-counts",
+    "firstListingCheck": "2026-12-18",
+    "lastListingCheck": "2026-12-18",
+    "inputs": [
+      "study-index.json",
+      "finder-locations.csv"
+    ],
+    "join": "Match each finder-locations.csv trialId to study-index.json studies[].id.",
+    "method": "Count distinct IDs with locations, all location rows and exact (state, listedName) pairs. Recount IDs across the file for the total.",
+    "scope": "Selected finder listings across all statuses. Site names may vary. Zero means no rows in this selection. No local availability or national coverage implied. Excludes the separate map sample.",
+    "totals": {
+      "studies": 32,
+      "entries": 108,
+      "siteNames": 45
+    },
+    "byState": [
+      {
+        "state": "ACT",
+        "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#act",
+        "studies": 2,
+        "entries": 2,
+        "siteNames": 1
+      },
+      {
+        "state": "NSW",
+        "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#nsw",
+        "studies": 20,
+        "entries": 28,
+        "siteNames": 12
+      },
+      {
+        "state": "NT",
+        "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#nt",
+        "studies": 0,
+        "entries": 0,
+        "siteNames": 0
+      },
+      {
+        "state": "QLD",
+        "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#qld",
+        "studies": 20,
+        "entries": 24,
+        "siteNames": 7
+      },
+      {
+        "state": "SA",
+        "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#sa",
+        "studies": 7,
+        "entries": 7,
+        "siteNames": 3
+      },
+      {
+        "state": "TAS",
+        "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#tas",
+        "studies": 3,
+        "entries": 3,
+        "siteNames": 3
+      },
+      {
+        "state": "VIC",
+        "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#vic",
+        "studies": 22,
+        "entries": 34,
+        "siteNames": 15
+      },
+      {
+        "state": "WA",
+        "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#wa",
+        "studies": 10,
+        "entries": 10,
+        "siteNames": 4
+      }
+    ]
+  }
 }

@@ -250,7 +250,7 @@
 <h2 id="library-title">Open Trialwise Data Library</h2>
 <p class="lead">Choose the finder for study listings or the dated report to reproduce the map. The samples overlap.</p>
 <p>Selected Australian cancer research only. Do not add the finder and report totals. Neither establishes eligibility, local openings or national totals.</p>
-<a href="#check-downloads">Check your downloads offline</a>
+<nav aria-label="Data library shortcuts"><a href="#finder-counts">Compare finder studies by state</a><a href="#check-downloads">Check your downloads offline</a></nav>
 <h3>Public finder</h3>
 <div class="library-item" id="data-library-study-index-json"><div><strong>Study summaries</strong>
 <code class="download-name">study-index.json</code>
@@ -314,13 +314,39 @@
 <div>27 pages</div><small>Page updates where supplied · 18 Dec 2026 to 19 Dec 2026 · 10 undated</small></div>
 <a href="../public-guides.json" download="public-guides.json" aria-label="Download Public page directory (JSON)">JSON ↓</a>
 <details><summary>Key fields and checksum<span> for Public page directory</span></summary><dl><dt>url</dt><dd>Canonical page.</dd><dt>sources</dt><dd>References listed for the page.</dd><dt>updated</dt><dd>Optional page date. Missing dates are unknown.</dd><dt>SHA-256</dt><dd><code>5436363f22ffa200fe86693d9a4aff70cce2824b8f3a4500ac881e35a86923d8</code></dd></dl></details></div>
-<h3>How to check a count</h3>
-<p>In the finder CSV, count distinct <code>trialId</code> values. In the map CSV, use <code>study_id</code>. For a state total, filter by state first. A study can appear in several states. Location rows do not count unique hospitals.</p>
+<div id="finder-counts" tabindex="-1">
+<h3>How many studies are listed in my state?</h3>
+<p>The <a href="../find-trials/">finder</a> lists <strong>32 studies</strong> with 108 location entries. Choose a state or territory to see its listings. A zero means we have no entries here. Other studies may exist.</p>
+<table>
+<caption>Finder listings checked 18 Dec 2026 · All study statuses</caption>
+<thead><tr><th scope="col">State or territory</th><th scope="col">Studies</th><th scope="col">Location entries</th><th scope="col">Site names</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="../cancer-trial-hospitals/#act">ACT</a></th><td>2</td><td>2</td><td>1</td></tr>
+<tr><th scope="row"><a href="../cancer-trial-hospitals/#nsw">NSW</a></th><td>20</td><td>28</td><td>12</td></tr>
+<tr><th scope="row"><a href="../cancer-trial-hospitals/#nt">NT</a></th><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row"><a href="../cancer-trial-hospitals/#qld">QLD</a></th><td>20</td><td>24</td><td>7</td></tr>
+<tr><th scope="row"><a href="../cancer-trial-hospitals/#sa">SA</a></th><td>7</td><td>7</td><td>3</td></tr>
+<tr><th scope="row"><a href="../cancer-trial-hospitals/#tas">TAS</a></th><td>3</td><td>3</td><td>3</td></tr>
+<tr><th scope="row"><a href="../cancer-trial-hospitals/#vic">VIC</a></th><td>22</td><td>34</td><td>15</td></tr>
+<tr><th scope="row"><a href="../cancer-trial-hospitals/#wa">WA</a></th><td>10</td><td>10</td><td>4</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Overall</th><td>32</td><td>108</td><td>45</td></tr></tfoot>
+</table>
+<p>One study can list several sites and appear in several states. Count it once overall. In the ACT listings, 2 studies share one site name. Names can vary across listings. Only the study team can confirm local places.</p>
+<h4>How to reproduce the totals</h4>
+<ol>
+<li>Check the two finder files against the <a href="#library-checklist">SHA-256 checklist</a>. Keep the separate map sample out of this calculation.</li>
+<li>Match each <code>trialId</code> in <a href="#data-library-finder-locations-csv">finder-locations.csv</a> to one <code>id</code> under <code>studies</code> in <a href="#data-library-study-index-json">study-index.json</a>. Keep every location row.</li>
+<li>For each state, count distinct IDs, all rows and distinct <code>listedName</code> values. For the overall row, count IDs across the whole CSV and pair each exact name with its state.</li>
+</ol>
+<p><a href="https://trialwise.com.au/australian-clinical-trials-report/#finder-counts">Cite this table</a> · <a href="#library-manifest">Get counts and method in JSON</a></p>
+</div>
+<p>For the separate map CSV, count distinct <code>study_id</code> values.</p>
 <p>Cite the original source, file name and relevant date. Keep a copy of the file and its checksum. Check each source’s reuse terms before redistributing material.</p>
 <div id="check-downloads">
 <h3>Check your downloads offline</h3>
 <p>Save the checklist with your files before opening them in a spreadsheet. A match means the file is identical to the listed version. It cannot tell you whether a study is still open.</p>
-<a href="SHA256SUMS.txt" download>Download SHA-256 checklist for 12 files (TXT)</a>
+<a id="library-checklist" href="SHA256SUMS.txt" download>Download SHA-256 checklist for 12 files (TXT)</a>
 <details><summary>How to check one file or the whole collection</summary>
 <p>Open a terminal in the folder where you saved the downloads. To check one file, replace <code>report-locations.csv</code> with its download name. Compare all 64 characters with the entry for that name in the checklist. Upper and lower case are equivalent.</p>
 <dl>
@@ -331,7 +357,7 @@
 <p>For the full collection, keep the original filenames and run <code>shasum -a 256 -c SHA256SUMS.txt</code> on macOS or <code>sha256sum -c SHA256SUMS.txt</code> on Linux. Look for OK beside every file.</p>
 <p>If a check fails, check the filename first. The finder and report use different location lists. A later release or saving changes in a spreadsheet can also change a checksum. Download fresh copies of the file and checklist together and try again. Keep earlier versions separate.</p>
 </details>
-<a href="data-library.json" download>Download file list, counts and SHA-256 checksums (JSON)</a>
+<a id="library-manifest" href="data-library.json" download>Download file list, finder counts, method and SHA-256 checksums (JSON)</a>
 </div>
 </section>
 <!-- library:end --></main><footer class="site-foot">

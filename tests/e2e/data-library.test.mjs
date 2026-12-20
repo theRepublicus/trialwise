@@ -21,6 +21,10 @@ test('Library works by keyboard, with no scripts, and links separate finder and 
   assert.deepEqual(requests,[])
   // Intercepted downloads are cancelled in Chromium. Read the linked bytes through the fixture instead.
   const manifest=await library.locator('a[href="data-library.json"]').evaluate(async a=>(await fetch(a.href)).json())
+  const counts=manifest.finderCounts
+  assert.deepEqual(await library.locator('#finder-counts table tr:not(thead tr)').evaluateAll(rows=>
+   rows.map(row=>Array.from(row.cells,c=>c.innerText))),
+   [...counts.byState,counts.totals].map(r=>[r.state||'Overall',String(r.studies),String(r.entries),String(r.siteNames)]))
   const checklist=await library.locator('a[href="SHA256SUMS.txt"]').evaluate(async a=>(await fetch(a.href)).text())
   assert.equal(checklist,manifest.files.map(f=>f.sha256+' *'+f.filename+'\n').join(''))
   for(const file of manifest.files){
@@ -43,5 +47,34 @@ test('Library works by keyboard, with no scripts, and links separate finder and 
   assert.equal(await p.locator('#check-downloads dd code:visible').count(),3)
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
   assert.deepEqual(p.reg.external,[])
+ }finally{await browser.close()}
+})
+
+test('Finder counts lead to state listings with or without scripts',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#data-library',signedIn:false,viewport:{width:320,height:740}})
+  await p.waitForSelector('#chooser')
+  const table=p.locator('#finder-counts table')
+  await p.press('a[href="#finder-counts"]','Enter')
+  await p.waitForURL('**/#finder-counts')
+  assert.equal(await table.locator('tbody tr').count(),8)
+  const counts=await table.locator('tbody tr').evaluateAll(rows=>rows.map(tr=>[tr.cells[0].innerText,Number(tr.cells[1].innerText)]))
+  const overall=Number(await table.locator('tfoot td').first().innerText())
+  assert.ok(counts.reduce((sum,[,n])=>sum+n,0)>overall)
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  await table.getByRole('link',{name:'NSW'}).press('Enter')
+  await p.waitForURL('**/cancer-trial-hospitals/#nsw')
+  for(const [state,n] of counts) assert.equal(await p.locator('#'+state.toLowerCase()+' article:visible').count(),n)
+  await p.context().route('**/*.js',r=>r.abort())
+  await p.goBack()
+  await p.reload()
+  assert.ok(await table.isVisible())
+  await table.getByRole('link',{name:'NT'}).press('Enter')
+  await p.waitForURL('**/cancer-trial-hospitals/#nt')
+  assert.ok(await p.isVisible('#nt'))
+  assert.deepEqual(p.reg.external,[])
+  assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })

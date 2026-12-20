@@ -4,7 +4,7 @@ import json
 import unittest
 from urllib.parse import urljoin
 
-from scripts.data_library import area_coverage, checksum_list, catalogue, render, START, END, REPORT
+from scripts.data_library import finder_counts, area_coverage, checksum_list, catalogue, render, START, END, REPORT
 from test_discovery import Document, SITE, ROOT
 
 
@@ -121,3 +121,39 @@ class DataLibrary(unittest.TestCase):
         for name in (first['filename'], '../other.csv', 'items.csv\nother', '-option', ''):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 checksum_list({'files': [first, dict(first, filename=name)]})
+
+    def test_finder_state_counts_and_directory_links(self):
+        counts = self.manifest['finderCounts']
+        self.assertEqual(counts['inputs'], ['study-index.json', 'finder-locations.csv'])
+        self.assertEqual(counts['citationURL'], ROOT + REPORT + '#finder-counts')
+        folder = SITE / 'cancer-trial-hospitals'
+        directory = (folder / 'index.html').read_text()
+        with (folder / 'locations.csv').open(encoding='utf-8', newline='') as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual([r['state'] for r in counts['byState']], 'ACT NSW NT QLD SA TAS VIC WA'.split())
+        for group in counts['byState'] + [counts['totals']]:
+            local = rows
+            if 'state' in group:
+                state = group['state']
+                local = [r for r in rows if r['state'] == state]
+                self.assertEqual(group['directoryURL'], ROOT+'cancer-trial-hospitals/#'+state.lower())
+                self.assertIn('<section id="'+state.lower()+'">', directory)
+            self.assertEqual(group['studies'], len(set(r['trialId'] for r in local)))
+            self.assertEqual(group['entries'], len(local))
+            self.assertEqual(group['siteNames'], len(set((r['state'], r['listedName']) for r in local)))
+
+    def test_join_preserves_repeated_names_and_rejects_mismatches(self):
+        stamp = '2026-12-18'
+        a = dict(trialId='A', state='SA', listedName='Example', listingChecked=stamp)
+        b, c = dict(a, trialId='B'), dict(a, state='NSW')
+        sites = [dict(name='Example', state=r['state']) for r in [a, c]]
+        studies = [dict(id='A', sites=sites, listingChecked=stamp),
+                   dict(id='B', sites=sites[:1], listingChecked=stamp)]
+        rows = [a, b, c]
+        self.assertEqual(finder_counts(studies, rows)['totals'], dict(studies=2, entries=3, siteNames=2))
+        for records, locations in [(studies*2, rows), (studies, rows+[a]), (studies, rows[1:]),
+                                   (studies, [a, b, dict(c, trialId='C')]),
+                                   (studies, [a, b, dict(c, listedName='Elsewhere')]),
+                                   (studies, [a, b, dict(c, listingChecked='2025-12-18')])]:
+            with self.assertRaises(ValueError):
+                finder_counts(records, locations)
