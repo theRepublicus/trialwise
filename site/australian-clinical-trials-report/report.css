@@ -197,8 +197,9 @@
 .library-item{scroll-margin-top:100px}
 .library-item:target{outline:2px solid #155c52;outline-offset:4px}
 
-#print-areas { margin: 0 0 1rem; min-height: 44px; max-width: 100%; background: #155c52; color: white }
-#area-sheet, #print-areas[hidden] { display: none }
+#restore-area, #print-areas { margin: 0 0 1rem; min-height: 44px; max-width: 100% }
+#print-areas { background: #155c52; color: white }
+#area-sheet, #restore-area[hidden], #print-areas[hidden] { display: none }
 @media print {
   .areas-only main > :not(#areas), .areas-only #areas > :not(#area-sheet) { display: none !important }
   .areas-only #areas { border: 0; padding: 0 }

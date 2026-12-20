@@ -231,14 +231,7 @@ layout();pipeline()
        const button=item(choices,'button',label)
        button.type='button'
        button.setAttribute('aria-label',label+', compare with '+a)
-       button.onclick=()=>{
-         second.value=area
-         compareAreas()
-         const summary=el('area-summary')
-         summary.tabIndex=-1
-         summary.focus({preventScroll:true})
-         summary.scrollIntoView({block:'start'})
-       }
+       button.onclick=()=>changeSecond(area)
      }
      return
    }
@@ -276,7 +269,33 @@ layout();pipeline()
    printButton.hidden=false
    printButton.onclick=()=>printAreas(a,b,rows,[...shared,...leftOnly,...rightOnly],shared.length)
  }
- for(const select of [first,second,category])select.onchange=compareAreas
+ // Keep one previous comparison in memory, scoped to this first area and category.
+ const restore=document.createElement('button')
+ restore.id='restore-area'
+ restore.type='button'
+ restore.hidden=true
+ printButton.before(restore)
+ let current=second.value,previous=''
+ function changeSecond(area,undo=false){
+   second.value=area
+   updateComparison(!undo)
+   const summary=el('area-summary')
+   summary.tabIndex=-1
+   summary.focus({preventScroll:true})
+   summary.scrollIntoView({block:'start'})
+ }
+ function updateComparison(remember){
+   if(!remember)previous=''
+   else if(current!==first.value && current!==second.value)previous=current
+   if(previous===second.value)previous=''
+   current=second.value
+   restore.hidden=!previous
+   restore.textContent=previous?'Back to '+first.value+' and '+previous:''
+   compareAreas()
+ }
+ restore.onclick=()=>changeSecond(previous,true)
+ second.onchange=()=>updateComparison(true)
+ first.onchange=category.onchange=()=>updateComparison(false)
  compareAreas()
  el('area-picker').hidden=false
 })()
