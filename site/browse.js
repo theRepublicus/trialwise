@@ -8,7 +8,7 @@
  const button=(holder,title,fn,cls='')=>{const b=text(holder,'button',title,cls);b.type='button';b.onclick=fn;return b}
  let data,limit=3,active=null,previous=null
  const map=by('state-map'), controls=by('map-controls')
- const states={WA:[20,48],NT:[40,24],SA:[40,54],QLD:[63,34],NSW:[69,56],VIC:[53,73],ACT:[84,74],TAS:[65,91]}
+ const states={WA:[24,48],NT:[47,31],SA:[47,53],QLD:[71,32],NSW:[76,54],VIC:[65.5,73],ACT:[79.73,70.87],TAS:[74,90]}
  const bookmark=createBookmarkSaver('./')
  const shortlist=createShortlist(box)
  const norm=v=>v.toLowerCase().replace(/[^a-z0-9]/g,'')
@@ -54,7 +54,7 @@
    for(const [code,[x,y]] of Object.entries(states)){
      const n=rows.filter(r=>r.sites.some(s=>s.state===code)).length
      const b=button(controls,code+' '+n,()=>{region.value=region.value===code?'':code;limit=3;render();controls.querySelector('[data-code="'+code+'"]').focus({preventScroll:true})})
-     b.dataset.code=code;b.style.left=x+'%';b.style.top=y+'%'
+     b.dataset.code=code;b.style.setProperty('--map-x',x+'%');b.style.setProperty('--map-y',y+'%')
      b.setAttribute('aria-label',code+', '+n+' studies');b.setAttribute('aria-pressed',String(region.value===code))
    }
    const results=rows.map(r=>({...r,sites:r.sites.filter(s=>!region.value||s.state===region.value)})).filter(r=>r.sites.length)

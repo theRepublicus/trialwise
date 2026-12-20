@@ -96,7 +96,7 @@ header.simple details:not([open]) nav{display:none}
 .study-body{margin-top:20px;border-top:1px solid #e4d8d0}
 #browse-results a{display:inline-block;font-size:16px;color:#674233;text-decoration:underline;text-underline-offset:4px;padding:10px 0;margin-right:14px}
 #guide-links{margin-top:12px}#save-status:not(:empty){background:#dbefe7;color:#163d32;padding:14px;margin-bottom:12px;border-radius:12px}
-#state-map{max-width:600px;margin:12px auto 22px}#map-controls{position:relative;aspect-ratio:812/590;background:#e9f3f4 url(australia.svg) center/contain no-repeat;border-radius:16px}
+#state-map{max-width:600px;margin:12px auto 22px}#map-controls{position:relative;aspect-ratio:812/700;background:#e9f3f4 url(australia.svg) left center/120% auto no-repeat;border-radius:16px}
 #map-controls button{position:absolute;transform:translate(-50%,-50%);font:bold 14px Arial;min-height:44px;padding:7px 11px;border:1px solid #a1b9b5;background:#fff;color:#164337}
 #map-controls button[aria-pressed=true]{color:#fff;background:#164337}
 #save-public{padding:10px;max-height:96dvh;border:1px solid #dfd1c8;border-radius:18px;background:#fff;width:min(510px,95vw)}#save-public::backdrop{background:#21151082}
@@ -106,3 +106,14 @@ header.simple details:not([open]) nav{display:none}
 @media(max-width:360px){#quick-find label{font-size:13px}.simple .brand{font-size:25px}.simple summary,.simple .saved-link{padding:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 #map-controls{width:100%}#map-controls button{min-width:44px}@media(max-width:420px){#map-controls{min-height:290px}}
+/* Crop unused ocean east of the mainland. The centred outline is 120% of
+   the panel width, including when the minimum tap height adds space. */
+#map-controls{container-type:inline-size}
+#map-controls button{left:var(--map-x);top:var(--map-y)}
+@supports (width:1cqw){
+ #map-controls [data-code=ACT]{top:calc(50% + 17.99cqw)}
+ #map-controls [data-code=NSW]{top:min(var(--map-y),calc(50% + 17.99cqw - 50px))}
+ #map-controls [data-code=VIC]{top:calc(50% + 20cqw);left:min(var(--map-x),calc(79.73% - 76px))}
+ @media(max-width:720px){#map-controls [data-code=VIC]{left:min(var(--map-x),calc(79.73% - 60px))}}
+ #map-controls [data-code=TAS]{top:max(calc(50% + 33.5cqw),calc(50% + 20cqw + 50px))}
+}

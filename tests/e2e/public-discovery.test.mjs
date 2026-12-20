@@ -134,3 +134,34 @@ test("Postcode search leads to the relevant registry records by area on mobile",
     await browser.close();
   }
 });
+
+test("ACT stays over Canberra without obscuring other map filters", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, { entry: "", hash: "#locations", signedIn: false });
+    const act = p.locator('#map-controls [data-code="ACT"]');
+    await act.waitFor();
+    for (const width of [320, 390, 421, 768, 1280]) {
+      await p.setViewportSize({width, height:800});
+      // Read all positions in one frame, including during scroll to #locations.
+      const [map, pin, ...others] = await act.evaluate(b => {
+        const m = b.parentElement;
+        return [m, b, ...Array.from(m.children).filter(el => el !== b)]
+          .map(el => el.getBoundingClientRect().toJSON());
+      });
+      // Same Canberra point as the report, on the 812 × 565 Natural Earth SVG.
+      const scale = map.width * 1.2 / 812;
+      assert.ok(Math.abs(pin.x + pin.width/2 - map.x - 539.5*scale) < 2);
+      assert.ok(Math.abs(pin.y + pin.height/2 - map.y - map.height/2 - (404.2-565/2)*scale) < 2);
+      for (const r of others) {
+        assert.ok(r.x+r.width <= pin.x || pin.x+pin.width <= r.x ||
+          r.y+r.height <= pin.y || pin.y+pin.height <= r.y);
+      }
+      await act.press("Enter");
+      assert.equal(await p.inputValue("#region"), "ACT");
+      assert.ok(await act.evaluate(b => b === document.activeElement));
+      await act.press("Space");
+      assert.equal(await p.inputValue("#region"), "");
+    }
+  } finally { await browser.close(); }
+});
