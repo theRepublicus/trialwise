@@ -207,7 +207,7 @@ layout();pipeline()
    document.body.classList.remove('areas-only')
    sheet.replaceChildren()
  })
- function compareAreas(){
+ function compareAreas(openStudies=new Set()){
    const a=first.value,b=second.value
    printButton.hidden=true
    printButton.onclick=null
@@ -225,23 +225,38 @@ layout();pipeline()
    const left=idsFor(a),right=idsFor(b)
    const shared=[...left].filter(id=>right.has(id))
    const count=left.size+right.size-shared.length
-   if(!count){
-     const options=available.map(area=>[area,idsFor(area).size]).filter(([,n])=>n)
-     el('area-summary').textContent='No listings for '+category.value+' in '+a+' or '+b+' in this sample. '+
-       (options.length?'Other areas are listed below.':'Try another cancer category.')
-     if(!options.length)return
+   function alternatives(replaceFirst){
+     const keep=replaceFirst?b:a
+     const options=available.filter(area=>area!==keep).map(area=>[area,idsFor(area).size]).filter(([,n])=>n)
+     if(!options.length){
+       item(holder,'p','No other area lists this category in the sample.').className='area-single'
+       return
+     }
      const panel=item(holder,'div','')
      panel.className='area-alternatives'
-     item(panel,'h3','Compare '+a+' with another area')
-     item(panel,'p','Choose a new second area. Counts include all study statuses. Check with the study team before travelling.')
+     if(count){
+       panel.setAttribute('role','group')
+       panel.setAttribute('aria-labelledby','area-replace')
+       item(panel,'strong','Keep '+keep+' and replace '+(replaceFirst?a:b)).id='area-replace'
+       item(panel,'p','Other areas may list the same studies. Counts include all statuses. Confirm openings before travelling.')
+     }else{
+       item(panel,'h3','Compare '+keep+' with another area')
+       item(panel,'p','Choose a new second area. Counts include all study statuses. Check with the study team before travelling.')
+     }
      const choices=item(panel,'div','')
      for(const [area,n] of options){
        const label=area+' · '+areas[area][0]+' · '+n+(n===1?' study':' studies')
        const button=item(choices,'button',label)
        button.type='button'
-       button.setAttribute('aria-label',label+', compare with '+a)
-       button.onclick=()=>changeSecond(area)
+       button.setAttribute('aria-label',label+', compare with '+keep)
+       button.onclick=()=>changePair(replaceFirst?area:a,replaceFirst?b:area)
      }
+   }
+   if(!count){
+     const hasOptions=rows.some(r=>available.includes(r[2]))
+     el('area-summary').textContent='No listings for '+category.value+' in '+a+' or '+b+' in this sample. '+
+       (hasOptions?'Other areas are listed below.':'Try another cancer category.')
+     if(hasOptions)alternatives(false)
      return
    }
    el('area-summary').textContent=count+' distinct '+(count===1?'study':'studies')+' across these areas · '+a+' '+left.size+' · '+b+' '+right.size
@@ -252,6 +267,8 @@ layout();pipeline()
      for(const id of ids){
        const study=studies[id]
        const detail=item(box,'details','')
+       detail.dataset.study=id
+       detail.open=openStudies.has(id)
        item(detail,'summary',study.title)
        for(const place of places){
          item(detail,'strong',place)
@@ -270,6 +287,7 @@ layout();pipeline()
      const place=left.size?a:b
      group(place+' listings',left.size?leftOnly:rightOnly,[place])
      holder.firstElementChild.className='area-single'
+     alternatives(!left.size)
    }else{
      group('Both areas',shared,[a,b])
      group(a+' only',leftOnly,[a])
@@ -278,31 +296,34 @@ layout();pipeline()
    printButton.hidden=false
    printButton.onclick=()=>printAreas(a,b,rows,[...shared,...leftOnly,...rightOnly],shared.length)
  }
- // Keep one previous comparison in memory, scoped to this first area and category.
+ // Keep one prior pair in this tab. Manual first-area or category changes start over.
  const restore=document.createElement('button')
  restore.id='restore-area'
  restore.type='button'
  restore.hidden=true
  printButton.before(restore)
- let current=second.value,previous=''
- function changeSecond(area,undo=false){
-   second.value=area
-   updateComparison(!undo)
+ let current=[first.value,second.value],previous=null
+ function changePair(a,b,undo=false){
+   const expanded=new Set([...el('area-lists').querySelectorAll('details[open]')].map(node=>node.dataset.study))
+   first.value=a
+   second.value=b
+   updateComparison(!undo,expanded)
    const summary=el('area-summary')
    summary.tabIndex=-1
    summary.focus({preventScroll:true})
    summary.scrollIntoView({block:'start'})
  }
- function updateComparison(remember){
-   if(!remember)previous=''
-   else if(current!==first.value && current!==second.value)previous=current
-   if(previous===second.value)previous=''
-   current=second.value
+ function updateComparison(remember,expanded){
+   const [a,b]=current
+   if(!remember)previous=null
+   else if(a!==b && (a!==first.value||b!==second.value))previous=current
+   current=[first.value,second.value]
+   if(previous && previous[0]===first.value && previous[1]===second.value)previous=null
    restore.hidden=!previous
-   restore.textContent=previous?'Back to '+first.value+' and '+previous:''
-   compareAreas()
+   restore.textContent=previous?'Back to '+previous.join(' and '):''
+   compareAreas(expanded)
  }
- restore.onclick=()=>changeSecond(previous,true)
+ restore.onclick=()=>changePair(...previous,true)
  second.onchange=()=>updateComparison(true)
  first.onchange=category.onchange=()=>updateComparison(false)
  compareAreas()
