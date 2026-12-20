@@ -25,9 +25,42 @@ function createBookmarkSaver(root){
  return bookmark
 }
 
-// Both public result views use the same progression. Never send filters to a registry.
-function resultActions(card,study,save,expand,loadNext){
- const make=(root,tag,text,cls)=>{
+
+// Share the card controls and the single end-of-list action across both searches.
+function studyControls(card, study, save, detail, onToggle){
+ const row=document.createElement('div')
+ row.className='row-actions study-choices'
+ detail.id='details-'+study.id
+ detail.hidden=true
+ const view=document.createElement('button')
+ const keep=document.createElement('button')
+ view.type=keep.type='button'
+ view.className='view-study'
+ view.setAttribute('aria-controls',detail.id)
+ function label(){
+   view.textContent=detail.hidden?'View study':'Hide details'
+   view.setAttribute('aria-label',view.textContent+' '+study.name)
+   view.setAttribute('aria-expanded',String(!detail.hidden))
+ }
+ label()
+ view.onclick=()=>{
+   detail.hidden=!detail.hidden
+   label()
+   onToggle?.(view,!detail.hidden)
+ }
+ keep.className='secondary'
+ keep.textContent='Save study'
+ keep.setAttribute('aria-label','Save study '+study.name)
+ keep.onclick=()=>save(study)
+ row.append(view,keep)
+ card.insertBefore(row,detail)
+}
+
+function resultProgress(container,shown,total,expand,loadNext,refine){
+ container.replaceChildren()
+ container.hidden=!total
+ if(!total)return
+ const make=(root,tag,text,cls='')=>{
    const e=document.createElement(tag)
    e.className=cls
    e.textContent=text
@@ -35,42 +68,25 @@ function resultActions(card,study,save,expand,loadNext){
    if(tag==='button')e.type='button'
    return e
  }
- const row=make(card,'div','','row-actions study-choices')
- const find=make(row,'button','Find more results','find-more')
- const keep=make(row,'button','Save study','secondary')
- keep.setAttribute('aria-label','Save study '+study.name)
- keep.onclick=()=>save(study)
- find.onclick=()=>{
-   const next=card.nextElementSibling
-   if(next?.matches('article')){
-     const title=next.querySelector('h3')
-     title.tabIndex=-1
-     title.focus({preventScroll:true})
-     next.scrollIntoView({block:'start'})
-     return
+ make(container,'strong',shown<total?'Showing '+shown+' of '+total+' studies':'All results for this search')
+ const find=make(container,'button','Find more results','find-more')
+ if(shown<total)find.onclick=loadNext
+ else {
+   const panel=make(container,'div','','more-paths')
+   panel.hidden=true
+   panel.id='other-searches'
+   find.setAttribute('aria-controls',panel.id)
+   find.setAttribute('aria-expanded','false')
+   find.onclick=()=>{
+     panel.hidden=!panel.hidden
+     find.setAttribute('aria-expanded',String(!panel.hidden))
    }
-   if(loadNext())return
-   const existing=card.querySelector('.more-paths')
-   if(existing){
-     existing.hidden=!existing.hidden
-     find.setAttribute('aria-expanded',String(!existing.hidden))
-     return
-   }
-   const panel=make(card,'div','','more-paths')
-   row.after(panel)
-   const heading=make(panel,'strong','You’ve seen all studies for these filters.','')
-   if(expand){
-     const wide=make(panel,'button',expand.label,'widen')
-     wide.onclick=expand.run
-   }
-   make(panel,'p','For other trials, search the Australian New Zealand Clinical Trials Registry using your cancer type.','')
-   const a=make(panel,'a','Search ANZCTR ↗','')
+   if(expand)make(panel,'button',expand.label,'widen').onclick=expand.run
+   make(panel,'p','You can also search the Australian New Zealand Clinical Trials Registry for other studies.')
+   const a=make(panel,'a','Search ANZCTR ↗')
    a.href='https://www.anzctr.org.au/TrialSearch.aspx'
    a.target='_blank'
    a.rel='noopener noreferrer'
-   find.setAttribute('aria-expanded','true')
-   heading.tabIndex=-1
-   heading.focus()
  }
- return row
+ if(refine)make(container,'button','Refine with optional questions','refine-results').onclick=refine
 }

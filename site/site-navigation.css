@@ -39,3 +39,19 @@ body.embedded .site-foot{display:none}
  .site-foot a:not(.brand){font-size:14px}
 }
 @media print{header.site-head,footer.site-foot{display:none!important}}
+
+nav.patient-nav{display:none}
+@media screen and (max-width:740px){
+ body:has(.patient-nav){padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+ html:has(.patient-nav){scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+ body:has(.patient-nav) .site-head .site-bar nav{display:none}
+ body:has(.patient-nav) .site-head .site-bar{padding-block:12px}
+ nav.patient-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;width:100%;gap:0;background:white;border-top:1px solid #eadfda;padding:5px 0 calc(5px + env(safe-area-inset-bottom));z-index:8}
+ nav.patient-nav a{display:flex;flex-direction:column;align-items:center;position:relative;gap:5px;font:550 12px/1.2 TrialwiseInter,Arial,sans-serif;color:#594942;text-decoration:none;padding:9px 0 5px;min-height:56px}
+ nav.patient-nav a[aria-current]{color:#80294c;font-weight:750;background:#fcf0f3;border-radius:14px}
+ nav.patient-nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+ nav.patient-nav small{position:absolute;right:1px;top:0;background:#f8ebdc;padding:2px 4px;color:#633327;border-radius:8px;font:600 10px/1.2 Arial,sans-serif}
+ body:has(.patient-nav) .tw-tray:not([hidden]){bottom:calc(76px + env(safe-area-inset-bottom))}
+ body:has(.patient-nav):has(.tw-tray:not([hidden])) :is(button,input,a,select){scroll-margin-bottom:120px}
+ body:has(.patient-nav) :is(input,select){font-size:16px}
+}

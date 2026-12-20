@@ -6,7 +6,7 @@
  }
  const link=(holder,title,href)=>{const a=text(holder,'a',title);a.href=href;return a}
  const button=(holder,title,fn,cls='')=>{const b=text(holder,'button',title,cls);b.type='button';b.onclick=fn;return b}
- let data,limit=6,active=null,previous=null
+ let data,limit=3,active=null,previous=null
  const map=by('state-map'), controls=by('map-controls')
  const states={WA:[20,48],NT:[40,24],SA:[40,54],QLD:[63,34],NSW:[69,56],VIC:[53,73],ACT:[84,74],TAS:[65,91]}
  const bookmark=createBookmarkSaver('./')
@@ -53,7 +53,7 @@
    controls.replaceChildren()
    for(const [code,[x,y]] of Object.entries(states)){
      const n=rows.filter(r=>r.sites.some(s=>s.state===code)).length
-     const b=button(controls,code+' '+n,()=>{region.value=region.value===code?'':code;limit=6;render();controls.querySelector('[data-code="'+code+'"]').focus({preventScroll:true})})
+     const b=button(controls,code+' '+n,()=>{region.value=region.value===code?'':code;limit=3;render();controls.querySelector('[data-code="'+code+'"]').focus({preventScroll:true})})
      b.dataset.code=code;b.style.left=x+'%';b.style.top=y+'%'
      b.setAttribute('aria-label',code+', '+n+' studies');b.setAttribute('aria-pressed',String(region.value===code))
    }
@@ -67,11 +67,11 @@
    const all=matching('',false)
    const wider=results.length<all.length?{
      label:'All states and statuses · '+all.length+' studies',
-     run:()=>{region.value='';by('place').value='';by('recruiting').checked=false;limit=6;render(true)}
+     run:()=>{region.value='';by('place').value='';by('recruiting').checked=false;limit=3;render(true)}
    }:null
    function showMore(){
      const last=limit
-     limit+=6
+     limit+=3
      render()
      const title=list.children[last].querySelector('h3')
      title.tabIndex=-1
@@ -88,15 +88,8 @@
      else text(card,'p',r.summary,'plain-summary')
      const first=r.sites[0]
      text(card,'p',first.name+' · '+first.state+(r.sites.length>1?'  + '+(r.sites.length-1)+' more':''),'hospital-name')
-     resultActions(card,r,bookmark,wider,()=>{
-       if(limit>=results.length)return false
-       showMore()
-       return true
-     })
-     const actions=text(card,'div','','minor-actions')
-     const open=button(actions,'View study',()=>{
-       const expanding=detail.hidden
-       detail.hidden=!expanding;open.setAttribute('aria-expanded',String(expanding));open.textContent=expanding?'Hide details':'View study'
+     const detail=text(card,'div','','study-body')
+     studyControls(card,r,bookmark,detail,(open,expanding)=>{
        if(expanding){
          if(active&&active!==open){const old=active;active=null;old.click()}
          if(!history.state?.browse)history.pushState({browse:true},'')
@@ -104,20 +97,19 @@
        }
        else if(active===open){active=null;if(history.state?.browse)history.back()}
      })
-     open.setAttribute('aria-expanded','false')
-     shortlist(actions,r)
-     const detail=text(card,'div','','study-body');detail.hidden=true
+     text(detail,'div','','listing-meta').append(stamp)
      window.studyBrief?.steps(detail,r,false)
      text(detail,'p','Study ID · '+r.id)
      text(detail,'strong','Listed sites matching your filters')
      const ul=text(detail,'ul','')
      for(const site of r.sites)text(ul,'li',site.name+' · '+site.state)
      if(!detail.querySelector('.brief-panel')) text(detail,'p','Ask the team about eligibility and local openings.')
+     shortlist(text(detail,'div','','minor-actions'),r)
      link(detail,'Questions to print','#visit-questions')
      const a=link(detail,'Original study source →',r.sourceURL);a.rel='noreferrer';a.target='_blank'
      link(detail,'Cancer guide →','./'+r.slug+'-clinical-trials/#studies')
    }
-   if(results.length>limit)button(list,'Show more studies',showMore)
+   resultProgress(by('browse-more'),Math.min(limit,results.length),results.length,wider,showMore)
    by('guide-links').replaceChildren()
    text(by('guide-links'),'h3','Helpful next steps')
    if(slug){
@@ -131,7 +123,7 @@
    if(scroll){by('result-title').focus({preventScroll:true});box.scrollIntoView({block:'start'})}
  }
  async function browse(e){
-   e.preventDefault();box.hidden=false;limit=6
+   e.preventDefault();box.hidden=false;limit=3
    by('information-from').hidden=true
    if(!data){
      try{
@@ -146,8 +138,8 @@
    render(true)
  }
  by('quick-find').onsubmit=browse
- for(const field of [by('place'),by('recruiting'),region,pick])field.oninput=()=>{if(data){limit=6;render()}}
- by('clear-search').onclick=()=>{by('quick-find').reset();by('place').value='';by('recruiting').checked=false;limit=6;if(data)render()}
+ for(const field of [by('place'),by('recruiting'),region,pick])field.oninput=()=>{if(data){limit=3;render()}}
+ by('clear-search').onclick=()=>{by('quick-find').reset();by('place').value='';by('recruiting').checked=false;limit=3;if(data)render()}
  by('edit-search').onclick=()=>{pick.focus();pick.scrollIntoView({block:'center'})}
  by('map-toggle').onclick=e=>{map.hidden=!map.hidden;e.target.setAttribute('aria-expanded',String(!map.hidden));e.target.textContent=map.hidden?'Show map':'Hide map'}
  by('nearby').onclick=e=>{browse(e).then(()=>by('place').focus())}

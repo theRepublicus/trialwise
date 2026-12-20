@@ -42,7 +42,7 @@ test('16 patient journeys open all 32 briefs without sending answers',async()=>{
    for(const row of rows.filter(r=>r.cancer===name)){
     const card=p.locator('#results article').filter({hasText:row.id})
     assert.equal(await card.locator(':scope > ul.brief-points li').count(),2)
-    const summary=card.locator('.brief-panel summary')
+    const summary=card.locator('.view-study')
     await summary.press('Enter')
     assert.equal(await card.locator('.brief-panel ul li:visible').count(),2)
     assert.equal(await card.locator('.brief-panel ol li:visible').count(),2)

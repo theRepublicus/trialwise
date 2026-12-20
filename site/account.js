@@ -31,7 +31,9 @@ function publicSaved(){
  ).join('')
 }
 function library(){
- return '<div class="reading"><div class="between"><h1>Saved studies</h1>'+btn('Sign out','signOut()','plain')+'</div><p>Saved in this browser. Check current availability with the study team.</p>'+(publicSaved()||'<p>No studies saved yet.</p>')+'<a class="resume" href="../find-trials/">Find trials →</a></div>'
+ return '<div class="reading"><div class="between"><h1>Saved studies ('+reading.length+')</h1>'+btn('Sign out','signOut()','plain')+'</div><p>Saved in this browser. Check current availability with the study team.</p>'+(reading.length ? publicSaved()+
+   '<section class="visit-plan"><h2>Prepare for your appointment</h2><ul><li>Is my hospital taking people for this study?</li><li>Which reports should I bring?</li><li>How often would I travel and what would I pay?</li></ul>'+
+   btn('Print my list and questions','window.print()','resume')+'<p>Keep printed copies private.</p></section>' : '<p>No studies saved yet. Choose Save study on a listing to return to it here.</p>')+'<a class="resume" href="../find-trials/">Find trials →</a></div>'
 }
 if(embedding){
  document.body.classList.add('embedded')

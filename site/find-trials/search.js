@@ -7,7 +7,7 @@ const shortlist = createShortlist(by('results').parentElement)
 const date = new Intl.DateTimeFormat('en-AU', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'})
 const isRecruiting = study => study.studyStatus === 'Listed as recruiting'
 const total = n => n === 1 ? '1 study' : n + ' studies'
-let studies = [], limit = 6
+let studies = [], limit = 3
 
 function element(parent, tag, content, cls = '') {
   const node = document.createElement(tag)
@@ -187,7 +187,7 @@ function topicResults(rows) {
   return focused ? related : rows
 }
 
-function card(study, wider) {
+function card(study) {
   const article = element(by('results'), 'article', '')
   const notes = selected.filter(q => q.ids.includes(study.id))
   const cautions = notes.filter(q => q.section)
@@ -214,18 +214,21 @@ function card(study, wider) {
   }
   if (window.studyBrief) {
     studyBrief.summary(article, study)
-    studyBrief.steps(article, study)
+
   } else element(article, 'p', study.summary)
   const sites = study.sites.filter(site => !state.value || site.state === state.value)
   const places = sites.map(site => site.name + ' (' + site.state + ')')
-  element(article, 'p', places.join(' · '), 'places')
-  element(article, 'small', study.id + '  ·  Listing checked ' + date.format(new Date(study.listingChecked)))
-  resultActions(article,study,save,wider,()=>{
-    if(by('more').hidden)return false
-    by('more').click()
-    return true
-  })
-  const actions = element(article, 'div', '', 'actions minor-actions')
+  element(article, 'p', places[0] + (places.length > 1 ? ' + ' + (places.length - 1) + ' more' : ''), 'places')
+  const detail = element(article, 'div', '', 'study-body')
+  studyControls(article, study, save, detail)
+  window.studyBrief?.steps(detail, study, false)
+  if (places.length > 1) {
+    element(detail, 'h4', 'Listed locations')
+    const list = element(detail, 'ul', '')
+    for (const place of places) element(list, 'li', place)
+  }
+  element(detail, 'small', study.id + ' · Listing checked ' + date.format(new Date(study.listingChecked)))
+  const actions = element(detail, 'div', '', 'actions minor-actions')
   const guide = element(actions, 'a', 'Cancer guide →')
   guide.href = study.citationURL.replace('https://trialwise.com.au/', '../')
   const source = element(actions, 'a', 'Original source →')
@@ -282,7 +285,7 @@ function empty() {
 }
 
 function update(keepTopics = false) {
-  limit = 6
+  limit = 3
   const rows = studies.filter(study =>
     (!cancer.value || study.cancer === cancer.value) &&
     (!state.value || study.sites.some(site => site.state === state.value)) &&
@@ -300,18 +303,20 @@ function update(keepTopics = false) {
     label:'All states and statuses · '+total(all.length),
     run:()=>{state.value='';recruiting.checked=false;update();by('count').focus()}
   }:null
-  matches.slice(0, limit).forEach(s=>card(s,wider))
-  const more = by('more')
-  more.hidden = matches.length <= limit
-  more.onclick = () => {
-    const first = limit
-    limit += 6
-    matches.slice(first, limit).forEach(s=>card(s,wider))
-    more.hidden = matches.length <= limit
-    const heading = by('results').children[first].querySelector('h3')
-    heading.tabIndex = -1
-    heading.focus()
+  matches.slice(0, limit).forEach(s=>card(s))
+  function progress() {
+    const refine = questions.length && step < 0 ? () => moveTo(0) : null
+    resultProgress(by('more'), Math.min(limit, matches.length), matches.length, wider, () => {
+      const first = limit
+      limit += 3
+      matches.slice(first, limit).forEach(s=>card(s))
+      progress()
+      const heading = by('results').children[first].querySelector('h3')
+      heading.tabIndex = -1
+      heading.focus()
+    }, refine)
   }
+  progress()
 }
 
 async function load() {

@@ -117,6 +117,9 @@ test("Mobile public search, history, state map and browser-only saves",async()=>
   await p.click('button[type=submit]');
   await p.locator('.publicSaved').waitFor();
   assert.match(await p.innerText('.publicSaved'),/NCT07489495/);
+  assert.match(await p.innerText('.reading h1'),/Saved studies .1./);
+  await p.press('.visit-plan button','Enter');
+  assert.equal(await p.evaluate(()=>window.__printed),1);
   assert.deepEqual(p.errors,[]);
  }finally{await browser.close()}
 });

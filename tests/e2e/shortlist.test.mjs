@@ -28,7 +28,10 @@ for (const entry of ['', 'find-trials/']) {
       });
       const requests = [];
       p.on('request', r=>requests.push(r.url()));
+      assert.equal(await p.locator('.tw-pick:visible').count(),0);
+      await p.locator('.view-study').first().press('Enter');
       await picks.first().press('Enter');
+      await p.locator('.view-study').last().press('Enter');
       await picks.last().press('Space');
       await p.locator('.tw-tray button').press('Enter');
       const modal = p.locator('.tw-review');
@@ -58,6 +61,7 @@ for (const entry of ['', 'find-trials/']) {
       assert.deepEqual(requests,[]);
       assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[]);
       assert.deepEqual(p.errors,[]);
+      await p.locator('.view-study').first().click();
       await picks.first().click();
       await p.reload();
       await p.waitForSelector(entry?'#jump':'#quick-find');

@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../patient-actions.css"><body><header class="site-head" id="top"><div class="site-bar"><a class="brand" href="../"><img src="../trialwise.svg" width="438" height="100" alt="Trialwise"></a>
       <nav aria-label="Main"><a href="../">Home</a><a href="../cancer-clinical-trials/#research-tracker">Research</a><a href="../concierge/">Concierge</a></nav>
       <a class="quiz-link" href="../my-trials/#resume">Saved trials <span aria-hidden="true">→</span></a>
-    </div></header>
+    </div></header><script defer src="../patient-nav.js"></script>
 <main>
   <h1>Find a cancer trial</h1>
   <p id="scope" role="status">Loading Australian studies…</p>
@@ -15,7 +15,6 @@
       <div class="row"><h2>Your search</h2><button type="reset" class="text">Clear all</button></div>
       <label for="cancer">Cancer type</label>
       <select id="cancer"><option value="">All cancer types</option></select>
-      <div id="deeper" hidden></div>
       <label for="state">State or territory</label>
       <select id="state">
         <option value="">All of Australia</option>
@@ -29,6 +28,7 @@
         <option value="WA">Western Australia</option>
       </select>
       <label class="check"><input type="checkbox" id="recruiting">Only show studies listed as recruiting</label>
+      <div id="deeper" hidden></div>
       <button class="primary" id="jump">View results</button>
       <small>Your filters stay on this page. No sign-in needed.</small>
     </form>
@@ -36,9 +36,9 @@
       <div class="row"><h2 id="count" tabindex="-1" aria-live="polite"></h2><button id="edit" class="text">Edit search</button></div>
       <p id="context"></p>
       <div id="topic-tools" hidden></div>
-      <p class="list-note">Saved studies stay in this browser with a password. Comparisons clear on reload.</p><p id="save-status" role="status" tabindex="-1"></p>
+      <p class="list-note">Save with a password on this browser. Comparisons are temporary.</p><p id="save-status" role="status" tabindex="-1"></p>
       <div id="results"></div>
-      <button id="more" hidden>Show more studies</button>
+      <div id="more" class="result-progress" hidden></div>
     </section>
   </div>
 </main>

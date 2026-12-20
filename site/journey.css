@@ -219,3 +219,10 @@ body.embedded #screen{padding:0;width:100%}
 @media(max-width:950px){.journey.portal #screen{padding-top:10px}.journey .workspace .side{margin-bottom:12px}.workspace .side .tabs{grid-template-columns:1fr 1.2fr}.workspace .content .study{padding:15px}.workspace .content .study h2{font-size:21px}.workspace .content .study .actions{gap:8px}}
 @media(min-width:951px){.journey .workspace .side{grid-template-columns:1fr}.workspace .side details.account-menu{grid-column:1;grid-row:3}.workspace .side .tabs{grid-template-columns:1fr}}
 @media print{.journey .workspace .side,body.journey header{display:none!important}}
+.reading .visit-plan{background:#fff5ef;border-radius:18px;padding:20px;margin:20px 0}
+.reading .visit-plan h2{margin-top:0}
+.reading .visit-plan li{margin-bottom:8px}
+@media print{
+ body:has(.reading) :is(header,footer,button,nav,.resume,.source){display:none!important}
+ .reading article,.visit-plan{break-inside:avoid}
+}

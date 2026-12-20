@@ -12,7 +12,8 @@ test('Guide logo, finder, primary navigation and footer tools fit small phones a
       assert.deepEqual(await p.locator('header nav a').allTextContents(),['Home','Research','Concierge'])
       assert.equal(await p.locator('footer .site-columns h2').count(),4)
       assert.ok(await p.evaluate(()=> document.documentElement.scrollWidth<=innerWidth+1))
-      for (const a of await p.locator('header a,footer a').all()) {
+      assert.equal(await p.locator('.patient-nav a:visible').count(),width<=740?4:0)
+      for (const a of await p.locator('header a:visible,footer a,.patient-nav a:visible').all()) {
         const box=await a.boundingBox()
         assert.ok(box && box.x>=0 && box.x+box.width<=width+1)
       }
