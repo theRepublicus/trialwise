@@ -22,6 +22,14 @@ function clear(){
  savedOnly=false
  render(true)
 }
+function focusCard(card){
+ const heading=card.querySelector('h3')
+ heading.tabIndex=-1
+ heading.focus()
+}
+function updateCount(total){
+ el('count').textContent=total+(savedOnly?' saved': '')+(total===1?' study':' studies')
+}
 function render(move=false){
  const state=el('state').value,focus=el('focus').value
  const rows=studies.filter(t=>savedOnly?selected.has(t.id):
@@ -31,14 +39,15 @@ function render(move=false){
  el('print-saved').hidden=!savedOnly||!rows.length
  const list=el('list')
  list.replaceChildren()
- el('count').textContent=rows.length+(savedOnly?' saved': '')+(rows.length===1?' study':' studies')
- if(move)el('count').focus()
+ updateCount(rows.length)
  if(!rows.length){
   const box=node(list,'article','')
   node(box,'h3',savedOnly?'No studies saved yet':'No matches in this selection')
   node(box,'p',savedOnly?'Use Save beside a study to keep it here.':'Other studies may be available. Try another state or search the national registry.')
-  node(box,'button','Show all studies').onclick=clear
-  if(!savedOnly)link(box,'Search ANZCTR ↗','https://www.anzctr.org.au/')
+  if(!savedOnly){
+   node(box,'button','Show all studies').onclick=clear
+   link(box,'Search ANZCTR ↗','https://www.anzctr.org.au/')
+  }
  }
  for(const t of rows){
   const card=node(list,'article','')
@@ -54,14 +63,23 @@ function render(move=false){
   const view=node(actions,'button','View study')
   const save=node(actions,'button','')
   function mark(){
-   save.textContent=selected.has(t.id)?'✓ Saved':'Save'
-   save.setAttribute('aria-pressed',String(selected.has(t.id)))
-   save.setAttribute('aria-label',(selected.has(t.id)?'Remove from saved: ':'Save ')+t.name)
+   const isSaved=selected.has(t.id)
+   save.textContent=savedOnly?'Remove':isSaved?'✓ Saved':'Save'
+   if(!savedOnly)save.setAttribute('aria-pressed',String(isSaved))
+   save.setAttribute('aria-label',(isSaved?'Remove from saved: ':'Save ')+t.name)
   }
   mark()
   save.onclick=()=>{
    if(selected.has(t.id))selected.delete(t.id);else selected.add(t.id)
-   if(savedOnly)return render(true)
+   if(savedOnly){
+    const neighbour=card.nextElementSibling||card.previousElementSibling
+    if(!neighbour)return render(true)
+    // Leave the other study open and avoid putting focus on another Remove button.
+    card.remove()
+    updateCount(selected.size)
+    focusCard(neighbour)
+    return
+   }
    mark();el('saved').textContent='Saved ('+selected.size+')'
   }
   const detail=node(card,'div','');detail.hidden=true;detail.id=t.id
@@ -83,10 +101,18 @@ function render(move=false){
   if(record&&record!==t.sourceURL)link(detail,'ANZCTR record · '+t.id+' ↗',record)
   link(detail,'Trialwise summary ↗',t.citationURL)
  }
+ if(move){
+  const target=savedOnly&&!rows.length?'saved':'count'
+  el(target).focus()
+ }
 }
 document.querySelector('form').onsubmit=e=>{e.preventDefault();savedOnly=false;render(true)}
 for(const id of ['state','focus'])el(id).onchange=()=>{savedOnly=false;render()}
-el('saved').onclick=()=>{savedOnly=!savedOnly;render(true)}
+el('saved').onclick=()=>{
+ savedOnly=!savedOnly
+ render(savedOnly)
+ if(!savedOnly)focusCard(el('list').firstElementChild)
+}
 // Do not include saved selections when a containing page initiates printing.
 let printingFinder=false
 function printFinder(){
