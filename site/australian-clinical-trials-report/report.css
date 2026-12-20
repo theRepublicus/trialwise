@@ -216,3 +216,12 @@
 .gap-areas li{border-top:1px solid #ded7ce;padding:0 0 10px}
 .gap-areas li a{display:inline-block;padding:10px 0;font-size:16px;min-height:44px}
 .gap-areas small{display:block;color:#504439}
+
+.download-name{display:block;color:#564943;font-size:14px;margin:2px 0 5px}
+#check-downloads{scroll-margin-top:105px;overflow-wrap:anywhere}
+#check-downloads a{display:inline-block;padding:10px 0;min-height:44px}
+#check-downloads dl{margin:16px 0}
+#check-downloads dt{font-weight:600}
+#check-downloads dd{margin:4px 0 12px}
+#check-downloads dd code{display:block;padding:10px 12px;background:#f7f4ee;border-radius:8px;user-select:all}
+#check-downloads code,.library-item dd code{font-size:15px;overflow-wrap:anywhere}

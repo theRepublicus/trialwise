@@ -244,61 +244,89 @@
 <h2 id="library-title">Open Trialwise Data Library</h2>
 <p class="lead">Choose the finder for study listings or the dated report to reproduce the map. The samples overlap.</p>
 <p>Selected Australian cancer research only. Do not add the finder and report totals. Neither establishes eligibility, local openings or national totals.</p>
+<a href="#check-downloads">Check your downloads offline</a>
 <h3>Public finder</h3>
 <div class="library-item" id="data-library-study-index-json"><div><strong>Study summaries</strong>
+<code class="download-name">study-index.json</code>
 <div>32 study records</div><small>Listings checked · 18 Dec 2026</small></div>
 <a href="../study-index.json" download="study-index.json" aria-label="Download Study summaries (JSON)">JSON ↓</a>
-<details><summary>Key fields<span> for Study summaries</span></summary><dl><dt>id</dt><dd>Study identifier used across finder files.</dd><dt>studyStatus</dt><dd>Study-wide label. Ask the team about local openings.</dd><dt>sourceURL</dt><dd>Original study source.</dd><dt>citationURL</dt><dd>Trialwise summary.</dd><dt>sites</dt><dd>Selected locations for the study.</dd></dl></details></div>
+<details><summary>Key fields and checksum<span> for Study summaries</span></summary><dl><dt>id</dt><dd>Study identifier used across finder files.</dd><dt>studyStatus</dt><dd>Study-wide label. Ask the team about local openings.</dd><dt>sourceURL</dt><dd>Original study source.</dd><dt>citationURL</dt><dd>Trialwise summary.</dd><dt>sites</dt><dd>Selected locations for the study.</dd><dt>SHA-256</dt><dd><code>7047bc0e5a017f57e7ae32170293fcde62853e3c9c635ef0980e93b5b23d98c3</code></dd></dl></details></div>
 <div class="library-item" id="data-library-finder-locations-csv"><div><strong>Listed hospitals and sites</strong>
+<code class="download-name">finder-locations.csv</code>
 <div>108 location entries across 32 studies</div><small>Listings checked · 18 Dec 2026</small></div>
 <a href="../cancer-trial-hospitals/locations.csv" download="finder-locations.csv" aria-label="Download Listed hospitals and sites (CSV)">CSV ↓</a>
-<details><summary>Key fields<span> for Listed hospitals and sites</span></summary><dl><dt>listedName</dt><dd>Site label. The same facility may appear in several studies.</dd><dt>trialId</dt><dd>Count unique values to count studies.</dd><dt>source</dt><dd>Original listing.</dd><dt>link</dt><dd>Directory entry.</dd></dl></details></div>
+<details><summary>Key fields and checksum<span> for Listed hospitals and sites</span></summary><dl><dt>listedName</dt><dd>Site label. The same facility may appear in several studies.</dd><dt>trialId</dt><dd>Count unique values to count studies.</dd><dt>source</dt><dd>Original listing.</dd><dt>link</dt><dd>Directory entry.</dd><dt>SHA-256</dt><dd><code>117cfaf36db55f6c29ac7247ee9d86a620b580f87b50b30c8ff975d8eda0f02c</code></dd></dl></details></div>
 <div class="library-item" id="data-library-trial-sites-json"><div><strong>Studies by state or territory</strong>
+<code class="download-name">trial-sites.json</code>
 <div>84 study and jurisdiction pairs across 32 studies</div><small>Listings checked · 18 Dec 2026</small></div>
 <a href="../trial-sites.json" download="trial-sites.json" aria-label="Download Studies by state or territory (JSON)">JSON ↓</a>
-<details><summary>Key fields<span> for Studies by state or territory</span></summary><dl><dt>trialId</dt><dd>Join to id in the study index.</dd><dt>state</dt><dd>Jurisdiction code.</dd><dt>sites</dt><dd>Listed site names in this jurisdiction.</dd><dt>source</dt><dd>Original listing.</dd></dl></details></div>
+<details><summary>Key fields and checksum<span> for Studies by state or territory</span></summary><dl><dt>trialId</dt><dd>Join to id in the study index.</dd><dt>state</dt><dd>Jurisdiction code.</dd><dt>sites</dt><dd>Listed site names in this jurisdiction.</dd><dt>source</dt><dd>Original listing.</dd><dt>SHA-256</dt><dd><code>7d3e72f7d008d9610d41c24a4de03ab4266d03412156a79a6165b7dac0337612</code></dd></dl></details></div>
 <h3>Access report snapshot</h3>
 <div class="library-item" id="data-library-report-locations-csv"><div><strong>Map locations</strong>
+<code class="download-name">report-locations.csv</code>
 <div>215 location entries across 26 studies</div><small>Snapshot · 19 Dec 2026</small></div>
 <a href="locations.csv" download="report-locations.csv" aria-label="Download Map locations (CSV)">CSV ↓</a>
-<details><summary>Key fields<span> for Map locations</span></summary><dl><dt>study_id</dt><dd>Count once across the file for the study total.</dd><dt>reported_postcode</dt><dd>Keep leading zeros. Blank means missing or uncertain.</dd><dt>map_area</dt><dd>Group of localities used on the map.</dd><dt>source</dt><dd>Registry record.</dd></dl></details></div>
+<details><summary>Key fields and checksum<span> for Map locations</span></summary><dl><dt>study_id</dt><dd>Count once across the file for the study total.</dd><dt>reported_postcode</dt><dd>Keep leading zeros. Blank means missing or uncertain.</dd><dt>map_area</dt><dd>Group of localities used on the map.</dd><dt>source</dt><dd>Registry record.</dd><dt>SHA-256</dt><dd><code>27abaf00aeae5a3e91a554567a553cb4b13d80666b0773fe9416c8928fff10c4</code></dd></dl></details></div>
 <div class="library-item" id="data-library-snapshot-json"><div><strong>Report studies and map data</strong>
+<code class="download-name">snapshot.json</code>
 <div>26 study records</div><small>Snapshot · 19 Dec 2026</small></div>
 <a href="snapshot.json" download="snapshot.json" aria-label="Download Report studies and map data (JSON)">JSON ↓</a>
-<details><summary>Key fields<span> for Report studies and map data</span></summary><dl><dt>studies</dt><dd>Object keyed by study ID. Each entry includes its registry source.</dd><dt>columns</dt><dd>Field order for each location array.</dd><dt>locations</dt><dd>Each row starts with the study ID. Repeats are expected.</dd></dl></details></div>
+<details><summary>Key fields and checksum<span> for Report studies and map data</span></summary><dl><dt>studies</dt><dd>Object keyed by study ID. Each entry includes its registry source.</dd><dt>columns</dt><dd>Field order for each location array.</dd><dt>locations</dt><dd>Each row starts with the study ID. Repeats are expected.</dd><dt>SHA-256</dt><dd><code>4ab1d884adfe3a431ff88d0436feacb99587dd34c70fb66d2d8b638f220a7452</code></dd></dl></details></div>
 <div class="library-item" id="data-library-postcode-coverage-csv"><div><strong>Postcode coverage by state and territory</strong>
+<code class="download-name">postcode-coverage.csv</code>
 <div>8 jurisdictions</div><small>Snapshot · 19 Dec 2026</small></div>
 <a href="postcode-coverage.csv" download="postcode-coverage.csv" aria-label="Download Postcode coverage by state and territory (CSV)">CSV ↓</a>
-<details><summary>Key fields<span> for Postcode coverage by state and territory</span></summary><dl><dt>location_rows</dt><dd>All location entries in the jurisdiction, including repeats.</dd><dt>rows_without_postcode</dt><dd>Entries with missing or uncertain postcodes.</dd><dt>distinct_studies</dt><dd>Unique study IDs in this jurisdiction across all categories and statuses.</dd><dt>studies_with_postcode</dt><dd>IDs with at least one reported postcode here.</dd><dt>studies_without_postcode</dt><dd>IDs with no reported postcode here. Do not sum across areas.</dd><dt>source</dt><dd>Original map CSV with registry links.</dd><dt>method</dt><dd>Worked NSW example.</dd></dl></details></div>
+<details><summary>Key fields and checksum<span> for Postcode coverage by state and territory</span></summary><dl><dt>location_rows</dt><dd>All location entries in the jurisdiction, including repeats.</dd><dt>rows_without_postcode</dt><dd>Entries with missing or uncertain postcodes.</dd><dt>distinct_studies</dt><dd>Unique study IDs in this jurisdiction across all categories and statuses.</dd><dt>studies_with_postcode</dt><dd>IDs with at least one reported postcode here.</dd><dt>studies_without_postcode</dt><dd>IDs with no reported postcode here. Do not sum across areas.</dd><dt>source</dt><dd>Original map CSV with registry links.</dd><dt>method</dt><dd>Worked NSW example.</dd><dt>SHA-256</dt><dd><code>9524e810c281fc9a37bc89b1981f89722495daeb3d277121d256e4eb0b4dcdca</code></dd></dl></details></div>
 <div class="library-item" id="data-library-area-coverage-csv"><div><strong>Postcode coverage by map area</strong>
+<code class="download-name">area-coverage.csv</code>
 <div>22 map areas</div><small>Snapshot · 19 Dec 2026</small></div>
 <a href="area-coverage.csv" download="area-coverage.csv" aria-label="Download Postcode coverage by map area (CSV)">CSV ↓</a>
-<details><summary>Key fields<span> for Postcode coverage by map area</span></summary><dl><dt>map_area</dt><dd>Approximate grouping of localities in the dated map.</dd><dt>location_rows</dt><dd>All location entries in this area, including repeats.</dd><dt>rows_without_postcode</dt><dd>Entries with missing or uncertain postcodes.</dd><dt>distinct_studies</dt><dd>Unique IDs in this area across all statuses.</dd><dt>studies_without_postcode</dt><dd>IDs with no postcode anywhere in this area. Do not sum across areas.</dd><dt>source</dt><dd>Map file with registry links.</dd><dt>method</dt><dd>Area comparison and counting steps.</dd></dl></details></div>
+<details><summary>Key fields and checksum<span> for Postcode coverage by map area</span></summary><dl><dt>map_area</dt><dd>Approximate grouping of localities in the dated map.</dd><dt>location_rows</dt><dd>All location entries in this area, including repeats.</dd><dt>rows_without_postcode</dt><dd>Entries with missing or uncertain postcodes.</dd><dt>distinct_studies</dt><dd>Unique IDs in this area across all statuses.</dd><dt>studies_without_postcode</dt><dd>IDs with no postcode anywhere in this area. Do not sum across areas.</dd><dt>source</dt><dd>Map file with registry links.</dd><dt>method</dt><dd>Area comparison and counting steps.</dd><dt>SHA-256</dt><dd><code>b47917945e350db39f5586d668684b42074f1592549ee497c709db5bbbf738fc</code></dd></dl></details></div>
 <h3>Research and travel resources</h3>
 <div class="library-item" id="data-library-research-csv"><div><strong>Research papers</strong>
+<code class="download-name">research.csv</code>
 <div>32 papers</div><small>Guides prepared · 18 Dec 2026</small></div>
 <a href="../cancer-clinical-trials/research.csv" download="research.csv" aria-label="Download Research papers (CSV)">CSV ↓</a>
-<details><summary>Key fields<span> for Research papers</span></summary><dl><dt>journal_issue_month</dt><dd>Journal issue month. Online publication may differ.</dd><dt>pmid</dt><dd>PubMed identifier.</dd><dt>doi</dt><dd>Digital object identifier of the paper.</dd><dt>pubmed_epub_date</dt><dd>PubMed electronic publication date. Blank if absent.</dd><dt>pubmed_url</dt><dd>Source for identifiers and electronic publication date.</dd><dt>publication_url</dt><dd>Original paper.</dd><dt>date_source_url</dt><dd>Issue date evidence.</dd><dt>guide_url</dt><dd>Plain-language summary.</dd></dl></details></div>
+<details><summary>Key fields and checksum<span> for Research papers</span></summary><dl><dt>journal_issue_month</dt><dd>Journal issue month. Online publication may differ.</dd><dt>pmid</dt><dd>PubMed identifier.</dd><dt>doi</dt><dd>Digital object identifier of the paper.</dd><dt>pubmed_epub_date</dt><dd>PubMed electronic publication date. Blank if absent.</dd><dt>pubmed_url</dt><dd>Source for identifiers and electronic publication date.</dd><dt>publication_url</dt><dd>Original paper.</dd><dt>date_source_url</dt><dd>Issue date evidence.</dd><dt>guide_url</dt><dd>Plain-language summary.</dd><dt>SHA-256</dt><dd><code>a09f41a62cb2b56bde9d465c19dc0c7842a9469fdf27565ae6bbf6edb0ad9f93</code></dd></dl></details></div>
 <div class="library-item" id="data-library-marker-evidence-csv"><div><strong>Biomarker examples</strong>
+<code class="download-name">marker-evidence.csv</code>
 <div>5 term references across 4 studies</div><small>Examples selected · 19 Dec 2026 to 20 Dec 2026</small></div>
 <a href="marker-evidence.csv" download="marker-evidence.csv" aria-label="Download Biomarker examples (CSV)">CSV ↓</a>
-<details><summary>Key fields<span> for Biomarker examples</span></summary><dl><dt>study_id</dt><dd>A study may contain several terms.</dd><dt>registry_section</dt><dd>Heading in the registry. Read the full rule for the relevant study group.</dd><dt>reading_context</dt><dd>What to check in the record. A mention alone cannot establish eligibility.</dd><dt>team_question</dt><dd>Question to ask the study team.</dd><dt>example_url</dt><dd>Permanent link to the example.</dd><dt>registry_url</dt><dd>Registry record.</dd><dt>in_summary</dt><dd>Term present in the short summary.</dd></dl></details></div>
+<details><summary>Key fields and checksum<span> for Biomarker examples</span></summary><dl><dt>study_id</dt><dd>A study may contain several terms.</dd><dt>registry_section</dt><dd>Heading in the registry. Read the full rule for the relevant study group.</dd><dt>reading_context</dt><dd>What to check in the record. A mention alone cannot establish eligibility.</dd><dt>team_question</dt><dd>Question to ask the study team.</dd><dt>example_url</dt><dd>Permanent link to the example.</dd><dt>registry_url</dt><dd>Registry record.</dd><dt>in_summary</dt><dd>Term present in the short summary.</dd><dt>SHA-256</dt><dd><code>507843fedd9e9d3d1222c107d821ba1f643e12f2a84730675ad71a3011711268</code></dd></dl></details></div>
 <div class="library-item" id="data-library-travel-support-csv"><div><strong>Travel assistance</strong>
+<code class="download-name">travel-support.csv</code>
 <div>8 home jurisdictions</div><small>Routes checked · 19 Dec 2026</small></div>
 <a href="travel-support.csv" download="travel-support.csv" aria-label="Download Travel assistance (CSV)">CSV ↓</a>
-<details><summary>Key fields<span> for Travel assistance</span></summary><dl><dt>home</dt><dd>Where you live.</dd><dt>official_url</dt><dd>Government scheme page.</dd><dt>first_step</dt><dd>Starting point. Confirm coverage before booking.</dd><dt>help_review</dt><dd>Date the separate help route was reviewed.</dd><dt>help_label</dt><dd>Help available or office to contact.</dd><dt>help_text</dt><dd>Form options or questions to ask.</dd><dt>help_url</dt><dd>Official help page for the home jurisdiction.</dd></dl></details></div>
+<details><summary>Key fields and checksum<span> for Travel assistance</span></summary><dl><dt>home</dt><dd>Where you live.</dd><dt>official_url</dt><dd>Government scheme page.</dd><dt>first_step</dt><dd>Starting point. Confirm coverage before booking.</dd><dt>help_review</dt><dd>Date the separate help route was reviewed.</dd><dt>help_label</dt><dd>Help available or office to contact.</dd><dt>help_text</dt><dd>Form options or questions to ask.</dd><dt>help_url</dt><dd>Official help page for the home jurisdiction.</dd><dt>SHA-256</dt><dd><code>eb5de31e75a93cd6055f738eaedf177997252a8830968fea6fd159666207fdf7</code></dd></dl></details></div>
 <div class="library-item" id="data-library-cancer-research-json"><div><strong>Evidence behind the cancer guides</strong>
+<code class="download-name">cancer-research.json</code>
 <div>16 cancer guides</div><small>Guides checked · 18 Dec 2026</small></div>
 <a href="../cancer-research.json" download="cancer-research.json" aria-label="Download Evidence behind the cancer guides (JSON)">JSON ↓</a>
-<details><summary>Key fields<span> for Evidence behind the cancer guides</span></summary><dl><dt>trials</dt><dd>Selected study summaries.</dd><dt>markers</dt><dd>Biomarker explanations.</dd><dt>papers</dt><dd>Research summaries. Each of these three groups includes source URLs.</dd></dl></details></div>
+<details><summary>Key fields and checksum<span> for Evidence behind the cancer guides</span></summary><dl><dt>trials</dt><dd>Selected study summaries.</dd><dt>markers</dt><dd>Biomarker explanations.</dd><dt>papers</dt><dd>Research summaries. Each of these three groups includes source URLs.</dd><dt>SHA-256</dt><dd><code>2f09ad7c2ce079b6109a91293fe777db6619968c10abb30ca348c0065a37889a</code></dd></dl></details></div>
 <div class="library-item" id="data-library-public-guides-json"><div><strong>Public page directory</strong>
+<code class="download-name">public-guides.json</code>
 <div>27 pages</div><small>Page updates where supplied · 18 Dec 2026 to 19 Dec 2026 · 10 undated</small></div>
 <a href="../public-guides.json" download="public-guides.json" aria-label="Download Public page directory (JSON)">JSON ↓</a>
-<details><summary>Key fields<span> for Public page directory</span></summary><dl><dt>url</dt><dd>Canonical page.</dd><dt>sources</dt><dd>References listed for the page.</dd><dt>updated</dt><dd>Optional page date. Missing dates are unknown.</dd></dl></details></div>
+<details><summary>Key fields and checksum<span> for Public page directory</span></summary><dl><dt>url</dt><dd>Canonical page.</dd><dt>sources</dt><dd>References listed for the page.</dd><dt>updated</dt><dd>Optional page date. Missing dates are unknown.</dd><dt>SHA-256</dt><dd><code>5436363f22ffa200fe86693d9a4aff70cce2824b8f3a4500ac881e35a86923d8</code></dd></dl></details></div>
 <h3>How to check a count</h3>
 <p>In the finder CSV, count distinct <code>trialId</code> values. In the map CSV, use <code>study_id</code>. For a state total, filter by state first. A study can appear in several states. Location rows do not count unique hospitals.</p>
 <p>Cite the original source, file name and relevant date. Keep a copy of the file and its checksum. Check each source’s reuse terms before redistributing material.</p>
+<div id="check-downloads">
+<h3>Check your downloads offline</h3>
+<p>Save the checklist with your files before opening them in a spreadsheet. A match means the file is identical to the listed version. It cannot tell you whether a study is still open.</p>
+<a href="SHA256SUMS.txt" download>Download SHA-256 checklist for 12 files (TXT)</a>
+<details><summary>How to check one file or the whole collection</summary>
+<p>Open a terminal in the folder where you saved the downloads. To check one file, replace <code>report-locations.csv</code> with its download name. Compare all 64 characters with the entry for that name in the checklist. Upper and lower case are equivalent.</p>
+<dl>
+<dt>Windows PowerShell</dt><dd><code>(Get-FileHash -Algorithm SHA256 report-locations.csv).Hash</code></dd>
+<dt>macOS</dt><dd><code>shasum -a 256 report-locations.csv</code></dd>
+<dt>Linux</dt><dd><code>sha256sum report-locations.csv</code></dd>
+</dl>
+<p>For the full collection, keep the original filenames and run <code>shasum -a 256 -c SHA256SUMS.txt</code> on macOS or <code>sha256sum -c SHA256SUMS.txt</code> on Linux. Look for OK beside every file.</p>
+<p>If a check fails, check the filename first. The finder and report use different location lists. A later release or saving changes in a spreadsheet can also change a checksum. Download fresh copies of the file and checklist together and try again. Keep earlier versions separate.</p>
+</details>
 <a href="data-library.json" download>Download file list, counts and SHA-256 checksums (JSON)</a>
+</div>
 </section>
 <!-- library:end --></main><footer class="site-foot">
       <div class="site-columns"><div class="foot-brand"><a class="brand" href="../"><img src="../trialwise.svg" width="438" height="100" alt="Trialwise"></a><p>Helping patients and carers explore cancer clinical trials in Australia.</p></div>

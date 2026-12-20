@@ -219,12 +219,23 @@ def catalogue(site):
     return dict(version=1, url=LIBRARY, scope=LIMIT, reuse=REUSE, files=files)
 
 
+def checksum_list(data):
+    """Use the download names. Two different source URLs end in locations.csv."""
+    names = [f['filename'] for f in data['files']]
+    if len(names) != len(set(names)) or any(
+            not name.isascii() or not name[0:1].isalnum()
+            or not all(c.isalnum() or c in '._-' for c in name) for name in names):
+        raise ValueError('Downloads need unique, safe filenames')
+    return ''.join(f"{f['sha256']} *{f['filename']}\n" for f in data['files'])
+
+
 def render(data):
     out = ['<section id="data-library" aria-labelledby="library-title">',
            '<h2 id="library-title">Open Trialwise Data Library</h2>',
            '<p class="lead">Choose the finder for study listings or the dated report to reproduce the map. '
            'The samples overlap.</p>',
-           '<p>'+LIMIT+'</p>']
+           '<p>'+LIMIT+'</p>',
+           '<a href="#check-downloads">Check your downloads offline</a>']
     current = None
     for f in data['files']:
         if current != f['group']:
@@ -244,15 +255,31 @@ def render(data):
         definitions = ''.join(f'<dt>{escape(k)}</dt><dd>{escape(v)}</dd>' for k,v in f['fields'].items())
         anchor = f['citationURL'].split('#')[1]
         out.append(f"""<div class="library-item" id="{anchor}"><div><strong>{title}</strong>
+<code class="download-name">{escape(f['filename'])}</code>
 <div>{count}</div><small>{f['dateMeaning']} · {dates}</small></div>
 <a href="{href}" download="{f['filename']}" aria-label="Download {title} ({fmt})">{fmt} ↓</a>
-<details><summary>Key fields<span> for {title}</span></summary><dl>{definitions}</dl></details></div>""")
+<details><summary>Key fields and checksum<span> for {title}</span></summary><dl>{definitions}<dt>SHA-256</dt><dd><code>{f['sha256']}</code></dd></dl></details></div>""")
     out.extend(['<h3>How to check a count</h3>',
                 '<p>In the finder CSV, count distinct <code>trialId</code> values. In the map CSV, use '
                 '<code>study_id</code>. For a state total, filter by state first. A study can appear '
                 'in several states. Location rows do not count unique hospitals.</p>',
                 '<p>'+REUSE+'</p>',
-                '<a href="data-library.json" download>Download file list, counts and SHA-256 checksums (JSON)</a>',
+                f"""<div id="check-downloads">
+<h3>Check your downloads offline</h3>
+<p>Save the checklist with your files before opening them in a spreadsheet. A match means the file is identical to the listed version. It cannot tell you whether a study is still open.</p>
+<a href="SHA256SUMS.txt" download>Download SHA-256 checklist for {len(data['files'])} files (TXT)</a>
+<details><summary>How to check one file or the whole collection</summary>
+<p>Open a terminal in the folder where you saved the downloads. To check one file, replace <code>report-locations.csv</code> with its download name. Compare all 64 characters with the entry for that name in the checklist. Upper and lower case are equivalent.</p>
+<dl>
+<dt>Windows PowerShell</dt><dd><code>(Get-FileHash -Algorithm SHA256 report-locations.csv).Hash</code></dd>
+<dt>macOS</dt><dd><code>shasum -a 256 report-locations.csv</code></dd>
+<dt>Linux</dt><dd><code>sha256sum report-locations.csv</code></dd>
+</dl>
+<p>For the full collection, keep the original filenames and run <code>shasum -a 256 -c SHA256SUMS.txt</code> on macOS or <code>sha256sum -c SHA256SUMS.txt</code> on Linux. Look for OK beside every file.</p>
+<p>If a check fails, check the filename first. The finder and report use different location lists. A later release or saving changes in a spreadsheet can also change a checksum. Download fresh copies of the file and checklist together and try again. Keep earlier versions separate.</p>
+</details>
+<a href="data-library.json" download>Download file list, counts and SHA-256 checksums (JSON)</a>
+</div>""",
                 '</section>'])
     return '\n'.join(out)
 
@@ -270,6 +297,7 @@ def build_library(site):
         writer.writeheader()
         writer.writerows(areas)
     data = catalogue(site)
+    (folder / 'SHA256SUMS.txt').write_bytes(checksum_list(data).encode('ascii'))
     page = folder / 'index.html'
     before, body = page.read_text(encoding='utf-8').split(START)
     head, tail = before.split('<!-- gaps:start -->')

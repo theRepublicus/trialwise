@@ -4,7 +4,7 @@ import json
 import unittest
 from urllib.parse import urljoin
 
-from scripts.data_library import area_coverage, catalogue, render, START, END, REPORT
+from scripts.data_library import area_coverage, checksum_list, catalogue, render, START, END, REPORT
 from test_discovery import Document, SITE, ROOT
 
 
@@ -108,3 +108,16 @@ class DataLibrary(unittest.TestCase):
                               'distinct_studies', 'studies_without_postcode')],
                              [len(local), sum(not r[4] for r in local), len(ids), len(missing)])
         self.assertIn(area_coverage(SITE)[1], (self.folder / 'index.html').read_text())
+
+    def test_offline_checksums_use_unambiguous_download_names(self):
+        lines = (self.folder / 'SHA256SUMS.txt').read_bytes().decode('ascii').splitlines()
+        self.assertEqual(len(lines), len(self.files))
+        expected = {name: f['sha256'] for name, f in self.files.items()}
+        self.assertEqual({line[66:]: line[:64] for line in lines}, expected)
+        for line in lines:
+            self.assertRegex(line, r'^[a-f0-9]{64} \*[a-zA-Z0-9][a-zA-Z0-9._-]*$')
+        self.assertNotEqual(expected['report-locations.csv'], expected['finder-locations.csv'])
+        first = self.manifest['files'][0]
+        for name in (first['filename'], '../other.csv', 'items.csv\nother', '-option', ''):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                checksum_list({'files': [first, dict(first, filename=name)]})

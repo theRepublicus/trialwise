@@ -21,8 +21,13 @@ test('Library works by keyboard, with no scripts, and links separate finder and 
   assert.deepEqual(requests,[])
   // Intercepted downloads are cancelled in Chromium. Read the linked bytes through the fixture instead.
   const manifest=await library.locator('a[href="data-library.json"]').evaluate(async a=>(await fetch(a.href)).json())
+  const checklist=await library.locator('a[href="SHA256SUMS.txt"]').evaluate(async a=>(await fetch(a.href)).text())
+  assert.equal(checklist,manifest.files.map(f=>f.sha256+' *'+f.filename+'\n').join(''))
   for(const file of manifest.files){
    const link=library.locator('a[download="'+file.filename+'"]')
+   const row=library.locator('#'+file.citationURL.split('#')[1])
+   assert.equal(await row.locator('.download-name').innerText(),file.filename)
+   assert.equal(await row.locator('dd code').innerText(),file.sha256)
    await link.focus()
    const bytes=await link.evaluate(async a=>Array.from(new Uint8Array(await (await fetch(a.href)).arrayBuffer())))
    assert.equal(createHash('sha256').update(Buffer.from(bytes)).digest('hex'),file.sha256)
@@ -31,7 +36,12 @@ test('Library works by keyboard, with no scripts, and links separate finder and 
   assert.deepEqual(p.errors,[])
   await p.context().route('**/*.js',r=>r.abort())
   await p.reload()
-  assert.equal(await library.locator('a[download]:visible').count(),manifest.files.length+1)
+  assert.equal(await library.locator('a[download]:visible').count(),manifest.files.length+2)
+  await library.locator('a[href="#check-downloads"]').press('Enter')
+  await p.waitForURL('**/#check-downloads')
+  await p.press('#check-downloads summary','Space')
+  assert.equal(await p.locator('#check-downloads dd code:visible').count(),3)
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
   assert.deepEqual(p.reg.external,[])
  }finally{await browser.close()}
 })
