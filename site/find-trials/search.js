@@ -20,8 +20,9 @@ function element(parent, tag, content, cls = '') {
 // Editorial links to study topics, never suitability rules. Check each source before
 // adding a question. IDs are scoped to the current cancer, location and status.
 const topics = []
-function topic(ids, label, question, check) {
-  topics.push({ids:ids.split('|'), label, question, check})
+// section is a reading aid for the linked record, never a filter or a verdict.
+function topic(ids, label, question, check, section = '') {
+  topics.push({ids:ids.split('|'), label, question, check, section})
 }
 topic('NCT07413939', 'HER2', 'Does your report say HER2-positive?', 'How would the study team confirm HER2 status?')
 topic('NCT07413939', 'Previous treatment', 'Have you had treatment targeting HER2 for advanced breast cancer?', 'Which previous HER2 treatments count for this study?')
@@ -34,17 +35,17 @@ topic('ACTRN12623000096651', 'IDH', 'Does the glioma report say IDH-mutant?', 'H
 
 const lungIDs = 'NCT07135882|NCT07222566'
 topic(lungIDs, 'NSCLC', 'Has your team said this is non-small cell lung cancer (NSCLC)?', 'Which lung cancer types does the study cover?')
-topic(lungIDs, 'EGFR', 'Has your team identified an EGFR mutation?', 'EGFR appears in exclusion criteria. How do the full rules apply?')
-topic(lungIDs, 'ALK', 'Has your team identified an ALK gene change?', 'ALK appears in exclusion criteria. What does the team need to check?')
+topic(lungIDs, 'EGFR', 'Has your team identified an EGFR mutation?', 'EGFR appears in exclusion criteria. How do the full rules apply?', 'Key exclusion criteria')
+topic(lungIDs, 'ALK', 'Has your team identified an ALK gene change?', 'ALK appears in exclusion criteria. What does the team need to check?', 'Key exclusion criteria')
 topic('NCT07222566', 'PD-L1', 'Do you have a PD-L1 test result?', 'Can the team use my local PD-L1 report?')
 
 topic('NCT07659795', 'KRAS G12D', 'Does your report specifically say KRAS G12D?', 'How would the team confirm the exact KRAS change?')
-topic('NCT07221357', 'BRAF V600E', 'Has your team found a BRAF V600E mutation?', 'The study specifies no known BRAF V600E mutation. How is this checked?')
-topic('NCT07221357', 'MSI / MMR', 'Has your team described the tumour as MSI-high or dMMR?', 'The study specifies no known MSI-high or dMMR cancer. Which test report is needed?')
+topic('NCT07221357', 'BRAF V600E', 'Has your team found a BRAF V600E mutation?', 'The study specifies no known BRAF V600E mutation. How is this checked?', 'Key inclusion criteria')
+topic('NCT07221357', 'MSI / MMR', 'Has your team described the tumour as MSI-high or dMMR?', 'The study specifies no known MSI-high or dMMR cancer. Which test report is needed?', 'Key inclusion criteria')
 
 topic('NCT07213804|NCT06682988', 'Platinum response', 'Has your team called the cancer platinum-resistant?', 'How does the time since platinum treatment affect the study group?')
 topic('NCT07213804', 'Ovarian subtype', 'Does your report mention high-grade serous or endometrioid ovarian cancer?', 'Which ovarian cancer subtypes are included in each group?')
-topic('NCT07213804', 'BRCA', 'Has your team identified a BRCA1 or BRCA2 mutation?', 'How do the BRCA and previous treatment rules differ between groups?')
+topic('NCT07213804', 'BRCA', 'Has your team identified a BRCA1 or BRCA2 mutation?', 'Part C has a BRCA exclusion. Which study group and previous treatment rules should I ask about?', 'Key exclusion criteria, Part C')
 topic('NCT06682988', 'Folate receptor', 'Has your team mentioned a high folate receptor alpha (FRα) result?', 'Which FRα test and result does the team need?')
 
 topic('ANZUP 2205', 'Metastatic disease', 'Has your team said the prostate cancer has spread to distant parts of the body?', 'How does the team check where the cancer has spread?')
@@ -134,7 +135,11 @@ function topicResults(rows) {
   tools.hidden = !answers.length
   if (tools.hidden) return rows
   const unsure = questions.filter((q,i) => answers[i] === 'I’m not sure')
-  element(tools, 'p', related.length ?
+  const cautions = selected.filter(q => q.section)
+  if (cautions.length) {
+    element(tools, 'strong', 'Possible exclusion · ' + cautions.map(q => q.label).join(', '), 'caution-title')
+    element(tools, 'p', 'A study can appear because it mentions a reason someone may not be able to join. Check the rule with the study team.')
+  } else element(tools, 'p', related.length ?
     total(related.length) + ' covering at least one topic you marked Yes. A topic can be an exclusion. Only the study team can assess eligibility.' :
     'All studies in your search are still shown. Your answers do not rule out any study.')
   if (unsure.length) {
@@ -149,7 +154,8 @@ function topicResults(rows) {
     }
   }
   if (related.length && related.length < rows.length) {
-    action(tools, focused ? 'Show all ' + rows.length + ' studies' : 'Show only these topics', () => {
+    const label = cautions.length === selected.length ? 'Review possible exclusions' : 'Show only these topics'
+    action(tools, focused ? 'Show all ' + rows.length + ' studies' : label, () => {
       focused = !focused
       update(true)
       by('count').focus()
@@ -161,15 +167,28 @@ function topicResults(rows) {
 
 function card(study) {
   const article = element(by('results'), 'article', '')
+  const notes = selected.filter(q => q.ids.includes(study.id))
+  const cautions = notes.filter(q => q.section)
+  if (cautions.length) {
+    element(article, 'h3', study.name)
+    const box = element(article, 'div', '', 'topic-note caution')
+    element(box, 'strong', 'Possible exclusion · ' + cautions.map(q => q.label).join(', '), 'caution-title')
+    for (const q of cautions) element(box, 'p', q.check)
+    const source = element(box, 'a', 'Read ' + cautions[0].section + ' on ANZCTR ↗')
+    source.href = study.sourceURL
+    source.target = '_blank'
+    source.rel = 'noopener noreferrer'
+    source.setAttribute('aria-label', source.textContent + ' for ' + study.name + ' (new tab)')
+  }
   const meta = element(article, 'div', '', 'meta')
   element(meta, 'span', study.studyStatus, isRecruiting(study) ? 'open' : '')
   element(meta, 'small', study.cancer)
-  element(article, 'h3', study.name)
-  const notes = selected.filter(q => q.ids.includes(study.id))
-  if (notes.length) {
+  if (!cautions.length) element(article, 'h3', study.name)
+  const other = notes.filter(q => !q.section)
+  if (other.length) {
     const box = element(article, 'div', '', 'topic-note')
     element(box, 'strong', 'Check with the team')
-    for (const q of notes) element(box, 'p', q.check)
+    for (const q of other) element(box, 'p', q.check)
   }
   element(article, 'p', study.summary)
   const sites = study.sites.filter(site => !state.value || site.state === state.value)

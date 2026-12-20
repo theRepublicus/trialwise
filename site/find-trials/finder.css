@@ -81,3 +81,6 @@ form.asking{position:static}
 #topic-tools button{margin:10px 14px 0 0}
 .topic-note p+p,#topic-tools li+li{margin-top:6px}
 @media print{#deeper,#topic-tools,.topic-note{display:none!important}}
+.caution-title{display:block;color:#783c08;margin-bottom:5px}
+.topic-note.caution{background:#fff3de;border-left:4px solid #a9520d;margin-top:0}
+.caution a{display:inline-block;padding:10px 0 4px;min-height:44px}

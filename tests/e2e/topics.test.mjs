@@ -64,3 +64,51 @@ test('Optional study topics stay local and never infer eligibility',async()=>{
     assert.deepEqual(p.errors,[])
   } finally {await browser.close()}
 })
+
+test('Flag possible exclusions before recruitment status without dropping or reordering studies',async()=>{
+  const browser = await launch()
+  try {
+    const p = await openPage(browser,{entry:'find-trials/',hash:'',signedIn:false,viewport:{width:320,height:680}})
+    await p.waitForSelector('#jump')
+    const requests = []
+    p.on('request',r=>requests.push(r.url()))
+    const sources = () => p.locator('#results .actions a:nth-child(2)').evaluateAll(nodes=>nodes.map(a=>a.href))
+    for (const [type,answers,terms,section,ids] of [
+      ['Bowel cancer','NYN','BRAF V600E','Key inclusion criteria',[24365]],
+      ['Bowel cancer','NNY','MSI / MMR','Key inclusion criteria',[24365]],
+      ['Bowel cancer','NYY','BRAF V600E, MSI / MMR','Key inclusion criteria',[24365]],
+      ['Lung cancer','NYYN','EGFR, ALK','Key exclusion criteria',[25153,24621]],
+      ['Ovarian cancer','YNYN','BRCA','Key exclusion criteria, Part C',[24426]],
+      ['Melanoma','NYN','','',[]]
+    ]) {
+      await p.selectOption('#cancer',{label:type})
+      const before = await sources()
+      await p.press('.start-topics','Enter')
+      for (const a of answers) await p.locator('.answer-options button').nth(a==='Y'?0:1).press('Enter')
+      assert.deepEqual(await sources(),before)
+      const boxes = p.locator('article .caution')
+      assert.equal(await boxes.count(),ids.length)
+      assert.equal(await p.locator('#topic-tools .caution-title').count(),Number(!!terms))
+      for (const [i,id] of ids.entries()) {
+        const box = boxes.nth(i)
+        assert.equal(await box.locator('strong').innerText(),'Possible exclusion · '+terms)
+        assert.ok(await box.evaluate(node=>node.nextElementSibling.classList.contains('meta')))
+        assert.ok((await box.locator('a').innerText()).includes(section))
+        assert.equal(await box.locator('a').getAttribute('href'),'https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id='+id+'&isClinicalTrial=True')
+        assert.ok(await box.evaluate(node=>node.querySelector('a').href===node.closest('article').querySelector('.actions a:nth-child(2)').href))
+      }
+      if (type==='Bowel cancer') {
+        await p.getByText('Review possible exclusions',{exact:true}).press('Enter')
+        assert.equal(await boxes.count(),1)
+        await p.getByText('Show all 2 studies',{exact:true}).press('Enter')
+        assert.deepEqual(await sources(),before)
+      }
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+      await p.getByText('Clear answers',{exact:true}).press('Enter')
+      assert.equal(await p.locator('.caution-title').count(),0)
+    }
+    assert.deepEqual(requests,[])
+    assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+    assert.deepEqual(p.errors,[])
+  } finally {await browser.close()}
+})
