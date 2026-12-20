@@ -25,3 +25,25 @@ test("Public search gives patients next steps without mixing in fictional studie
     assert.deepEqual(p.errors, []);
   } finally { await browser.close(); }
 });
+
+test("Home search, trial risks and printable questions remain reachable on small screens", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry:"",hash:"",signedIn:false,viewport:{width:320,height:640}});
+    await p.evaluate(() => document.fonts.ready);
+    const button = p.getByRole("button",{name:"Search trials",exact:true});
+    assert.ok(await button.isVisible());
+    const box = await button.boundingBox();
+    assert.ok(box.y + box.height < (await p.locator('.patient-nav').boundingBox()).y);
+    assert.equal(await p.getByRole("link",{name:"Guided search",exact:true}).getAttribute('href'),'./find-trials/');
+    const risk = p.locator('#questions details').filter({hasText:'What are the risks?'});
+    await risk.locator('summary').press('Enter');
+    assert.ok(await risk.locator('p').isVisible());
+    await p.locator('#visit-questions button').press('Enter');
+    assert.equal(await p.evaluate(()=>window.__printed),1);
+    await p.emulateMedia({media:'print'});
+    assert.equal(await p.locator('#visit-questions li:visible').count(),4);
+    assert.equal(await p.locator('#quick-find').isVisible(),false);
+    assert.deepEqual(p.errors,[]);
+  } finally { await browser.close(); }
+});
