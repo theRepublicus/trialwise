@@ -143,3 +143,31 @@
   .hospitals .visit-notes div { display: flex; gap: 8pt; padding-top: 12pt }
   .hospitals .visit-notes div::after { content: ""; flex: 1; border-bottom: 1px solid #777 }
 }
+
+.hospitals .ask-hospital { display: block; margin-top: 14px; font-weight: 600; font-size: 16px }
+.hospitals .ask-hospital select {
+  display: block;
+  box-sizing: border-box;
+  margin-top: 6px;
+  width: min(100%, 26rem);
+  text-overflow: ellipsis;
+  min-height: 46px;
+  padding: 8px;
+  border: 1px solid #92796a;
+  border-radius: 10px;
+  background: white;
+  color: #32231f;
+  font: inherit;
+  font-weight: 400;
+}
+.hospitals .ask-hospital select:focus-visible { outline: 3px solid #825333; outline-offset: 3px }
+.hospitals #appointment-rows .hospital-question:not(:empty) {
+  padding: 10px 12px;
+  border-left: 3px solid #843452;
+  background: #faf5f1;
+  overflow-wrap: anywhere;
+}
+@media print {
+  .hospitals .ask-hospital { display: none !important }
+  .hospitals #appointment-rows .hospital-question:not(:empty) { background: none; border-color: black }
+}

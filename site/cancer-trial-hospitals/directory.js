@@ -102,7 +102,38 @@
 
   const all = groups.flatMap(group => group.rows);
   const panel = by('appointment-list'), list = by('appointment-rows');
+  // Store only the listed name on this study/state row while it is selected.
+  // Read the names before adding any source-locality notes to the printed copy.
+  function hospitalQuestion(item, row, trial) {
+    if (row.names.length < 2) return;
+    const label = document.createElement('label');
+    label.className = 'ask-hospital';
+    label.textContent = 'Hospital to ask about (optional)';
+    const select = document.createElement('select');
+    select.autocomplete = 'off';
+    select.setAttribute('aria-label', label.textContent + ' for ' + trial + ' in ' + row.state);
+    select.add(new Option('No preference', ''));
+    for (const name of row.names) select.add(new Option(name, name));
+    label.append(select);
+    const question = document.createElement('p');
+    question.className = 'hospital-question';
+    question.setAttribute('role', 'status');
+    item.append(label, question);
+    select.value = row.hospital || '';
+    function updateQuestion() {
+      row.hospital = select.value;
+      question.textContent = row.hospital
+        ? 'Is ' + row.hospital + ' taking people for this study group? Who can I contact there?'
+        : '';
+    }
+    select.onchange = updateQuestion;
+    updateQuestion();
+  }
+
   function refreshList() {
+    for (const row of all) {
+      if (!row.check.checked) row.hospital = '';
+    }
     const selected = all.filter(row => row.check.checked);
     by('appointment-count').textContent = selected.length;
     by('appointment-empty').hidden = selected.length !== 0;
@@ -126,6 +157,8 @@
         note.textContent = ' (source lists ' + site.dataset.locality + ')';
         site.after(note);
       }
+      const trial = row.a.querySelector('small').textContent.split(' · ')[0];
+      hospitalQuestion(item, row, trial);
       const notes = document.createElement('div');
       notes.className = 'visit-notes';
       for (const label of ['Campus and street address', 'Building and entrance']) {
@@ -138,7 +171,6 @@
       remove.type = 'button';
       remove.className = 'remove-appointment';
       remove.textContent = 'Remove';
-      const trial = row.a.querySelector('small').textContent.split(' · ')[0];
       remove.setAttribute('aria-label', 'Remove ' + trial + ' in ' + row.state);
       remove.onclick = () => {
         const index = Array.from(list.children).indexOf(item);

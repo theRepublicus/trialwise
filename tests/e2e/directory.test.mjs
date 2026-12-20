@@ -279,3 +279,58 @@ test("Appointment sheets keep each locality with its source hospital and leave v
     await browser.close();
   }
 });
+
+test("Mark one hospital per study and state without losing other sources or storing choices", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry:"cancer-trial-hospitals/", hash:"", signedIn:false, viewport:{width:320,height:740}});
+    const {records} = await p.evaluate(async url => (await fetch(url)).json(), BASE+"trial-sites.json");
+    const requests = [], original = p.url();
+    p.on("request", r => requests.push(r.url()));
+    await p.fill("#find","NCT07070232");
+    const selectRow = code => p.press("#"+code+"-nct07070232 input","Space");
+    await selectRow("nsw");
+    await p.press("#appointment-list summary","Enter");
+    const rows = p.locator("#appointment-rows li");
+    const nsw = rows.first(), vic = rows.last();
+    const choose = item => item.getByRole("combobox",{name:/Hospital to ask about/});
+    const question = item => item.locator(".hospital-question");
+    assert.equal(await choose(nsw).inputValue(),"");
+    await choose(nsw).press("End");
+    await selectRow("vic");
+    await choose(vic).press("ArrowDown");
+    await p.fill("#find","QLD");
+    for(const [item,state,name] of [[nsw,"NSW","St Vincent’s Hospital Sydney"],[vic,"VIC","Austin Health"]]){
+      const row = records.find(r=>r.trialId==="NCT07070232" && r.state===state);
+      assert.deepEqual(await choose(item).locator("option").allTextContents(),["No preference",...row.sites]);
+      assert.ok((await question(item).innerText()).includes(name));
+      assert.equal(await item.locator("small a").getAttribute("href"),row.source);
+    }
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await p.press("#print-appointment","Enter");
+    await p.emulateMedia({media:"print"});
+    assert.equal(await rows.locator("select:visible").count(),0);
+    assert.equal(await rows.locator(".hospital-question:visible").count(),2);
+    assert.match(await nsw.innerText(),/Blacktown Hospital/);
+    assert.match(await nsw.innerText(),/source lists Darlinghurst/);
+    assert.match(await vic.innerText(),/The Alfred Hospital/);
+    assert.match(await vic.innerText(),/source lists Heidelberg/);
+    await p.emulateMedia({media:"screen"});
+    await p.evaluate(()=>dispatchEvent(new Event("afterprint")));
+    await choose(nsw).press("Home");
+    assert.equal(await question(nsw).textContent(),"");
+    await choose(nsw).press("End");
+    await nsw.locator(".remove-appointment").press("Enter");
+    await p.fill("#find","NCT07070232");
+    await selectRow("nsw");
+    assert.equal(await choose(nsw).inputValue(),"");
+    assert.equal(await choose(vic).inputValue(),"Austin Health");
+    await p.press("#clear-appointment","Enter");
+    await selectRow("vic");
+    assert.equal(await choose(vic).inputValue(),"");
+    assert.deepEqual(requests,[]);
+    assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[]);
+    assert.equal(p.url(),original);
+    assert.deepEqual(p.errors,[]);
+  } finally {await browser.close()}
+});
