@@ -84,3 +84,15 @@ form.asking{position:static}
 .caution-title{display:block;color:#783c08;margin-bottom:5px}
 .topic-note.caution{background:#fff3de;border-left:4px solid #a9520d;margin-top:0}
 .caution a{display:inline-block;padding:10px 0 4px;min-height:44px}
+.elsewhere{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.elsewhere strong,.elsewhere small{width:100%}
+.elsewhere button{font-size:15px;padding:8px 12px}
+@media(max-width:800px){
+ #deeper{border:0;margin-top:12px;padding:0}
+ .start-topics{background:#fff;color:var(--wine)}
+}
+section:has(#results .registry) .list-note{display:none}
+#results article:has(.registry){display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+#results article:has(.registry) > *{margin:0}
+#results article:has(.registry) > p{order:1}
+#results article:has(.registry) > .registry{order:2}

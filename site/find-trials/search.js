@@ -67,7 +67,22 @@ topic('NCT06673017', 'Pancreatic subtype', 'Does your report say pancreatic duct
 topic('ACTRN12621000901808', 'Skin cancer surgery', 'Has your team discussed surgery for cutaneous squamous cell carcinoma (cSCC)?', 'When would the study treatment take place in relation to surgery?')
 topic('NCT06731478', 'HER2', 'Does the stomach cancer report say HER2-positive?', 'How is HER2 status checked for this study?')
 
-let questions = [], answers = [], step = -1, selected = [], focused = false
+topic('NCT06330064', 'Previous treatment', 'Have you already had systemic treatment for advanced cervical cancer?', 'Which previous treatments count for the cervical cancer group?')
+topic('NCT07489495', 'Previous immunotherapy', 'Have you had PD-1 or PD-L1 immunotherapy for kidney cancer?', 'Which earlier immunotherapy and treatment records should I bring?')
+topic('ACTRN12621001444875', 'Number of tumours', 'Has your team described a single liver tumour?', 'Which scan should the team review to check the number of tumours?')
+topic('NCT07082803', 'Lymphoma subtype', 'Does your report mention large B-cell lymphoma?', 'Which lymphoma types does each group include?')
+topic('NCT06297226', 'Previous therapy', 'Have you had a treatment targeting BCMA for myeloma?', 'Which previous BCMA treatments count in this study?')
+topic('NCT06673017', 'Surgery assessment', 'Has your team used the term “borderline resectable” or “locally advanced” for the pancreatic cancer?', 'Which scans will the team use to assess this?')
+topic('ACTRN12621000901808', 'Cancer extent', 'Has your team described the skin cancer as locally advanced?', 'How does the study team assess the extent of the skin cancer before surgery?')
+topic('NCT06731478', 'Cancer spread', 'Has your team described the stomach cancer as metastatic?', 'How does the team check where the cancer has spread?')
+
+// Key by question identity, never by the position in a filtered list.
+const answers = new Map()
+function nextQuestion() {
+  const next = questions.findIndex(q => !answers.has(q))
+  return next < 0 ? questions.length : next
+}
+let questions = [], step = -1, selected = [], focused = false
 function action(parent, label, fn, cls = '') {
   const button = element(parent, 'button', label, cls)
   button.type = 'button'
@@ -77,8 +92,7 @@ function action(parent, label, fn, cls = '') {
 
 function resetTopics(rows) {
   questions = cancer.value ? topics.filter(q => rows.some(s => q.ids.includes(s.id))) : []
-  answers = []
-  step = -1
+  step = questions.some(q => answers.has(q)) ? nextQuestion() : -1
   focused = false
   renderQuestions()
 }
@@ -94,8 +108,16 @@ function moveTo(index) {
 function renderQuestions() {
   const panel = by('deeper')
   panel.replaceChildren()
-  panel.hidden = !questions.length
+  panel.hidden = !questions.length && !answers.size
   form.classList.toggle('asking', step >= 0)
+  if (step < 0 && answers.size && !questions.some(q => answers.has(q))) {
+    element(panel, 'p', 'Your previous answers are paused for these filters.')
+    action(panel, 'Clear answers', () => {
+      answers.clear()
+      update()
+      cancer.focus()
+    }, 'text')
+  }
   if (!questions.length) return
   if (step < 0) {
     action(panel, questions.length === 1 ? 'Refine with one question' : 'Refine with questions (' + questions.length + ')', () => moveTo(0), 'start-topics')
@@ -105,36 +127,36 @@ function renderQuestions() {
   const row = element(panel, 'div', '', 'row')
   const progress = done ? 'Your topics' : 'Question ' + (step + 1) + ' of ' + questions.length
   element(row, 'strong', progress)
-  action(row, 'Clear answers', () => { answers = []; moveTo(-1) }, 'text')
+  action(row, 'Clear answers', () => { answers.clear(); moveTo(-1) }, 'text')
   const heading = element(panel, 'h3', done ? 'Review your answers' : questions[step].question)
   heading.tabIndex = -1
   heading.setAttribute('aria-label', progress + '. ' + heading.textContent)
   if (done) {
-    questions.forEach((q,i) => action(panel, q.label + ' · ' + answers[i] + ' ✎', () => moveTo(i), 'revise')
-      .setAttribute('aria-label', 'Edit ' + q.label + ', ' + answers[i]))
-    element(panel, 'p', 'Answers clear when you change filters or reload.')
+    questions.forEach((q,i) => action(panel, q.label + ' · ' + answers.get(q) + ' ✎', () => moveTo(i), 'revise')
+      .setAttribute('aria-label', 'Edit ' + q.label + ', ' + answers.get(q)))
+    element(panel, 'p', 'Only relevant answers are shown. Changing cancer type or reloading clears all answers.')
     return
   }
   const group = element(panel, 'div', '', 'answer-options')
   for (const answer of ['Yes','No','I’m not sure']) {
     const button = action(group, answer, () => {
-      answers[step] = answer
-      moveTo(answers.length === questions.length ? questions.length : step + 1)
+      answers.set(questions[step], answer)
+      moveTo(nextQuestion())
     })
-    button.setAttribute('aria-pressed', answers[step] === answer)
+    button.setAttribute('aria-pressed', answers.get(questions[step]) === answer)
   }
   element(panel, 'p', 'Yes highlights topics, including possible exclusions. This cannot check eligibility. Answers stay on this page.')
   if (step) action(panel, '← Back', () => moveTo(step - 1), 'text')
 }
 
 function topicResults(rows) {
-  selected = questions.filter((q,i) => answers[i] === 'Yes')
+  selected = questions.filter((q,i) => answers.get(q) === 'Yes')
   const related = rows.filter(s => selected.some(q => q.ids.includes(s.id)))
   const tools = by('topic-tools')
   tools.replaceChildren()
-  tools.hidden = !answers.length
+  tools.hidden = !questions.some(q => answers.has(q))
   if (tools.hidden) return rows
-  const unsure = questions.filter((q,i) => answers[i] === 'I’m not sure')
+  const unsure = questions.filter((q,i) => answers.get(q) === 'I’m not sure')
   const cautions = selected.filter(q => q.section)
   if (cautions.length) {
     element(tools, 'strong', 'Possible exclusion · ' + cautions.map(q => q.label).join(', '), 'caution-title')
@@ -161,7 +183,7 @@ function topicResults(rows) {
       by('count').focus()
     })
   }
-  action(tools, answers.length === questions.length ? 'Edit answers' : 'Continue questions', () => moveTo(step), 'text')
+  action(tools, step === questions.length ? 'Edit answers' : 'Continue questions', () => moveTo(step), 'text')
   return focused ? related : rows
 }
 
@@ -213,7 +235,7 @@ function card(study) {
 
 function empty() {
   const panel = element(by('results'), 'article', '')
-  element(panel, 'h3', 'Try a wider search')
+  element(panel, 'h3', state.value ? 'No listings for these filters in ' + state.value : 'Try a wider search')
   element(panel, 'p', 'Our selection covers only some Australian trials. Ask your cancer care team about other studies or search the Australian New Zealand Clinical Trials Registry.')
   // Keep cancer type fixed. Offer only changes that return actual records.
   const candidates = studies.filter(s => !cancer.value || s.cancer === cancer.value)
@@ -232,6 +254,25 @@ function empty() {
   if (state.value) offer('Search all of Australia', candidates.filter(s =>
     !recruiting.checked || isRecruiting(s)), true, false)
   if (!panel.querySelector('button')) offer('All states and statuses', candidates, true, true)
+  if (state.value) {
+    const elsewhere = candidates.filter(s => !recruiting.checked || isRecruiting(s))
+    if (elsewhere.length) {
+      const alternatives = element(panel, 'div', '', 'elsewhere')
+      element(alternatives, 'strong', 'Explore other states and territories')
+      for (const option of state.options) {
+        const code = option.value
+        if (!code || code === state.value) continue
+        const count = elsewhere.filter(s => s.sites.some(site => site.state === code)).length
+        if (!count) continue
+        action(alternatives, code + ' · ' + total(count), () => {
+          state.value = code
+          update()
+          by('count').focus()
+        }).setAttribute('aria-label', code + ' · ' + total(count) + ' in ' + option.text)
+      }
+      element(alternatives, 'small', 'One study can appear in several states. Check local openings with the study team.')
+    }
+  }
   element(panel, 'a', 'Search ANZCTR →', 'registry').href = 'https://www.anzctr.org.au/TrialSearch.aspx'
 }
 
@@ -276,7 +317,7 @@ async function load() {
     cancer.length = 1
     types.forEach(type => cancer.add(new Option(type, type)))
     update()
-    by('scope').textContent = 'Explore ' + total(studies.length) + ' selected by Trialwise across ' + types.length + ' cancer types. Only the study team can confirm eligibility and places at each hospital.'
+    by('scope').textContent = total(studies.length) + ' selected across ' + types.length + ' cancer types. Study teams confirm eligibility and places.'
     document.querySelector('.layout').hidden = false
   } catch {
     by('scope').textContent = 'We couldn’t load the study list. Try again or browse the cancer guides below.'
@@ -285,13 +326,20 @@ async function load() {
 }
 
 by('retry').onclick = load
-form.onchange = () => update()
+form.onchange = event => {
+  if (event.target === cancer) answers.clear()
+  update()
+}
 // A browser may restore a page from memory when someone presses Back.
 window.addEventListener('pageshow', event => {
-  if (event.persisted && studies.length) update()
+  if (event.persisted && studies.length) {
+    answers.clear()
+    update()
+  }
 })
 form.onreset = event => {
   event.preventDefault()
+  answers.clear()
   cancer.value = state.value = ''
   recruiting.checked = false
   update()
