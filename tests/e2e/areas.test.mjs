@@ -53,7 +53,7 @@ test('Print the selected areas with each source once, then restore the report',a
    const sample=Object.keys(studies).filter(id=>!cancer||studies[id].cancer===cancer)
    const rows=locations.filter(r=>sample.includes(r[0])&&[a,b].includes(r[2]))
    const ids=[...new Set(rows.map(r=>r[0]))]
-   const sites=(id,area)=>[...new Set(rows.filter(r=>r[0]===id&&r[2]===area).map(r=>r[5]))]
+   const sites=(id,area)=>[...new Set(rows.filter(r=>r[0]===id&&r[2]===area).map(r=>r[5].startsWith('Unnamed site ')?r[5]+' · '+r[3]:r[5]))]
    const shared=ids.filter(id=>sites(id,a).length&&sites(id,b).length)
    await p.locator('#area-lists summary').first().press('Enter')
    await button.press('Enter')
@@ -132,6 +132,42 @@ test('Empty comparisons offer only areas with distinct studies in the same categ
   await p.selectOption('#area-two','Sydney')
   assert.equal(await choices.count(),0)
   assert.equal(p.url(),url)
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})
+
+test('A numbered site links to its suburb and keeps that suburb in comparisons',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#map',signedIn:false,viewport:{width:320,height:740}})
+  await p.waitForSelector('#chooser')
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  const link=p.locator('#results a[href="#unnamed-sites"]')
+  await p.fill('#query','NCT07221357')
+  assert.equal(await link.count(),0)
+  await p.fill('#query','NCT06921837')
+  assert.equal(await p.locator('#results li').count(),5)
+  await link.press('Enter')
+  await p.waitForSelector('#unnamed-sites[open] table')
+  assert.equal(await p.locator('#unnamed-sites tbody tr').count(),5)
+  await p.fill('#query','Birtinya')
+  await p.press('#unnamed-sites [data-id]','Enter')
+  assert.equal(await p.inputValue('#query'),'NCT06921837')
+  assert.equal(await p.locator('#results li').count(),5)
+  assert.equal(await p.evaluate(()=>document.activeElement.id),'count')
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  await p.selectOption('#area-cancer','Stomach cancer')
+  for(const [i,suburb] of ['Birtinya','Darlinghurst','Heidelberg','Clayton','Westmead'].entries()){
+   await p.fill('#query',suburb)
+   if(await p.isVisible('#more'))await p.press('#more','Enter')
+   assert.equal(await link.count(),1)
+   await p.selectOption('#area-two',i===0?'Sunshine Coast':'Melbourne')
+   const label='Unnamed site '+(i+1)+' · '+suburb
+   assert.ok((await p.locator('#area-lists li').allTextContents()).includes(label))
+  }
   assert.deepEqual(requests,[])
   assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
   assert.deepEqual(p.errors,[])

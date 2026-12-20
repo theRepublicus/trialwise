@@ -143,6 +143,25 @@
 </div>
 </section>
 <section id="map"><span class="eyebrow">01 &nbsp; / &nbsp; Hospital map</span><h2>Find a study location</h2><div class="tw-refresh">Study snapshot · <time datetime="2026-12-19">19 Dec 2026</time></div><p class="lead">Search the 26 studies in this snapshot. Each area counts distinct studies. <a href="../#locations">Browse the wider study directory →</a></p>
+<details id="unnamed-sites">
+<summary>Why does the map say “Unnamed site”?</summary>
+<p>For <strong>5 of 215 location entries</strong> in the 19 December 2026 snapshot, the registry gives a site number and suburb but no hospital name or postcode. All five belong to one of the 26 selected studies, <strong>NCT06921837</strong>.</p>
+<p>Search the map by suburb or study ID. You can’t look up these entries by hospital name or postcode.</p>
+<a hidden href="#count" data-id="NCT06921837">Clear map filters and show all five entries</a>
+<table>
+<caption>NCT06921837 · Site numbers in the <a href="https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=23793&amp;isClinicalTrial=True" rel="noreferrer">ANZCTR record</a></caption>
+<thead><tr><th scope="col">Map label</th><th scope="col">Registry label</th><th scope="col">Suburb and state</th></tr></thead>
+<tbody>
+<tr><th scope="row">Unnamed site 1</th><td>AUS Site 1</td><td>Birtinya, QLD</td></tr>
+<tr><th scope="row">Unnamed site 2</th><td>AUS Site 2</td><td>Darlinghurst, NSW</td></tr>
+<tr><th scope="row">Unnamed site 3</th><td>AUS Site 3</td><td>Heidelberg, VIC</td></tr>
+<tr><th scope="row">Unnamed site 4</th><td>AUS Site 4</td><td>Clayton, VIC</td></tr>
+<tr><th scope="row">Unnamed site 5</th><td>AUS Site 5</td><td>Westmead, NSW</td></tr>
+</tbody></table>
+<p><strong>Before you travel</strong>, ask the study team about the number and suburb you found. For example, “For NCT06921837, is AUS Site 1 in Birtinya accepting people in my group? Which hospital, street address and building would I visit?”</p>
+<p><a href="https://www.petermac.org/component/content/article/upper-gastrointestinal-cancer-clinical-trials" rel="noreferrer">Peter Mac</a> lists the same study ID as <a href="../stomach-cancer-clinical-trials/#nct06921837">BBI-4182-101</a>. Neither listing identifies which numbered site, if any, is Peter Mac.</p>
+<p>To check the count, <a href="locations.csv" download="report-locations.csv">download the location CSV</a>, filter <code>registry_site_label</code> for “Unnamed site” and count distinct <code>study_id</code> values.</p>
+</details>
 <noscript>Use the <a href="../cancer-trial-hospitals/">hospital directory</a> or download the <a href="locations.csv">location list</a>. Interactive filters require JavaScript.</noscript>
 <label>Hospital, suburb, postcode or ID<input type="search" id="query" placeholder="e.g. Westmead" autocomplete="off"></label><details id="refine"><summary>Filter by cancer, state or area</summary><div class="filters"><label>Cancer types<select id="cancer"><option value="">All cancer types</option><option>Bowel cancer</option><option>Brain cancer</option><option>Breast cancer</option><option>Cervical cancer</option><option>Kidney cancer</option><option>Leukaemia</option><option>Liver cancer</option><option>Lung cancer</option><option>Lymphoma</option><option>Melanoma</option><option>Multiple myeloma</option><option>Ovarian cancer</option><option>Pancreatic cancer</option><option>Skin cancer</option><option>Stomach cancer</option></select></label><label>States and territories<select id="state"><option value="">All states and territories</option><option>NSW</option><option>VIC</option><option>QLD</option><option>WA</option><option>SA</option><option>TAS</option><option>ACT</option><option>NT</option></select></label><label>Areas<select id="city"><option value="">All areas</option><option>Adelaide</option><option>Albury</option><option>Ballarat</option><option>Brisbane</option><option>Canberra</option><option>Darwin</option><option>Geelong</option><option>Gold Coast</option><option>Gympie</option><option>Hobart</option><option>Launceston</option><option>Lismore</option><option>Melbourne</option><option>Newcastle</option><option>Orange</option><option>Perth</option><option>Shepparton</option><option>Sunshine Coast</option><option>Sydney</option><option>Townsville</option><option>Traralgon</option><option>Wollongong</option></select></label></div>
 </details><div class="tools"><label><input type="checkbox" id="recruit"> Recruiting studies only</label><button id="reset">Clear filters</button></div>
@@ -150,7 +169,7 @@
 
 <g class="stateNames"><text x="165" y="252">WA</text><text x="330" y="171">NT</text><text x="368" y="318">SA</text><text x="493" y="217">QLD</text><text x="531" y="338">NSW</text></g><g id="pins"></g></svg>
 <small>Approximate areas · Natural Earth coastline · Choose an area to filter</small><div id="city-buttons"></div></div></div>
-<div class="panel"><div id="count" role="status"></div><div id="results"></div><button id="more" hidden>Show all studies</button></div></div></section>
+<div class="panel"><div id="count" role="status" tabindex="-1"></div><div id="results"></div><button id="more" hidden>Show all studies</button></div></div></section>
 <section id="areas">
 <h2>Compare two areas</h2>
 <p>See which studies list sites in both areas before planning travel. This separate 19 December 2026 snapshot covers 26 selected studies across all study statuses. Confirm openings directly with the team.</p>
@@ -247,7 +266,7 @@ For Aboriginal languages, ask staff about the Aboriginal Interpreter Service. Fo
 </form><p id="review-feedback" role="status"></p></section>
 <section id="methods"><div class="eyebrow">Methods &amp; downloads</div><h2>How to read this report</h2>
 <p>Trialwise reviewed Australian location fields for 26 of the 32 study identifiers in its selected <a href="../cancer-trial-hospitals/">hospital directory</a> on 19 December 2026. This snapshot uses studies with ANZCTR records located for this review, including records imported from ClinicalTrials.gov. The six directory studies outside this review are excluded. This is a selected sample, not a national census or a measure of geographic equity.</p>
-<p>We counted each study ID once nationally and once in each jurisdiction where listed. Location entries retain repeated hospitals across studies. Map areas group nearby suburbs by hand, using approximate city centres. Some sites are unnamed. Use the registry link to confirm the hospital and address. Map outlines use <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+<p>We counted each study ID once nationally and once in each jurisdiction where listed. Location entries retain repeated hospitals across studies. Map areas group nearby suburbs by hand, using approximate city centres. For <a href="#unnamed-sites">unnamed sites</a>, ask the study team to confirm the hospital and visit address. Map outlines use <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
 <p>We matched postcodes to the reported locality, preserving leading zeros. We left out 16 missing or uncertain postcode matches, including one conflicting Sydney location. Those entries remain in area totals. Postcodes are reported values, not verified street addresses.</p>
 <p>Study-wide recruitment labels reflect the registry at review. Where the registry title gives a combined drug phase, we use that title. Otherwise we use the phase field. No hospital has confirmed available places for this report. This is an editorial analysis without independent clinical review.</p>
 <p><strong>Suggested citation</strong> · Trialwise Australia (2026). <cite>Australian cancer clinical trials access report</cite>, 19 December snapshot. <a href="https://trialwise.com.au/australian-clinical-trials-report/">Permanent report link</a>.</p><p><a href="../how-trialwise-works/#corrections">Report a correction</a>. Include the public page URL, study ID and conflicting source. Do not include personal or health information.</p>

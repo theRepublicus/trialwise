@@ -157,3 +157,22 @@ class DataLibrary(unittest.TestCase):
                                    (studies, [a, b, dict(c, listingChecked='2025-12-18')])]:
             with self.assertRaises(ValueError):
                 finder_counts(records, locations)
+
+    def test_unnamed_sites_match_the_dated_map(self):
+        sample = json.loads((self.folder / 'snapshot.json').read_text())
+        with (self.folder / 'locations.csv').open(newline='') as f:
+            rows = list(csv.DictReader(f))
+        missing = [r for r in rows if r['registry_site_label'].startswith('Unnamed site ')]
+        self.assertEqual((len(rows), len(sample['studies']), len(missing)), (215, 26, 5))
+        self.assertEqual({r['study_id'] for r in missing}, {'NCT06921837'})
+        self.assertEqual({r['reported_postcode'] for r in missing}, {''})
+        panel = (self.folder / 'index.html').read_text().split('<details id="unnamed-sites">')[1].split('</details>')[0]
+        self.assertEqual(panel.count('<th scope="row">'), len(missing))
+        self.assertIn('5 of 215 location entries', panel)
+        for row in missing:
+            label = row['registry_site_label']
+            registry = label.replace('Unnamed site', 'AUS Site')
+            self.assertIn(f'<th scope="row">{label}</th><td>{registry}</td><td>{row["locality"]}, {row["state"]}</td>', panel)
+            self.assertIn(row['source'].replace('&', '&amp;'), panel)
+            self.assertIn([row[k] for k in ('study_id', 'state', 'map_area', 'locality',
+                                             'reported_postcode', 'registry_site_label')], sample['locations'])

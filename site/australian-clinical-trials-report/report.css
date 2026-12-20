@@ -230,7 +230,15 @@
  #travel-help li a[href^="https:"]:after{display:block;content:attr(href);font-size:9pt;font-weight:400}
 }
 
-#area-gaps{scroll-margin-top:100px}
+#area-gaps,#unnamed-sites,#count{scroll-margin-top:100px}
+#unnamed-sites{max-width:44rem;overflow-wrap:anywhere}
+#unnamed-sites summary{color:#155c52;padding:10px 0;min-height:44px}
+#unnamed-sites table,#unnamed-sites caption{text-align:left}
+#unnamed-sites caption{font-weight:600;padding:8px 0}
+#unnamed-sites a{font-size:inherit}
+#unnamed-sites th:first-child{width:31%}
+#unnamed-sites th:nth-child(2){width:28%}
+@media print{#unnamed-sites a[data-id]{display:none}}
 .gap-areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
 .gap-areas>div{background:#f6f3ec;border-radius:16px;padding:18px;break-inside:avoid;overflow-wrap:anywhere}
 .gap-areas h4{margin:0;font-size:19px}

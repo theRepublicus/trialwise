@@ -40,7 +40,8 @@ function update(expanded=false){
  }
  el('results').innerHTML=ids.slice(0,showAll?ids.length:6).map((id,i)=>{
  const t=studies[id],sites=list.filter(r=>r[0]===id).sort((a,b)=>a[1].localeCompare(b[1])||a[3].localeCompare(b[3]))
- return '<details '+(i===0||ids.length<4?'open':'')+'><summary><small>'+t.cancer+' · '+t.status+'</small>'+esc(t.agent)+' ('+sites.length+')</summary><ul>'+sites.map(([,st,area,sub,pc,site])=>'<li><strong>'+esc(site)+'</strong><br>'+esc(sub)+' · '+st+' '+pc+'</li>').join('')+'</ul><a href="'+esc(t.source)+'">'+id+' · Registry & contacts ↗</a></details>'
+ return '<details '+(i===0||ids.length<4?'open':'')+'><summary><small>'+t.cancer+' · '+t.status+'</small>'+esc(t.agent)+' ('+sites.length+')</summary><ul>'+sites.map(([,st,area,sub,pc,site])=>'<li><strong>'+esc(site)+'</strong><br>'+esc(sub)+' · '+st+' '+pc+'</li>').join('')+'</ul><a href="'+esc(t.source)+'">'+id+' · Registry & contacts ↗</a>'
+   +(sites.some(r=>r[5].startsWith('Unnamed site '))?'<p><a href="#unnamed-sites">How to confirm this location</a></p>':'')+'</details>'
  }).join('')||'<p>No matches in this sample. Clear a filter or search for a nearby area.</p>'
  el('results').scrollTop=0
 }
@@ -61,6 +62,7 @@ el('pins').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pic
 document.querySelectorAll('[data-pc],[data-id],[data-state]').forEach(a=>a.onclick=()=>{
  clearAll();query.value=a.dataset.pc||a.dataset.id||'';state.value=a.dataset.state||'';update()
 })
+document.querySelector('#unnamed-sites [data-id]')?.removeAttribute('hidden')
 el('pc').oninput=()=>{
  const q=el('pc').value.trim()
  let n=0
@@ -135,6 +137,9 @@ layout();pipeline()
 
 // Compare areas within this snapshot only. Do not combine the wider public index.
 ;(()=>{
+ function siteLabel([,,,suburb,,label]){
+   return label.startsWith('Unnamed site ')?label+' · '+suburb:label
+ }
  const printButton=el('print-areas'),sheet=el('area-sheet')
  const first=el('area-one'),second=el('area-two'),category=el('area-cancer')
  const available=Object.keys(areas).filter(a=>locations.some(r=>r[2]===a)).sort()
@@ -174,7 +179,7 @@ layout();pipeline()
      link.href=studies[id].source
      link.rel='noreferrer'
      for(const area of [a,b]){
-       const sites=new Set(rows.filter(r=>r[0]===id&&r[2]===area).map(r=>r[5]))
+       const sites=new Set(rows.filter(r=>r[0]===id&&r[2]===area).map(siteLabel))
        const cell=item(tr,'td',sites.size?'':'—')
        for(const site of sites)item(cell,'div',site)
      }
@@ -249,7 +254,7 @@ layout();pipeline()
        for(const place of places){
          item(detail,'strong',place)
          const list=item(detail,'ul','')
-         for(const site of new Set(rows.filter(r=>r[0]===id&&r[2]===place).map(r=>r[5])))
+         for(const site of new Set(rows.filter(r=>r[0]===id&&r[2]===place).map(siteLabel)))
            item(list,'li',site)
        }
        const link=item(detail,'a',id+' · Registry source ↗')
@@ -300,7 +305,7 @@ layout();pipeline()
   function reveal(hash) {
     const target = document.getElementById(hash.slice(1))
     if (!target) return
-    const examples = target.closest('#marker-evidence, #area-gaps')
+    const examples = target.closest('#marker-evidence, #area-gaps, #unnamed-sites')
     if (examples) examples.open = true
     for (const [section, panel] of panels) {
       if (section.contains(target)) panel.open = true
@@ -314,7 +319,7 @@ layout();pipeline()
   })
   const reopen = new Set()
   addEventListener('beforeprint', () => {
-    for (const panel of [...panels.values(), ...document.querySelectorAll("#travel-directory, #travel-help[data-selected], #area-gaps")]) {
+    for (const panel of [...panels.values(), ...document.querySelectorAll("#travel-directory, #travel-help[data-selected], #area-gaps, #unnamed-sites")]) {
       if (!panel.open) reopen.add(panel)
       panel.open = true
     }
