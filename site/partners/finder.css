@@ -66,6 +66,11 @@ footer{font-size:14px;gap:0 20px}
  .finder-ready #paper{display:block;overflow-wrap:anywhere}
  body{background:white}
  body:not(.finder-ready) header,body:not(.finder-ready) footer{display:none}
+ /* The fallback must print even if scripts never load and the panel stays closed. */
+ body:not(.finder-ready) .questions::details-content{content-visibility:visible;display:block}
+ body:not(.finder-ready) .questions summary{display:block;padding:0}
+ body:not(.finder-ready) .questions{padding:10pt;margin:8pt 0}
+ body:not(.finder-ready) .questions ul{margin:4pt 0 0;padding-left:16pt}
  #records li,#records .hospital-lists{break-inside:avoid}
  #records li a:after,#records .hospital-lists:after{display:block;content:attr(href);font-size:9pt;font-weight:normal}
 }
