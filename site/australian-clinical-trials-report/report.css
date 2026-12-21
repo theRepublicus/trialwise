@@ -228,13 +228,14 @@
 }
 
 #travel-help{max-width:72ch;overflow-wrap:anywhere}
+#nsw-trial-travel{scroll-margin-top:100px}
 #travel-help ul{list-style:none;padding:0;margin:0}
 #travel-help li{margin:0 0 12px}
 #travel-help li a{display:block;width:fit-content;padding:10px 0;min-height:44px;font-weight:600}
-#travel-help :is(.wa-forms,.qld-forms){margin-top:14px;break-inside:avoid}
-#travel-help :is(.wa-forms,.qld-forms) dl{margin:0}
-#travel-help :is(.wa-forms,.qld-forms) dt{margin-top:.55em;font-weight:600}
-#travel-help :is(.wa-forms,.qld-forms) dd{margin:0}
+#travel-help :is(.wa-forms,.qld-forms,.nsw-forms){margin-top:14px;break-inside:avoid}
+#travel-help :is(.wa-forms,.qld-forms,.nsw-forms) dl{margin:0}
+#travel-help :is(.wa-forms,.qld-forms,.nsw-forms) dt{margin-top:.55em;font-weight:600}
+#travel-help :is(.wa-forms,.qld-forms,.nsw-forms) dd{margin:0}
 #travel-help .language-help{margin-top:12px;padding:14px 16px 4px;background:#f1f7f5;border-radius:12px}
 #travel-help .language-help strong{display:block;margin-bottom:4px}
 #travel-help .language-help a[href^="https:"]{font-weight:400}

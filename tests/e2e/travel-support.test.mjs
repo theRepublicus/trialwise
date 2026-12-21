@@ -94,3 +94,34 @@ test('Travel plan keeps home, costs and print selection local and independent of
   assert.ok(await p.isHidden('#print-trip'))
  }finally{await browser.close()}
 })
+
+test('NSW trial travel citation opens the claim checks and prints only the selected scheme',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry,hash:'#nsw-trial-travel',signedIn:false,viewport:{width:320,height:740}})
+  const nsw=p.locator('#nsw-trial-travel')
+  await nsw.waitFor()
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  assert.equal(await p.innerText('#home-state option:checked'),'NSW')
+  assert.match(await p.innerText('#scheme'),/Who sponsors.*ANZCTR/)
+  const links=nsw.locator('a')
+  await links.first().focus()
+  for(const i of [1,2,3]){
+   await p.keyboard.press('Tab')
+   assert.ok(await links.nth(i).evaluate(a=>a===document.activeElement && a.offsetHeight>=44))
+  }
+  await p.press('#print-trip','Enter')
+  await p.emulateMedia({media:'print'})
+  assert.equal(await p.locator('#travel-help li:visible').count(),1)
+  assert.match(await nsw.innerText(),/ANZCTR[\s\S]*1800 478 227[\s\S]*question 12/)
+  await p.evaluate(()=>dispatchEvent(new Event('afterprint')))
+  await p.emulateMedia({media:'screen'})
+  await p.selectOption('#home-state',{label:'QLD'})
+  assert.ok(await nsw.isHidden())
+  assert.match(await p.innerText('#scheme'),/excludes clinical trial participation/)
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})

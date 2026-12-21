@@ -28,10 +28,18 @@ const studyTools=(()=>{
    help.open=!!code
  }
  home.onchange=showScheme
+ function openTravelLink(){
+   if(location.hash!=='#nsw-trial-travel') return
+   home.value=[...home.options].find(option=>option.text==='NSW').value
+   showScheme()
+   $('nsw-trial-travel').scrollIntoView()
+ }
  showScheme()
+ addEventListener('hashchange',openTravelLink)
  $('travel-directory').open=false
  $('travel-picker').hidden=false
  $('travel-tools').hidden=false
+ openTravelLink()
  $('print-trip').onclick=()=>{
    document.body.classList.add('travel-only')
    window.print()

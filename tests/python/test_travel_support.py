@@ -19,7 +19,20 @@ class TravelSupport(unittest.TestCase):
         for r in rows:
             help_row = source.split('data-home="' + r['home'] + '"')[1].split('</li>')[0]
             links = [r['help_url']]
-            if r['home'] == 'QLD':
+            if r['home'] == 'NSW':
+                links = [r[k] for k in ('trial_rule_url', 'forms_checker_url', 'trial_form_url', 'help_url')]
+                self.assertTrue(all(urlsplit(link).hostname == 'iptaas.health.nsw.gov.au' for link in links))
+                self.assertTrue(links[0].endswith('Non-commercial-Clinical-Trial-Fact-Sheet.pdf#page=2'))
+                self.assertTrue(links[1].endswith('/for-patients/forms'))
+                self.assertTrue(links[2].endswith('Form-1-Travel-and-Accommodation-Claims.pdf#page=2'))
+                self.assertIn('ANZCTR', r['first_step'])
+                self.assertIn('no commercial company', r['limitation'])
+                self.assertIn('are eligible for it', help_row)
+                self.assertIn('Part C (question 12)', r['appointment_steps'])
+                self.assertIn(r['appointment_steps'], help_row)
+                self.assertEqual(r['travel_review'], '2026-12-21')
+                self.assertIn(r['travel_review'], help_row)
+            elif r['home'] == 'QLD':
                 links = [r['trial_rule_url'], r['office_url'], r['help_url']]
                 self.assertIn('excludes clinical trial participation', r['first_step'])
                 self.assertIn('section 2.2', r['limitation'])

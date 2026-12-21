@@ -448,11 +448,14 @@ def catalogue(site):
             'medical_reimbursement': 'WA specialist medical reimbursement steps from official_url. Blank where not reviewed.',
             'medical_advance': 'WA specialist medical advance application steps from official_url. Approval is not guaranteed.',
             'forms_review': 'Date the separate medical form steps were checked.',
-            'trial_rule_url': 'QLD section 2.2 excludes clinical trial participation. Blank elsewhere means no rule recorded.',
+            'trial_rule_url': 'NSW non-commercial trial conditions or QLD section 2.2 exclusion. Blank means no rule recorded.',
             'office_url': 'Queensland contact directory for separate specialist visits.',
-            'appointment_steps': 'QLD attendance evidence for approved specialist visits only.',
+            'appointment_steps': 'NSW trial and referral questions on Form 1 or QLD attendance evidence for separate specialist visits.',
             'accommodation_steps': 'QLD confirmation for approved stays only.',
-            'travel_review': 'Date the Queensland exclusion, local office and attendance instructions were checked.'})
+            'travel_review': 'Date the trial rule and claim steps were checked.',
+            'trial_form_url': 'NSW Form 1, page 2. Use the forms checker to choose the right form.',
+            'forms_checker_url': 'NSW IPTAAS form selection tool.',
+            'limitation': 'Check the trial funding conditions and confirm the visit with the scheme.'})
     add(evidence, 'cancer-research.json', 'Evidence behind the cancer guides', 'cancer guides',
         'pages', 'checked', 'Guides checked', {
             'trials': 'Selected study summaries.', 'markers': 'Biomarker explanations.',
