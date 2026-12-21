@@ -61,6 +61,7 @@ for(const entry of ['', 'find-trials/']){
    await p.click(entry?'#jump':'#quick-find button')
    const card=p.locator(entry?'#results article':'.public-card').first()
    const summary=card.locator(':scope > .brief-points li:visible')
+   await card.locator(".view-study").waitFor()
    assert.equal(await summary.count(),1)
    await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{
     async writeText(value){
