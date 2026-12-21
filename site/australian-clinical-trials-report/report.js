@@ -237,7 +237,8 @@ layout();pipeline()
    const count=left.size+right.size-shared.length
    function alternatives(replaceFirst){
      const keep=replaceFirst?b:a
-     const options=available.filter(area=>area!==keep).map(area=>[area,idsFor(area).size]).filter(([,n])=>n)
+     const keptIds=replaceFirst?right:left
+     const options=available.filter(area=>area!==keep).map(area=>[area,idsFor(area)]).filter(([,ids])=>ids.size)
      if(!options.length){
        item(holder,'p','No other area lists this category in the sample.').className='area-single'
        return
@@ -248,17 +249,25 @@ layout();pipeline()
        panel.setAttribute('role','group')
        panel.setAttribute('aria-labelledby','area-replace')
        item(panel,'strong','Keep '+keep+' and replace '+(replaceFirst?a:b)).id='area-replace'
-       item(panel,'p','Other areas may list the same studies. Counts include all statuses. Confirm openings before travelling.')
+       item(panel,'p','The second line shows how many studies are also listed in '+keep+'. Counts include all study statuses. Confirm openings before travelling.')
      }else{
        item(panel,'h3','Compare '+keep+' with another area')
        item(panel,'p','Choose a new second area. Counts include all study statuses. Check with the study team before travelling.')
      }
      const choices=item(panel,'div','')
-     for(const [area,n] of options){
+     for(const [area,ids] of options){
+       const n=ids.size
        const label=area+' · '+areas[area][0]+' · '+n+(n===1?' study':' studies')
        const button=item(choices,'button',label)
        button.type='button'
-       button.setAttribute('aria-label',label+', compare with '+keep)
+       let name=label
+       if(keptIds.size){
+         const overlap=[...ids].filter(id=>keptIds.has(id)).length
+         const detail=overlap+' in both areas'
+         item(button,'span',detail)
+         name+=', '+detail
+       }
+       button.setAttribute('aria-label',name+', compare with '+keep)
        button.onclick=()=>changePair(replaceFirst?area:a,replaceFirst?b:area)
      }
    }

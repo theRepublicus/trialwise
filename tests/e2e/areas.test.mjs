@@ -276,7 +276,7 @@ test('Replace either empty area and return without losing open studies',async()=
    await p.locator('#area-lists summary').first().press('Enter')
    const sources=await expanded()
    assert.equal(sources.length,1)
-   await p.getByRole('button',{name:'Hobart · TAS · 1 study, compare with Sydney'}).press('Enter')
+   await p.getByRole('button',{name:'Hobart · TAS · 1 study, 1 in both areas, compare with Sydney',exact:true}).press('Enter')
    assert.deepEqual(await values(),[a==='Darwin'?'Hobart':a,b==='Darwin'?'Hobart':b,'Brain cancer'])
    assert.deepEqual(await expanded(),sources)
    assert.equal(await p.locator('#area-lists a').count(),2)
@@ -349,5 +349,43 @@ test('State overlap opens by citation and keyboard without changing comparison c
   assert.equal(await p.inputValue('#area-one'),'Sydney')
   assert.equal(await p.inputValue('#area-two'),'Orange')
   assert.deepEqual(requests,[])
+ }finally{await browser.close()}
+})
+
+test('Suggested areas preview the same distinct IDs as the resulting comparison',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#areas',signedIn:false,viewport:{width:320,height:780}})
+  await p.waitForSelector('#area-picker')
+  const requests=[],url=p.url()
+  p.on('request',r=>requests.push(r.url()))
+  await p.selectOption('#area-cancer','Brain cancer')
+  const choices=p.locator('.area-alternatives button')
+  for(const [a,b] of [['Canberra','Darwin'],['Darwin','Canberra']]){
+   await p.selectOption('#area-one',a)
+   await p.selectOption('#area-two',b)
+   const original=await choices.allInnerTexts()
+   for(const [area,total,shared] of [['Hobart · TAS',1,0],['Sydney · NSW',2,1]]){
+    const label=area+' · '+total+(total===1?' study':' studies')
+    const detail=shared+' in both areas'
+    const button=p.getByRole('button',{name:label+', '+detail+', compare with Canberra',exact:true})
+    assert.equal(await button.innerText(),label+'\n'+detail)
+    assert.ok((await button.boundingBox()).height>=44)
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+    await button.press('Enter')
+    assert.equal(await p.locator('#area-lists h3').first().innerText(),'Both areas ('+shared+')')
+    assert.equal(await p.locator('#area-lists details').count(),total+1-shared)
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'area-summary')
+    await p.press('#restore-area','Space')
+    assert.deepEqual(await choices.allInnerTexts(),original)
+   }
+  }
+  await p.selectOption('#area-two','Orange')
+  assert.ok(await choices.count()>0)
+  assert.equal(await choices.locator('span').count(),0)
+  assert.equal(p.url(),url)
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
