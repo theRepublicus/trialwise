@@ -111,6 +111,27 @@
 <p>Expand a row to check the original records. Each study counts once per jurisdiction, even with multiple sites. Studies can appear in several rows. A zero means no listing in this sample. Counts include all study statuses and cannot establish local openings or national coverage.</p>
 <a href="#methods">Methods</a> · <a href="locations.csv" download="report-locations.csv">Download all location records (CSV)</a> · <a href="snapshot.json">Snapshot (JSON)</a>
 <details><summary>How to cite this comparison</summary><p>Trialwise Australia. Australian Cancer Trial Observatory. Selected ANZCTR records, 19 December 2026. <a href="https://trialwise.com.au/australian-clinical-trials-report/#coverage">Permanent report link</a>. Include the category, jurisdiction and sample size when quoting a result.</p></details>
+<!-- study-count:start -->
+<details id="study-count">
+<summary>Why do 26 studies appear 110 times across states and territories?</summary>
+<p><strong>23 of 26 studies</strong> listed sites in more than one state or territory. If you see the same study ID at two hospitals, you can ask the study team whether the closer one is taking people in your group.</p>
+<p>For example, the <a href="https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25153&amp;isClinicalTrial=True" rel="noreferrer">lung cancer study NCT07135882 on ANZCTR</a> had 10 location entries across 7 states and territories (ACT, NSW, QLD, SA, TAS, VIC, WA) in this sample. It counts once in each of those places and once overall.</p>
+<table><caption>Full sample · 19 December 2026 · all cancer types and study statuses</caption>
+<thead><tr><th scope="col">States or territories per study</th><th scope="col">Studies</th><th scope="col">Times counted</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>3</td><td>3</td></tr>
+<tr><th scope="row">2</th><td>1</td><td>2</td></tr>
+<tr><th scope="row">3</th><td>5</td><td>15</td></tr>
+<tr><th scope="row">4</th><td>4</td><td>16</td></tr>
+<tr><th scope="row">5</th><td>6</td><td>30</td></tr>
+<tr><th scope="row">6</th><td>5</td><td>30</td></tr>
+<tr><th scope="row">7</th><td>2</td><td>14</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td>26</td><td>110</td></tr></tfoot></table>
+<p>Multiply the first two columns in each row to get the third. To check the numbers, start with all 215 rows in the <a href="locations.csv" download="report-locations.csv">location file (CSV)</a>. Keep one row for each combination of <code>study_id</code> and <code>state</code> to get 110 rows. Keep one row per <code>study_id</code> to get 26 studies.</p>
+<p>These counts cover the dated map sample only. They exclude the wider finder and cannot tell you how many trials are available in Australia. <a href="https://trialwise.com.au/australian-clinical-trials-report/#study-count">Cite this table</a></p>
+</details>
+<!-- study-count:end -->
 <div id="postcode-coverage">
 <h3>What can a postcode search miss?</h3>
 <p>Three of the 26 studies in the 19 December 2026 sample have no reliable postcode listed anywhere in the file. Try a hospital name or suburb on the <a href="#map">study map</a> too. Ask the study team whether the local hospital is accepting people into the relevant study group before travelling.</p>
@@ -246,7 +267,7 @@
 <tr><th scope="row">VIC</th><td>22</td><td>8</td><td>33</td></tr>
 <tr><th scope="row">WA</th><td>18</td><td>0</td><td>18</td></tr>
 </tbody></table>
-<p>These figures cover the 26 selected studies in this report, separate from the wider finder. They cannot confirm available places. A study can also appear in several states, so don’t add the state totals.</p>
+<p>These figures cover the 26 selected studies in this report, separate from the wider finder. They cannot confirm available places. A study can also appear in several states, so <a href="#study-count">count each study once across Australia</a>.</p>
 <p>To check the counts, group the <a href="locations.csv" download="report-locations.csv">location rows (CSV)</a> by <code>state</code>. Count each <code>study_id</code> once, then count how many IDs appear in two or more different <code>map_area</code> values. For the last column, count each ID once per area.</p>
 <p><a href="postcode-coverage.csv" download>Download state and territory counts (CSV)</a> · <a href="https://trialwise.com.au/australian-clinical-trials-report/#area-overlap">Cite this comparison</a></p>
 </details>
@@ -373,7 +394,7 @@ Choose your Hospital and Health Service. Ask the office whether the separate vis
 </form><p id="review-feedback" role="status"></p></section>
 <section id="methods"><div class="eyebrow">Methods &amp; downloads</div><h2>How to read this report</h2>
 <p>Trialwise reviewed Australian location fields for 26 of the 32 study identifiers in its selected <a href="../cancer-trial-hospitals/">hospital directory</a> on 19 December 2026. This snapshot uses studies with ANZCTR records located for this review, including records imported from ClinicalTrials.gov. The six directory studies outside this review are excluded. This is a selected sample, not a national census or a measure of geographic equity.</p>
-<p>We counted each study ID once nationally and once in each jurisdiction where listed. Location entries retain repeated hospitals across studies. Check for <a href="#hospital-names">different spellings of a hospital name</a> before counting studies. Map areas group nearby suburbs by hand, using approximate city centres. For <a href="#unnamed-sites">unnamed sites</a>, ask the study team to confirm the hospital and visit address. Map outlines use <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+<p>We counted each study ID <a href="#study-count">once nationally</a> and once in each jurisdiction where listed. Location entries retain repeated hospitals across studies. Check for <a href="#hospital-names">different spellings of a hospital name</a> before counting studies. Map areas group nearby suburbs by hand, using approximate city centres. For <a href="#unnamed-sites">unnamed sites</a>, ask the study team to confirm the hospital and visit address. Map outlines use <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
 <p>We matched postcodes to the reported locality, preserving leading zeros. We left out 16 missing or uncertain postcode matches, including one conflicting Sydney location. Those entries remain in area totals. Postcodes are reported values, not verified street addresses.</p>
 <p>Study-wide recruitment labels reflect the registry at review. Where the registry title gives a combined drug phase, we use that title. Otherwise we use the phase field. No hospital has confirmed available places for this report. This is an editorial analysis without independent clinical review.</p>
 <p><strong>Suggested citation</strong> · Trialwise Australia (2026). <cite>Australian cancer clinical trials access report</cite>, 19 December snapshot. <a href="https://trialwise.com.au/australian-clinical-trials-report/">Permanent report link</a>.</p><p><a href="../how-trialwise-works/#corrections">Report a correction</a>. Include the public page URL, study ID and conflicting source. Do not include personal or health information.</p>

@@ -165,3 +165,22 @@ test("ACT stays over Canberra without obscuring other map filters", async () => 
     }
   } finally { await browser.close(); }
 });
+
+test('Full sample study counts stay separate from the selected category and open by citation',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#study-count',signedIn:false,viewport:{width:320,height:740}})
+  const panel=p.locator('#study-count')
+  await panel.locator('table').waitFor()
+  await p.selectOption('#obs-category',{label:'Brain cancer'})
+  assert.match(await panel.innerText(),/23 of 26 studies/)
+  assert.deepEqual(await panel.locator('tfoot td').allTextContents(),['26','110'])
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  await panel.locator('summary').press('Space')
+  await p.press('#methods a[href="#study-count"]','Enter')
+  assert.ok(await panel.locator('table').isVisible())
+  assert.equal(await p.inputValue('#obs-category'),'Brain cancer')
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})

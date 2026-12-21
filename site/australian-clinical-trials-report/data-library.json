@@ -919,5 +919,60 @@
         }
       ]
     }
+  },
+  "reportCounts": {
+    "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#study-count",
+    "snapshotDate": "2026-12-19",
+    "source": "https://trialwise.com.au/australian-clinical-trials-report/locations.csv",
+    "locationRows": 215,
+    "studyStatePairs": 110,
+    "distinctStudies": 26,
+    "multiStateStudies": 23,
+    "scope": "Selected report snapshot, all categories and statuses. Excludes the wider finder. No national coverage or local openings implied.",
+    "method": "Count distinct study_id and state pairs, then count each study_id once across the file.",
+    "distribution": [
+      {
+        "jurisdictions": 1,
+        "studies": 3
+      },
+      {
+        "jurisdictions": 2,
+        "studies": 1
+      },
+      {
+        "jurisdictions": 3,
+        "studies": 5
+      },
+      {
+        "jurisdictions": 4,
+        "studies": 4
+      },
+      {
+        "jurisdictions": 5,
+        "studies": 6
+      },
+      {
+        "jurisdictions": 6,
+        "studies": 5
+      },
+      {
+        "jurisdictions": 7,
+        "studies": 2
+      }
+    ],
+    "example": {
+      "id": "NCT07135882",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25153&isClinicalTrial=True",
+      "locationRows": 10,
+      "states": [
+        "ACT",
+        "NSW",
+        "QLD",
+        "SA",
+        "TAS",
+        "VIC",
+        "WA"
+      ]
+    }
   }
 }

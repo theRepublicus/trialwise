@@ -282,3 +282,35 @@ class DataLibrary(unittest.TestCase):
             self.assertIn(row['source'].replace('&', '&amp;'), panel)
             self.assertIn([row[k] for k in ('study_id', 'state', 'map_area', 'locality',
                                              'reported_postcode', 'registry_site_label')], sample['locations'])
+
+    def test_report_counts_reconcile_the_snapshot_across_states(self):
+        from collections import Counter
+        from scripts.data_library import report_counts
+        sample = json.loads((self.folder / 'snapshot.json').read_text())
+        counts = self.manifest['reportCounts']
+        section = (self.folder / 'index.html').read_text().split('id="study-count">')[1].split('</details>')[0]
+        self.assertEqual(counts['snapshotDate'], sample['date'])
+        self.assertEqual(counts['citationURL'], ROOT + REPORT + '#study-count')
+        self.assertIn(counts['citationURL'], (SITE / 'llms.txt').read_text())
+        self.assertIn(counts['citationURL'], Document(section).links)
+        self.assertIn('locations.csv', Document(section).links)
+        pairs = {(r[0], r[1]) for r in sample['locations']}
+        per_id = Counter(i for i, state in pairs)
+        self.assertEqual(counts['locationRows'], len(sample['locations']))
+        self.assertEqual(counts['studyStatePairs'], len(pairs))
+        self.assertEqual(counts['distinctStudies'], len(sample['studies']))
+        self.assertEqual(counts['multiStateStudies'], sum(v > 1 for v in per_id.values()))
+        expected = Counter(per_id.values())
+        self.assertEqual(counts['distribution'], [
+            dict(jurisdictions=n, studies=k) for n, k in sorted(expected.items())])
+        for n, k in expected.items():
+            self.assertIn(f'<th scope="row">{n}</th><td>{k}</td><td>{n*k}</td>', section)
+        example = counts['example']
+        sites = [r for r in sample['locations'] if r[0] == example['id']]
+        self.assertEqual(example['states'], sorted({r[1] for r in sites}))
+        self.assertEqual(example['locationRows'], len(sites))
+        self.assertIn(sample['studies'][example['id']]['source'], Document(section).links)
+        with (self.folder / 'locations.csv').open(newline='') as f:
+            rows = list(csv.DictReader(f))
+        with self.assertRaises(ValueError):
+            report_counts(sample, rows[1:])

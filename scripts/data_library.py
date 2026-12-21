@@ -45,6 +45,55 @@ def postcode_counts(site):
                    area_method=BASE+REPORT+'#area-overlap')
 
 
+def report_counts(sample, locations):
+    """Keep the map snapshot independent of the public finder."""
+    if Counter((r['study_id'], r['state']) for r in locations) != Counter(
+            (r[0], r[1]) for r in sample['locations']):
+        raise ValueError('Location counts per study and jurisdiction differ from the snapshot')
+    states = defaultdict(set)
+    for row in locations:
+        study = row['study_id']
+        if not row['state'] or row['source'] != sample['studies'][study]['source']:
+            raise ValueError(f'Check jurisdiction or registry source for {study}')
+        states[study].add(row['state'])
+    if set(states) != set(sample['studies']):
+        raise ValueError('Missing snapshot studies in the location file')
+    distribution = Counter(map(len, states.values()))
+    example = 'NCT07135882'
+    return dict(citationURL=BASE+REPORT+'#study-count', snapshotDate=sample['date'],
+                source=BASE+REPORT+'locations.csv', locationRows=len(locations),
+                studyStatePairs=sum(map(len, states.values())), distinctStudies=len(states),
+                multiStateStudies=len(states)-distribution[1],
+                scope='Selected report snapshot, all categories and statuses. Excludes the wider finder. No national coverage or local openings implied.',
+                method='Count distinct study_id and state pairs, then count each study_id once across the file.',
+                distribution=[dict(jurisdictions=n, studies=k) for n, k in sorted(distribution.items())],
+                example=dict(id=example, source=sample['studies'][example]['source'],
+                             locationRows=sum(r['study_id'] == example for r in locations),
+                             states=sorted(states[example])))
+
+
+def render_study_count(counts):
+    stamp = date.fromisoformat(counts['snapshotDate']).strftime('%d %B %Y')
+    example = counts['example']
+    rows = []
+    for group in counts['distribution']:
+        n, k = group['jurisdictions'], group['studies']
+        rows.append(f'<tr><th scope="row">{n}</th><td>{k}</td><td>{n*k}</td></tr>')
+    return f"""<details id="study-count">
+<summary>Why do {counts['distinctStudies']} studies appear {counts['studyStatePairs']} times across states and territories?</summary>
+<p><strong>{counts['multiStateStudies']} of {counts['distinctStudies']} studies</strong> listed sites in more than one state or territory. If you see the same study ID at two hospitals, you can ask the study team whether the closer one is taking people in your group.</p>
+<p>For example, the <a href="{escape(example['source'])}" rel="noreferrer">lung cancer study {example['id']} on ANZCTR</a> had {example['locationRows']} location entries across {len(example['states'])} states and territories ({', '.join(example['states'])}) in this sample. It counts once in each of those places and once overall.</p>
+<table><caption>Full sample · {stamp} · all cancer types and study statuses</caption>
+<thead><tr><th scope="col">States or territories per study</th><th scope="col">Studies</th><th scope="col">Times counted</th></tr></thead>
+<tbody>
+{chr(10).join(rows)}
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td>{counts['distinctStudies']}</td><td>{counts['studyStatePairs']}</td></tr></tfoot></table>
+<p>Multiply the first two columns in each row to get the third. To check the numbers, start with all {counts['locationRows']} rows in the <a href="locations.csv" download="report-locations.csv">location file (CSV)</a>. Keep one row for each combination of <code>study_id</code> and <code>state</code> to get {counts['studyStatePairs']} rows. Keep one row per <code>study_id</code> to get {counts['distinctStudies']} studies.</p>
+<p>These counts cover the dated map sample only. They exclude the wider finder and cannot tell you how many trials are available in Australia. <a href="{counts['citationURL']}">Cite this table</a></p>
+</details>"""
+
+
 def area_overlap(site, counts):
     """Show the difference between counting distinct studies per state and per area."""
     sample = json.loads((site / REPORT / 'snapshot.json').read_text())
@@ -66,7 +115,7 @@ def area_overlap(site, counts):
 <tbody>
 {chr(10).join(rows)}
 </tbody></table>
-<p>These figures cover the {len(sample["studies"])} selected studies in this report, separate from the wider finder. They cannot confirm available places. A study can also appear in several states, so don’t add the state totals.</p>
+<p>These figures cover the {len(sample["studies"])} selected studies in this report, separate from the wider finder. They cannot confirm available places. A study can also appear in several states, so <a href="#study-count">count each study once across Australia</a>.</p>
 <p>To check the counts, group the <a href="locations.csv" download="report-locations.csv">location rows (CSV)</a> by <code>state</code>. Count each <code>study_id</code> once, then count how many IDs appear in two or more different <code>map_area</code> values. For the last column, count each ID once per area.</p>
 <p><a href="postcode-coverage.csv" download>Download state and territory counts (CSV)</a> · <a href="{BASE}{REPORT}#area-overlap">Cite this comparison</a></p>
 </details>"""
@@ -312,7 +361,8 @@ def render_finder_counts(data):
 def catalogue(site):
     files = []
     inputs = {}
-    snapshot_date = json.loads((site / REPORT / 'snapshot.json').read_text())['date']
+    snapshot = json.loads((site / REPORT / 'snapshot.json').read_text())
+    snapshot_date = snapshot['date']
 
     def add(group, path, title, unit, collection, date_field, date_label, fields,
             study_key=None, filename=None):
@@ -324,7 +374,7 @@ def catalogue(site):
         else:
             data = json.loads(file.read_text(encoding='utf-8'))
             rows = data[collection]
-        if path in ('study-index.json', 'cancer-trial-hospitals/locations.csv', 'trial-sites.json'):
+        if path in (REPORT+'locations.csv', 'study-index.json', 'cancer-trial-hospitals/locations.csv', 'trial-sites.json'):
             inputs[path] = rows
         values = list(rows.values()) if isinstance(rows, dict) else rows
         if not values:
@@ -478,7 +528,8 @@ def catalogue(site):
         pairs=[dict(first=a, second=b, both=len(ids[a] & ids[b]),
                     firstOnly=len(ids[a] - ids[b]), secondOnly=len(ids[b] - ids[a]),
                     total=len(ids[a] | ids[b])) for a in ids for b in ids if a < b])
-    return dict(version=1, url=LIBRARY, scope=LIMIT, reuse=REUSE, reuseTerms=REUSE_URL, files=files, finderCounts=counts)
+    return dict(version=1, url=LIBRARY, scope=LIMIT, reuse=REUSE, reuseTerms=REUSE_URL, files=files, finderCounts=counts,
+                reportCounts=report_counts(snapshot, inputs[REPORT+'locations.csv']))
 
 
 def checksum_list(data):
@@ -573,6 +624,9 @@ def build_library(site):
     (folder / 'SHA256SUMS.txt').write_bytes(checksum_list(data).encode('ascii'))
     page = folder / 'index.html'
     before, body = page.read_text(encoding='utf-8').split(START)
+    head, tail = before.split('<!-- study-count:start -->')
+    before = (head+'<!-- study-count:start -->\n'+render_study_count(data['reportCounts'])+
+              '\n<!-- study-count:end -->'+tail.split('<!-- study-count:end -->')[1])
     head, tail = before.split('<!-- gaps:start -->')
     before = head+'<!-- gaps:start -->\n'+section+'\n<!-- gaps:end -->'+tail.split('<!-- gaps:end -->')[1]
     head, tail = before.split('<!-- area-studies:start -->')
