@@ -358,7 +358,12 @@ def catalogue(site):
             'language_review': 'Date the additional language route was checked.',
             'medical_reimbursement': 'WA specialist medical reimbursement steps from official_url. Blank where not reviewed.',
             'medical_advance': 'WA specialist medical advance application steps from official_url. Approval is not guaranteed.',
-            'forms_review': 'Date the separate medical form steps were checked.'})
+            'forms_review': 'Date the separate medical form steps were checked.',
+            'trial_rule_url': 'QLD section 2.2 excludes clinical trial participation. Blank elsewhere means no rule recorded.',
+            'office_url': 'Queensland contact directory for separate specialist visits.',
+            'appointment_steps': 'QLD attendance evidence for approved specialist visits only.',
+            'accommodation_steps': 'QLD confirmation for approved stays only.',
+            'travel_review': 'Date the Queensland exclusion, local office and attendance instructions were checked.'})
     add(evidence, 'cancer-research.json', 'Evidence behind the cancer guides', 'cancer guides',
         'pages', 'checked', 'Guides checked', {
             'trials': 'Selected study summaries.', 'markers': 'Biomarker explanations.',

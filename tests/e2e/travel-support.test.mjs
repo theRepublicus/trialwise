@@ -19,6 +19,13 @@ test('Travel plan keeps home, costs and print selection local and independent of
    assert.equal(await help.count(),1)
    assert.equal(await help.getAttribute('data-home'),code)
    for(const link of await help.locator('a').all()) assert.equal(await link.getAttribute('rel'),'noreferrer')
+   if(code==='QLD'){
+    assert.match(await p.innerText('#scheme'),/excludes clinical trial participation.*ask the study team/)
+    assert.match(await help.innerText(),/section 2.2[\s\S]*separate specialist visit[\s\S]*new Form C[\s\S]*Form D/)
+    await help.locator(':scope > a').focus()
+    await p.keyboard.press('Tab')
+    assert.ok(await help.locator('a[href$="/contact-details"]').evaluate(el=>el===document.activeElement))
+   }else assert.doesNotMatch(await p.innerText('#scheme'),/excludes clinical trial participation/)
    const number={SA:'131450',WA:'131450',NT:'0889998506'}[code]
    const calls=p.locator('#travel-help a[href^="tel:"]:visible')
    assert.equal(await calls.count(),number?1:0)

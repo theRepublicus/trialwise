@@ -19,6 +19,18 @@ class TravelSupport(unittest.TestCase):
         for r in rows:
             help_row = source.split('data-home="' + r['home'] + '"')[1].split('</li>')[0]
             links = [r['help_url']]
+            if r['home'] == 'QLD':
+                links = [r['trial_rule_url'], r['office_url'], r['help_url']]
+                self.assertIn('excludes clinical trial participation', r['first_step'])
+                self.assertIn('section 2.2', r['limitation'])
+                self.assertEqual(urlsplit(links[0]).hostname, 'www.health.qld.gov.au')
+                self.assertTrue(links[1].endswith('/subsidies/contact-details'))
+                self.assertIn('new Form C', r['appointment_steps'])
+                self.assertIn('Form D', r['accommodation_steps'])
+                for field in ('appointment_steps', 'accommodation_steps', 'travel_review'):
+                    self.assertIn(r[field], help_row)
+            else:
+                self.assertFalse(r['trial_rule_url'] or r['appointment_steps'] or r['accommodation_steps'])
             if r['home'] == 'WA':
                 links.append(r['official_url'])
                 self.assertEqual(r['forms_review'], '2026-12-21')

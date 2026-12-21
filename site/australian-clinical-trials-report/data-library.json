@@ -240,7 +240,7 @@
       "url": "https://trialwise.com.au/australian-clinical-trials-report/travel-support.csv",
       "filename": "travel-support.csv",
       "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#data-library-travel-support-csv",
-      "sha256": "dd48786ac6c30c39aa8917d24d149309c4cf9780a015a40dfe682f7e519d8cfb",
+      "sha256": "d44a8112ee44f059da8e50364eb6f78fb92431371577839cddf70e39a0a2f9f0",
       "collection": "CSV rows excluding header",
       "count": 8,
       "unit": "home jurisdictions",
@@ -264,7 +264,12 @@
         "language_review": "Date the additional language route was checked.",
         "medical_reimbursement": "WA specialist medical reimbursement steps from official_url. Blank where not reviewed.",
         "medical_advance": "WA specialist medical advance application steps from official_url. Approval is not guaranteed.",
-        "forms_review": "Date the separate medical form steps were checked."
+        "forms_review": "Date the separate medical form steps were checked.",
+        "trial_rule_url": "QLD section 2.2 excludes clinical trial participation. Blank elsewhere means no rule recorded.",
+        "office_url": "Queensland contact directory for separate specialist visits.",
+        "appointment_steps": "QLD attendance evidence for approved specialist visits only.",
+        "accommodation_steps": "QLD confirmation for approved stays only.",
+        "travel_review": "Date the Queensland exclusion, local office and attendance instructions were checked."
       }
     },
     {
