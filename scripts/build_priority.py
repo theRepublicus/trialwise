@@ -65,6 +65,10 @@ AGILE_FULL_TEXT = "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/"
 ABC_PRIMARY = "https://pubmed.ncbi.nlm.nih.gov/29602646/"
 ABC_FOLLOWUP = "https://pubmed.ncbi.nlm.nih.gov/39978375/"
 
+GBM_CAR_T = "https://pubmed.ncbi.nlm.nih.gov/40451950/"
+GBM_FULL_TEXT = "https://pmc.ncbi.nlm.nih.gov/articles/PMC12715680/"
+MODIFIED_RANO = "https://pmc.ncbi.nlm.nih.gov/articles/PMC5398984/"
+
 INDIGO_PRIMARY = "https://pmc.ncbi.nlm.nih.gov/articles/PMC11445763/"
 INDIGO_FOLLOWUP = "https://pubmed.ncbi.nlm.nih.gov/41175888/"
 
@@ -73,6 +77,19 @@ NADINA_PAPER = "https://www.nejm.org/doi/10.1056/NEJMoa2402604"
 NADINA_RECORD = "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=19797&isClinicalTrial=True"
 
 def paper_context(url):
+    if url == GBM_CAR_T:
+        return f"""<details class="paper-context">
+<summary>Why 8 cases of shrinkage but only 1 confirmed response?</summary>
+<p id="car-t-scans">The <a href="{GBM_FULL_TEXT}" rel="external noreferrer">2025 CAR T study</a> asked different questions about safety and changes on scans.</p>
+<ul>
+<li><strong>Who counted in the safety results?</strong> Researchers checked all 18 people who received the cells. Ten had severe side effects affecting the nervous system.</li>
+<li><strong>Whose tumours shrank?</strong> At the time of treatment, 13 people had a tumour the team could measure on a scan. Of those 13, 8 showed some shrinkage. The 5 without a measurable tumour still counted in the safety results.</li>
+<li><strong>Did the change meet the study rules?</strong> Just 1 of the 13 had a confirmed partial response. That person was already counted among the 8.</li>
+</ul>
+<p>The <a href="{MODIFIED_RANO}" rel="external noreferrer">2017 scan criteria (modified RANO)</a> set a minimum amount of shrinkage and require another scan at least four weeks later. They also take account of how the person is doing and whether their steroid dose has increased.</p>
+<p>This small study focused on safety and dose. A scan alone cannot tell us whether people lived longer.</p>
+<p><strong>Ask your care team</strong><br>“Did a later scan confirm the shrinkage? How long did the change last?”</p>
+</details>"""
     if url == INDIGO_FOLLOWUP:
         return f"""<details class="paper-context">
 <summary>Why does 20.1 months appear twice?</summary>
@@ -126,6 +143,8 @@ def paper_context(url):
 
 def paper_schema(url, paper):
     article={'@type':'ScholarlyArticle','@id':url+'#paper-'+anchor(paper['name']),'name':paper['name'],'url':paper['url'],'description':paper['result']}
+    if paper['url'] == GBM_CAR_T:
+        article.update(sameAs=GBM_FULL_TEXT, citation=MODIFIED_RANO)
     if paper['url'] == INDIGO_FOLLOWUP:
         article['citation'] = INDIGO_PRIMARY
     if paper['url'] == NADINA:

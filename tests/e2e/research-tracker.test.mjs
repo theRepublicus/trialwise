@@ -300,3 +300,41 @@ test("Brain research distinguishes INDIGO follow-up from time to another treatme
     await browser.close();
   }
 });
+
+test("CAR T scan results distinguish people treated, measurable tumours and confirmed response", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry: "cancer-clinical-trials/", hash: "#research-tracker",
+      signedIn: false, viewport: {width: 320, height: 780}});
+    await p.selectOption("#paper-filter", "Brain cancer");
+    const item = p.locator("#paper-years li:visible").filter({hasText: "PMID 40451950"});
+    await item.locator('a[href$="#car-t-scans"]').press("Enter");
+    await p.waitForURL(BASE + "brain-cancer-clinical-trials/#car-t-scans");
+    const note = p.locator(".paper-context:has(#car-t-scans)");
+    await note.locator("li").first().waitFor();
+    const [safety, scans, response] = await note.locator("li").allTextContents();
+    assert.match(safety, /all 18.*Ten had severe/);
+    assert.match(scans, /13 people.*8 showed some shrinkage.*5 without a measurable tumour/);
+    assert.match(response, /1 of the 13.*already counted among the 8/);
+    assert.match(await note.innerText(), /at least four weeks later.*cannot tell us whether people lived longer/s);
+    const articles = await p.locator('script[type="application/ld+json"]').first().evaluate(
+      el => JSON.parse(el.textContent).mentions);
+    const paper = articles.find(a => a.url === "https://pubmed.ncbi.nlm.nih.gov/40451950/");
+    assert.equal(paper.sameAs, "https://pmc.ncbi.nlm.nih.gov/articles/PMC12715680/");
+    assert.equal(paper.citation, "https://pmc.ncbi.nlm.nih.gov/articles/PMC5398984/");
+    assert.deepEqual(await note.locator("a").evaluateAll(nodes => nodes.map(a => a.href)), [paper.sameAs, paper.citation]);
+    await p.emulateMedia({media: "print"});
+    assert.equal(await p.locator("#research .paper:visible").count(), 1);
+    assert.ok(await note.isVisible());
+    assert.ok(await p.locator("#research .scope").isVisible());
+    await p.emulateMedia({media: "screen"});
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await note.locator("summary").press("Space");
+    assert.ok(await p.locator("#car-t-scans").isHidden());
+    assert.deepEqual(p.reg.external, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});
