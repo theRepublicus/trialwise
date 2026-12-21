@@ -47,6 +47,11 @@ function studyControls(card, study, save, detail, onToggle){
    detail.hidden=!detail.hidden
    label()
    onToggle?.(view,!detail.hidden)
+   const copy=detail.querySelector('.copy-questions')
+   const shortcuts=document.querySelector('.patient-nav')
+   if(!detail.hidden && copy && copy.getBoundingClientRect().bottom>innerHeight-(shortcuts?.offsetHeight||0)){
+     view.scrollIntoView({block:'start',behavior:'instant'})
+   }
  }
  keep.className='secondary'
  keep.textContent='Save study'

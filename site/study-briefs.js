@@ -302,6 +302,36 @@
    const list=add(parent,'ul','',css)
    for(const item of items) add(list,'li',item)
  }
+ function careQuestions(panel,study,row,closed,planned) {
+   const question=closed?'Where can I find similar studies?':
+     planned?'This study has not started taking people yet. When might it open?':
+     'Is my hospital accepting people for this study group?'
+   const lines=[study.id+' — '+question,row[4]]
+   add(panel,'h4','Ask your care team')
+   const list=add(panel,'ol','','brief-points')
+   for(const line of lines) add(list,'li',line)
+   const copy=add(panel,'button','Copy questions','copy-questions')
+   copy.type='button'
+   const status=add(panel,'small','')
+   status.setAttribute('role','status')
+   copy.onclick=async()=>{
+     const text=lines.join('\n')
+     status.textContent=''
+     try {
+       await navigator.clipboard.writeText(text)
+       status.textContent='Questions and study number copied.'
+     } catch {
+       status.textContent='Select the questions below and copy them.'
+       const field=add(status,'textarea','')
+       field.readOnly=true
+       field.rows=5
+       field.setAttribute('aria-label','Questions and study number')
+       field.value=text
+       field.focus()
+       field.select()
+     }
+   }
+ }
  window.studyBrief = {
    title(study) { return briefs[study.id]?.[5] || study.name },
    overview(study) { return briefs[study.id]?.slice(0,2).join(' ') || study.summary },
@@ -320,18 +350,21 @@
      }
      const closed=['Completed','Stopped early','Active, not recruiting','In follow-up, not recruiting'].includes(study.studyStatus)
      const planned=study.studyStatus==='Not yet recruiting'
+     if(!fold) careQuestions(panel,study,row,closed,planned)
      add(panel,'h4',closed?'Who the study was for':'Who might join?')
      bullets(panel,row.slice(2,4),'brief-points')
      add(panel,'small',closed?'This study has stopped taking new people. Only some rules are shown.':'Other rules apply. Only the study team can confirm if you can join.')
-     add(panel,'h4','Next steps')
-     const first=closed?'Ask your care team about similar studies that are open.':
-       planned?'Ask your team when the study might open. It has not started taking people yet.':
-       'Ask your care team if your hospital is accepting people for this study group.'
-     const list=add(panel,'ol','','brief-points')
-     add(list,'li',first)
-     add(list,'li','Give your team the study number '+study.id+' and ask “'+row[4]+'”')
+     if(fold) {
+       add(panel,'h4','Next steps')
+       const first=closed?'Ask your care team about similar studies that are open.':
+         planned?'Ask your team when the study might open. It has not started taking people yet.':
+         'Ask your care team if your hospital is accepting people for this study group.'
+       const list=add(panel,'ol','','brief-points')
+       add(list,'li',first)
+       add(list,'li','Give your team the study number '+study.id+' and ask “'+row[4]+'”')
+     }
      const reference=add(panel,'details','','study-reference')
-     add(reference,'summary','Study name and details for your doctor')
+     add(reference,'summary',fold?'Study name and details for your doctor':'Details for your doctor')
      add(reference,'strong',study.name)
      add(reference,'p',row[6])
    }

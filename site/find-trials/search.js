@@ -263,7 +263,7 @@ function card(study) {
   }
   const meta = element(article, 'div', '', 'meta')
   element(meta, 'span', study.studyStatus, isRecruiting(study) ? 'open' : '')
-  element(meta, 'small', study.cancer)
+  if (!cancer.value) element(meta, 'small', study.cancer)
   if (!cautions.length) element(article, 'h3', title)
   const other = notes.filter(q => !q.section)
   if (other.length) {
@@ -282,11 +282,13 @@ function card(study) {
   studyControls(article, study, save, detail)
   window.studyBrief?.steps(detail, study, false)
   if (places.length > 1) {
-    element(detail, 'h4', 'Listed locations')
-    const list = element(detail, 'ul', '')
+    const locations = element(detail, 'details', '', 'study-locations')
+    element(locations, 'summary', 'All ' + places.length + ' matching sites')
+    const list = element(locations, 'ul', '')
     for (const place of places) element(list, 'li', place)
   }
-  element(detail, 'small', study.id + ' · Listing checked ' + date.format(new Date(study.listingChecked)))
+  const prefix = detail.querySelector('.copy-questions') ? '' : study.id + ' · '
+  element(detail, 'small', prefix + 'Listing checked ' + date.format(new Date(study.listingChecked)))
   const actions = element(detail, 'div', '', 'actions minor-actions')
   const guide = element(actions, 'a', 'Cancer guide →')
   guide.href = study.citationURL.replace('https://trialwise.com.au/', '../')

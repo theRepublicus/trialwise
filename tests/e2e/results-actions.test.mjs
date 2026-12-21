@@ -50,3 +50,41 @@ for(const entry of ['','find-trials/','find-trials/#guided']){
   }finally{await b.close()}
  })
 }
+
+for(const entry of ['', 'find-trials/']){
+ test('Open a short result and copy only public study questions on /'+entry,async()=>{
+  const b=await launch()
+  try{
+   const p=await openPage(b,{entry,hash:'',signedIn:false,viewport:{width:320,height:700}})
+   await p.selectOption(entry?'#cancer':'#pick',{label:'Brain cancer'})
+   await p.selectOption(entry?'#state':'#region','NSW')
+   await p.click(entry?'#jump':'#quick-find button')
+   const card=p.locator(entry?'#results article':'.public-card').first()
+   const summary=card.locator(':scope > .brief-points li:visible')
+   assert.equal(await summary.count(),1)
+   await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{
+    async writeText(value){
+     if(window.copied)throw Error('denied')
+     window.copied=value
+    }
+   }}))
+   const requests=[]
+   p.on('request',r=>requests.push(r.url()))
+   await card.locator('.view-study').press('Enter')
+   assert.equal(await summary.count(),2)
+   assert.equal(await p.evaluate(()=>window.copied),undefined)
+   const copy=card.locator('.copy-questions')
+   assert.ok(await copy.evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight-document.querySelector('.patient-nav').offsetHeight))
+   await copy.press('Enter')
+   const expected=(await card.locator('.brief-panel ol li').allTextContents()).join('\n')
+   assert.match(expected,/ACTRN12619001735145/)
+   assert.equal(await p.evaluate(()=>window.copied),expected)
+   await copy.press('Enter')
+   const field=card.locator('textarea')
+   assert.equal(await field.inputValue(),expected)
+   assert.ok(await field.evaluate(e=>e.readOnly && e.selectionEnd===e.value.length && !e.selectionStart))
+   assert.deepEqual(requests,[])
+   assert.deepEqual(p.errors,[])
+  }finally{await b.close()}
+ })
+}

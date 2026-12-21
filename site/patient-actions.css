@@ -126,3 +126,11 @@ dialog.tw-review .tw-review-top button:not(#close),dialog.tw-review .tw-review-r
  .study-body:not([hidden]){animation:show-study .16s ease-out}
  @keyframes show-study{from{opacity:.3;transform:translateY(-4px)}}
 }
+
+/* Keep the first finding in the list and show the full brief on expansion. */
+:is(#browse-list,#results) article:has(> .study-body[hidden]) > .brief-points li + li{display:none}
+:is(#browse-list,#results) .study-body .copy-questions{display:block;background:#843452;color:white;border:0;border-radius:26px;padding:10px 16px;min-height:46px;font-size:16px;font-weight:600;cursor:pointer}
+:is(#browse-list,#results) .copy-questions + small:not(:empty){display:block;margin-top:8px;overflow-wrap:anywhere}
+.copy-questions + small textarea{display:block;width:100%;box-sizing:border-box;font-size:16px}
+.study-body > details.study-locations summary{cursor:pointer;padding:12px 0;color:#742944;font-weight:600}
+:is(#browse-list,#results) .study-choices .view-study[aria-expanded="true"]{background:white;color:#742944;border-color:#bd91a2}

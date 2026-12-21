@@ -97,12 +97,15 @@
        }
        else if(active===open){active=null;if(history.state?.browse)history.back()}
      })
-     text(detail,'div','','listing-meta').append(stamp)
      window.studyBrief?.steps(detail,r,false)
-     text(detail,'p','Study ID · '+r.id)
-     text(detail,'strong','Listed sites matching your filters')
-     const ul=text(detail,'ul','')
-     for(const site of r.sites)text(ul,'li',site.name+' · '+site.state)
+     if(r.sites.length>1){
+       const locations=text(detail,'details','','study-locations')
+       text(locations,'summary','All '+r.sites.length+' matching sites')
+       const ul=text(locations,'ul','')
+       for(const site of r.sites)text(ul,'li',site.name+' · '+site.state)
+     }
+     if(!detail.querySelector('.copy-questions')) text(detail,'p','Study ID · '+r.id)
+     text(detail,'div','','listing-meta').append(stamp)
      if(!detail.querySelector('.brief-panel')) text(detail,'p','Ask the team about eligibility and local openings.')
      shortlist(text(detail,'div','','minor-actions'),r)
      link(detail,'Questions to print','#visit-questions')
