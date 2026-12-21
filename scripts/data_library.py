@@ -11,6 +11,7 @@ from pathlib import Path
 BASE = 'https://trialwise.com.au/'
 REPORT = 'australian-clinical-trials-report/'
 LIBRARY = BASE + REPORT + '#data-library'
+REUSE_URL = BASE + REPORT + '#dataset-reuse-v1'
 START = '<!-- library:start -->'
 END = '<!-- library:end -->'
 LIMIT = ('Selected Australian cancer research only. Do not add the finder and report totals. '
@@ -472,7 +473,7 @@ def catalogue(site):
         pairs=[dict(first=a, second=b, both=len(ids[a] & ids[b]),
                     firstOnly=len(ids[a] - ids[b]), secondOnly=len(ids[b] - ids[a]),
                     total=len(ids[a] | ids[b])) for a in ids for b in ids if a < b])
-    return dict(version=1, url=LIBRARY, scope=LIMIT, reuse=REUSE, files=files, finderCounts=counts)
+    return dict(version=1, url=LIBRARY, scope=LIMIT, reuse=REUSE, reuseTerms=REUSE_URL, files=files, finderCounts=counts)
 
 
 def checksum_list(data):
@@ -520,7 +521,17 @@ def render(data):
 <details><summary>Key fields and checksum<span> for {title}</span></summary><dl>{definitions}<dt>SHA-256</dt><dd><code>{f['sha256']}</code></dd></dl></details></div>""")
     out.extend([render_finder_counts(data),
                 '<p>For the separate map CSV, count distinct <code>study_id</code> values.</p>',
-                '<p>'+REUSE+'</p>',
+                '<div id="dataset-reuse-v1"><h3>Data credits and reuse terms</h3>'
+                '<p><small>Version 1 · 21 December 2026</small></p>'
+                '<p>Trialwise Australia compiled the public study index and the dated access report from the cited sources. '
+                'The files are available to read, download and cite when checking our published findings. '
+                'Registry records and other third-party material remain subject to their original terms. '
+                'Trialwise does not grant a blanket open-data licence or additional rights to those records.</p>'
+                '<p>For reuse, check the <a href="https://www.anzctr.org.au/Support/Terms.aspx">ANZCTR terms</a> '
+                'and the <a href="https://clinicaltrials.gov/terms-conditions">ClinicalTrials.gov terms</a> '
+                'as applicable, plus any other cited source terms. Preserve attribution, dates and descriptions of changes. '
+                'Check current registry records before using the data as current listings.</p>'
+                '<p>'+REUSE+'</p></div>',
                 f"""<div id="check-downloads">
 <h3>Check your downloads offline</h3>
 <p>Save the checklist with your files before opening them in a spreadsheet. A match means the file is identical to the listed version. It cannot tell you whether a study is still open.</p>

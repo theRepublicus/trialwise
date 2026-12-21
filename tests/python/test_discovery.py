@@ -30,6 +30,44 @@ class Document(HTMLParser):
             self.schema = False
 
 class Discovery(unittest.TestCase):
+    def test_dataset_metadata_links_to_visible_source_reuse_terms(self):
+        report = "australian-clinical-trials-report/"
+        terms = ROOT + report + "#dataset-reuse-v1"
+        def datasets(value):
+            if isinstance(value, dict):
+                if value.get("@type") == "Dataset":
+                    yield value
+                for item in value.values():
+                    yield from datasets(item)
+            elif isinstance(value, list):
+                for item in value:
+                    yield from datasets(item)
+
+        checked = []
+        for page in sorted(SITE.rglob("*.html")):
+            doc = Document(page.read_text(encoding="utf-8"))
+            for data in datasets(doc.schemas):
+                self.assertEqual(data["creator"], {"@type": "Organization",
+                    "name": "Trialwise Australia", "url": ROOT}, page)
+                self.assertEqual(data["license"], {"@type": "CreativeWork",
+                    "name": "Dataset reuse terms (version 1)", "url": terms}, page)
+                self.assertTrue(data["name"] and data["description"], page)
+                for download in data["distribution"]:
+                    self.assertTrue(download["contentUrl"].startswith(ROOT))
+                    self.assertTrue((SITE / download["contentUrl"].removeprefix(ROOT)).is_file())
+                checked.append(page.relative_to(SITE).as_posix())
+        self.assertEqual(sorted(checked), [report + "index.html", "index.html"])
+        source = (SITE / report / "index.html").read_text(encoding="utf-8")
+        section = source.split('id="dataset-reuse-v1">', 1)[1].split("</div>", 1)[0]
+        self.assertIn("Trialwise Australia compiled", section)
+        self.assertIn("does not grant a blanket open-data licence", section)
+        self.assertIn("https://www.anzctr.org.au/Support/Terms.aspx", Document(section).links)
+        self.assertIn("https://clinicaltrials.gov/terms-conditions", Document(section).links)
+        home = Document((SITE / "index.html").read_text(encoding="utf-8"))
+        self.assertIn(terms, [urljoin(ROOT, link) for link in home.links])
+        manifest = json.loads((SITE / report / "data-library.json").read_text())
+        self.assertEqual(manifest["reuseTerms"], terms)
+
     def test_breast_hospital_comparison(self):
         import csv
         page = SITE/'breast-cancer-clinical-trials'

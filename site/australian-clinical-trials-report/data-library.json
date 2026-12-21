@@ -3,6 +3,7 @@
   "url": "https://trialwise.com.au/australian-clinical-trials-report/#data-library",
   "scope": "Selected Australian cancer research only. Do not add the finder and report totals. Neither establishes eligibility, local openings or national totals.",
   "reuse": "Cite the original source, file name and relevant date. Keep a copy of the file and its checksum. Check each source’s reuse terms before redistributing material.",
+  "reuseTerms": "https://trialwise.com.au/australian-clinical-trials-report/#dataset-reuse-v1",
   "files": [
     {
       "group": "Public finder",
