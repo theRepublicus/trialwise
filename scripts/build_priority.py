@@ -15,10 +15,34 @@ def ref(item,label):
 def trial(t):
     tone={'Listed as recruiting':'listed','Not yet recruiting':'future','Check with team':''}.get(t['status'],'closed')
     hospitals=''.join('<li>'+h(s)+'</li>' for s in t['sites'])
+    label = ('Selected Australian hospitals' if t['id'] in ('NCT05866458', 'NCT07413939')
+             else 'Selected Australian sites from our source snapshot')
     return f"""<div class="record exampleTrial" id="{anchor(t['id'])}">
     <div class="panelhead"><span class="flag {tone}">{h(t['status'])}</span><span>{h(t['id'])}</span></div>
     <h3>{h(t['name'])}</h3><p>{h(t['summary'])}</p>
-    <b class="siteLabel">Selected Australian sites from our source snapshot</b><ul>{hospitals}</ul>{ref(t,'View study listing')}</div>"""
+    <b class="siteLabel">{label}</b><ul>{hospitals}</ul>{ref(t,'View study listing')}</div>"""
+def breast_hospitals():
+    """Dated source comparison only. Keep it separate from the study feed."""
+    with (ROOT/'breast-cancer-clinical-trials/hospital-list-comparison.csv').open(encoding='utf-8', newline='') as source:
+        rows = list(csv.DictReader(source))
+
+    def comparison(study, label):
+        items = [r for r in rows if r['study_id'] == study]
+        total = sum(int(r['source_entries']) for r in items)
+        shown = sum(int(r['finder_entries']) for r in items)
+        return f'<a class="refs" href="{h(items[0]["source_url"])}" rel="noreferrer">{label}</a> listed {total} sites. Trialwise showed {shown}.'
+
+    return f"""<div class="hub" id="more-hospitals" tabindex="-1">
+        <h2>Can’t find a hospital near you?</h2>
+        <p>Trialwise shows selected hospitals. A search can come up empty even when a study lists a hospital in your state.</p>
+        <h3>Radiation after breast surgery</h3>
+        <p>{comparison('NCT05866458', 'Breast Cancer Trials')} Find “Participate in the ROSALIE clinical trial” and look under your state. The hospital names are links.</p>
+        <h3>Medicines for advanced breast cancer</h3>
+        <p>{comparison('NCT07413939', 'The Australian New Zealand Clinical Trials Registry')} Open the BREnnA record and search for “Recruitment hospital”. For example, the registry listed two NSW hospitals even though the finder showed only a Victorian site.</p>
+        <h3>Before you travel</h3>
+        <p>Give the hospital’s trials team the study ID from the card above. Ask “Is this hospital taking people in my study group? Who can confirm the next step and whether I need a referral?”</p>
+        <small class="scope">Compared 21 December 2026. We counted each Australian site entry once per study in each list. These counts do not confirm open places. <a href="hospital-list-comparison.csv" download>Download counts by state and sources (CSV)</a></small></div>"""
+
 def marker(m):
     example = ''
     if m['name'] == 'IDH1 and IDH2' and m['url'] == 'https://cogno.org/trials-research-list/lumos2/':
@@ -313,7 +337,7 @@ def build():
         <p>These are selected examples. Hospital lists are selected from the cited source snapshot and may be incomplete. Open the source to check the current full list before arranging travel.</p>
         <div class="duo">{''.join(map(trial,d['trials']))}</div>
         <small class="scope">Listings checked {checked} · Hospital places unconfirmed · <a href="../cancer-trial-hospitals/">Hospitals by state</a></small></div>
-        <div class="hub" id="biomarkers"><h2>Biomarkers in {name}</h2>
+        {breast_hospitals() if slug == 'breast-cancer' else ''}<div class="hub" id="biomarkers"><h2>Biomarkers in {name}</h2>
         <p>A biomarker is a feature that can be measured in a test. You can search without these results.</p>
         <div class="duo">{''.join(map(marker,d['markers']))}</div></div>
         <div class="hub" id="research"><h2>Recent {name} research</h2>

@@ -30,6 +30,30 @@ class Document(HTMLParser):
             self.schema = False
 
 class Discovery(unittest.TestCase):
+    def test_breast_hospital_comparison(self):
+        import csv
+        page = SITE/'breast-cancer-clinical-trials'
+        source = (page/'index.html').read_text().split('id="more-hospitals"', 1)[1].split('</div>', 1)[0]
+        links = Document(source).links
+        self.assertIn('hospital-list-comparison.csv', links)
+        self.assertIn('21 December 2026', source)
+        self.assertIn('do not confirm open places', source)
+        with (page/'hospital-list-comparison.csv').open(newline='') as file:
+            rows = list(csv.DictReader(file))
+        self.assertEqual(len(rows), 7)
+        self.assertEqual(len({(r['study_id'], r['state']) for r in rows}), 7)
+        studies = {s['id']:s for s in json.loads((SITE/'study-index.json').read_text())['studies']}
+        for study, total in [('NCT05866458', 16), ('NCT07413939', 7)]:
+            items = [r for r in rows if r['study_id']==study]
+            sites = studies[study]['sites']
+            self.assertEqual(sum(int(r['source_entries']) for r in items), total)
+            self.assertEqual(sum(int(r['finder_entries']) for r in items), len(sites))
+            self.assertIn(f'listed {total} sites. Trialwise showed {len(sites)}.', source)
+            for r in items:
+                self.assertEqual(r['comparison_date'], '2026-12-21')
+                self.assertIn(r['source_url'], links)
+                self.assertEqual(int(r['finder_entries']), sum(s['state']==r['state'] for s in sites))
+
     def test_public_graph(self):
         entries = json.loads((SITE/"public-guides.json").read_text())["pages"]
         urls = {row["url"] for row in entries}

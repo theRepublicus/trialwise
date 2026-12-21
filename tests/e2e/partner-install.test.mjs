@@ -136,6 +136,8 @@ test('Narrow frames keep sources reachable and print only explicitly saved studi
    assert.deepEqual(await paper.locator('h3').allTextContents(),titles)
    assert.equal(await paper.locator('.contact-line').count(),2)
    assert.match(await paper.innerText(),/Study records may list other sites/)
+   assert.match(await paper.innerText(),/Participate in the ROSALIE clinical trial/)
+   assert.match(await paper.innerText(),/Recruitment hospital/)
    assert.deepEqual(await paper.locator('article li').allTextContents(),[
     'Liverpool Hospital (NSW)','Westmead Hospital (NSW)','St Vincent’s Hospital Melbourne (VIC)',
     'Princess Alexandra Hospital (QLD)','Royal Perth Hospital (WA)','Peter MacCallum Cancer Centre (VIC)'

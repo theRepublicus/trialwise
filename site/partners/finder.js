@@ -17,6 +17,9 @@ function link(parent,label,href){
  const a=node(parent,'a',label)
  a.href=href;a.target='_blank';a.rel='noopener noreferrer'
 }
+function hospitalGuide(parent){
+ link(parent,'Check other hospitals ↗','../../breast-cancer-clinical-trials/#more-hospitals')
+}
 function clear(){
  el('state').value=el('focus').value=''
  savedOnly=false
@@ -43,8 +46,9 @@ function render(move=false){
  if(!rows.length){
   const box=node(list,'article','')
   node(box,'h3',savedOnly?'No studies saved yet':'No matches in this selection')
-  node(box,'p',savedOnly?'Use Save beside a study to keep it here.':'Other studies may be available. Try another state or search the national registry.')
+  node(box,'p',savedOnly?'Use Save beside a study to keep it here.':'A study may list hospitals in your state that are missing from these examples.')
   if(!savedOnly){
+   hospitalGuide(box)
    node(box,'button','Show all studies').onclick=clear
    link(box,'Search ANZCTR ↗','https://www.anzctr.org.au/')
   }
@@ -94,12 +98,13 @@ function render(move=false){
    studyBrief.summary(detail,t)
    studyBrief.steps(detail,t,false)
   }else node(detail,'p',t.summary)
-  node(detail,'strong','All listed sites · openings unconfirmed')
+  node(detail,'strong','Selected hospitals · openings unconfirmed')
   const locations=node(detail,'ul','')
   t.sites.forEach(s=>node(locations,'li',place(s)))
   link(detail,'Original source · '+t.id+' ↗',t.sourceURL)
   const record=records.get(t.id)
   if(record&&record!==t.sourceURL)link(detail,'ANZCTR record · '+t.id+' ↗',record)
+  hospitalGuide(detail)
   link(detail,'Trialwise summary ↗',t.citationURL)
  }
  if(move){
@@ -135,7 +140,8 @@ window.onbeforeprint=()=>{
   const sites=node(entry,'ul','')
   t.sites.forEach(site=>node(sites,'li',site.name+' ('+site.state+')'))
   node(entry,'p','Who should I call?').className='contact-line'
-  link(entry,'Study record',records.get(t.id)||t.sourceURL)
+  const section=t.id==='NCT05866458'?'Participate in the ROSALIE clinical trial':'Recruitment hospital'
+  link(entry,'Study record · Look for “'+section+'”',records.get(t.id)||t.sourceURL)
   link(entry,'Trialwise summary',t.citationURL)
  }
  if(selected.size)node(paper,'small','Selected studies only. Study records may list other sites. Keep this copy private.')
