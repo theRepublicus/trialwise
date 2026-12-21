@@ -15,7 +15,7 @@ test('Marker evidence stays separate from summary filters and opens from a keybo
   await p.press('#markers a','Enter')
   await p.waitForSelector('#marker-evidence[open]')
   assert.equal(await p.locator('#choices article').count(),2)
-  assert.equal(await p.locator('#marker-evidence article').count(),5)
+  assert.equal(await p.locator('#marker-evidence article').count(),6)
   assert.match(await p.innerText('#marker-nct07413939'),/HER2 appears under Key inclusion criteria/)
   assert.match(await p.innerText('#marker-nct07135882'),/EGFR and ALK appear under Key exclusion criteria/)
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
@@ -82,7 +82,7 @@ test('MSI-high and dMMR each lead to one ROSETTA record with the registry wordin
    await link.press('Enter')
    await card.waitFor()
    assert.match(await card.innerText(),/no known dMMR or MSI-high \(MSI-H\)/)
-   assert.equal(await p.locator('#marker-evidence article').count(),5)
+   assert.equal(await p.locator('#marker-evidence article').count(),6)
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
    await p.press('#marker-evidence summary','Enter')
   }
@@ -133,6 +133,45 @@ test('KRAS G12D links to the VS-7375 testing question from the finder and bowel 
   await p.waitForSelector('#fallback')
   assert.ok(await card.isVisible())
   assert.equal(await card.locator('a').last().getAttribute('href'),'https://trialwise.com.au/bowel-cancer-clinical-trials/#nct07659795')
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})
+
+test('IDH example connects the initial report and later scans without changing results',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry,hash:'#observatory',signedIn:false,viewport:{width:320,height:740},reducedMotion:'reduce'})
+  await p.waitForSelector('#chooser')
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  const hash='#marker-actrn12623000096651'
+  const card=p.locator(hash)
+  await p.press('#markers summary','Enter')
+  await p.selectOption('#marker','IDH-mutant')
+  const link=p.locator('#choices a[href="'+hash+'"]')
+  assert.equal(await p.locator('#choices article').count(),1)
+  assert.match(await p.innerText('#choices'),/ACTRN12623000096651/)
+  await link.press('Enter')
+  await card.waitFor()
+  assert.match(await card.innerText(),/grade 2 or 3 when first diagnosed.*MRI scans/)
+  assert.equal(await card.locator('a[rel=noreferrer]').getAttribute('href'),await p.locator('#choices a[rel=noreferrer]').getAttribute('href'))
+  for(const width of [320,390,1280]){
+   await p.setViewportSize({width,height:740})
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  }
+  await p.press('#marker-evidence summary','Enter')
+  await link.press('Enter')
+  await card.waitFor()
+  await p.selectOption('#marker','HER2')
+  assert.equal(await link.count(),0)
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  await p.context().route('**/study-index.json',route=>route.abort())
+  await p.goto(p.url().split(entry)[0]+'brain-cancer-clinical-trials/#marker-idh1-and-idh2')
+  await p.press('#marker-idh1-and-idh2 a[href$="'+hash+'"]','Enter')
+  await p.waitForSelector('#fallback')
+  assert.ok(await card.isVisible())
+  assert.equal(await card.locator('a').last().getAttribute('href'),'https://trialwise.com.au/brain-cancer-clinical-trials/#actrn12623000096651')
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })

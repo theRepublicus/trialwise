@@ -70,6 +70,9 @@
      if(r.id==='NCT07659795'&&marker.value==='KRAS G12D'){
        add(card,'a','KRAS G12D testing and tissue confirmation').href='#marker-nct07659795'
      }
+     if(r.id==='ACTRN12623000096651'&&marker.value==='IDH-mutant'){
+       add(card,'a','What to ask about the IDH result, original grade and scans').href='#marker-actrn12623000096651'
+     }
      const places=sites(r)
      const detail=add(card,'details','')
      add(detail,'summary',places.length===1?places[0].name+' · '+places[0].state:places.length+' listed sites · '+[...new Set(places.map(s=>s.state))].join(', '))

@@ -21,6 +21,8 @@ def trial(t):
     <b class="siteLabel">Selected Australian sites from our source snapshot</b><ul>{hospitals}</ul>{ref(t,'View study listing')}</div>"""
 def marker(m):
     example = ''
+    if m['name'] == 'IDH1 and IDH2' and m['url'] == 'https://cogno.org/trials-research-list/lumos2/':
+        example = '<p><a href="../australian-clinical-trials-report/#marker-actrn12623000096651">Which report and scans should I ask about if a glioma comes back?</a></p>'
     if m['name'] == 'KRAS G12D' and m['url'] == 'https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25142&isClinicalTrial=True':
         example = '<p><a href="../australian-clinical-trials-report/#marker-nct07659795">What to ask about testing and tissue for VS-7375</a></p>'
     return f"""<div class="record marker" id="marker-{anchor(m['name'])}"><h3>{h(m['name'])}</h3><p>{h(m['text'])}</p>{example}{ref(m,'Read the source')}</div>"""

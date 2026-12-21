@@ -211,9 +211,9 @@
       "url": "https://trialwise.com.au/australian-clinical-trials-report/marker-evidence.csv",
       "filename": "marker-evidence.csv",
       "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#data-library-marker-evidence-csv",
-      "sha256": "29484878ddbd4ce89185fc00688a6e5d80367722e95258de185e3f48bf8ae128",
+      "sha256": "c3d21ec6a2c3907ee166b85ced099fc87da9241c3cd8756e563fcdb39c3bd141",
       "collection": "CSV rows excluding header",
-      "count": 8,
+      "count": 9,
       "unit": "term references",
       "dateField": "sample_date",
       "dateMeaning": "Examples selected",
@@ -232,7 +232,7 @@
         "in_summary": "Term present in the short summary."
       },
       "studyKey": "study_id",
-      "distinctStudies": 5
+      "distinctStudies": 6
     },
     {
       "group": "Research and travel resources",

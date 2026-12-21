@@ -16,14 +16,15 @@ class MarkerEvidence(unittest.TestCase):
         studies = {s['id']: s for s in json.loads((SITE / 'study-index.json').read_text())['studies']}
         with (SITE / report / 'marker-evidence.csv').open(newline='') as f:
             rows = list(csv.DictReader(f))
-        self.assertEqual(len({r['study_id'] for r in rows}), 5)
-        self.assertIn('Eight term references across five public finder studies', source)
+        self.assertEqual(len({r['study_id'] for r in rows}), 6)
+        self.assertIn('Nine term references across six public finder studies', source)
         pair = [r for r in rows if r['term'] in ('MSI-high', 'dMMR')]
         self.assertEqual({r['study_id'] for r in pair}, {'NCT07221357'})
         self.assertEqual({r['term_guide'] for r in pair}, {ROOT + report + '#msi-mmr'})
         self.assertEqual(len({r['reading_context'] for r in pair}), 1)
         self.assertEqual(len({r['team_question'] for r in pair}), 1)
         expected = {
+            ('ACTRN12623000096651', 'IDH-mutant'): ('384830', 'Key inclusion criteria'),
             ('NCT07659795', 'KRAS G12D'): ('25142', 'Key inclusion criteria'),
             ('NCT07221357', 'MSI-high'): ('24365', 'Key inclusion criteria'),
             ('NCT07221357', 'dMMR'): ('24365', 'Key inclusion criteria'),
@@ -42,7 +43,11 @@ class MarkerEvidence(unittest.TestCase):
             self.assertEqual(r['cancer'], study['cancer'])
             self.assertEqual(r['in_summary'], 'yes' if term.lower() in study['summary'].lower() else 'no')
             self.assertEqual(r['registry_section'], section)
-            self.assertEqual(r['registry_url'], 'https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=' + number + '&isClinicalTrial=True')
+            if study['id'].startswith('ACTRN'):
+                self.assertEqual(r['registry_url'], 'https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=' + number)
+                self.assertEqual(r['registry_url'], study['sourceURL'])
+            else:
+                self.assertEqual(r['registry_url'], 'https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=' + number + '&isClinicalTrial=True')
             anchor = 'marker-' + study['id'].lower()
             self.assertEqual(r['example_url'], ROOT + report + '#' + anchor)
             card = source.split('<article id="' + anchor + '"')[1].split('</article>')[0]
@@ -53,6 +58,15 @@ class MarkerEvidence(unittest.TestCase):
                 self.assertIn('no known dMMR or MSI-high (MSI-H)', r['reading_context'])
                 self.assertEqual(r['sample_date'], '2026-12-20')
                 self.assertIn(r['term_guide'], (SITE / 'llms.txt').read_text())
+            elif term == 'IDH-mutant':
+                self.assertEqual(r['sample_date'], '2026-12-21')
+                self.assertIn(r['reading_context'], card)
+                self.assertIn('grade 2 or 3 when first diagnosed', r['reading_context'])
+                self.assertIn('series of MRI scans', r['reading_context'])
+                self.assertIn('Molecular profiling', card)
+                self.assertIn(r['example_url'], (SITE / 'llms.txt').read_text())
+                brain = (SITE / 'brain-cancer-clinical-trials/index.html').read_text()
+                self.assertIn('../' + report + '#' + anchor, Document(brain).links)
             elif term == 'KRAS G12D':
                 self.assertEqual(r['sample_date'], '2026-12-21')
                 self.assertIn(r['reading_context'], card)
