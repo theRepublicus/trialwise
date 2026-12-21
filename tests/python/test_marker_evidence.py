@@ -90,3 +90,24 @@ class MarkerEvidence(unittest.TestCase):
                     dest = urlsplit(r[key])
                     guide = (SITE / dest.path.strip('/') / 'index.html').read_text()
                     self.assertIn('id="' + dest.fragment + '"', guide)
+
+    def test_guide_questions_point_back_to_their_own_study_examples(self):
+        from scripts.build_priority import marker
+        pages = json.loads((SITE / 'cancer-research.json').read_text())['pages']
+        with (SITE / 'australian-clinical-trials-report/marker-evidence.csv').open(newline='') as f:
+            examples = [r for r in csv.DictReader(f) if r['term'] in ('HER2', 'BRAF V600E')]
+        self.assertEqual(len(examples), 2)
+        for row in examples:
+            guide = urlsplit(row['term_guide'])
+            href = '../' + row['example_url'].removeprefix(ROOT)
+            self.assertIn(row['example_url'], (SITE / 'llms.txt').read_text())
+            for slug, page in pages.items():
+                path = slug + '-clinical-trials'
+                html = (SITE / path / 'index.html').read_text()
+                expected = path == guide.path.strip('/')
+                self.assertEqual(href in Document(html).links, expected, path)
+                if expected:
+                    term = next(m for m in page['markers'] if m['name'] == row['term'])
+                    block = marker(term, slug)
+                    self.assertIn(block, html)
+                    self.assertIn(href, Document(block).links)

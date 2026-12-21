@@ -49,11 +49,38 @@
  const chosen=document.createElement('div')
  chosen.id='chosen'
  compare.parentNode.append(chosen)
+ // A marker can appear in unrelated studies or in a rule about its absence.
+ function linkExample(card,r){
+   const term=marker.value
+   let label
+   if(r.id==='NCT07221357'&&['MSI-high','dMMR','BRAF V600E'].includes(term)){
+     label='What “no known” means in this study’s '+term+' rule'
+   }else if(r.id==='NCT07413939'&&term==='HER2'){
+     label='Which report should I ask about for this HER2 study?'
+   }else if(r.id==='NCT07659795'&&term==='KRAS G12D'){
+     label='KRAS G12D testing and tissue confirmation'
+   }else if(r.id==='ACTRN12623000096651'&&term==='IDH-mutant'){
+     label='What to ask about the IDH result, original grade and scans'
+   }
+   if(!label)return
+   const example=get('marker-'+r.id.toLowerCase())
+   if(!example)return
+   const link=add(card,'a',label)
+   link.href='#'+example.id
+   const back=add(example,'button','Back to '+term+' result')
+   back.type='button'
+   back.className='back-to-result'
+   back.onclick=()=>{
+     link.focus({preventScroll:true})
+     link.scrollIntoView({block:'center'})
+   }
+ }
  function render(){
    const rows=records.filter(r=>studyTools.mentions(r,marker.value)&&(!condition.value||r.cancer===condition.value)&&sites(r).length&&
      (!recruiting.checked||r.studyStatus==='Listed as recruiting'))
      .sort((a,b)=>Number(b.studyStatus==='Listed as recruiting')-Number(a.studyStatus==='Listed as recruiting')||a.cancer.localeCompare(b.cancer))
    get('matches').textContent=rows.length+' of '+records.length+' studies'
+   get('marker-evidence').querySelectorAll('.back-to-result').forEach(b=>b.remove())
    cards.replaceChildren()
    if(!rows.length){
      const empty=add(cards,'div','No matches in these listings. Other studies may exist. ')
@@ -64,15 +91,7 @@
      add(card,'small',r.cancer+' · '+r.studyStatus)
      add(card,'h3',r.name)
      add(card,'p',r.summary)
-     if(r.id==='NCT07221357'&&['MSI-high','dMMR'].includes(marker.value)){
-       add(card,'a','What “no known” means in this study’s '+marker.value+' rule').href='#marker-nct07221357'
-     }
-     if(r.id==='NCT07659795'&&marker.value==='KRAS G12D'){
-       add(card,'a','KRAS G12D testing and tissue confirmation').href='#marker-nct07659795'
-     }
-     if(r.id==='ACTRN12623000096651'&&marker.value==='IDH-mutant'){
-       add(card,'a','What to ask about the IDH result, original grade and scans').href='#marker-actrn12623000096651'
-     }
+     linkExample(card,r)
      const places=sites(r)
      const detail=add(card,'details','')
      add(detail,'summary',places.length===1?places[0].name+' · '+places[0].state:places.length+' listed sites · '+[...new Set(places.map(s=>s.state))].join(', '))

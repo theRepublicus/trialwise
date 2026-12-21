@@ -43,13 +43,18 @@ def breast_hospitals():
         <p>Give the hospital’s trials team the study ID from the card above. Ask “Is this hospital taking people in my study group? Who can confirm the next step and whether I need a referral?”</p>
         <small class="scope">Compared 21 December 2026. We counted each Australian site entry once per study in each list. These counts do not confirm open places. <a href="hospital-list-comparison.csv" download>Download counts by state and sources (CSV)</a></small></div>"""
 
-def marker(m):
+def marker(m, slug):
     example = ''
     if m['name'] == 'IDH1 and IDH2' and m['url'] == 'https://cogno.org/trials-research-list/lumos2/':
         example = '<p><a href="../australian-clinical-trials-report/#marker-actrn12623000096651">Which report and scans should I ask about if a glioma comes back?</a></p>'
     if m['name'] == 'KRAS G12D' and m['url'] == 'https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25142&isClinicalTrial=True':
         example = '<p><a href="../australian-clinical-trials-report/#marker-nct07659795">What to ask about testing and tissue for VS-7375</a></p>'
-    return f"""<div class="record marker" id="marker-{anchor(m['name'])}"><h3>{h(m['name'])}</h3><p>{h(m['text'])}</p>{example}{ref(m,'Read the source')}</div>"""
+    after_source = ''
+    if slug == 'breast-cancer' and m['name'] == 'HER2':
+        after_source = '<p><a href="../australian-clinical-trials-report/#marker-nct07413939">Which report should I ask about for a breast cancer study that checks HER2?</a></p>'
+    if slug == 'bowel-cancer' and m['name'] == 'BRAF V600E':
+        after_source = '<p><a href="../australian-clinical-trials-report/#marker-nct07221357">See how another bowel cancer study uses “no known BRAF V600E”</a></p>'
+    return f"""<div class="record marker" id="marker-{anchor(m['name'])}"><h3>{h(m['name'])}</h3><p>{h(m['text'])}</p>{example}{ref(m,'Read the source')}{after_source}</div>"""
 # AGILE has two analyses. The July and October dates refer to one follow-up paper.
 AGILE_FOLLOWUP = "https://pubmed.ncbi.nlm.nih.gov/40706052/"
 AGILE_PRIMARY = "https://pubmed.ncbi.nlm.nih.gov/35443108/"
@@ -360,7 +365,7 @@ def build():
         <small class="scope">Listings checked {checked} · Hospital places unconfirmed · <a href="../cancer-trial-hospitals/">Hospitals by state</a></small></div>
         {breast_hospitals() if slug == 'breast-cancer' else ''}<div class="hub" id="biomarkers"><h2>Biomarkers in {name}</h2>
         <p>A biomarker is a feature that can be measured in a test. You can search without these results.</p>
-        <div class="duo">{''.join(map(marker,d['markers']))}</div></div>
+        <div class="duo">{''.join(marker(m, slug) for m in d['markers'])}</div></div>
         <div class="hub" id="research"><h2>Recent {name} research</h2>
         <p>These published findings are separate from the trial listings above. Your care team can explain how they apply to you.</p>
         <div class="duo">{''.join(map(paper,d['papers']))}</div>

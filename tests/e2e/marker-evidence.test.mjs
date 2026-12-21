@@ -175,3 +175,43 @@ test('IDH example connects the initial report and later scans without changing r
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('HER2 and BRAF V600E return to the same filtered study without mixing cancers',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry,hash:'#observatory',signedIn:false,viewport:{width:320,height:740}})
+  await p.waitForSelector('#chooser')
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  await p.press('#markers summary','Enter')
+  for(const [term,id,count,question] of [
+   ['HER2','NCT07413939',2,'Which report would you need to check HER2 status?'],
+   ['BRAF V600E','NCT07221357',1,'Which local test report would you need to check this rule?']
+  ]){
+   await p.selectOption('#marker',term)
+   const hash='#marker-'+id.toLowerCase()
+   const link=p.locator('#choices a[href^="#marker-"]')
+   const card=p.locator(hash)
+   assert.equal(await p.locator('#choices article').count(),count)
+   assert.equal(await link.count(),1)
+   assert.equal(await link.getAttribute('href'),hash)
+   const select=p.locator('#choices button[data-study="'+id+'"]')
+   await select.press('Enter')
+   await link.press('Enter')
+   await card.waitFor()
+   assert.ok((await card.innerText()).includes(question))
+   assert.equal(await p.locator('.back-to-result').count(),1)
+   await card.getByRole('button',{name:'Back to '+term+' result'}).press('Enter')
+   assert.ok(await link.evaluate(a=>a===document.activeElement))
+   assert.equal(await p.inputValue('#marker'),term)
+   assert.equal(await select.getAttribute('aria-pressed'),'true')
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+   await p.press('#marker-evidence summary','Enter')
+  }
+  await p.press('#clear-choices','Enter')
+  assert.equal(await p.locator('.back-to-result').count(),0)
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})
