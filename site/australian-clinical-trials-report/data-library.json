@@ -691,7 +691,7 @@
     },
     "comparison": {
       "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#compare-states",
-      "method": "Count distinct finder IDs per jurisdiction. For each pair, group by inclusion in both, first alone or second alone. Other jurisdictions are ignored.",
+      "method": "The published pairs include all cancer types. To reproduce a filtered comparison, first select study-index.json studies whose cancer field exactly matches the chosen label. Count distinct finder IDs per jurisdiction. For each pair, group by inclusion in both, first alone or second alone. Other jurisdictions are ignored.",
       "pairs": [
         {
           "first": "ACT",

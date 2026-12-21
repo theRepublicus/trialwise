@@ -470,8 +470,10 @@ Choose your Hospital and Health Service. Ask the office whether the separate vis
 <p>See which studies list hospitals in both places and which appear in just one of the two. A study may also run elsewhere.</p>
 <p id="state-example">Of the 30 distinct studies listed across NSW and Victoria, 12 appear in both, 8 in NSW alone and 10 in Victoria alone. Use the state links above to check hospitals.</p>
 <div id="state-tool" hidden>
+<p>Choose a cancer type to narrow both lists and the CSV.</p>
 <div class="state-fields"><label>First location<select id="state-first" autocomplete="off"></select></label>
-<label>Second location<select id="state-second" autocomplete="off"></select></label></div>
+<label>Second location<select id="state-second" autocomplete="off"></select></label>
+<label class="state-type">Cancer type<select id="state-cancer" autocomplete="off"><option value="">All cancer types</option></select></label></div>
 <p id="state-total" role="status"></p>
 <div id="state-groups"></div>
 <button id="state-export" type="button">Download comparison (CSV)</button>

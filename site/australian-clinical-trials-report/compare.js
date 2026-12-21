@@ -154,7 +154,11 @@
  function setupStateComparison(){
    const local=url=>url.replace('https://trialwise.com.au/','../')
    const first=get('state-first'), second=get('state-second')
-   if(!first||!second)return
+   const cancer=get('state-cancer')
+   if(!first||!second||!cancer)return
+   for(const option of condition.options){
+     if(option.value)cancer.add(option.cloneNode(true))
+   }
    for(const option of region.options){
      if(!option.value)continue
      first.add(option.cloneNode(true))
@@ -164,23 +168,54 @@
    second.value='VIC'
    const groups=get('state-groups'), download=get('state-export')
    const studies=records.slice().sort((a,b)=>a.cancer.localeCompare(b.cancer)||a.id.localeCompare(b.id))
+   function showStudies(parent,items){
+     const list=add(parent,'dl','')
+     for(const {r,sites} of items){
+       const title=window.studyBrief?.title(r)||r.name
+       add(add(list,'dt',''),'a',title).href=local(r.citationURL)
+       const info=add(list,'dd',r.cancer+' · '+r.studyStatus)
+       add(info,'div',r.id)
+       for(const site of sites){
+         const link=add(info,'a',site.state+' hospitals')
+         link.href=local(site.directoryURL)
+         link.setAttribute('aria-label',link.textContent+' for '+title)
+       }
+     }
+   }
    function update(){
-     const a=first.value, b=second.value
+     const a=first.value, b=second.value, type=cancer.value
+     const total=get('state-total')
      groups.replaceChildren()
-     download.hidden=a===b
+     download.hidden=true
+     download.onclick=null
      if(a===b){
-       get('state-total').textContent='Choose two different locations to compare.'
+       total.textContent='Choose two different locations to compare.'
        return
      }
      const buckets=[[],[],[]]
      const rows=[['study_id','cancer',a+'_listed',b+'_listed','study_status','listing_checked','source','local_places']]
-     for(const r of studies){
+     const selectedStudies=studies.filter(r=>!type||r.cancer===type)
+     for(const r of selectedStudies){
        const left=r.sites.find(s=>s.state===a), right=r.sites.find(s=>s.state===b)
        if(!left&&!right)continue
-       buckets[left&&right?0:left?1:2].push({r,left,right})
+       buckets[left&&right?0:left?1:2].push({r,sites:[left,right].filter(Boolean)})
        rows.push([r.id,r.cancer,Number(!!left),Number(!!right),r.studyStatus,r.listingChecked,r.sourceURL,'Unconfirmed'])
      }
-     get('state-total').textContent=(rows.length-1)+' distinct studies across '+a+' and '+b+' · '+buckets[0].length+' in both'
+     const count=rows.length-1
+     const prefix=type?type+' · ':''
+     if(!count){
+       total.textContent=prefix+'No studies listed in '+a+' or '+b+' in this selection.'
+       // Other states are suggestions only. Keep them out of the comparison and CSV.
+       add(groups,'p','Other locations listed for this cancer type')
+       showStudies(groups,selectedStudies.map(r=>({
+         r,sites:[...new Map(r.sites.map(site=>[site.state,site])).values()]
+       })))
+       return
+     }
+     const coverage=count===1
+       ?'1 study listed in '+(buckets[0].length?'both locations':buckets[1].length?a+' only':b+' only')
+       :count+' distinct studies across '+a+' and '+b+' · '+buckets[0].length+' in both'
+     total.textContent=prefix+coverage
      const labels=['Both locations',a+' only',b+' only']
      buckets.forEach((items,i)=>{
        if(!items.length){
@@ -189,19 +224,9 @@
        }
        const panel=add(groups,'details','')
        add(panel,'summary',labels[i]+' ('+items.length+')')
-       const list=add(panel,'dl','')
-       for(const {r,left,right} of items){
-         const title=window.studyBrief?.title(r)||r.name
-         add(add(list,'dt',''),'a',title).href=local(r.citationURL)
-         const info=add(list,'dd',r.cancer+' · '+r.studyStatus)
-         add(info,'div',r.id)
-         for(const site of [left,right].filter(Boolean)){
-           const link=add(info,'a',site.state+' hospitals')
-           link.href=local(site.directoryURL)
-           link.setAttribute('aria-label',link.textContent+' for '+title)
-         }
-       }
+       showStudies(panel,items)
      })
+     download.hidden=false
      download.onclick=()=>{
        const quote=value=>'"'+String(value).replaceAll('"','""')+'"'
        const csv=rows.map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n'
@@ -212,7 +237,7 @@
        setTimeout(()=>URL.revokeObjectURL(link.href),1000)
      }
    }
-   first.onchange=second.onchange=update
+   first.onchange=second.onchange=cancer.onchange=update
    update()
    get('state-example').hidden=true
    get('state-tool').hidden=false

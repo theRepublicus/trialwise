@@ -288,6 +288,8 @@
 #compare-states{scroll-margin-top:105px}
 #state-tool{background:#f3f8f6;border-radius:16px;padding:16px}
 .state-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.state-fields .state-type{grid-column:1/-1}
+@media(min-width:760px){.state-fields{grid-template-columns:1fr 1fr 1.5fr}.state-fields .state-type{grid-column:auto}}
 #state-total{font-weight:600;margin-bottom:0}
 #state-groups details{padding:0}
 #state-groups summary{padding:14px 0;color:#155c52}

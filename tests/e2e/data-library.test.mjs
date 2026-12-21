@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import {launch,openPage} from './harness.mjs'
 
@@ -151,6 +152,48 @@ test('Two-state finder separates shared IDs, keeps choices local and links to ho
   await p.reload()
   assert.ok(await p.isVisible('#state-example'))
   assert.ok(await p.isHidden('#state-tool'))
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})
+
+test('Cancer filter keeps the state pair and exports only matching finder studies',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#compare-states',signedIn:false,viewport:{width:320,height:740}})
+  await p.waitForSelector('#state-tool')
+  const url=p.url(), requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  const cancer=p.locator('#state-cancer')
+  await p.press('#state-second','Tab')
+  assert.ok(await cancer.evaluate(el=>el===document.activeElement))
+  await cancer.selectOption('Breast cancer')
+  assert.equal(await p.inputValue('#state-first'),'NSW')
+  assert.equal(await p.inputValue('#state-second'),'VIC')
+  assert.deepEqual(await p.locator('#state-groups summary').allTextContents(),['Both locations (1)','VIC only (1)'])
+  assert.equal(await p.locator('#state-groups dd a').count(),3)
+  const [file]=await Promise.all([p.waitForEvent('download'),p.press('#state-export','Enter')])
+  const csv=await readFile(await file.path(),'utf8')
+  const lines=csv.trim().split('\r\n')
+  assert.equal(lines.length,3)
+  assert.match(lines[0],/"NSW_listed","VIC_listed"/)
+  assert.match(lines[1],/^"NCT05866458","Breast cancer","1","1",/)
+  assert.match(lines[2],/^"NCT07413939","Breast cancer","0","1",/)
+  await cancer.selectOption('Pancreatic cancer')
+  assert.match(await p.innerText('#state-total'),/1 study listed in VIC only/)
+  await p.selectOption('#state-second','QLD')
+  assert.equal(await cancer.inputValue(),'Pancreatic cancer')
+  assert.ok(await p.isHidden('#state-export'))
+  assert.match(await p.innerText('#state-groups'),/Other locations/)
+  assert.deepEqual(await p.locator('#state-groups dd a').allTextContents(),['VIC hospitals','SA hospitals'])
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  await cancer.selectOption('')
+  assert.ok(await p.isVisible('#state-export'))
+  assert.match(await p.innerText('#state-total'),/across NSW and QLD/)
+  assert.equal(await p.inputValue('#condition'),'')
+  assert.match(await p.innerText('#count'),/26 studies/)
+  assert.equal(p.url(),url)
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(requests,[])
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })

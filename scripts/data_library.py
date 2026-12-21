@@ -256,8 +256,10 @@ def render_comparison(counts, dates):
 <p>See which studies list hospitals in both places and which appear in just one of the two. A study may also run elsewhere.</p>
 <p id="state-example">Of the {example['total']} distinct studies listed across NSW and Victoria, {example['both']} appear in both, {example['firstOnly']} in NSW alone and {example['secondOnly']} in Victoria alone. Use the state links above to check hospitals.</p>
 <div id="state-tool" hidden>
+<p>Choose a cancer type to narrow both lists and the CSV.</p>
 <div class="state-fields"><label>First location<select id="state-first" autocomplete="off"></select></label>
-<label>Second location<select id="state-second" autocomplete="off"></select></label></div>
+<label>Second location<select id="state-second" autocomplete="off"></select></label>
+<label class="state-type">Cancer type<select id="state-cancer" autocomplete="off"><option value="">All cancer types</option></select></label></div>
 <p id="state-total" role="status"></p>
 <div id="state-groups"></div>
 <button id="state-export" type="button">Download comparison (CSV)</button>
@@ -472,7 +474,7 @@ def catalogue(site):
            for r in counts['byState']}
     counts['comparison'] = dict(
         citationURL=BASE+REPORT+'#compare-states',
-        method='Count distinct finder IDs per jurisdiction. For each pair, group by inclusion in both, first alone or second alone. Other jurisdictions are ignored.',
+        method='The published pairs include all cancer types. To reproduce a filtered comparison, first select study-index.json studies whose cancer field exactly matches the chosen label. Count distinct finder IDs per jurisdiction. For each pair, group by inclusion in both, first alone or second alone. Other jurisdictions are ignored.',
         pairs=[dict(first=a, second=b, both=len(ids[a] & ids[b]),
                     firstOnly=len(ids[a] - ids[b]), secondOnly=len(ids[b] - ids[a]),
                     total=len(ids[a] | ids[b])) for a in ids for b in ids if a < b])
