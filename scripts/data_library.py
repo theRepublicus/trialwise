@@ -184,6 +184,26 @@ def render_interstate(counts, dates):
 </div>"""
 
 
+def render_comparison(counts, dates):
+    comparison = counts['comparison']
+    example = next(pair for pair in comparison['pairs']
+                   if pair['first'] == 'NSW' and pair['second'] == 'VIC')
+    return f"""<div id="compare-states" tabindex="-1">
+<h3>Compare two states or territories</h3>
+<p>See which studies list hospitals in both places and which appear in just one of the two. A study may also run elsewhere.</p>
+<p id="state-example">Of the {example['total']} distinct studies listed across NSW and Victoria, {example['both']} appear in both, {example['firstOnly']} in NSW alone and {example['secondOnly']} in Victoria alone. Use the state links above to check hospitals.</p>
+<div id="state-tool" hidden>
+<div class="state-fields"><label>First location<select id="state-first" autocomplete="off"></select></label>
+<label>Second location<select id="state-second" autocomplete="off"></select></label></div>
+<p id="state-total" role="status"></p>
+<div id="state-groups"></div>
+<button id="state-export" type="button">Download comparison (CSV)</button>
+</div>
+<p>Selected finder listings checked {dates}, including closed studies. A missing listing does not rule out other hospitals. Ask the study team about local openings before travelling.</p>
+<p>We count each study ID once across both lists. The separate map sample is excluded. <a href="{comparison['citationURL']}">Cite the comparison tool</a></p>
+</div>"""
+
+
 def render_finder_counts(data):
     counts = data['finderCounts']
     dates = ' to '.join(dict.fromkeys(date.fromisoformat(counts[k]).strftime('%d %b %Y')
@@ -211,6 +231,7 @@ def render_finder_counts(data):
 <tfoot>{row('Overall', total)}</tfoot>
 </table>
 <p>One study can list several sites and appear in several states. Count it once overall. {note}Names can vary across listings. Only the study team can confirm local places.</p>
+{render_comparison(counts, dates)}
 {render_interstate(counts, dates)}
 <h4>How to reproduce the totals</h4>
 <ol>
@@ -376,6 +397,14 @@ def catalogue(site):
     rows = inputs['cancer-trial-hospitals/locations.csv']
     counts = finder_counts(studies, rows)
     counts['directory'] = directory_coverage(studies, rows, inputs['trial-sites.json'])
+    ids = {r['state']: {loc['trialId'] for loc in rows if loc['state'] == r['state']}
+           for r in counts['byState']}
+    counts['comparison'] = dict(
+        citationURL=BASE+REPORT+'#compare-states',
+        method='Count distinct finder IDs per jurisdiction. For each pair, group by inclusion in both, first alone or second alone. Other jurisdictions are ignored.',
+        pairs=[dict(first=a, second=b, both=len(ids[a] & ids[b]),
+                    firstOnly=len(ids[a] - ids[b]), secondOnly=len(ids[b] - ids[a]),
+                    total=len(ids[a] | ids[b])) for a in ids for b in ids if a < b])
     return dict(version=1, url=LIBRARY, scope=LIMIT, reuse=REUSE, files=files, finderCounts=counts)
 
 
@@ -395,7 +424,8 @@ def render(data):
            '<p class="lead">Choose the finder for study listings or the dated report to reproduce the map. '
            'The samples overlap.</p>',
            '<p>'+LIMIT+'</p>',
-           '<nav aria-label="Data library shortcuts"><a href="#finder-counts">Compare finder studies by state</a>'
+           '<nav aria-label="Data library shortcuts"><a href="#finder-counts">Finder counts by state</a>'
+           '<a href="#compare-states">Compare two states</a>'
            '<a href="#interstate-listings">Find studies listed across states</a>'
            '<a href="#check-downloads">Check your downloads offline</a></nav>']
     current = None

@@ -142,6 +142,19 @@ class DataLibrary(unittest.TestCase):
             self.assertEqual(group['entries'], len(local))
             self.assertEqual(group['siteNames'], len(set((r['state'], r['listedName']) for r in local)))
 
+    def test_state_pairs_count_each_finder_id_once(self):
+        from itertools import combinations
+        studies = json.loads((SITE / 'study-index.json').read_text())['studies']
+        comparison = self.manifest['finderCounts']['comparison']
+        self.assertIn(comparison['citationURL'], (SITE / 'llms.txt').read_text())
+        states = 'ACT NSW NT QLD SA TAS VIC WA'.split()
+        ids = {state: {s['id'] for s in studies if any(site['state'] == state for site in s['sites'])}
+               for state in states}
+        self.assertEqual(comparison['pairs'], [
+            dict(first=a, second=b, both=len(ids[a] & ids[b]), firstOnly=len(ids[a] - ids[b]),
+                 secondOnly=len(ids[b] - ids[a]), total=len(ids[a] | ids[b]))
+            for a, b in combinations(states, 2)])
+
     def test_interstate_list_counts_studies_once_and_links_to_each_guide(self):
         directory = self.manifest['finderCounts']['directory']
         studies = json.loads((SITE / 'study-index.json').read_text())['studies']

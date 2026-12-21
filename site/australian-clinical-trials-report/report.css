@@ -277,3 +277,18 @@
 #hospital-names th[scope=row]{font-weight:400}
 #hospital-names a[data-hospital]:not([hidden]){display:inline-block;padding:10px 0;min-height:44px;font-weight:600}
 @media print{#hospital-names a[data-hospital]:not([hidden]){display:none}#hospital-names{break-inside:avoid;padding:8pt 0}#hospital-names p{font-size:10pt;margin:6pt 0}#hospital-names th,#hospital-names td{font-size:10pt;padding:4pt}}
+
+#compare-states{scroll-margin-top:105px}
+#state-tool{background:#f3f8f6;border-radius:16px;padding:16px}
+.state-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#state-total{font-weight:600;margin-bottom:0}
+#state-groups details{padding:0}
+#state-groups summary{padding:14px 0;color:#155c52}
+#state-groups dl{margin:0}
+#state-groups dt{font-weight:600}
+#state-groups dd{margin:0 0 12px;font-size:15px}
+#state-groups a{display:inline-block;padding:10px 12px 10px 0;min-height:44px;font-size:16px}
+#state-groups a:hover{text-decoration-thickness:2px}
+#state-tool :is(select,summary,a,button){scroll-margin-top:120px}
+#state-export{margin-top:16px;background:white;color:#155c52;border-color:#155c52}
+#state-export:hover{background:#155c52;color:white}

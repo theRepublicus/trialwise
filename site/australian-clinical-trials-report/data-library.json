@@ -679,6 +679,236 @@
           ]
         }
       ]
+    },
+    "comparison": {
+      "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#compare-states",
+      "method": "Count distinct finder IDs per jurisdiction. For each pair, group by inclusion in both, first alone or second alone. Other jurisdictions are ignored.",
+      "pairs": [
+        {
+          "first": "ACT",
+          "second": "NSW",
+          "both": 2,
+          "firstOnly": 0,
+          "secondOnly": 18,
+          "total": 20
+        },
+        {
+          "first": "ACT",
+          "second": "NT",
+          "both": 0,
+          "firstOnly": 2,
+          "secondOnly": 0,
+          "total": 2
+        },
+        {
+          "first": "ACT",
+          "second": "QLD",
+          "both": 0,
+          "firstOnly": 2,
+          "secondOnly": 20,
+          "total": 22
+        },
+        {
+          "first": "ACT",
+          "second": "SA",
+          "both": 1,
+          "firstOnly": 1,
+          "secondOnly": 6,
+          "total": 8
+        },
+        {
+          "first": "ACT",
+          "second": "TAS",
+          "both": 0,
+          "firstOnly": 2,
+          "secondOnly": 3,
+          "total": 5
+        },
+        {
+          "first": "ACT",
+          "second": "VIC",
+          "both": 1,
+          "firstOnly": 1,
+          "secondOnly": 21,
+          "total": 23
+        },
+        {
+          "first": "ACT",
+          "second": "WA",
+          "both": 1,
+          "firstOnly": 1,
+          "secondOnly": 9,
+          "total": 11
+        },
+        {
+          "first": "NSW",
+          "second": "NT",
+          "both": 0,
+          "firstOnly": 20,
+          "secondOnly": 0,
+          "total": 20
+        },
+        {
+          "first": "NSW",
+          "second": "QLD",
+          "both": 16,
+          "firstOnly": 4,
+          "secondOnly": 4,
+          "total": 24
+        },
+        {
+          "first": "NSW",
+          "second": "SA",
+          "both": 6,
+          "firstOnly": 14,
+          "secondOnly": 1,
+          "total": 21
+        },
+        {
+          "first": "NSW",
+          "second": "TAS",
+          "both": 3,
+          "firstOnly": 17,
+          "secondOnly": 0,
+          "total": 20
+        },
+        {
+          "first": "NSW",
+          "second": "VIC",
+          "both": 12,
+          "firstOnly": 8,
+          "secondOnly": 10,
+          "total": 30
+        },
+        {
+          "first": "NSW",
+          "second": "WA",
+          "both": 9,
+          "firstOnly": 11,
+          "secondOnly": 1,
+          "total": 21
+        },
+        {
+          "first": "NT",
+          "second": "QLD",
+          "both": 0,
+          "firstOnly": 0,
+          "secondOnly": 20,
+          "total": 20
+        },
+        {
+          "first": "NT",
+          "second": "SA",
+          "both": 0,
+          "firstOnly": 0,
+          "secondOnly": 7,
+          "total": 7
+        },
+        {
+          "first": "NT",
+          "second": "TAS",
+          "both": 0,
+          "firstOnly": 0,
+          "secondOnly": 3,
+          "total": 3
+        },
+        {
+          "first": "NT",
+          "second": "VIC",
+          "both": 0,
+          "firstOnly": 0,
+          "secondOnly": 22,
+          "total": 22
+        },
+        {
+          "first": "NT",
+          "second": "WA",
+          "both": 0,
+          "firstOnly": 0,
+          "secondOnly": 10,
+          "total": 10
+        },
+        {
+          "first": "QLD",
+          "second": "SA",
+          "both": 5,
+          "firstOnly": 15,
+          "secondOnly": 2,
+          "total": 22
+        },
+        {
+          "first": "QLD",
+          "second": "TAS",
+          "both": 3,
+          "firstOnly": 17,
+          "secondOnly": 0,
+          "total": 20
+        },
+        {
+          "first": "QLD",
+          "second": "VIC",
+          "both": 12,
+          "firstOnly": 8,
+          "secondOnly": 10,
+          "total": 30
+        },
+        {
+          "first": "QLD",
+          "second": "WA",
+          "both": 8,
+          "firstOnly": 12,
+          "secondOnly": 2,
+          "total": 22
+        },
+        {
+          "first": "SA",
+          "second": "TAS",
+          "both": 1,
+          "firstOnly": 6,
+          "secondOnly": 2,
+          "total": 9
+        },
+        {
+          "first": "SA",
+          "second": "VIC",
+          "both": 3,
+          "firstOnly": 4,
+          "secondOnly": 19,
+          "total": 26
+        },
+        {
+          "first": "SA",
+          "second": "WA",
+          "both": 3,
+          "firstOnly": 4,
+          "secondOnly": 7,
+          "total": 14
+        },
+        {
+          "first": "TAS",
+          "second": "VIC",
+          "both": 2,
+          "firstOnly": 1,
+          "secondOnly": 20,
+          "total": 23
+        },
+        {
+          "first": "TAS",
+          "second": "WA",
+          "both": 1,
+          "firstOnly": 2,
+          "secondOnly": 9,
+          "total": 12
+        },
+        {
+          "first": "VIC",
+          "second": "WA",
+          "both": 6,
+          "firstOnly": 16,
+          "secondOnly": 4,
+          "total": 26
+        }
+      ]
     }
   }
 }

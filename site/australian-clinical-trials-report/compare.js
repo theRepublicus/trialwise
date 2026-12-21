@@ -130,4 +130,73 @@
  render()
  get('chooser').hidden=false
  get('fallback').hidden=true
+
+ // Use the same public index as the study chooser, independently of its filters.
+ function setupStateComparison(){
+   const local=url=>url.replace('https://trialwise.com.au/','../')
+   const first=get('state-first'), second=get('state-second')
+   if(!first||!second)return
+   for(const option of region.options){
+     if(!option.value)continue
+     first.add(option.cloneNode(true))
+     second.add(option.cloneNode(true))
+   }
+   first.value='NSW'
+   second.value='VIC'
+   const groups=get('state-groups'), download=get('state-export')
+   const studies=records.slice().sort((a,b)=>a.cancer.localeCompare(b.cancer)||a.id.localeCompare(b.id))
+   function update(){
+     const a=first.value, b=second.value
+     groups.replaceChildren()
+     download.hidden=a===b
+     if(a===b){
+       get('state-total').textContent='Choose two different locations to compare.'
+       return
+     }
+     const buckets=[[],[],[]]
+     const rows=[['study_id','cancer',a+'_listed',b+'_listed','study_status','listing_checked','source','local_places']]
+     for(const r of studies){
+       const left=r.sites.find(s=>s.state===a), right=r.sites.find(s=>s.state===b)
+       if(!left&&!right)continue
+       buckets[left&&right?0:left?1:2].push({r,left,right})
+       rows.push([r.id,r.cancer,Number(!!left),Number(!!right),r.studyStatus,r.listingChecked,r.sourceURL,'Unconfirmed'])
+     }
+     get('state-total').textContent=(rows.length-1)+' distinct studies across '+a+' and '+b+' · '+buckets[0].length+' in both'
+     const labels=['Both locations',a+' only',b+' only']
+     buckets.forEach((items,i)=>{
+       if(!items.length){
+         add(groups,'p',labels[i]+' · No studies in this selection')
+         return
+       }
+       const panel=add(groups,'details','')
+       add(panel,'summary',labels[i]+' ('+items.length+')')
+       const list=add(panel,'dl','')
+       for(const {r,left,right} of items){
+         const title=window.studyBrief?.title(r)||r.name
+         add(add(list,'dt',''),'a',title).href=local(r.citationURL)
+         const info=add(list,'dd',r.cancer+' · '+r.studyStatus)
+         add(info,'div',r.id)
+         for(const site of [left,right].filter(Boolean)){
+           const link=add(info,'a',site.state+' hospitals')
+           link.href=local(site.directoryURL)
+           link.setAttribute('aria-label',link.textContent+' for '+title)
+         }
+       }
+     })
+     download.onclick=()=>{
+       const quote=value=>'"'+String(value).replaceAll('"','""')+'"'
+       const csv=rows.map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n'
+       const link=document.createElement('a')
+       link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}))
+       link.download='trialwise-finder-'+a+'-'+b+'.csv'
+       link.click()
+       setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+     }
+   }
+   first.onchange=second.onchange=update
+   update()
+   get('state-example').hidden=true
+   get('state-tool').hidden=false
+ }
+ setupStateComparison()
 })()
