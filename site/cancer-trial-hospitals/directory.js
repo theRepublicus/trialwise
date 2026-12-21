@@ -11,7 +11,8 @@
       why.className = 'match-field';
       why.hidden = true;
       a.querySelector('h3').after(why);
-      const names = a.querySelector('p').textContent.split(' · ');
+      const places = a.querySelector('p');
+      const names = places.textContent.split(' · ');
       const link = a.querySelector('h3 a');
       const id = a.querySelector('small').textContent.split(' · ')[0];
       const original = link.textContent;
@@ -21,7 +22,7 @@
       const title = normalise(original + ' ' + link.textContent);
       const common = region + ' ' + normalise(a.querySelector('.meta b').textContent + ' ' +
         a.querySelector('small').textContent.split(' · ')[0]);
-      return {a, why, names, title, original, common, state: section.id.toUpperCase(),
+      return {a, why, names, places, hospital: '', title, original, common, state: section.id.toUpperCase(),
         check: a.querySelector('.appointment-choice input')};
     });
     const more = document.createElement('button');
@@ -151,6 +152,7 @@
       const heading = document.createElement('h2');
       heading.textContent = row.state + ' · Outside your current search';
       heading.tabIndex = -1;
+      if (row.hospital) heading.setAttribute('aria-describedby', row.check.getAttribute('aria-describedby'));
       row.a.replaceWith(placeholder);
       row.a.hidden = false;
       box.className = 'appointment-preview';
@@ -187,8 +189,32 @@
     return button;
   }
 
-  // Store only the listed name on this study/state row while it is selected.
-  // Read the names before adding any source-locality notes to the printed copy.
+  // Keep the original paragraph intact for the search, sheet and reset.
+  // Move the chosen name to the front without losing its campus link.
+  function showHospital(row) {
+    const id = row.a.id + '-hospital';
+    const current = row.a.querySelector('p');
+    if (!row.hospital) {
+      if (current !== row.places) current.replaceWith(row.places);
+      row.check.removeAttribute('aria-describedby');
+      return;
+    }
+    const links = new Map(Array.from(row.places.querySelectorAll('a'), a => [a.textContent, a]));
+    const site = name => links.get(name)?.cloneNode(true) || name;
+    const places = document.createElement('p');
+    const choice = document.createElement('span');
+    choice.id = id;
+    choice.className = 'chosen-hospital';
+    choice.append('Ask about ', site(row.hospital));
+    places.append(choice, 'Also listed · ');
+    row.names.filter(name => name !== row.hospital).forEach((name, index) => {
+      if (index) places.append(' · ');
+      places.append(site(name));
+    });
+    current.replaceWith(places);
+    row.check.setAttribute('aria-describedby', id);
+  }
+
   function hospitalQuestion(item, row, trial) {
     if (row.names.length < 2) return;
     const label = document.createElement('label');
@@ -206,7 +232,10 @@
     item.append(label, question);
     select.value = row.hospital || '';
     function updateQuestion() {
-      row.hospital = select.value;
+      if (row.hospital !== select.value) {
+        row.hospital = select.value;
+        showHospital(row);
+      }
       question.textContent = row.hospital
         ? 'Is ' + row.hospital + ' taking people for this study group? Who can I contact there?'
         : '';
@@ -218,7 +247,10 @@
   function refreshList() {
     for (const row of all) {
       if (!row.check.checked) {
-        row.hospital = '';
+        if (row.hospital) {
+          row.hospital = '';
+          showHospital(row);
+        }
         row.show = null;
         row.shortcut?.remove();
         row.shortcut = null;
@@ -239,7 +271,8 @@
       // Reuse the exact public record and original source link, without copying
       // controls or adding new trial facts. Keep the state explicit in print.
       for (const selector of ['.meta', 'h3', 'p', 'small']) {
-        item.append(row.a.querySelector(selector).cloneNode(true));
+        const source = selector === 'p' ? row.places : row.a.querySelector(selector);
+        item.append(source.cloneNode(true));
       }
       item.querySelector('h3 a').textContent = row.original;
       // Add the source wording beside its hospital, never to the whole state row.

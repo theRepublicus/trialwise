@@ -427,6 +427,11 @@ test("Reopen a selected listing without changing the search, source or hospital 
       assert.ok((await show.boundingBox()).height >= 44);
       await show.press("Enter");
       assert.match(await p.innerText(".appointment-preview h2:focus"), /NSW.*Outside/);
+      const chosen = row.locator(".chosen-hospital");
+      assert.equal(await chosen.innerText(), "Ask about " + choice);
+      assert.equal(await chosen.locator("a").getAttribute("href"), "#st-vincents");
+      assert.equal(await p.locator(".appointment-preview h2").getAttribute("aria-describedby"),
+        await chosen.getAttribute("id"));
       assert.ok(await row.locator("input").isChecked());
       assert.equal(await row.locator("small a").getAttribute("href"), source);
       assert.deepEqual(await results(), matches);
@@ -459,6 +464,54 @@ test("Reopen a selected listing without changing the search, source or hospital 
     assert.ok(await panel.locator("summary:focus").isVisible());
     assert.equal(await p.innerText("#appointment-count"), "0");
     assert.equal(await p.locator(".appointment-preview").count(), 0);
+    assert.equal(p.url(), url);
+    assert.deepEqual(requests, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});
+
+test("Each multi-site listing puts the requested hospital first and restores the original locations", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry:"cancer-trial-hospitals/", hash:"#appointment-list",
+      signedIn:false, viewport:{width:320,height:740}});
+    const {records} = await p.evaluate(async url => (await fetch(url)).json(), BASE+"trial-sites.json");
+    const requests = [], url = p.url();
+    p.on("request", r => requests.push(r.url()));
+    const panel = p.locator("#appointment-list");
+    await panel.locator("summary").press("Enter");
+    const multi = records.filter(r => r.sites.length > 1);
+    assert.ok(multi.length > 0);
+    assert.ok(await p.locator("article a").evaluateAll(links => links.every(a =>
+      getComputedStyle(a).borderTopWidth === "0px" && getComputedStyle(a).paddingTop === "0px")));
+    for (const record of multi) {
+      const row = p.locator(new URL(record.link).hash);
+      const check = row.locator("input");
+      const original = await row.locator("p").innerHTML();
+      await check.press("Space");
+      const select = panel.locator("select");
+      for (const name of record.sites) {
+        await select.selectOption(name);
+        const chosen = row.locator(".chosen-hospital");
+        assert.equal(await chosen.textContent(), "Ask about " + name);
+        assert.equal(await check.getAttribute("aria-describedby"), await chosen.getAttribute("id"));
+        assert.equal(await row.locator("p").textContent(), "Ask about " + name + "Also listed · " +
+          record.sites.filter(site => site !== name).join(" · "));
+        assert.deepEqual(await row.locator("p a").evaluateAll(as => as.map(a => a.href).sort()),
+          await panel.locator("li p a").evaluateAll(as => as.map(a => a.href).sort()));
+        assert.equal(await row.locator("small a").getAttribute("href"), record.source);
+        assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      }
+      await select.press("Home");
+      assert.equal(await row.locator("p").innerHTML(), original);
+      assert.equal(await check.getAttribute("aria-describedby"), null);
+      await select.press("End");
+      await panel.locator(".remove-appointment").press("Enter");
+      assert.equal(await row.locator("p").innerHTML(), original);
+    }
     assert.equal(p.url(), url);
     assert.deepEqual(requests, []);
     assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);

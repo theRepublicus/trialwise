@@ -189,3 +189,23 @@
 @media print {
   .hospitals :is(.appointment-view, .appointment-back, .appointment-preview, .appointment-actions) { display: none !important }
 }
+
+/* Homepage card borders cross adjacent lines when directory links wrap. */
+.hospitals article a {
+  border-top: 0;
+  padding-block: 0;
+}
+
+.hospitals .chosen-hospital {
+  display: block;
+  border-inline-start: 4px solid #74304a;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  background: #f8eff2;
+  color: #512338;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+@media print {
+  .hospitals .chosen-hospital { color: black; background: none; border-color: black }
+}
