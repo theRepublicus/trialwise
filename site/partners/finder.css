@@ -44,7 +44,7 @@ footer{font-size:14px;gap:0 20px}
 #records{border:1px solid #0002;border-radius:20px;padding:18px;overflow-wrap:anywhere}
 #records ul{padding:0;list-style:none}
 #records li{border-top:1px solid #0002;padding-bottom:12px}
-#records li a{display:block;font-weight:bold;min-height:44px}
+#records li a,#records .hospital-lists{display:block;font-weight:bold;min-height:44px}
 #records p a{display:inline;padding:0}
 #list .brief-points{padding-left:1.3em}
 #list .brief-points li{margin:6px 0}
@@ -66,7 +66,8 @@ footer{font-size:14px;gap:0 20px}
  .finder-ready #paper{display:block;overflow-wrap:anywhere}
  body{background:white}
  body:not(.finder-ready) header,body:not(.finder-ready) footer{display:none}
- #records li a:after{display:block;content:attr(href);font-size:9pt;font-weight:normal}
+ #records li,#records .hospital-lists{break-inside:avoid}
+ #records li a:after,#records .hospital-lists:after{display:block;content:attr(href);font-size:9pt;font-weight:normal}
 }
 .brand > img{display:inline-block;vertical-align:middle;width:106px;height:auto;margin-left:5px}
 @media(max-width:690px){.brand > img{display:block;width:92px;margin:3px 0 0}}
