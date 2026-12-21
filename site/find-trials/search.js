@@ -373,7 +373,11 @@ function update(keepTopics = false) {
       const heading = by('results').children[first].querySelector('h3')
       heading.tabIndex = -1
       heading.focus()
-    }, refine)
+    }, refine, () => {
+      // Reopen in place, even when the URL already ends in #guided.
+      guideScreen('cancer')
+      form.scrollIntoView({block:'start'})
+    })
   }
   progress()
 }

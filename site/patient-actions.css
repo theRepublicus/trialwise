@@ -89,10 +89,7 @@ dialog.tw-review .tw-review-top button:not(#close),dialog.tw-review .tw-review-r
 #results .minor-actions a{font-size:14px}
 .minor-actions button:hover{text-decoration:underline}
 .minor-actions .tw-pick[aria-pressed=true]{text-decoration:underline}
-.more-paths{background:#faf5f1;border-radius:14px;padding:16px;margin:12px 0;font-size:15px}
-.more-paths strong{display:block;margin-bottom:10px}
-.more-paths .widen{min-height:44px;padding:8px 14px;font-size:14px;border-radius:24px}
-#results>article,.public-card,.more-paths strong{scroll-margin-top:88px}
+#results>article,.public-card{scroll-margin-top:88px}
 .study-choices button:active{transform:translateY(1px)}
 @media(max-width:410px){
  #results .study-choices button,#browse-list .study-choices button{font-size:14px;padding:9px}
@@ -118,15 +115,14 @@ dialog.tw-review .tw-review-top button:not(#close),dialog.tw-review .tw-review-r
 
 .result-progress .find-more{background:#843452;color:white;border:1px solid #843452}
 #results .study-body .brief-panel{padding:4px 14px 12px}
-.study-body[hidden],.more-paths[hidden],.result-progress[hidden]{display:none!important}
+.study-body[hidden],.result-progress[hidden]{display:none!important}
 .result-progress{grid-column:1/-1;display:grid;justify-items:center;gap:12px;padding:22px 14px;background:#fbf2ec;border-radius:20px;margin:18px 0;text-align:center}
 .result-progress button{cursor:pointer;font:600 16px/1.4 TrialwiseInter,Arial,sans-serif;min-height:46px;padding:12px 20px;border-radius:28px}
 .result-progress .find-more{display:flex;align-items:center;justify-content:center;gap:8px;width:min(100%,360px)}
-.result-progress .refine-results{background:transparent;color:#742944;border:0;text-decoration:underline;text-underline-offset:4px}
-.result-progress .more-paths{margin:0;max-width:52ch}
+.result-progress :is(.refine-results,.widen){background:transparent;color:#742944;border:0;text-decoration:underline;text-underline-offset:4px}
 #browse-results .result-layout:has(#browse-list>:only-child){display:block}
 @media(min-width:1000px){#browse-results #browse-list:has(>article:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){
- .study-body:not([hidden]),.more-paths:not([hidden]){animation:show-study .16s ease-out}
+ .study-body:not([hidden]){animation:show-study .16s ease-out}
  @keyframes show-study{from{opacity:.3;transform:translateY(-4px)}}
 }

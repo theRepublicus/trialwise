@@ -56,7 +56,7 @@ function studyControls(card, study, save, detail, onToggle){
  card.insertBefore(row,detail)
 }
 
-function resultProgress(container,shown,total,expand,loadNext,refine){
+function resultProgress(container,shown,total,expand,loadNext,refine,guide){
  container.replaceChildren()
  container.hidden=!total
  if(!total)return
@@ -68,25 +68,12 @@ function resultProgress(container,shown,total,expand,loadNext,refine){
    if(tag==='button')e.type='button'
    return e
  }
- make(container,'strong',shown<total?'Showing '+shown+' of '+total+' studies':'All results for this search')
- const find=make(container,'button','Find more results','find-more')
- if(shown<total)find.onclick=loadNext
- else {
-   const panel=make(container,'div','','more-paths')
-   panel.hidden=true
-   panel.id='other-searches'
-   find.setAttribute('aria-controls',panel.id)
-   find.setAttribute('aria-expanded','false')
-   find.onclick=()=>{
-     panel.hidden=!panel.hidden
-     find.setAttribute('aria-expanded',String(!panel.hidden))
-   }
-   if(expand)make(panel,'button',expand.label,'widen').onclick=expand.run
-   make(panel,'p','You can also search the Australian New Zealand Clinical Trials Registry for other studies.')
-   const a=make(panel,'a','Search ANZCTR ↗')
-   a.href='https://www.anzctr.org.au/TrialSearch.aspx'
-   a.target='_blank'
-   a.rel='noopener noreferrer'
+ if(shown<total){
+   make(container,'strong','Showing '+shown+' of '+total+' studies')
+   make(container,'button','Show more studies','find-more').onclick=loadNext
+ }else{
+   make(container,'button','Find more results','find-more').onclick=guide
+   if(expand)make(container,'button',expand.label,'widen').onclick=expand.run
  }
  if(refine)make(container,'button','Refine with optional questions','refine-results').onclick=refine
 }

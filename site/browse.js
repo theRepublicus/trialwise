@@ -109,7 +109,8 @@
      const a=link(detail,'Original study source →',r.sourceURL);a.rel='noreferrer';a.target='_blank'
      link(detail,'Cancer guide →','./'+r.slug+'-clinical-trials/#studies')
    }
-   resultProgress(by('browse-more'),Math.min(limit,results.length),results.length,wider,showMore)
+   resultProgress(by('browse-more'),Math.min(limit,results.length),results.length,wider,showMore,null,
+     ()=>location.assign('./find-trials/#guided'))
    by('guide-links').replaceChildren()
    text(by('guide-links'),'h3','Helpful next steps')
    if(slug){
