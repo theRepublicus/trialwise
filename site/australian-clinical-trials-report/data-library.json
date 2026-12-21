@@ -151,11 +151,11 @@
     },
     {
       "group": "Access report snapshot",
-      "title": "Postcode coverage by map area",
+      "title": "Study counts and postcode coverage by map area",
       "url": "https://trialwise.com.au/australian-clinical-trials-report/area-coverage.csv",
       "filename": "area-coverage.csv",
       "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#data-library-area-coverage-csv",
-      "sha256": "b47917945e350db39f5586d668684b42074f1592549ee497c709db5bbbf738fc",
+      "sha256": "823415266927bfdf05370085cda6d5a3d22dbcc6412bbe26e131ecefe46cffd4",
       "collection": "CSV rows excluding header",
       "count": 22,
       "unit": "map areas",
@@ -170,6 +170,8 @@
         "rows_without_postcode": "Entries with missing or uncertain postcodes.",
         "distinct_studies": "Unique IDs in this area across all statuses.",
         "studies_without_postcode": "IDs with no postcode anywhere in this area. Do not sum across areas.",
+        "studies_with_multiple_entries": "Distinct IDs with at least two location rows in this area.",
+        "counting_method": "How to count repeated study IDs within an area.",
         "source": "Map file with registry links.",
         "method": "Area comparison and counting steps."
       }

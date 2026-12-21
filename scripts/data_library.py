@@ -3,7 +3,7 @@ import csv
 import hashlib
 import json
 import os
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -57,14 +57,17 @@ def area_coverage(site):
     for area in sorted({r['map_area'] for r in locations}):
         local = [r for r in locations if r['map_area'] == area]
         state, = {r['state'] for r in local}
-        ids = {r['study_id'] for r in local}
+        frequency = Counter(r['study_id'] for r in local)
+        ids = set(frequency)
         coded = {r['study_id'] for r in local if r['reported_postcode'].strip()}
         blanks = [r for r in local if not r['reported_postcode'].strip()]
         missing = ids - coded
         totals.append(dict(snapshot_date=sample['date'], state=state, map_area=area,
                            location_rows=len(local), rows_without_postcode=len(blanks),
                            distinct_studies=len(ids), studies_without_postcode=len(missing),
-                           source=BASE+REPORT+'locations.csv', method=BASE+REPORT+'#area-gaps'))
+                           source=BASE+REPORT+'locations.csv', method=BASE+REPORT+'#area-gaps',
+                           studies_with_multiple_entries=sum(n > 1 for n in frequency.values()),
+                           counting_method=BASE+REPORT+'#area-studies'))
         if not blanks:
             continue
         links = []
@@ -88,7 +91,33 @@ def area_coverage(site):
 <p>To check the counts, group the <a href="locations.csv" download="report-locations.csv">map file</a> by <code>map_area</code>. Compare distinct study IDs before and after removing rows with a blank <code>reported_postcode</code>. Areas group nearby suburbs. A study can appear in several areas.</p>
 <p><a href="area-coverage.csv" download>Download all {len(totals)} areas (CSV)</a> · <a href="{BASE}{REPORT}#area-gaps">Cite this comparison</a></p>
 </details>"""
-    return totals, section
+    repeated = [r for r in totals if r['studies_with_multiple_entries']]
+    rows = [f'<tr><th scope="row">{escape(r["map_area"])}</th><td>{r["location_rows"]}</td>'
+            f'<td>{r["distinct_studies"]}</td><td>{r["studies_with_multiple_entries"]}</td></tr>'
+            for r in repeated]
+    example = 'NCT07221357'
+    sites = [r for r in locations if r['study_id'] == example and r['map_area'] == 'Sydney']
+    if len(sites) < 2:
+        raise ValueError('Review the Sydney example before replacing the map sample')
+    names = [f'<li>{escape(r["registry_site_label"])} · {escape(r["locality"])}</li>' for r in sites]
+    source = escape(sample['studies'][example]['source'])
+    comparison = f"""<details id="area-studies">
+<summary>Why are there more locations than studies?</summary>
+<p>One study can run at several hospitals. The map counts its study ID once in each area. Each location gets its own entry.</p>
+<p>For example, this <a href="../bowel-cancer-clinical-trials/#{example.lower()}">bowel cancer study</a> has {len(sites)} Sydney entries under one ID in the <a href="{source}" rel="noreferrer">ANZCTR registry ({example})</a>.</p>
+<ul>{''.join(names)}</ul>
+<a hidden href="#count" data-example="{example}">Clear map filters and show these Sydney locations</a>
+<p><strong>Before travelling, ask the study team</strong> “Is this hospital taking people in my group? Which visits would I need to make here, and which could I have closer to home?”</p>
+<table><caption>Areas with more than one entry for a study · {len(repeated)} of {len(totals)} areas in the {stamp} sample</caption>
+<thead><tr><th scope="col">Area</th><th scope="col">Entries</th><th scope="col">Studies</th><th scope="col">Studies with 2+ entries</th></tr></thead>
+<tbody>
+{chr(10).join(rows)}
+</tbody></table>
+<p>These counts include all study statuses. They cover only this sample, separate from the wider finder. They cannot confirm open places. A study can appear in several areas, so adding the study counts can count it twice.</p>
+<p>To check the table, group the <a href="locations.csv" download="report-locations.csv">location rows (CSV)</a> by <code>map_area</code>. Count each <code>study_id</code> once in that area. For the last column, count only IDs with two or more rows there.</p>
+<p><a href="area-coverage.csv" download>Download all {len(totals)} areas (CSV)</a> · <a href="{BASE}{REPORT}#area-studies">Cite this table</a></p>
+</details>"""
+    return totals, section, comparison
 
 
 def directory_coverage(studies, rows, records):
@@ -330,13 +359,15 @@ def catalogue(site):
             'studies_without_postcode': 'IDs with no reported postcode here. Do not sum across areas.',
             'source': 'Original map CSV with registry links.', 'method': 'Worked NSW example.'})
 
-    add(report, REPORT+'area-coverage.csv', 'Postcode coverage by map area',
+    add(report, REPORT+'area-coverage.csv', 'Study counts and postcode coverage by map area',
         'map areas', None, 'snapshot_date', 'Snapshot', {
             'map_area': 'Approximate grouping of localities in the dated map.',
             'location_rows': 'All location entries in this area, including repeats.',
             'rows_without_postcode': 'Entries with missing or uncertain postcodes.',
             'distinct_studies': 'Unique IDs in this area across all statuses.',
             'studies_without_postcode': 'IDs with no postcode anywhere in this area. Do not sum across areas.',
+            'studies_with_multiple_entries': 'Distinct IDs with at least two location rows in this area.',
+            'counting_method': 'How to count repeated study IDs within an area.',
             'source': 'Map file with registry links.', 'method': 'Area comparison and counting steps.'})
 
     evidence = 'Research and travel resources'
@@ -481,7 +512,7 @@ def build_library(site):
         writer = csv.DictWriter(stream, fieldnames=counts[0].keys(), lineterminator='\n')
         writer.writeheader()
         writer.writerows(counts)
-    areas, section = area_coverage(site)
+    areas, section, comparison = area_coverage(site)
     with (folder / 'area-coverage.csv').open('w', encoding='utf-8', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=areas[0].keys(), lineterminator='\n')
         writer.writeheader()
@@ -492,6 +523,8 @@ def build_library(site):
     before, body = page.read_text(encoding='utf-8').split(START)
     head, tail = before.split('<!-- gaps:start -->')
     before = head+'<!-- gaps:start -->\n'+section+'\n<!-- gaps:end -->'+tail.split('<!-- gaps:end -->')[1]
+    head, tail = before.split('<!-- area-studies:start -->')
+    before = head+'<!-- area-studies:start -->\n'+comparison+'\n<!-- area-studies:end -->'+tail.split('<!-- area-studies:end -->')[1]
     intro, table = before.split('<!-- counts:start -->')
     _, rest = table.split('<!-- counts:end -->')
     before = intro+'<!-- counts:start -->\n'+coverage_rows(counts)+'\n<!-- counts:end -->'+rest

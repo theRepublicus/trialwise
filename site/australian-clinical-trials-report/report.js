@@ -62,6 +62,16 @@ el('pins').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pic
 document.querySelectorAll('[data-pc],[data-id],[data-state]').forEach(a=>a.onclick=()=>{
  clearAll();query.value=a.dataset.pc||a.dataset.id||'';state.value=a.dataset.state||'';update()
 })
+const areaExample=document.querySelector('#area-studies [data-example]')
+if(areaExample){
+ areaExample.hidden=false
+ areaExample.onclick=()=>{
+  clearAll()
+  query.value=areaExample.dataset.example
+  city.value='Sydney'
+  update()
+ }
+}
 const hospitalExample=document.querySelector('#hospital-names [data-hospital]')
 if(hospitalExample){
  hospitalExample.hidden=false
@@ -354,7 +364,7 @@ layout();pipeline()
   function reveal(hash) {
     const target = document.getElementById(hash.slice(1))
     if (!target) return
-    const examples = target.closest('#marker-evidence, #area-gaps, #hospital-names, #unnamed-sites')
+    const examples = target.closest('#marker-evidence, #area-gaps, #area-studies, #hospital-names, #unnamed-sites')
     if (examples) examples.open = true
     for (const [section, panel] of panels) {
       if (section.contains(target)) panel.open = true
@@ -368,7 +378,7 @@ layout();pipeline()
   })
   const reopen = new Set()
   addEventListener('beforeprint', () => {
-    for (const panel of [...panels.values(), ...document.querySelectorAll("#travel-directory, #travel-help[data-selected], #area-gaps, #hospital-names, #unnamed-sites")]) {
+    for (const panel of [...panels.values(), ...document.querySelectorAll("#travel-directory, #travel-help[data-selected], #area-gaps, #area-studies, #hospital-names, #unnamed-sites")]) {
       if (!panel.open) reopen.add(panel)
       panel.open = true
     }

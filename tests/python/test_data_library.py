@@ -107,7 +107,19 @@ class DataLibrary(unittest.TestCase):
             self.assertEqual([int(row[k]) for k in ('location_rows', 'rows_without_postcode',
                               'distinct_studies', 'studies_without_postcode')],
                              [len(local), sum(not r[4] for r in local), len(ids), len(missing)])
-        self.assertIn(area_coverage(SITE)[1], (self.folder / 'index.html').read_text())
+            repeated = {i for i in ids if sum(r[0] == i for r in local) >= 2}
+            self.assertEqual(int(row['studies_with_multiple_entries']), len(repeated))
+            self.assertEqual(row['counting_method'], ROOT + REPORT + '#area-studies')
+        self.assertEqual(sum(int(r['studies_with_multiple_entries']) > 0 for r in rows), 6)
+        _, gaps, section = area_coverage(SITE)
+        self.assertIn(gaps, (self.folder / 'index.html').read_text())
+        self.assertIn(section, (self.folder / 'index.html').read_text())
+        from html import escape
+        example = [r for r in locations if r[0] == 'NCT07221357' and r[2] == 'Sydney']
+        self.assertEqual(len(example), 4)
+        for r in example:
+            self.assertIn(escape(r[5]) + ' · ' + escape(r[3]), section)
+        self.assertIn(escape(snapshot['studies']['NCT07221357']['source']), section)
 
     def test_offline_checksums_use_unambiguous_download_names(self):
         lines = (self.folder / 'SHA256SUMS.txt').read_bytes().decode('ascii').splitlines()

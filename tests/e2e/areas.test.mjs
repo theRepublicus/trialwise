@@ -301,3 +301,32 @@ test('Replace either empty area and return without losing open studies',async()=
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('A repeated study ID opens its four local entries from the dated area table',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#map',signedIn:false,viewport:{width:320,height:740}})
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  await p.fill('#query','Perth')
+  await p.check('#recruit')
+  await p.press('#map a[href="#area-studies"]','Enter')
+  await p.waitForSelector('#area-studies[open] table')
+  assert.equal(await p.locator('#area-studies tbody tr').count(),6)
+  assert.deepEqual(await p.locator('#area-studies tr').filter({hasText:'Sydney'}).locator('th,td').allTextContents(),['Sydney','46','22','12'])
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await p.press('#area-studies [data-example]','Enter')
+  assert.equal(await p.innerText('#count:focus'),'Sydney · 1 study · 4 entries')
+  assert.equal(await p.inputValue('#query'),'NCT07221357')
+  assert.ok(!await p.isChecked('#recruit'))
+  assert.equal(await p.locator('#results details[open] li').count(),4)
+  await p.press('#area-studies summary','Space')
+  await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')))
+  assert.ok(await p.isVisible('#area-studies table'))
+  await p.evaluate(()=>window.dispatchEvent(new Event('afterprint')))
+  assert.ok(await p.isHidden('#area-studies table'))
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})

@@ -158,8 +158,31 @@
 <p>Use the <a href="#data-library-report-locations-csv">dated map file</a> for this example. The public finder uses a separate selection. <a href="https://trialwise.com.au/australian-clinical-trials-report/#postcode-coverage">Cite this comparison</a>.</p>
 </details>
 </div>
+<!-- area-studies:start -->
+<details id="area-studies">
+<summary>Why are there more locations than studies?</summary>
+<p>One study can run at several hospitals. The map counts its study ID once in each area. Each location gets its own entry.</p>
+<p>For example, this <a href="../bowel-cancer-clinical-trials/#nct07221357">bowel cancer study</a> has 4 Sydney entries under one ID in the <a href="https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24365&amp;isClinicalTrial=True" rel="noreferrer">ANZCTR registry (NCT07221357)</a>.</p>
+<ul><li>Chris O&#x27;Brien Lifehouse · Camperdown</li><li>Liverpool Hospital · Liverpool</li><li>GenesisCare St Leonards · St Leonards</li><li>Westmead Hospital · Westmead</li></ul>
+<a hidden href="#count" data-example="NCT07221357">Clear map filters and show these Sydney locations</a>
+<p><strong>Before travelling, ask the study team</strong> “Is this hospital taking people in my group? Which visits would I need to make here, and which could I have closer to home?”</p>
+<table><caption>Areas with more than one entry for a study · 6 of 22 areas in the 19 December 2026 sample</caption>
+<thead><tr><th scope="col">Area</th><th scope="col">Entries</th><th scope="col">Studies</th><th scope="col">Studies with 2+ entries</th></tr></thead>
+<tbody>
+<tr><th scope="row">Adelaide</th><td>16</td><td>14</td><td>2</td></tr>
+<tr><th scope="row">Brisbane</th><td>26</td><td>17</td><td>8</td></tr>
+<tr><th scope="row">Melbourne</th><td>54</td><td>22</td><td>14</td></tr>
+<tr><th scope="row">Perth</th><td>21</td><td>18</td><td>3</td></tr>
+<tr><th scope="row">Sunshine Coast</th><td>7</td><td>6</td><td>1</td></tr>
+<tr><th scope="row">Sydney</th><td>46</td><td>22</td><td>12</td></tr>
+</tbody></table>
+<p>These counts include all study statuses. They cover only this sample, separate from the wider finder. They cannot confirm open places. A study can appear in several areas, so adding the study counts can count it twice.</p>
+<p>To check the table, group the <a href="locations.csv" download="report-locations.csv">location rows (CSV)</a> by <code>map_area</code>. Count each <code>study_id</code> once in that area. For the last column, count only IDs with two or more rows there.</p>
+<p><a href="area-coverage.csv" download>Download all 22 areas (CSV)</a> · <a href="https://trialwise.com.au/australian-clinical-trials-report/#area-studies">Cite this table</a></p>
+</details>
+<!-- area-studies:end -->
 </section>
-<section id="map"><span class="eyebrow">01 &nbsp; / &nbsp; Hospital map</span><h2>Find a study location</h2><div class="tw-refresh">Study snapshot · <time datetime="2026-12-19">19 Dec 2026</time></div><p class="lead">Search the 26 studies in this snapshot. Each area counts distinct studies. <a href="../#locations">Browse the wider study directory →</a></p>
+<section id="map"><span class="eyebrow">01 &nbsp; / &nbsp; Hospital map</span><h2>Find a study location</h2><div class="tw-refresh">Study snapshot · <time datetime="2026-12-19">19 Dec 2026</time></div><p class="lead">Search the 26 studies in this snapshot. Each area counts distinct studies. <a href="#area-studies">Why are there more locations than studies?</a> <a href="../#locations">Browse the wider study directory →</a></p>
 <details id="hospital-names">
 <summary>Can’t find a hospital by name?</summary>
 <p>Try the first few words of its name, then check the suburb. For example, searching this map for “RBWH” finds no studies. Searching for <strong>“Royal Brisbane” finds 9 of the 26 studies</strong> across two spellings.</p>
@@ -359,11 +382,11 @@ Choose your Hospital and Health Service. Ask the office whether the separate vis
 <div>8 jurisdictions</div><small>Snapshot · 19 Dec 2026</small></div>
 <a href="postcode-coverage.csv" download="postcode-coverage.csv" aria-label="Download Postcode coverage by state and territory (CSV)">CSV ↓</a>
 <details><summary>Key fields and checksum<span> for Postcode coverage by state and territory</span></summary><dl><dt>location_rows</dt><dd>All location entries in the jurisdiction, including repeats.</dd><dt>rows_without_postcode</dt><dd>Entries with missing or uncertain postcodes.</dd><dt>distinct_studies</dt><dd>Unique study IDs in this jurisdiction across all categories and statuses.</dd><dt>studies_with_postcode</dt><dd>IDs with at least one reported postcode here.</dd><dt>studies_without_postcode</dt><dd>IDs with no reported postcode here. Do not sum across areas.</dd><dt>source</dt><dd>Original map CSV with registry links.</dd><dt>method</dt><dd>Worked NSW example.</dd><dt>SHA-256</dt><dd><code>9524e810c281fc9a37bc89b1981f89722495daeb3d277121d256e4eb0b4dcdca</code></dd></dl></details></div>
-<div class="library-item" id="data-library-area-coverage-csv"><div><strong>Postcode coverage by map area</strong>
+<div class="library-item" id="data-library-area-coverage-csv"><div><strong>Study counts and postcode coverage by map area</strong>
 <code class="download-name">area-coverage.csv</code>
 <div>22 map areas</div><small>Snapshot · 19 Dec 2026</small></div>
-<a href="area-coverage.csv" download="area-coverage.csv" aria-label="Download Postcode coverage by map area (CSV)">CSV ↓</a>
-<details><summary>Key fields and checksum<span> for Postcode coverage by map area</span></summary><dl><dt>map_area</dt><dd>Approximate grouping of localities in the dated map.</dd><dt>location_rows</dt><dd>All location entries in this area, including repeats.</dd><dt>rows_without_postcode</dt><dd>Entries with missing or uncertain postcodes.</dd><dt>distinct_studies</dt><dd>Unique IDs in this area across all statuses.</dd><dt>studies_without_postcode</dt><dd>IDs with no postcode anywhere in this area. Do not sum across areas.</dd><dt>source</dt><dd>Map file with registry links.</dd><dt>method</dt><dd>Area comparison and counting steps.</dd><dt>SHA-256</dt><dd><code>b47917945e350db39f5586d668684b42074f1592549ee497c709db5bbbf738fc</code></dd></dl></details></div>
+<a href="area-coverage.csv" download="area-coverage.csv" aria-label="Download Study counts and postcode coverage by map area (CSV)">CSV ↓</a>
+<details><summary>Key fields and checksum<span> for Study counts and postcode coverage by map area</span></summary><dl><dt>map_area</dt><dd>Approximate grouping of localities in the dated map.</dd><dt>location_rows</dt><dd>All location entries in this area, including repeats.</dd><dt>rows_without_postcode</dt><dd>Entries with missing or uncertain postcodes.</dd><dt>distinct_studies</dt><dd>Unique IDs in this area across all statuses.</dd><dt>studies_without_postcode</dt><dd>IDs with no postcode anywhere in this area. Do not sum across areas.</dd><dt>studies_with_multiple_entries</dt><dd>Distinct IDs with at least two location rows in this area.</dd><dt>counting_method</dt><dd>How to count repeated study IDs within an area.</dd><dt>source</dt><dd>Map file with registry links.</dd><dt>method</dt><dd>Area comparison and counting steps.</dd><dt>SHA-256</dt><dd><code>823415266927bfdf05370085cda6d5a3d22dbcc6412bbe26e131ecefe46cffd4</code></dd></dl></details></div>
 <h3>Research and travel resources</h3>
 <div class="library-item" id="data-library-research-csv"><div><strong>Research papers</strong>
 <code class="download-name">research.csv</code>
