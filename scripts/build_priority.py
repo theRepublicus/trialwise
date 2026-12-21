@@ -50,6 +50,8 @@ def marker(m, slug):
     if m['name'] == 'KRAS G12D' and m['url'] == 'https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25142&isClinicalTrial=True':
         example = '<p><a href="../australian-clinical-trials-report/#marker-nct07659795">What to ask about testing and tissue for VS-7375</a></p>'
     after_source = ''
+    if slug == 'stomach-cancer' and m['name'] == 'HER2':
+        after_source = '<p><a href="../australian-clinical-trials-report/#marker-nct06731478">Could the study lab use a stored sample for HER2 testing?</a></p>'
     if slug == 'breast-cancer' and m['name'] == 'HER2':
         after_source = '<p><a href="../australian-clinical-trials-report/#marker-nct07413939">Which report should I ask about for a breast cancer study that checks HER2?</a></p>'
     if slug == 'bowel-cancer' and m['name'] == 'BRAF V600E':

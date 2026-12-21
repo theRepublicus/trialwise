@@ -15,7 +15,7 @@ test('Marker evidence stays separate from summary filters and opens from a keybo
   await p.press('#markers a','Enter')
   await p.waitForSelector('#marker-evidence[open]')
   assert.equal(await p.locator('#choices article').count(),2)
-  assert.equal(await p.locator('#marker-evidence article').count(),6)
+  assert.equal(await p.locator('#marker-evidence article').count(),7)
   assert.match(await p.innerText('#marker-nct07413939'),/HER2 appears under Key inclusion criteria/)
   assert.match(await p.innerText('#marker-nct07135882'),/EGFR and ALK appear under Key exclusion criteria/)
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
@@ -82,7 +82,7 @@ test('MSI-high and dMMR each lead to one ROSETTA record with the registry wordin
    await link.press('Enter')
    await card.waitFor()
    assert.match(await card.innerText(),/no known dMMR or MSI-high \(MSI-H\)/)
-   assert.equal(await p.locator('#marker-evidence article').count(),6)
+   assert.equal(await p.locator('#marker-evidence article').count(),7)
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
    await p.press('#marker-evidence summary','Enter')
   }
@@ -185,12 +185,16 @@ test('HER2 and BRAF V600E return to the same filtered study without mixing cance
   p.on('request',r=>requests.push(r.url()))
   await p.press('#markers summary','Enter')
   for(const [term,id,count,question] of [
+   ['HER2','NCT06731478',2,'Could the study lab use tissue from my earlier biopsy or surgery? Who would arrange to send it?'],
    ['HER2','NCT07413939',2,'Which report would you need to check HER2 status?'],
    ['BRAF V600E','NCT07221357',1,'Which local test report would you need to check this rule?']
   ]){
    await p.selectOption('#marker',term)
    const hash='#marker-'+id.toLowerCase()
-   const link=p.locator('#choices a[href^="#marker-"]')
+   const links=p.locator('#choices a[href^="#marker-"]')
+   assert.equal(await links.count(),count)
+   const result=p.locator('#choices article').filter({has:p.locator('button[data-study="'+id+'"]')})
+   const link=result.locator('a[href^="#marker-"]')
    const card=p.locator(hash)
    assert.equal(await p.locator('#choices article').count(),count)
    assert.equal(await link.count(),1)
@@ -200,11 +204,17 @@ test('HER2 and BRAF V600E return to the same filtered study without mixing cance
    await link.press('Enter')
    await card.waitFor()
    assert.ok((await card.innerText()).includes(question))
-   assert.equal(await p.locator('.back-to-result').count(),1)
+   assert.equal(await p.locator('.back-to-result').count(),count)
+   if(term==='HER2'){
+    const cancer=id==='NCT06731478'?'stomach cancer':'breast cancer'
+    assert.equal(await card.locator('.back-to-result').innerText(),'Back to HER2 result · '+cancer)
+    assert.ok((await card.locator('a').first().getAttribute('href')).includes(cancer.replace(' ','-')+'-clinical-trials/#marker-her2'))
+   }
    await card.getByRole('button',{name:'Back to '+term+' result'}).press('Enter')
    assert.ok(await link.evaluate(a=>a===document.activeElement))
    assert.equal(await p.inputValue('#marker'),term)
    assert.equal(await select.getAttribute('aria-pressed'),'true')
+   if(id==='NCT06731478')await select.press('Enter')
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
    await p.press('#marker-evidence summary','Enter')
   }

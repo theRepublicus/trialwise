@@ -16,8 +16,8 @@ class MarkerEvidence(unittest.TestCase):
         studies = {s['id']: s for s in json.loads((SITE / 'study-index.json').read_text())['studies']}
         with (SITE / report / 'marker-evidence.csv').open(newline='') as f:
             rows = list(csv.DictReader(f))
-        self.assertEqual(len({r['study_id'] for r in rows}), 6)
-        self.assertIn('Nine term references across six public finder studies', source)
+        self.assertEqual(len({r['study_id'] for r in rows}), 7)
+        self.assertIn('Ten term references across seven public finder studies', source)
         pair = [r for r in rows if r['term'] in ('MSI-high', 'dMMR')]
         self.assertEqual({r['study_id'] for r in pair}, {'NCT07221357'})
         self.assertEqual({r['term_guide'] for r in pair}, {ROOT + report + '#msi-mmr'})
@@ -30,6 +30,7 @@ class MarkerEvidence(unittest.TestCase):
             ('NCT07221357', 'dMMR'): ('24365', 'Key inclusion criteria'),
             ('NCT07221357', 'BRAF V600E'): ('24365', 'Key inclusion criteria'),
             ('NCT07070232', 'BRAF'): ('24418', 'Key inclusion criteria'),
+            ('NCT06731478', 'HER2'): ('24067', 'Key inclusion criteria'),
             ('NCT07413939', 'HER2'): ('25020', 'Key inclusion criteria'),
             ('NCT07135882', 'EGFR'): ('25153', 'Key exclusion criteria'),
             ('NCT07135882', 'ALK'): ('25153', 'Key exclusion criteria'),
@@ -58,6 +59,11 @@ class MarkerEvidence(unittest.TestCase):
                 self.assertIn('no known dMMR or MSI-high (MSI-H)', r['reading_context'])
                 self.assertEqual(r['sample_date'], '2026-12-20')
                 self.assertIn(r['term_guide'], (SITE / 'llms.txt').read_text())
+            elif study['id'] == 'NCT06731478':
+                self.assertEqual(r['sample_date'], '2026-12-22')
+                self.assertIn(r['reading_context'], card)
+                self.assertIn('item 4', card)
+                self.assertIn('new and stored samples', r['reading_context'])
             elif term == 'IDH-mutant':
                 self.assertEqual(r['sample_date'], '2026-12-21')
                 self.assertIn(r['reading_context'], card)
@@ -96,7 +102,7 @@ class MarkerEvidence(unittest.TestCase):
         pages = json.loads((SITE / 'cancer-research.json').read_text())['pages']
         with (SITE / 'australian-clinical-trials-report/marker-evidence.csv').open(newline='') as f:
             examples = [r for r in csv.DictReader(f) if r['term'] in ('HER2', 'BRAF V600E')]
-        self.assertEqual(len(examples), 2)
+        self.assertEqual(len(examples), 3)
         for row in examples:
             guide = urlsplit(row['term_guide'])
             href = '../' + row['example_url'].removeprefix(ROOT)

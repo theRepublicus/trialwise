@@ -55,6 +55,8 @@
    let label
    if(r.id==='NCT07221357'&&['MSI-high','dMMR','BRAF V600E'].includes(term)){
      label='What “no known” means in this study’s '+term+' rule'
+   }else if(r.id==='NCT06731478'&&term==='HER2'){
+     label='Could the study lab use a stored sample for HER2 testing?'
    }else if(r.id==='NCT07413939'&&term==='HER2'){
      label='Which report should I ask about for this HER2 study?'
    }else if(r.id==='NCT07659795'&&term==='KRAS G12D'){
@@ -69,6 +71,7 @@
    link.href='#'+example.id
    const back=add(example,'button','Back to '+term+' result')
    back.type='button'
+   if(term==='HER2')back.textContent+=' · '+r.cancer.toLowerCase()
    back.className='back-to-result'
    back.onclick=()=>{
      link.focus({preventScroll:true})
