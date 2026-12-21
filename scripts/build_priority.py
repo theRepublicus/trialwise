@@ -58,7 +58,26 @@ AGILE_FULL_TEXT = "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/"
 ABC_PRIMARY = "https://pubmed.ncbi.nlm.nih.gov/29602646/"
 ABC_FOLLOWUP = "https://pubmed.ncbi.nlm.nih.gov/39978375/"
 
+NADINA = "https://pubmed.ncbi.nlm.nih.gov/38828984/"
+NADINA_PAPER = "https://www.nejm.org/doi/10.1056/NEJMoa2402604"
+NADINA_RECORD = "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=19797&isClinicalTrial=True"
+
 def paper_context(url):
+    if url == NADINA:
+        return f"""<details class="paper-context">
+<summary>What do 84% and 57% mean?</summary>
+<p id="nadina-outcome">The <a href="{NADINA_PAPER}" rel="external noreferrer">2024 paper</a> estimated how many people reached 12 months without a specific event. Researchers called this “event-free survival”. They started counting when people were assigned to a group.</p>
+<p><strong>What counted as an event?</strong></p>
+<ul>
+<li>The melanoma grew or spread before surgery so it could no longer be removed.</li>
+<li>The melanoma came back.</li>
+<li>The person died from melanoma or its treatment.</li>
+</ul>
+<p>For example, imagine someone whose melanoma came back at six months and who was alive at 12 months. Their event-free time ended at six months. For overall survival, they still counted as alive at 12 months.</p>
+<p><strong>Why an estimate?</strong> Follow-up times varied. The median was 9.9 months when the researchers reported these results. Some people had less than a year of follow-up.</p>
+<p>The <a href="{h(NADINA_RECORD)}" rel="external noreferrer">trial record (NCT04949113)</a> also lists a separate new melanoma as an event. The figures here use the published paper’s definition.</p>
+<p><strong>Ask your care team</strong><br>“What do we know about how long people lived, and how long were they followed?”</p>
+</details>"""
     if url == ABC_FOLLOWUP:
         return f"""<details class="paper-context">
 <summary>What do the two ABC reports measure?</summary>
@@ -85,6 +104,8 @@ def paper_context(url):
 
 def paper_schema(url, paper):
     article={'@type':'ScholarlyArticle','@id':url+'#paper-'+anchor(paper['name']),'name':paper['name'],'url':paper['url'],'description':paper['result']}
+    if paper['url'] == NADINA:
+        article['sameAs'] = NADINA_PAPER
     if paper['url'] == ABC_FOLLOWUP:
         article['citation'] = ABC_PRIMARY
     if paper['url'] == AGILE_FOLLOWUP:

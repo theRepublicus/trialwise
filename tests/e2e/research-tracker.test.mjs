@@ -148,7 +148,7 @@ test("ABC separates tumour response from survival without counting a second stud
     assert.equal(await item.locator("a[rel=noreferrer]").getAttribute("href"), followup);
     await item.locator('a[href$="#abc-reports"]').press("Enter");
     await p.waitForSelector(".paper-context[open] #abc-reports");
-    const note = p.locator(".paper-context");
+    const note = p.locator(".paper-context:has(#abc-reports)");
     assert.match(await note.innerText(), /NCT02374242/);
     assert.match(await note.locator("li").first().innerText(), /16 of 35.*5 of 25/);
     assert.match(await note.locator("li").last().innerText(), /alive at seven years.*48%.*26%/);
@@ -219,6 +219,40 @@ test("Optional new tabs keep the selected papers, sort and open years in place",
     await p.selectOption("#paper-order", "issue");
     assert.deepEqual(await attrs(), initial);
     assert.deepEqual(requests, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});
+
+test("Melanoma timeline links the 12-month estimate to its definition and sources", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry: "cancer-clinical-trials/", hash: "#research-tracker",
+      signedIn: false, viewport: {width: 320, height: 780}});
+    await p.selectOption("#paper-filter", "Melanoma");
+    await p.selectOption("#paper-order", "online");
+    const item = p.locator("#paper-years li:visible").filter({hasText: "NADINA"});
+    const pubmed = "https://pubmed.ncbi.nlm.nih.gov/38828984/";
+    const journal = "https://www.nejm.org/doi/10.1056/NEJMoa2402604";
+    const registry = "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=19797&isClinicalTrial=True";
+    assert.equal(await item.locator("a[rel=noreferrer]").getAttribute("href"), pubmed);
+    await item.locator('a[href$="#nadina-outcome"]').press("Enter");
+    await p.waitForSelector(".paper-context[open] #nadina-outcome");
+    const note = p.locator(".paper-context:has(#nadina-outcome)");
+    assert.equal(await note.locator("li").count(), 3);
+    assert.match(await note.innerText(), /12 months.*event-free survival/s);
+    assert.match(await note.innerText(), /overall survival.*9.9 months/s);
+    assert.deepEqual(await note.locator("a").evaluateAll(nodes => nodes.map(a => a.href)), [journal, registry]);
+    const articles = await p.locator('script[type="application/ld+json"]').first().evaluate(
+      el => JSON.parse(el.textContent).mentions);
+    assert.equal(articles.find(a => a.url === pubmed).sameAs, journal);
+    assert.ok(await p.locator("#abc-reports").isHidden());
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await note.locator("summary").press("Space");
+    assert.ok(await p.locator("#nadina-outcome").isHidden());
+    assert.deepEqual(p.reg.external, []);
     assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
     assert.deepEqual(p.errors, []);
   } finally {
