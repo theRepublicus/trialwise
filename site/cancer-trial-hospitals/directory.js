@@ -38,7 +38,20 @@
     return {section, rows, more};
   });
   const codes = new Set(groups.map(group => group.section.id));
+  // Keep a listing outside the search separate from the counted results.
+  // Move the original article so its checkbox, source and ID stay unique.
+  let preview = null;
+  function closePreview() {
+    if (!preview) return;
+    const {row, placeholder, box} = preview;
+    row.a.hidden = true;
+    placeholder.replaceWith(row.a);
+    box.remove();
+    preview = null;
+  }
+
   function filter(compact = false) {
+    closePreview();
     const terms = normalise(q.value).split(/\s+/).filter(Boolean);
     let n = 0;
     for (const {section, rows, more} of groups) {
@@ -117,15 +130,39 @@
     back.hidden = true;
   }
   panel.addEventListener('toggle', () => {
-    if (!panel.open) forgetOrigin();
+    if (panel.open) closePreview();
+    else forgetOrigin();
   });
   q.addEventListener('input', forgetOrigin);
-  back.onclick = () => {
-    const target = origin.check;
-    panel.open = false;
+  function focusOn(target) {
     target.focus({preventScroll: true});
     target.scrollIntoView({block: 'center'});
-  };
+  }
+
+  function showListing(row) {
+    panel.open = false;
+    closePreview();
+    if (row.a.hidden && !q.value.trim()) {
+      row.a.closest('section').querySelector('.more-locations').click();
+    }
+    if (row.a.hidden) {
+      const placeholder = document.createComment('listing');
+      const box = document.createElement('aside');
+      const heading = document.createElement('h2');
+      heading.textContent = row.state + ' · Outside your current search';
+      heading.tabIndex = -1;
+      row.a.replaceWith(placeholder);
+      row.a.hidden = false;
+      box.className = 'appointment-preview';
+      box.append(heading, row.a);
+      panel.after(box);
+      preview = {row, placeholder, box};
+      focusOn(heading);
+    } else {
+      focusOn(row.check);
+    }
+  }
+  back.onclick = () => showListing(origin);
 
   function addListShortcut(row) {
     const button = document.createElement('button');
@@ -133,6 +170,13 @@
     button.className = 'appointment-view';
     button.setAttribute('aria-controls', panel.id);
     button.onclick = () => {
+      if (preview?.row === row) {
+        closePreview();
+        forgetOrigin();
+        panel.open = true;
+        focusOn(row.show);
+        return;
+      }
       origin = row;
       back.hidden = false;
       panel.open = true;
@@ -175,6 +219,7 @@
     for (const row of all) {
       if (!row.check.checked) {
         row.hospital = '';
+        row.show = null;
         row.shortcut?.remove();
         row.shortcut = null;
       }
@@ -214,6 +259,14 @@
         notes.append(line);
       }
       item.append(notes);
+      const show = document.createElement('button');
+      show.type = 'button';
+      show.className = 'appointment-show';
+      show.textContent = 'Show listing';
+      show.setAttribute('aria-label', 'Show listing for ' + trial + ' in ' + row.state);
+      show.setAttribute('aria-controls', row.a.id);
+      show.onclick = () => showListing(row);
+      row.show = show;
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'remove-appointment';
@@ -223,15 +276,24 @@
         const index = Array.from(list.children).indexOf(item);
         row.check.checked = false;
         refreshList();
-        (list.children[Math.min(index, list.children.length - 1)]?.querySelector('button') || panel.querySelector('summary')).focus();
+        (list.children[Math.min(index, list.children.length - 1)]?.querySelector('.remove-appointment') || panel.querySelector('summary')).focus();
       };
-      item.append(remove);
+      const actions = document.createElement('div');
+      actions.className = 'appointment-actions';
+      actions.append(show, remove);
+      item.append(actions);
       list.append(item);
     }
   }
   for (const row of all) {
     row.check.checked = false;
-    row.check.onchange = refreshList;
+    row.check.onchange = () => {
+      if (preview?.row === row && !row.check.checked) {
+        closePreview();
+        focusOn(summary);
+      }
+      refreshList();
+    };
     row.check.closest('label').hidden = false;
   }
   by('clear-appointment').onclick = () => {

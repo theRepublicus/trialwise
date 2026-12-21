@@ -82,7 +82,7 @@ test("Public appointment list is temporary, state-specific and printable on mobi
     await p.evaluate(() => dispatchEvent(new Event("afterprint")));
     // Removing a filtered-out row updates its original checkbox and retains
     // keyboard focus in the list, even though the directory is filtered.
-    await items.first().locator("button").focus();
+    await items.first().locator(".remove-appointment").focus();
     await p.keyboard.press("Enter");
     assert.equal(await p.locator("#appointment-count").textContent(), "1");
     assert.equal(await p.locator("#" + new URL(choices[0].link).hash.slice(1) + " input").isChecked(), false);
@@ -392,6 +392,73 @@ test("View the appointment list and return to the same filtered listing by keybo
     assert.ok(await back.isHidden());
     await p.click("#clear-appointment");
     assert.equal(await p.locator(".appointment-view").count(), 0);
+    assert.equal(p.url(), url);
+    assert.deepEqual(requests, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});
+
+test("Reopen a selected listing without changing the search, source or hospital choice", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry:"cancer-trial-hospitals/", hash:"", signedIn:false,
+      viewport:{width:320,height:780}});
+    const url = p.url(), requests = [];
+    p.on("request", r => requests.push(r.url()));
+    const row = p.locator("#nsw-nct07070232");
+    const source = await row.locator("small a").getAttribute("href");
+    const panel = p.locator("#appointment-list");
+    const show = panel.getByRole("button", {name:"Show listing for NCT07070232 in NSW"});
+    const results = () => p.locator("section article:visible").evaluateAll(rows => rows.map(r => r.id));
+    await p.fill("#find", "NSW Blacktown");
+    await row.locator("input").press("Space");
+    await row.locator(".appointment-view").press("Enter");
+    const hospital = panel.locator("select");
+    await hospital.press("End");
+    const choice = await hospital.inputValue();
+    assert.match(choice, /Vincent/);
+    for (const query of ["VIC", "Liverpool", "unknown hospital"]) {
+      await p.fill("#find", query);
+      const matches = await results(), count = await p.innerText("#count");
+      assert.ok(await row.isHidden());
+      assert.ok((await show.boundingBox()).height >= 44);
+      await show.press("Enter");
+      assert.match(await p.innerText(".appointment-preview h2:focus"), /NSW.*Outside/);
+      assert.ok(await row.locator("input").isChecked());
+      assert.equal(await row.locator("small a").getAttribute("href"), source);
+      assert.deepEqual(await results(), matches);
+      assert.equal(await p.innerText("#count"), count);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      await p.emulateMedia({media:"print"});
+      assert.ok(await row.isHidden());
+      await p.emulateMedia({media:"screen"});
+      // Guide, campus, source, checkbox, then the return shortcut.
+      for (let i = 0; i < 5; i++) await p.keyboard.press("Tab");
+      assert.ok(await row.locator(".appointment-view:focus").isVisible());
+      await p.keyboard.press("Enter");
+      assert.ok(await show.evaluate(el => el === document.activeElement));
+      assert.ok(await p.locator("#nsw #nsw-nct07070232").isHidden());
+      assert.equal(await hospital.inputValue(), choice);
+      assert.equal(await p.inputValue("#find"), query);
+    }
+    await show.press("Enter");
+    await p.fill("#find", "");
+    assert.equal(await p.locator(".appointment-preview").count(), 0);
+    assert.ok(await row.isHidden());
+    await panel.locator("summary").press("Enter");
+    await show.press("Enter");
+    assert.ok(await row.locator("input:focus").isVisible());
+    assert.ok(await p.locator("#nsw .more-locations").isHidden());
+    await p.fill("#find", "VIC");
+    await panel.locator("summary").press("Enter");
+    await show.press("Enter");
+    await row.locator("input").press("Space");
+    assert.ok(await panel.locator("summary:focus").isVisible());
+    assert.equal(await p.innerText("#appointment-count"), "0");
+    assert.equal(await p.locator(".appointment-preview").count(), 0);
     assert.equal(p.url(), url);
     assert.deepEqual(requests, []);
     assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
