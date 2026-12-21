@@ -291,7 +291,12 @@
 .state-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .state-fields .state-type{grid-column:1/-1}
 @media(min-width:760px){.state-fields{grid-template-columns:1fr 1fr 1.5fr}.state-fields .state-type{grid-column:auto}}
-#state-total{font-weight:600;margin-bottom:0}
+#state-total{font-weight:600;margin-bottom:0;scroll-margin-top:120px}
+#state-total:focus-visible{outline:3px solid #b94819;outline-offset:3px}
+.state-options{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.state-options p{width:100%;margin:0}
+.state-undo{margin:12px 0}
+#state-groups button{min-height:44px;max-width:100%}
 #state-groups details{padding:0}
 #state-groups summary{padding:14px 0;color:#155c52}
 #state-groups dl{margin:0}

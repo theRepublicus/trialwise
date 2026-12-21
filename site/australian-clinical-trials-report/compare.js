@@ -185,9 +185,39 @@
        }
      }
    }
-   function update(){
+   const total=get('state-total')
+   total.tabIndex=-1
+   function changeSecond(code,previous){
+     second.value=code
+     update(previous)
+     total.focus()
+   }
+   function offerLocations(items,a,b){
+     // Count each study once per location, even when several hospitals are listed.
+     const counts=new Map()
+     for(const r of items){
+       for(const code of new Set(r.sites.map(site=>site.state))){
+         if(code!==a && code!==b)counts.set(code,(counts.get(code)||0)+1)
+       }
+     }
+     if(!counts.size)return
+     const choices=add(groups,'div','')
+     choices.className='state-options'
+     choices.setAttribute('role','group')
+     const label=add(choices,'p','Keep '+a+' and replace '+b+' with one of these locations.')
+     label.id='state-options-label'
+     choices.setAttribute('aria-labelledby',label.id)
+     for(const option of second.options){
+       const code=option.value, count=counts.get(code)
+       if(!count)continue
+       const button=add(choices,'button',code+' · '+count+(count===1?' study':' studies'))
+       button.type='button'
+       button.setAttribute('aria-label',button.textContent+' · Replace '+b+' and keep '+a)
+       button.onclick=()=>changeSecond(code,b)
+     }
+   }
+   function update(previous){
      const a=first.value, b=second.value, type=cancer.value
-     const total=get('state-total')
      groups.replaceChildren()
      download.hidden=true
      download.onclick=null
@@ -206,6 +236,14 @@
      }
      const count=rows.length-1
      const prefix=type?type+' · ':''
+     if(previous){
+       const undo=add(groups,'button','Undo · Back to '+a+' and '+previous)
+       undo.type='button'
+       undo.className='state-undo'
+       undo.onclick=()=>changeSecond(previous)
+     }else if(!buckets[0].length && !buckets[2].length){
+       offerLocations(selectedStudies,a,b)
+     }
      if(!count){
        total.textContent=prefix+'No studies listed in '+a+' or '+b+' in this selection.'
        // Other states are suggestions only. Keep them out of the comparison and CSV.
@@ -240,7 +278,7 @@
        setTimeout(()=>URL.revokeObjectURL(link.href),1000)
      }
    }
-   first.onchange=second.onchange=cancer.onchange=update
+   first.onchange=second.onchange=cancer.onchange=()=>update()
    update()
    get('state-example').hidden=true
    get('state-tool').hidden=false
