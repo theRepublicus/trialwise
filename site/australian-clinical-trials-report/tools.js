@@ -29,10 +29,11 @@ const studyTools=(()=>{
  }
  home.onchange=showScheme
  function openTravelLink(){
-   if(location.hash!=='#nsw-trial-travel') return
-   home.value=[...home.options].find(option=>option.text==='NSW').value
+   const item=document.getElementById(location.hash.slice(1))
+   if(!item?.matches('#travel-help [data-home]')) return
+   home.value=[...home.options].find(option=>option.text===item.dataset.home).value
    showScheme()
-   $('nsw-trial-travel').scrollIntoView()
+   item.scrollIntoView()
  }
  showScheme()
  addEventListener('hashchange',openTravelLink)

@@ -26,7 +26,7 @@ test('Travel plan keeps home, costs and print selection local and independent of
     await p.keyboard.press('Tab')
     assert.ok(await help.locator('a[href$="/contact-details"]').evaluate(el=>el===document.activeElement))
    }else assert.doesNotMatch(await p.innerText('#scheme'),/excludes clinical trial participation/)
-   const number={SA:'131450',WA:'131450',NT:'0889998506'}[code]
+   const number={VIC:'1300737073',SA:'131450',WA:'131450',NT:'0889998506'}[code]
    const calls=p.locator('#travel-help a[href^="tel:"]:visible')
    assert.equal(await calls.count(),number?1:0)
    if(number){
@@ -41,7 +41,7 @@ test('Travel plan keeps home, costs and print selection local and independent of
     }
     assert.ok(await calls.evaluate(el=>el===document.activeElement && el.offsetHeight>=44))
     await p.keyboard.press('Tab')
-    assert.ok(await help.locator('.language-help a[href^="https:"]').evaluate(el=>el===document.activeElement))
+    assert.ok(await help.locator(code==='VIC'?'.vic-forms > a':'.language-help a[href^="https:"]').evaluate(el=>el===document.activeElement))
    }
    assert.ok(('.'+new URL(await help.locator(':scope > a').getAttribute('href')).hostname).endsWith('.'+code.toLowerCase()+'.gov.au'))
    const source=p.locator('.travel a').nth(i)
@@ -90,7 +90,7 @@ test('Travel plan keeps home, costs and print selection local and independent of
   assert.equal(await p.locator('.travel a:visible').count(),8)
   await p.press('#travel-help summary','Enter')
   assert.equal(await p.locator('#travel-help li:visible').count(),8)
-  assert.equal(await p.locator('#travel-help a[href^="tel:"]:visible').count(),3)
+  assert.equal(await p.locator('#travel-help a[href^="tel:"]:visible').count(),4)
   assert.ok(await p.isHidden('#print-trip'))
  }finally{await browser.close()}
 })
@@ -121,6 +121,30 @@ test('NSW trial travel citation opens the claim checks and prints only the selec
   assert.ok(await nsw.isHidden())
   assert.match(await p.innerText('#scheme'),/excludes clinical trial participation/)
   assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})
+
+test('Victorian travel citation separates sponsorship and other help from NSW rules',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry,hash:'#vic-trial-travel',signedIn:false,viewport:{width:320,height:740}})
+  await p.waitForSelector('#chooser')
+  const vic=p.locator('#vic-trial-travel')
+  assert.equal(await p.innerText('#home-state option:checked'),'VIC')
+  assert.match(await p.innerText('#scheme'),/Who sponsors/)
+  assert.match(await vic.innerText(),/excludes commercial trials[\s\S]*no reimbursement[\s\S]*another organisation/)
+  await p.press('#print-trip','Enter')
+  await p.emulateMedia({media:'print'})
+  assert.equal(await p.locator('#travel-help li:visible').count(),1)
+  assert.match(await vic.innerText(),/1300 737 073[\s\S]*Specialist Confirmation Form/)
+  await p.evaluate(()=>dispatchEvent(new Event('afterprint')))
+  await p.emulateMedia({media:'screen'})
+  await p.evaluate(()=>location.hash='nsw-trial-travel')
+  await p.waitForSelector('#nsw-trial-travel')
+  assert.ok(await vic.isHidden())
+  assert.equal(await p.innerText('#home-state option:checked'),'NSW')
   assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}

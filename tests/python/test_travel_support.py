@@ -32,6 +32,20 @@ class TravelSupport(unittest.TestCase):
                 self.assertIn(r['appointment_steps'], help_row)
                 self.assertEqual(r['travel_review'], '2026-12-21')
                 self.assertIn(r['travel_review'], help_row)
+            elif r['home'] == 'VIC':
+                links = [r['trial_rule_url'], 'tel:1300737073', r['trial_form_url'], r['help_url']]
+                self.assertIn('id="vic-trial-travel"', help_row)
+                self.assertTrue(links[0].endswith('vptas-guidelines_0.pdf#page=7'))
+                self.assertTrue(links[2].endswith('vptas-specialist-confirmation-form_0.pdf'))
+                for url in (links[0], links[2]):
+                    self.assertEqual(urlsplit(url).hostname, 'www.betterhealth.vic.gov.au')
+                for phrase in ('excludes commercial trials', 'no reimbursement', 'another organisation', '1300 737 073'):
+                    self.assertIn(phrase, r['limitation'])
+                    self.assertIn(phrase, help_row)
+                self.assertIn('Specialist Confirmation Form', r['appointment_steps'])
+                self.assertEqual(r['travel_review'], '2026-12-22')
+                for field in ('appointment_steps', 'travel_review'):
+                    self.assertIn(r[field], help_row)
             elif r['home'] == 'QLD':
                 links = [r['trial_rule_url'], r['office_url'], r['help_url']]
                 self.assertIn('excludes clinical trial participation', r['first_step'])
