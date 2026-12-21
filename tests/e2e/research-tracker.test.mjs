@@ -166,3 +166,62 @@ test("ABC separates tumour response from survival without counting a second stud
     await browser.close();
   }
 });
+
+test("Optional new tabs keep the selected papers, sort and open years in place", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry: "cancer-clinical-trials/", hash: "#research-tracker",
+      signedIn: false, viewport: {width: 320, height: 780}});
+    const toggle = p.getByRole("checkbox", {name: /Open papers and guides/});
+    const links = p.locator("#paper-years a");
+    const attrs = () => links.evaluateAll(nodes => nodes.map(a => [a.href, a.rel, a.target, a.getAttribute("aria-describedby")]));
+    const initial = await attrs();
+    const url = p.url();
+    const requests = [];
+    p.on("request", req => requests.push(req.url()));
+    assert.ok(!await toggle.isChecked());
+    await p.selectOption("#paper-filter", "Brain cancer");
+    await p.selectOption("#paper-order", "online");
+    await toggle.press("Space");
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    const first = p.locator("#paper-years li").first();
+    const paper = first.locator("a").nth(1);
+    const source = await paper.getAttribute("href");
+    let referrer;
+    await p.context().route(source, route => {
+      referrer = route.request().headers().referer || "";
+      return route.fulfill({contentType: "text/html", body: "<title>Source</title>"});
+    });
+    const years = () => p.locator("#paper-years details[open] summary").allTextContents();
+    const opened = await years();
+    for (const link of [first.locator("a").first(), paper]) {
+      assert.equal(await link.getAttribute("aria-describedby"), "paper-tab-notice");
+      const href = await link.evaluate(a => a.href);
+      const popup = p.waitForEvent("popup");
+      await link.press("Enter");
+      const tab = await popup;
+      await tab.waitForURL(href);
+      if (href !== source) await tab.waitForSelector(":target");
+      assert.ok(await tab.evaluate(() => !window.opener && !document.referrer));
+      await tab.close();
+      assert.equal(p.url(), url);
+      assert.equal(await p.inputValue("#paper-filter"), "Brain cancer");
+      assert.equal(await p.inputValue("#paper-order"), "online");
+      assert.equal(await p.locator("#paper-years li:visible").count(), 2);
+      assert.deepEqual(await years(), opened);
+    }
+    assert.equal(referrer, "");
+    await p.selectOption("#paper-filter", "");
+    assert.ok((await attrs()).every(([, rel, target, desc]) =>
+      target === "_blank" && rel.includes("noreferrer") && rel.includes("noopener") && desc === "paper-tab-notice"));
+    assert.equal(await p.locator("a[download][target]").count(), 0);
+    await toggle.press("Space");
+    await p.selectOption("#paper-order", "issue");
+    assert.deepEqual(await attrs(), initial);
+    assert.deepEqual(requests, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});

@@ -53,3 +53,18 @@
 @media (max-width: 44rem) {
   #paper-controls:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem }
 }
+#paper-controls .paper-tabs {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-basis: 100%;
+  min-height: 44px;
+  cursor: pointer;
+}
+.paper-tabs input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: #743821 }
+.paper-tabs small { display: block }
+#paper-years a[target="_blank"]::after { content: " ↗" / ""; white-space: nowrap }
+@media print {
+  #paper-controls .paper-tabs { display: none }
+  #paper-years a[target="_blank"]::after { content: none }
+}

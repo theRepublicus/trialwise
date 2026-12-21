@@ -36,3 +36,34 @@ filter.addEventListener("change", showPapers);
 order.addEventListener("change", showPapers);
 showPapers();
 controls.hidden = false;
+
+// Keep the original list in this tab without storing a cancer choice or adding it to URLs.
+const tabs = document.createElement("label");
+tabs.className = "paper-tabs";
+tabs.innerHTML = '<input type="checkbox" autocomplete="off"><span>Open papers and guides in a new tab<small>Keep your filtered list open here.</small></span>';
+const toggle = tabs.querySelector("input");
+const notice = document.createElement("span");
+notice.hidden = true;
+notice.id = "paper-tab-notice";
+notice.textContent = "Opens in a new tab";
+controls.append(tabs, notice);
+
+// Include papers currently detached by the filter, as well as their source links.
+const links = papers.flatMap(({item}) => Array.from(item.querySelectorAll("a"), link => ({
+  link, originalRel: link.rel
+})));
+function updateTabs() {
+  for (const {link, originalRel} of links) {
+    if (toggle.checked) {
+      link.target = "_blank";
+      link.relList.add("noopener", "noreferrer");
+      link.setAttribute("aria-describedby", notice.id);
+    } else {
+      link.removeAttribute("target");
+      if (originalRel) link.rel = originalRel;
+      else link.removeAttribute("rel");
+      link.removeAttribute("aria-describedby");
+    }
+  }
+}
+toggle.addEventListener("change", updateTabs);
