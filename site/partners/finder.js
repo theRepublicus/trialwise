@@ -128,13 +128,17 @@ window.onbeforeprint=()=>{
  paper.append(document.querySelector('.questions ul').cloneNode(true))
  for(const t of studies.filter(t=>selected.has(t.id))){
   const entry=node(paper,'article','')
-  node(entry,'h3',t.name+' · '+t.id)
+  node(entry,'h3',window.studyBrief?.title(t)||groups[t.id][1])
+  node(entry,'strong',t.name+' · '+t.id)
   node(entry,'p',t.studyStatus+' · Listing checked '+date(t.listingChecked)+' · Hospital openings and eligibility unconfirmed.')
-  node(entry,'p','Listed sites · '+t.sites.map(s=>s.name+' ('+s.state+')').join(', '))
+  node(entry,'b','Tick the hospitals to ask about')
+  const sites=node(entry,'ul','')
+  t.sites.forEach(site=>node(sites,'li',site.name+' ('+site.state+')'))
+  node(entry,'p','Who should I call?').className='contact-line'
   link(entry,'Study record',records.get(t.id)||t.sourceURL)
   link(entry,'Trialwise summary',t.citationURL)
  }
- if(selected.size)node(paper,'small','Selected studies only. Keep this copy private.')
+ if(selected.size)node(paper,'small','Selected studies only. Study records may list other sites. Keep this copy private.')
 }
 window.onafterprint=()=>el('paper').replaceChildren()
 // Keep the source links and appointment questions usable until search is ready.

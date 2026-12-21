@@ -51,7 +51,15 @@ footer{font-size:14px;gap:0 20px}
 #list .brief-panel h4{margin:16px 0 6px}
 @media print{
  .finder-ready main,.finder-ready header{display:none}
- #paper article{padding:10pt;margin:10pt 0}
+ #paper{font-size:12pt;line-height:1.3}
+ #paper>ul{margin:6pt 0;padding-left:16pt}
+ #paper article{padding:9pt;margin:8pt 0;border-color:#999}
+ #paper article p{margin:5pt 0}
+ #paper article ul{list-style:none;margin:4pt 0;padding:0}
+ #paper article li{padding-left:16pt;position:relative;margin:3pt 0;break-inside:avoid}
+ #paper article li:before{content:"";position:absolute;left:0;top:2pt;border:1pt solid;width:9pt;height:9pt}
+ #paper .contact-line{display:flex;align-items:end;gap:6pt;padding:10pt 0 5pt}
+ #paper .contact-line:after{content:"";flex:1;border-bottom:1px solid #555}
  #paper h3{font-size:14pt}
  #paper a{display:block;margin:0;padding:2pt 0;font-size:10pt}
  #paper a:after{content:" · " attr(href);overflow-wrap:anywhere}
