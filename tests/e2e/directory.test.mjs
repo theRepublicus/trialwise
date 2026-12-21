@@ -334,3 +334,69 @@ test("Mark one hospital per study and state without losing other sources or stor
     assert.deepEqual(p.errors,[]);
   } finally {await browser.close()}
 });
+
+test("View the appointment list and return to the same filtered listing by keyboard", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry:"cancer-trial-hospitals/", hash:"", signedIn:false,
+      viewport:{width:320,height:780}});
+    const url = p.url(), requests = [];
+    p.on("request", r => requests.push(r.url()));
+    const panel = p.locator("#appointment-list");
+    const back = panel.locator(".appointment-back");
+    const last = p.locator("article:visible").last();
+    const original = await last.getAttribute("id");
+    assert.ok(original.startsWith("act-"));
+    const check = last.locator("input");
+    assert.equal(await p.locator(".appointment-view").count(), 0);
+    await check.press("Space");
+    await p.keyboard.press("Tab");
+    assert.equal(await p.locator(".appointment-view:focus").innerText(), "View appointment list (1)");
+    await p.keyboard.press("Enter");
+    assert.ok(await panel.locator("summary:focus").isVisible());
+    await p.keyboard.press("Tab");
+    assert.ok(await back.evaluate(el => el === document.activeElement));
+    for (const button of [back, last.locator(".appointment-view")]) {
+      assert.ok((await button.boundingBox()).height >= 44);
+    }
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await p.keyboard.press("Enter");
+    assert.equal(await p.locator("article:has(input:focus)").getAttribute("id"), original);
+    assert.ok(await check.isChecked());
+    await p.fill("#find", "NSW");
+    const row = p.locator("#nsw-nct07070232");
+    await row.locator("input").check();
+    const view = row.locator(".appointment-view");
+    assert.equal(await view.innerText(), "View appointment list (2)");
+    await view.click();
+    const hospital = panel.locator(".ask-hospital select").first();
+    await hospital.press("End");
+    const choice = await hospital.inputValue();
+    assert.ok(choice);
+    await back.click();
+    assert.equal(await p.inputValue("#find"), "NSW");
+    assert.ok(await row.locator("input:focus").isVisible());
+    await view.press("Enter");
+    assert.equal(await hospital.inputValue(), choice);
+    await p.emulateMedia({media:"print"});
+    assert.ok(await view.isHidden() && await back.isHidden());
+    await p.emulateMedia({media:"screen"});
+    await panel.locator(".remove-appointment").first().click();
+    assert.equal(await view.count(), 0);
+    await back.click();
+    assert.ok(await row.locator("input:focus").isVisible());
+    assert.ok(!await row.locator("input").isChecked());
+    await p.fill("#find","ACT");
+    await p.locator(".appointment-view:visible").click();
+    await p.fill("#find","VIC");
+    assert.ok(await back.isHidden());
+    await p.click("#clear-appointment");
+    assert.equal(await p.locator(".appointment-view").count(), 0);
+    assert.equal(p.url(), url);
+    assert.deepEqual(requests, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});

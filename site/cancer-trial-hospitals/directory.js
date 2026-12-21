@@ -102,6 +102,47 @@
 
   const all = groups.flatMap(group => group.rows);
   const panel = by('appointment-list'), list = by('appointment-rows');
+  // A fragment change would clear the directory search. Move focus in place.
+  const summary = panel.querySelector('summary');
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'appointment-back';
+  back.textContent = 'Back to listing';
+  back.hidden = true;
+  summary.after(back);
+  let origin = null;
+
+  function forgetOrigin() {
+    origin = null;
+    back.hidden = true;
+  }
+  panel.addEventListener('toggle', () => {
+    if (!panel.open) forgetOrigin();
+  });
+  q.addEventListener('input', forgetOrigin);
+  back.onclick = () => {
+    const target = origin.check;
+    panel.open = false;
+    target.focus({preventScroll: true});
+    target.scrollIntoView({block: 'center'});
+  };
+
+  function addListShortcut(row) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'appointment-view';
+    button.setAttribute('aria-controls', panel.id);
+    button.onclick = () => {
+      origin = row;
+      back.hidden = false;
+      panel.open = true;
+      summary.focus({preventScroll: true});
+      summary.scrollIntoView({block: 'start'});
+    };
+    row.a.append(button);
+    return button;
+  }
+
   // Store only the listed name on this study/state row while it is selected.
   // Read the names before adding any source-locality notes to the printed copy.
   function hospitalQuestion(item, row, trial) {
@@ -132,7 +173,11 @@
 
   function refreshList() {
     for (const row of all) {
-      if (!row.check.checked) row.hospital = '';
+      if (!row.check.checked) {
+        row.hospital = '';
+        row.shortcut?.remove();
+        row.shortcut = null;
+      }
     }
     const selected = all.filter(row => row.check.checked);
     by('appointment-count').textContent = selected.length;
@@ -140,6 +185,8 @@
     by('appointment-sheet').hidden = selected.length === 0;
     list.replaceChildren();
     for (const row of selected) {
+      row.shortcut ??= addListShortcut(row);
+      row.shortcut.textContent = 'View appointment list (' + selected.length + ')';
       const item = document.createElement('li');
       const state = document.createElement('strong');
       state.textContent = row.state;

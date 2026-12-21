@@ -171,3 +171,22 @@
   .hospitals .ask-hospital { display: none !important }
   .hospitals #appointment-rows .hospital-question:not(:empty) { background: none; border-color: black }
 }
+
+.hospitals #appointment-list summary { scroll-margin-top: 6rem }
+.hospitals :is(.appointment-view, .appointment-back) {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 9px 14px;
+  font: 600 16px/1.4 TrialwiseInter, Arial, sans-serif;
+  border: 1px solid #74304a;
+  border-radius: 24px;
+  color: #74304a;
+  background: white;
+  white-space: normal;
+  cursor: pointer;
+}
+.hospitals .appointment-back { margin-top: 8px }
+.hospitals .appointment-view { background: #74304a; color: white }
+@media print {
+  .hospitals :is(.appointment-view, .appointment-back) { display: none !important }
+}
