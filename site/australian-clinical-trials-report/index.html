@@ -176,7 +176,7 @@
 <tr><th scope="row">Sunshine Coast</th><td>7</td><td>6</td><td>1</td></tr>
 <tr><th scope="row">Sydney</th><td>46</td><td>22</td><td>12</td></tr>
 </tbody></table>
-<p>These counts include all study statuses. They cover only this sample, separate from the wider finder. They cannot confirm open places. A study can appear in several areas, so adding the study counts can count it twice.</p>
+<p>These counts include all study statuses. They cover only this sample, separate from the wider finder. They cannot confirm open places. See <a href="#area-overlap">how to count a study listed in several areas</a>.</p>
 <p>To check the table, group the <a href="locations.csv" download="report-locations.csv">location rows (CSV)</a> by <code>map_area</code>. Count each <code>study_id</code> once in that area. For the last column, count only IDs with two or more rows there.</p>
 <p><a href="area-coverage.csv" download>Download all 22 areas (CSV)</a> · <a href="https://trialwise.com.au/australian-clinical-trials-report/#area-studies">Cite this table</a></p>
 </details>
@@ -228,6 +228,29 @@
 <section id="areas">
 <h2>Compare two areas</h2>
 <p>See which studies list sites in both areas before planning travel. This separate 19 December 2026 snapshot covers 26 selected studies across all study statuses. Confirm openings directly with the team.</p>
+<!-- area-overlap:start -->
+<details id="area-overlap">
+<summary>Why can the same study appear in several areas?</summary>
+<p>Hospitals in different towns can take part in the same study. In NSW, <strong>9 of 23 studies</strong> listed sites in more than one map area. Adding the six area counts gives 34 because some studies count more than once.</p>
+<p><strong>One study, five locations.</strong> This <a href="../multiple-myeloma-clinical-trials/#actrn12620000291987">multiple myeloma study</a> stopped early. Its <a href="https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=379290" rel="noreferrer">registry record (ACTRN12620000291987)</a> lists two sites in the Sydney area (Concord and Darlinghurst) and one each in Albury, Lismore and Orange. That counts as four areas and one NSW study.</p>
+<p>When comparing sites for a study you’re considering, ask the team “Is the closer hospital taking people in my group? Which visits would I still need to travel for?”</p>
+<table><caption>Studies by state or territory · 19 December 2026 sample · all study statuses</caption>
+<thead><tr><th scope="col">State or territory</th><th scope="col">Studies</th><th scope="col">Studies in 2+ areas</th><th scope="col">Area counts added</th></tr></thead>
+<tbody>
+<tr><th scope="row">ACT</th><td>4</td><td>0</td><td>4</td></tr>
+<tr><th scope="row">NSW</th><td>23</td><td>9</td><td>34</td></tr>
+<tr><th scope="row">NT</th><td>1</td><td>0</td><td>1</td></tr>
+<tr><th scope="row">QLD</th><td>22</td><td>9</td><td>33</td></tr>
+<tr><th scope="row">SA</th><td>14</td><td>0</td><td>14</td></tr>
+<tr><th scope="row">TAS</th><td>6</td><td>1</td><td>7</td></tr>
+<tr><th scope="row">VIC</th><td>22</td><td>8</td><td>33</td></tr>
+<tr><th scope="row">WA</th><td>18</td><td>0</td><td>18</td></tr>
+</tbody></table>
+<p>These figures cover the 26 selected studies in this report, separate from the wider finder. They cannot confirm available places. A study can also appear in several states, so don’t add the state totals.</p>
+<p>To check the counts, group the <a href="locations.csv" download="report-locations.csv">location rows (CSV)</a> by <code>state</code>. Count each <code>study_id</code> once, then count how many IDs appear in two or more different <code>map_area</code> values. For the last column, count each ID once per area.</p>
+<p><a href="postcode-coverage.csv" download>Download state and territory counts (CSV)</a> · <a href="https://trialwise.com.au/australian-clinical-trials-report/#area-overlap">Cite this comparison</a></p>
+</details>
+<!-- area-overlap:end -->
 <div id="area-sheet"></div>
 <div id="area-picker" hidden>
 <div class="area-fields">
@@ -377,11 +400,11 @@ Choose your Hospital and Health Service. Ask the office whether the separate vis
 <div>26 study records</div><small>Snapshot · 19 Dec 2026</small></div>
 <a href="snapshot.json" download="snapshot.json" aria-label="Download Report studies and map data (JSON)">JSON ↓</a>
 <details><summary>Key fields and checksum<span> for Report studies and map data</span></summary><dl><dt>studies</dt><dd>Object keyed by study ID. Each entry includes its registry source.</dd><dt>columns</dt><dd>Field order for each location array.</dd><dt>locations</dt><dd>Each row starts with the study ID. Repeats are expected.</dd><dt>SHA-256</dt><dd><code>4ab1d884adfe3a431ff88d0436feacb99587dd34c70fb66d2d8b638f220a7452</code></dd></dl></details></div>
-<div class="library-item" id="data-library-postcode-coverage-csv"><div><strong>Postcode coverage by state and territory</strong>
+<div class="library-item" id="data-library-postcode-coverage-csv"><div><strong>Postcode coverage and area overlap by state and territory</strong>
 <code class="download-name">postcode-coverage.csv</code>
 <div>8 jurisdictions</div><small>Snapshot · 19 Dec 2026</small></div>
-<a href="postcode-coverage.csv" download="postcode-coverage.csv" aria-label="Download Postcode coverage by state and territory (CSV)">CSV ↓</a>
-<details><summary>Key fields and checksum<span> for Postcode coverage by state and territory</span></summary><dl><dt>location_rows</dt><dd>All location entries in the jurisdiction, including repeats.</dd><dt>rows_without_postcode</dt><dd>Entries with missing or uncertain postcodes.</dd><dt>distinct_studies</dt><dd>Unique study IDs in this jurisdiction across all categories and statuses.</dd><dt>studies_with_postcode</dt><dd>IDs with at least one reported postcode here.</dd><dt>studies_without_postcode</dt><dd>IDs with no reported postcode here. Do not sum across areas.</dd><dt>source</dt><dd>Original map CSV with registry links.</dd><dt>method</dt><dd>Worked NSW example.</dd><dt>SHA-256</dt><dd><code>9524e810c281fc9a37bc89b1981f89722495daeb3d277121d256e4eb0b4dcdca</code></dd></dl></details></div>
+<a href="postcode-coverage.csv" download="postcode-coverage.csv" aria-label="Download Postcode coverage and area overlap by state and territory (CSV)">CSV ↓</a>
+<details><summary>Key fields and checksum<span> for Postcode coverage and area overlap by state and territory</span></summary><dl><dt>location_rows</dt><dd>All location entries in the jurisdiction, including repeats.</dd><dt>rows_without_postcode</dt><dd>Entries with missing or uncertain postcodes.</dd><dt>distinct_studies</dt><dd>Unique study IDs in this jurisdiction across all categories and statuses.</dd><dt>studies_with_postcode</dt><dd>IDs with at least one reported postcode here.</dd><dt>studies_without_postcode</dt><dd>IDs with no reported postcode here. Do not sum across areas.</dd><dt>source</dt><dd>Original map CSV with registry links.</dd><dt>method</dt><dd>Worked NSW example.</dd><dt>study_area_pairs</dt><dd>Sum of distinct study counts across areas in this jurisdiction.</dd><dt>studies_in_multiple_areas</dt><dd>Study IDs in at least two different map areas here.</dd><dt>area_method</dt><dd>How to count studies across areas.</dd><dt>SHA-256</dt><dd><code>3f24842e05ff8ab35450276419ffb944bc1b6236f771ca22fc0affbeefdfdd6a</code></dd></dl></details></div>
 <div class="library-item" id="data-library-area-coverage-csv"><div><strong>Study counts and postcode coverage by map area</strong>
 <code class="download-name">area-coverage.csv</code>
 <div>22 map areas</div><small>Snapshot · 19 Dec 2026</small></div>

@@ -30,12 +30,45 @@ def postcode_counts(site):
     for state in sorted({r['state'] for r in rows}):
         local = [r for r in rows if r['state'] == state]
         coded = [r for r in local if r['reported_postcode'].strip()]
-        ids = {r['study_id'] for r in local}
+        areas = defaultdict(set)
+        for r in local:
+            areas[r['study_id']].add(r['map_area'])
+        ids = set(areas)
         coded_ids = {r['study_id'] for r in coded}
         yield dict(snapshot_date=sample['date'], state=state, location_rows=len(local),
                    rows_without_postcode=len(local)-len(coded), distinct_studies=len(ids),
                    studies_with_postcode=len(coded_ids), studies_without_postcode=len(ids-coded_ids),
-                   source=BASE+REPORT+'locations.csv', method=BASE+REPORT+'#postcode-coverage')
+                   source=BASE+REPORT+'locations.csv', method=BASE+REPORT+'#postcode-coverage',
+                   study_area_pairs=sum(map(len, areas.values())),
+                   studies_in_multiple_areas=sum(len(a) > 1 for a in areas.values()),
+                   area_method=BASE+REPORT+'#area-overlap')
+
+
+def area_overlap(site, counts):
+    """Show the difference between counting distinct studies per state and per area."""
+    sample = json.loads((site / REPORT / 'snapshot.json').read_text())
+    stamp = date.fromisoformat(sample['date']).strftime('%d %B %Y')
+    example = 'ACTRN12620000291987'
+    source = escape(sample['studies'][example]['source'])
+    nsw = next(r for r in counts if r['state'] == 'NSW')
+    rows = [
+        f'<tr><th scope="row">{escape(r["state"])}</th><td>{r["distinct_studies"]}</td>'
+        f'<td>{r["studies_in_multiple_areas"]}</td><td>{r["study_area_pairs"]}</td></tr>'
+        for r in counts]
+    return f"""<details id="area-overlap">
+<summary>Why can the same study appear in several areas?</summary>
+<p>Hospitals in different towns can take part in the same study. In NSW, <strong>{nsw["studies_in_multiple_areas"]} of {nsw["distinct_studies"]} studies</strong> listed sites in more than one map area. Adding the six area counts gives {nsw["study_area_pairs"]} because some studies count more than once.</p>
+<p><strong>One study, five locations.</strong> This <a href="../multiple-myeloma-clinical-trials/#{example.lower()}">multiple myeloma study</a> stopped early. Its <a href="{source}" rel="noreferrer">registry record ({example})</a> lists two sites in the Sydney area (Concord and Darlinghurst) and one each in Albury, Lismore and Orange. That counts as four areas and one NSW study.</p>
+<p>When comparing sites for a study you’re considering, ask the team “Is the closer hospital taking people in my group? Which visits would I still need to travel for?”</p>
+<table><caption>Studies by state or territory · {stamp} sample · all study statuses</caption>
+<thead><tr><th scope="col">State or territory</th><th scope="col">Studies</th><th scope="col">Studies in 2+ areas</th><th scope="col">Area counts added</th></tr></thead>
+<tbody>
+{chr(10).join(rows)}
+</tbody></table>
+<p>These figures cover the {len(sample["studies"])} selected studies in this report, separate from the wider finder. They cannot confirm available places. A study can also appear in several states, so don’t add the state totals.</p>
+<p>To check the counts, group the <a href="locations.csv" download="report-locations.csv">location rows (CSV)</a> by <code>state</code>. Count each <code>study_id</code> once, then count how many IDs appear in two or more different <code>map_area</code> values. For the last column, count each ID once per area.</p>
+<p><a href="postcode-coverage.csv" download>Download state and territory counts (CSV)</a> · <a href="{BASE}{REPORT}#area-overlap">Cite this comparison</a></p>
+</details>"""
 
 
 def coverage_rows(counts):
@@ -113,7 +146,7 @@ def area_coverage(site):
 <tbody>
 {chr(10).join(rows)}
 </tbody></table>
-<p>These counts include all study statuses. They cover only this sample, separate from the wider finder. They cannot confirm open places. A study can appear in several areas, so adding the study counts can count it twice.</p>
+<p>These counts include all study statuses. They cover only this sample, separate from the wider finder. They cannot confirm open places. See <a href="#area-overlap">how to count a study listed in several areas</a>.</p>
 <p>To check the table, group the <a href="locations.csv" download="report-locations.csv">location rows (CSV)</a> by <code>map_area</code>. Count each <code>study_id</code> once in that area. For the last column, count only IDs with two or more rows there.</p>
 <p><a href="area-coverage.csv" download>Download all {len(totals)} areas (CSV)</a> · <a href="{BASE}{REPORT}#area-studies">Cite this table</a></p>
 </details>"""
@@ -350,14 +383,17 @@ def catalogue(site):
             'columns': 'Field order for each location array.',
             'locations': 'Each row starts with the study ID. Repeats are expected.'}, 'object keys')
 
-    add(report, REPORT+'postcode-coverage.csv', 'Postcode coverage by state and territory',
+    add(report, REPORT+'postcode-coverage.csv', 'Postcode coverage and area overlap by state and territory',
         'jurisdictions', None, 'snapshot_date', 'Snapshot', {
             'location_rows': 'All location entries in the jurisdiction, including repeats.',
             'rows_without_postcode': 'Entries with missing or uncertain postcodes.',
             'distinct_studies': 'Unique study IDs in this jurisdiction across all categories and statuses.',
             'studies_with_postcode': 'IDs with at least one reported postcode here.',
             'studies_without_postcode': 'IDs with no reported postcode here. Do not sum across areas.',
-            'source': 'Original map CSV with registry links.', 'method': 'Worked NSW example.'})
+            'source': 'Original map CSV with registry links.', 'method': 'Worked NSW example.',
+            'study_area_pairs': 'Sum of distinct study counts across areas in this jurisdiction.',
+            'studies_in_multiple_areas': 'Study IDs in at least two different map areas here.',
+            'area_method': 'How to count studies across areas.'})
 
     add(report, REPORT+'area-coverage.csv', 'Study counts and postcode coverage by map area',
         'map areas', None, 'snapshot_date', 'Snapshot', {
@@ -525,6 +561,9 @@ def build_library(site):
     before = head+'<!-- gaps:start -->\n'+section+'\n<!-- gaps:end -->'+tail.split('<!-- gaps:end -->')[1]
     head, tail = before.split('<!-- area-studies:start -->')
     before = head+'<!-- area-studies:start -->\n'+comparison+'\n<!-- area-studies:end -->'+tail.split('<!-- area-studies:end -->')[1]
+    head, tail = before.split('<!-- area-overlap:start -->')
+    before = (head+'<!-- area-overlap:start -->\n'+area_overlap(site, counts)+
+              '\n<!-- area-overlap:end -->'+tail.split('<!-- area-overlap:end -->')[1])
     intro, table = before.split('<!-- counts:start -->')
     _, rest = table.split('<!-- counts:end -->')
     before = intro+'<!-- counts:start -->\n'+coverage_rows(counts)+'\n<!-- counts:end -->'+rest

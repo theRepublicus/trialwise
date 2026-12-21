@@ -364,7 +364,7 @@ layout();pipeline()
   function reveal(hash) {
     const target = document.getElementById(hash.slice(1))
     if (!target) return
-    const examples = target.closest('#marker-evidence, #area-gaps, #area-studies, #hospital-names, #unnamed-sites')
+    const examples = target.closest('#marker-evidence, #area-gaps, #area-overlap, #area-studies, #hospital-names, #unnamed-sites')
     if (examples) examples.open = true
     for (const [section, panel] of panels) {
       if (section.contains(target)) panel.open = true
@@ -378,7 +378,7 @@ layout();pipeline()
   })
   const reopen = new Set()
   addEventListener('beforeprint', () => {
-    for (const panel of [...panels.values(), ...document.querySelectorAll("#travel-directory, #travel-help[data-selected], #area-gaps, #area-studies, #hospital-names, #unnamed-sites")]) {
+    for (const panel of [...panels.values(), ...document.querySelectorAll("#travel-directory, #travel-help[data-selected], #area-gaps, #area-overlap, #area-studies, #hospital-names, #unnamed-sites")]) {
       if (!panel.open) reopen.add(panel)
       panel.open = true
     }

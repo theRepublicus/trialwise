@@ -330,3 +330,24 @@ test('A repeated study ID opens its four local entries from the dated area table
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('State overlap opens by citation and keyboard without changing comparison choices',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#area-overlap',signedIn:false,viewport:{width:320,height:780}})
+  await p.waitForSelector('#area-overlap[open] table')
+  assert.equal(await p.locator('#area-overlap tbody tr').count(),8)
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  await p.selectOption('#area-one','Sydney')
+  await p.selectOption('#area-two','Orange')
+  await p.press('#area-overlap summary','Space')
+  assert.ok(await p.isHidden('#area-overlap table'))
+  await p.press('#area-overlap summary','Enter')
+  assert.deepEqual(await p.locator('#area-overlap tr').filter({hasText:'NSW'}).locator('th,td').allTextContents(),['NSW','23','9','34'])
+  assert.equal(await p.inputValue('#area-one'),'Sydney')
+  assert.equal(await p.inputValue('#area-two'),'Orange')
+  assert.deepEqual(requests,[])
+ }finally{await browser.close()}
+})

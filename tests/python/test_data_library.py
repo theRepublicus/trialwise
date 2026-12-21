@@ -121,6 +121,32 @@ class DataLibrary(unittest.TestCase):
             self.assertIn(escape(r[5]) + ' · ' + escape(r[3]), section)
         self.assertIn(escape(snapshot['studies']['NCT07221357']['source']), section)
 
+    def test_state_overlap_counts_different_areas_once_per_study(self):
+        sample = json.loads((self.folder / 'snapshot.json').read_text())
+        section = (self.folder / 'index.html').read_text().split('id="area-overlap">')[1].split('</details>')[0]
+        with (self.folder / 'postcode-coverage.csv').open(newline='', encoding='utf-8') as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual([r['state'] for r in rows], sorted({r[1] for r in sample['locations']}))
+        for row in rows:
+            state = row['state']
+            pairs = {(r[0], r[2]) for r in sample['locations'] if r[1] == state}
+            ids = {i for i, area in pairs}
+            repeated = sum(sum(i == study for i, area in pairs) > 1 for study in ids)
+            self.assertEqual(int(row['study_area_pairs']), len(pairs))
+            self.assertEqual(int(row['studies_in_multiple_areas']), repeated)
+            self.assertEqual(row['area_method'], ROOT + REPORT + '#area-overlap')
+            self.assertIn(f'<th scope="row">{state}</th><td>{len(ids)}</td>'
+                          f'<td>{repeated}</td><td>{len(pairs)}</td>', section)
+        example = 'ACTRN12620000291987'
+        sites = [r for r in sample['locations'] if r[0] == example and r[1] == 'NSW']
+        self.assertEqual(len({r[2] for r in sample['locations'] if r[1] == 'NSW'}), 6)
+        self.assertCountEqual([r[2] for r in sites], ['Sydney', 'Sydney', 'Albury', 'Lismore', 'Orange'])
+        for r in sites:
+            self.assertIn(r[3], section)
+        self.assertIn(sample['studies'][example]['source'], section)
+        self.assertIn('stopped early', section)
+        self.assertIn('19 December 2026', section)
+
     def test_offline_checksums_use_unambiguous_download_names(self):
         lines = (self.folder / 'SHA256SUMS.txt').read_bytes().decode('ascii').splitlines()
         self.assertEqual(len(lines), len(self.files))
