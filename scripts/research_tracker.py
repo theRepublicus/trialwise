@@ -103,6 +103,9 @@ def item(row):
     if row["doi"] == AGILE:
         evidence += ('<br>July and October refer to the same follow-up paper. '
                      '<a href="../leukaemia-clinical-trials/#agile-reports">Why do AGILE reports count 146 or 148 people?</a>')
+    if row["pmid"] == "41175888":
+        evidence += ('<br><a href="../brain-cancer-clinical-trials/#indigo-outcomes">'
+                     'Why does 20.1 months appear twice?</a>')
     if row["pmid"] == "38828984":
         evidence += ('<br><a href="../melanoma-clinical-trials/#nadina-outcome">'
                      'What did “event-free” mean at 12 months?</a>')
@@ -116,7 +119,7 @@ def item(row):
     cancer = escape(row["cancer"])
     topic = escape(row["guide_topic"])
     link = escape(row["guide_url"].removeprefix(BASE))
-    paper_label = "2025 follow-up on PubMed" if row["doi"] == AGILE or row["pmid"] == "39978375" else "Original paper"
+    paper_label = "2025 follow-up on PubMed" if row["doi"] == AGILE or row["pmid"] in ("39978375", "41175888") else "Original paper"
     return f'''<li data-cancer="{cancer}">
 <small>{cancer} · Issue <time datetime="{month}">{label}</time> · {online_label}</small>
 <a href="../{link}">{topic}</a>

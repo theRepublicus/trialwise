@@ -63,11 +63,26 @@ AGILE_FULL_TEXT = "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/"
 ABC_PRIMARY = "https://pubmed.ncbi.nlm.nih.gov/29602646/"
 ABC_FOLLOWUP = "https://pubmed.ncbi.nlm.nih.gov/39978375/"
 
+INDIGO_PRIMARY = "https://pmc.ncbi.nlm.nih.gov/articles/PMC11445763/"
+INDIGO_FOLLOWUP = "https://pubmed.ncbi.nlm.nih.gov/41175888/"
+
 NADINA = "https://pubmed.ncbi.nlm.nih.gov/38828984/"
 NADINA_PAPER = "https://www.nejm.org/doi/10.1056/NEJMoa2402604"
 NADINA_RECORD = "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=19797&isClinicalTrial=True"
 
 def paper_context(url):
+    if url == INDIGO_FOLLOWUP:
+        return f"""<details class="paper-context">
+<summary>Why does 20.1 months appear twice?</summary>
+<p id="indigo-outcomes">The <a href="{INDIGO_FOLLOWUP}" rel="external noreferrer">2025 follow-up</a> used 20.1 months in two ways.</p>
+<ul>
+<li><strong>Both groups together</strong> · Median follow-up across all 331 participants was 20.1 months. Researchers followed some people for less time and others for longer.</li>
+<li><strong>Placebo group only</strong> · Researchers estimated that by 20.1 months, half of the 163 people assigned to placebo had started another cancer treatment or died. They could not yet estimate when half of the 168 people in the vorasidenib group would reach that point.</li>
+</ul>
+<p><strong>What about scans?</strong> The <a href="{INDIGO_PRIMARY}" rel="external noreferrer">2023 paper</a> describes a separate measure called “progression-free survival”. It starts when researchers assign people to a group and ends when scans show the tumour has worsened or the person dies, whichever happens first.</p>
+<p>Neither figure tells us how much longer people lived.</p>
+<p><strong>Ask your care team</strong><br>“Are we talking about a change on a scan, starting another treatment or how long people lived?”</p>
+</details>"""
     if url == NADINA:
         return f"""<details class="paper-context">
 <summary>What do 84% and 57% mean?</summary>
@@ -109,6 +124,8 @@ def paper_context(url):
 
 def paper_schema(url, paper):
     article={'@type':'ScholarlyArticle','@id':url+'#paper-'+anchor(paper['name']),'name':paper['name'],'url':paper['url'],'description':paper['result']}
+    if paper['url'] == INDIGO_FOLLOWUP:
+        article['citation'] = INDIGO_PRIMARY
     if paper['url'] == NADINA:
         article['sameAs'] = NADINA_PAPER
     if paper['url'] == ABC_FOLLOWUP:

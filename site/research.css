@@ -54,3 +54,36 @@
 .exampleTrial .brief-points li{border:0;padding:4px 0}
 .exampleTrial .study-reference{margin-bottom:14px;overflow-wrap:anywhere}
 .exampleTrial .study-reference summary{color:#843452;cursor:pointer;font-weight:600;padding:12px 0}
+
+/* The homepage prints only its question pack. On a guide, print the open
+   research notes with their study summaries, sources and review notice. */
+@media print {
+  main.focus > .wrap:has(#research .paper-context[open]) {
+    display:block!important;
+    width:100%;
+    margin:0;
+  }
+  .focus .wrap:has(#research) > :not(#research),
+  .focus #research .paper:not(:has(.paper-context[open])) { display:none }
+  .focus #research, .focus #research .duo, .focus #research .paper:has(.paper-context[open]) {
+    display:block;
+    margin:0;
+    border:0;
+    padding:0;
+  }
+  .focus #research h2 { font-size:17pt }
+  .focus #research h3 { font-size:14pt }
+  .focus #research :is(p,li,h4,summary,.scope,.refline) {
+    font-size:11pt;
+    line-height:1.35;
+    color:black;
+    margin:4pt 0;
+    padding:0;
+    max-width:none;
+    min-height:0;
+  }
+  .focus #research .paper-context { padding:0; background:none }
+  .focus #research .paper-context summary { font-weight:bold }
+  .focus #research .paper-context a::after { content:" (" attr(href) ")"; font-size:9pt }
+  .focus #research .refline a::after { content:" " attr(href); font-size:9pt }
+}

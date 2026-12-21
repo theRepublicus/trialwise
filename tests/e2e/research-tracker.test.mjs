@@ -259,3 +259,44 @@ test("Melanoma timeline links the 12-month estimate to its definition and source
     await browser.close();
   }
 });
+
+test("Brain research distinguishes INDIGO follow-up from time to another treatment", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry: "cancer-clinical-trials/", hash: "#research-tracker",
+      signedIn: false, viewport: {width: 320, height: 780}});
+    await p.selectOption("#paper-filter", "Brain cancer");
+    await p.selectOption("#paper-order", "online");
+    const item = p.locator("#paper-years li:visible").filter({hasText: "PMID 41175888"});
+    const followup = "https://pubmed.ncbi.nlm.nih.gov/41175888/";
+    const methods = "https://pmc.ncbi.nlm.nih.gov/articles/PMC11445763/";
+    assert.equal(await item.getByText("2025 follow-up on PubMed").getAttribute("href"), followup);
+    await item.locator('a[href$="#indigo-outcomes"]').press("Enter");
+    await p.waitForURL(BASE + "brain-cancer-clinical-trials/#indigo-outcomes");
+    const note = p.locator(".paper-context:has(#indigo-outcomes)");
+    await note.locator("li").first().waitFor();
+    const [both, placebo] = await note.locator("li").allTextContents();
+    assert.match(both, /Median follow-up.*331.*20\.1 months/);
+    assert.match(placebo, /20\.1 months.*163.*placebo.*treatment or died.*could not yet estimate.*168.*vorasidenib/);
+    assert.match(await note.innerText(), /progression-free survival.*Neither figure tells us how much longer people lived/s);
+    assert.deepEqual(await note.locator("a").evaluateAll(nodes => nodes.map(a => a.href)), [followup, methods]);
+    const articles = await p.locator('script[type="application/ld+json"]').first().evaluate(
+      el => JSON.parse(el.textContent).mentions);
+    assert.equal(articles.find(a => a.url === followup).citation, methods);
+    await p.emulateMedia({media: "print"});
+    assert.ok(await note.isVisible());
+    assert.ok(await p.locator("#research .scope").isVisible());
+    assert.equal(await p.locator("#research .paper:visible").count(), 1);
+    assert.match(await note.locator("a").last().evaluate(a => getComputedStyle(a, "::after").content), /PMC11445763/);
+    await p.emulateMedia({media: "screen"});
+    assert.equal(await p.locator("#research .paper:visible").count(), 2);
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await note.locator("summary").press("Space");
+    assert.ok(await p.locator("#indigo-outcomes").isHidden());
+    assert.deepEqual(p.reg.external, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});
