@@ -56,6 +56,8 @@ def marker(m, slug):
         after_source = '<p><a href="../australian-clinical-trials-report/#marker-nct06731478">Could the study lab use a stored sample for HER2 testing?</a></p>'
     if slug == 'breast-cancer' and m['name'] == 'HER2':
         after_source = '<p><a href="../australian-clinical-trials-report/#marker-nct07413939">Which report should I ask about for a breast cancer study that checks HER2?</a></p>'
+    if slug == 'melanoma' and m['name'] == 'BRAF':
+        after_source = '<p><a href="../australian-clinical-trials-report/#marker-nct07070232">Why does BNT326-01 ask about previous BRAF treatment?</a></p>'
     if slug == 'bowel-cancer' and m['name'] == 'BRAF V600E':
         after_source = '<p><a href="../australian-clinical-trials-report/#marker-nct07221357">See how another bowel cancer study uses “no known BRAF V600E”</a></p>'
     return f"""<div class="record marker" id="marker-{anchor(m['name'])}"><h3>{h(m['name'])}</h3><p>{h(m['text'])}</p>{example}{ref(m,'Read the source')}{after_source}</div>"""

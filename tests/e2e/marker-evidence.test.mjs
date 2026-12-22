@@ -295,3 +295,41 @@ test('Lung filter links to the exclusion example even with no results and keeps 
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('Melanoma BRAF guide and empty filter lead to the prior treatment example without adding matches',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'melanoma-clinical-trials/',hash:'#marker-braf',signedIn:false,viewport:{width:320,height:740}})
+  const hash='#marker-nct07070232'
+  await p.press('#marker-braf a[href$="'+hash+'"]','Enter')
+  await p.waitForSelector('#chooser')
+  const example=p.locator(hash)
+  assert.ok(await example.isVisible())
+  assert.match(await example.innerText(),/Cohort 1A.*Which medicines and dates/s)
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  const link=p.locator('#melanoma-context a')
+  assert.ok(await link.isHidden())
+  await p.selectOption('#condition','Melanoma')
+  await p.press('#choices [data-study="NCT07070232"]','Enter')
+  await p.press('#markers summary','Enter')
+  await p.selectOption('#marker','BRAF V600E')
+  assert.equal(await p.locator('#choices article').count(),0)
+  assert.match(await p.innerText('#melanoma-context'),/bowel cancer.*BNT326-01/)
+  assert.equal(await link.getAttribute('href'),hash)
+  await link.press('Enter')
+  await example.locator('.back-to-result').press('Space')
+  assert.ok(await link.evaluate(a=>document.activeElement===a))
+  assert.equal(await p.inputValue('#condition'),'Melanoma')
+  assert.equal(await p.inputValue('#marker'),'BRAF V600E')
+  assert.match(await p.innerText('#chosen'),/BNT326-01/)
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  await p.selectOption('#condition','Bowel cancer')
+  assert.ok(await link.isHidden())
+  assert.equal(await example.locator('.back-to-result').count(),0)
+  assert.match(await p.innerText('#choices'),/ROSETTA CRC-203/)
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(requests,[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})

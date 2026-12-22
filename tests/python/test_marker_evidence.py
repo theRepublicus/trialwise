@@ -108,8 +108,8 @@ class MarkerEvidence(unittest.TestCase):
         from scripts.build_priority import marker
         pages = json.loads((SITE / 'cancer-research.json').read_text())['pages']
         with (SITE / 'australian-clinical-trials-report/marker-evidence.csv').open(newline='') as f:
-            examples = [r for r in csv.DictReader(f) if r['term'] in ('HER2', 'BRAF V600E', 'EGFR', 'ALK')]
-        self.assertEqual(len(examples), 5)
+            examples = [r for r in csv.DictReader(f) if r['term'] in ('HER2', 'BRAF V600E', 'BRAF', 'EGFR', 'ALK')]
+        self.assertEqual(len(examples), 6)
         for row in examples:
             guide = urlsplit(row['term_guide'])
             href = '../' + row['example_url'].removeprefix(ROOT)

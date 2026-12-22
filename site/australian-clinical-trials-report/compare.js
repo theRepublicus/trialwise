@@ -86,12 +86,13 @@
      .sort((a,b)=>Number(b.studyStatus==='Listed as recruiting')-Number(a.studyStatus==='Listed as recruiting')||a.cancer.localeCompare(b.cancer))
    get('matches').textContent=rows.length+' of '+records.length+' studies'
    get('marker-evidence').querySelectorAll('.back-to-result').forEach(b=>b.remove())
-   // An exclusion is reading context, never an additional search result.
-   const lung=get('lung-context')
-   if(lung){
-     lung.hidden=condition.value!=='Lung cancer'
-     const link=lung.querySelector('a')
-     if(!lung.hidden)addReturn(get(link.hash.slice(1)),link,'Back to lung cancer filters')
+   // Registry examples explain the summary filter without adding search results.
+   for(const [id,cancer] of [['lung-context','Lung cancer'],['melanoma-context','Melanoma']]){
+     const context=get(id)
+     if(!context)continue
+     context.hidden=condition.value!==cancer
+     const link=context.querySelector('a')
+     if(!context.hidden)addReturn(get(link.hash.slice(1)),link,'Back to '+cancer.toLowerCase()+' filters')
    }
    cards.replaceChildren()
    if(!rows.length){
