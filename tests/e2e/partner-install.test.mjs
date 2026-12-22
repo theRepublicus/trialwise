@@ -196,3 +196,66 @@ test('Narrow frames keep sources reachable and print only explicitly saved studi
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('Standalone links work without host styles or frames and copy no page state',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'partners/',hash:'#review',signedIn:false,viewport:{width:320,height:740}})
+  await p.evaluate(()=>{
+   history.replaceState(null,'','?test=ignored#review')
+   Object.defineProperty(navigator,'clipboard',{value:{writeText:async value=>{
+    if(window.denied)throw new Error('Clipboard unavailable')
+    window.copied=value
+   }}})
+  })
+  const requests=[]
+  const log=r=>requests.push(r.url())
+  p.on('request',log)
+  await p.press('#review a[href="#standalone"]','Enter')
+  await p.keyboard.press('Tab')
+  assert.ok(await p.locator('.sobrave .standalone:focus').count())
+  const addresses=[]
+  for(const slug of ['sobrave','mbcaction']){
+   const card=p.locator('article.'+slug),link=card.locator('.standalone')
+   const expected=root+'partners/'+slug+'/'
+   assert.equal(await link.innerText(),expected)
+   assert.equal(await link.evaluate(a=>a.href),BASE+'partners/'+slug+'/')
+   await link.focus()
+   await p.keyboard.press('Tab')
+   assert.ok(await card.locator('.copy-link:focus').count())
+   await p.evaluate(()=>{window.denied=false})
+   await p.keyboard.press('Enter')
+   const copied=await p.evaluate(()=>window.copied)
+   assert.equal(copied,expected)
+   addresses.push(copied)
+   await p.evaluate(()=>{window.denied=true})
+   await card.locator('.copy-link').press('Space')
+   assert.equal(await p.evaluate(()=>getSelection().toString()),expected)
+   assert.ok(await card.locator('.standalone:focus').count())
+   assert.match(await card.locator('.copy-link + [role=status]').innerText(),/Selected/)
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  }
+  p.off('request',log)
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  await p.context().route(host+'**',r=>r.fulfill({contentType:'text/html',
+   headers:{'Content-Security-Policy':"frame-src 'none'; style-src 'none'"},
+   body:'<!doctype html>'+addresses.map(url=>'<p><a href="'+url.replace(root,BASE)+'">'+url+'</a></p>').join('')}))
+  for(const [i,url] of addresses.entries()){
+   await p.goto(host+'plain')
+   await p.emulateMedia({media:'print'})
+   assert.equal(await p.locator('iframe').count(),0)
+   const a=p.locator('a').nth(i)
+   assert.equal(await a.innerText(),url)
+   assert.ok(await a.isVisible())
+   await p.emulateMedia({media:'screen'})
+   await a.press('Enter')
+   await p.waitForURL(url.replace(root,BASE))
+   await p.waitForSelector('#list article')
+   assert.equal(await p.locator('#list article').count(),i===0?2:1)
+   assert.equal(await p.innerText('#saved'),'Saved (0)')
+  }
+  assert.deepEqual(p.errors,[])
+  assert.deepEqual(p.reg.external,[])
+ }finally{await browser.close()}
+})

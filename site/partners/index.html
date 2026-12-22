@@ -11,6 +11,8 @@ article img{width:140px;height:auto;max-height:85px;object-fit:contain;object-po
 article h2{margin-top:14px}
 article details{margin-top:8px}
 article button{margin-bottom:8px}
+.standalone{display:block;width:fit-content;max-width:100%;margin:0 0 6px;overflow-wrap:anywhere}
+.copy-link{color:var(--accent);background:white}
 summary{min-height:44px}
 #review{border-top:1px solid #d9cfd5;padding-top:24px;scroll-margin-top:14px}
 #review label{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #eadfe4;font-size:16px;font-weight:400}
@@ -32,11 +34,13 @@ summary{min-height:44px}
 <h1>Share the breast cancer trial finder</h1>
 <p>Use a branded preview only with the organisation’s approval. These examples do not confirm installation or endorsement.</p>
 <a href="#review">Go to the installation checklist ↓</a>
+<p id="standalone" tabindex="-1"><strong>Link without embedding</strong><br>If your editor blocks frames or removes print styles, paste the standalone address as the visible link text. Check that it opens and prints in full.</p>
 <article class="sobrave">
 <img src="sobrave.png" alt="So Brave">
 <h2>So Brave preview</h2>
 <p>Starts with all selected breast cancer studies. Age requirements need checking with the study team.</p>
-<a href="./sobrave/">Open standalone finder →</a>
+<a class="standalone" href="./sobrave/">https://trialwise.com.au/partners/sobrave/</a>
+<button hidden type="button" class="copy-link" aria-label="Copy standalone link for So Brave">Copy standalone link</button><span role="status"></span>
 <details><summary>Preview on this page</summary><p><a href="https://trialwise.com.au/breast-cancer-clinical-trials/#studies" rel="noreferrer">Read the breast cancer study guide without the finder</a></p><iframe title="So Brave breast cancer trial finder" src="../embed/sobrave/" width="100%" height="760" style="border:0" loading="lazy" referrerpolicy="no-referrer"></iframe></details>
 <label>Embed code for So Brave<textarea readonly rows="8" spellcheck="false">&lt;style media="print"&gt;
 iframe.trialwise-finder { display:none !important }
@@ -50,7 +54,8 @@ a.trialwise-guide::after { content:" " attr(href); display:block; overflow-wrap:
 <img src="mbcaction.png" alt="MBC Action Australia">
 <h2>MBC Action Australia preview</h2>
 <p>Starts with the advanced HER2+ filter. Choose “All breast cancer” to broaden the list. This filter cannot confirm a metastatic study group is open.</p>
-<a href="./mbcaction/">Open standalone finder →</a>
+<a class="standalone" href="./mbcaction/">https://trialwise.com.au/partners/mbcaction/</a>
+<button hidden type="button" class="copy-link" aria-label="Copy standalone link for MBC Action Australia">Copy standalone link</button><span role="status"></span>
 <details><summary>Preview on this page</summary><p><a href="https://trialwise.com.au/breast-cancer-clinical-trials/#studies" rel="noreferrer">Read the breast cancer study guide without the finder</a></p><iframe title="MBC Action Australia breast cancer trial finder" src="../embed/mbcaction/" width="100%" height="760" style="border:0" loading="lazy" referrerpolicy="no-referrer"></iframe></details>
 <label>Embed code for MBC Action Australia<textarea readonly rows="8" spellcheck="false">&lt;style media="print"&gt;
 iframe.trialwise-finder { display:none !important }
@@ -62,7 +67,7 @@ a.trialwise-guide::after { content:" " attr(href); display:block; overflow-wrap:
 </article>
 <section id="review" tabindex="-1" aria-labelledby="review-title">
 <h2 id="review-title">Installation checklist</h2>
-<p>Test on a draft page with no member details. If your site blocks frames, share the standalone link. The breast cancer guide also works without scripts.</p>
+<p>Test on a draft page with no member details. If your site blocks frames, <a href="#standalone">use a standalone link</a>. The breast cancer guide also works without scripts.</p>
 <p class="scope">Tick each check as you go. Checks stay on this page and clear on reload.</p>
 <label><input type="checkbox" autocomplete="off"><span><strong>Install the whole snippet.</strong> Paste it into a custom HTML block. Keep the guide link above the frame, the descriptive title, scrolling and the no-referrer setting. Check that the guide still opens if the frame is blocked.</span></label>
 <label><input type="checkbox" autocomplete="off"><span><strong>Check the starting view.</strong> Confirm the logo and study focus match the chosen preview. Try another state, then return to All Australia. An empty result only describes the selected listings.</span></label>
@@ -87,12 +92,22 @@ a.trialwise-guide::after { content:" " attr(href); display:block; overflow-wrap:
 const printReview=document.getElementById('print-review')
 printReview.hidden=false
 printReview.onclick=()=>window.print()
-for(const b of document.querySelectorAll('button.copy')){
+for(const b of document.querySelectorAll('button.copy,button.copy-link')){
  b.hidden=false
  b.onclick=async()=>{
-  const box=b.parentElement.querySelector('textarea')
-  try{await navigator.clipboard.writeText(box.value);b.nextElementSibling.textContent=' Copied'}
-  catch{box.focus();box.select();b.nextElementSibling.textContent=' Selected. Copy the highlighted text.'}
+  const link=b.classList.contains('copy-link')
+  const box=b.parentElement.querySelector(link?'.standalone':'textarea')
+  const status=b.nextElementSibling
+  status.textContent=''
+  try{
+   await navigator.clipboard.writeText(link?box.textContent:box.value)
+   status.textContent=link?' Link copied':' Embed code copied'
+  }catch{
+   box.focus()
+   if(link)window.getSelection().selectAllChildren(box)
+   else box.select()
+   status.textContent=' Selected. Copy the highlighted text.'
+  }
  }
 }
 </script></body></html>
