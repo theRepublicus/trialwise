@@ -196,23 +196,33 @@
      // Count each study once per location, even when several hospitals are listed.
      const counts=new Map()
      for(const r of items){
-       for(const code of new Set(r.sites.map(site=>site.state))){
-         if(code!==a && code!==b)counts.set(code,(counts.get(code)||0)+1)
+       const states=new Set(r.sites.map(site=>site.state))
+       for(const code of states){
+         if(code===a || code===b)continue
+         const entry=counts.get(code)||{total:0,shared:0}
+         entry.total++
+         if(states.has(a))entry.shared++
+         counts.set(code,entry)
        }
      }
      if(!counts.size)return
      const choices=add(groups,'div','')
      choices.className='state-options'
      choices.setAttribute('role','group')
-     const label=add(choices,'p','Keep '+a+' and replace '+b+' with one of these locations.')
+     const label=add(choices,'p','Keep '+a+' and replace '+b+'. Extra studies are those missing from the '+a+' list.')
      label.id='state-options-label'
      choices.setAttribute('aria-labelledby',label.id)
      for(const option of second.options){
-       const code=option.value, count=counts.get(code)
-       if(!count)continue
-       const button=add(choices,'button',code+' · '+count+(count===1?' study':' studies'))
+       const code=option.value
+       if(!counts.has(code))continue
+       const {total,shared}=counts.get(code)
+       const title=code+' · '+total+(total===1?' study':' studies')
+       const split=shared+' also in '+a+' · '+(total-shared)+' extra'
+       const button=add(choices,'button','')
        button.type='button'
-       button.setAttribute('aria-label',button.textContent+' · Replace '+b+' and keep '+a)
+       add(button,'strong',title)
+       add(button,'span',split)
+       button.setAttribute('aria-label',title+' · '+split+' · Replace '+b+' and keep '+a)
        button.onclick=()=>changeSecond(code,b)
      }
    }
