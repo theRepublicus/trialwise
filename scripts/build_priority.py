@@ -78,12 +78,29 @@ NADINA = "https://pubmed.ncbi.nlm.nih.gov/38828984/"
 NADINA_PAPER = "https://www.nejm.org/doi/10.1056/NEJMoa2402604"
 NADINA_RECORD = "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=19797&isClinicalTrial=True"
 
+SERENA_6 = "https://pubmed.ncbi.nlm.nih.gov/40454637/"
+SERENA_PAPER = "https://doi.org/10.1056/NEJMoa2502929"
+
 DESTINY_BREAST09 = "https://pubmed.ncbi.nlm.nih.gov/41160818/"
 DESTINY_PAPER = "https://doi.org/10.1056/NEJMoa2508668"
 DESTINY_REVIEW = ("https://www.fda.gov/drugs/drug-approvals-and-databases/"
                   "fda-approves-fam-trastuzumab-deruxtecan-nxki-pertuzumab-unresectable-or-metastatic-her2-positive")
 
 def paper_context(url):
+    if url == SERENA_6:
+        return f"""<details class="paper-context">
+<summary>Why did SERENA-6 test 3,256 people but compare treatments in 315?</summary>
+<p id="serena-6-groups"><strong>3,256 people had blood tests.</strong> The <a href="{SERENA_6}" rel="external noreferrer">SERENA-6 paper published online on 1 June 2025</a> describes people with advanced ER-positive, HER2-negative breast cancer. They had already taken an aromatase inhibitor and a CDK4/6 inhibitor together for at least six months as their first treatment for advanced disease.</p>
+<p>Researchers checked blood for an ESR1 gene change every two to three months. To enter the comparison, people needed a blood test showing the change while scans still showed no worsening.</p>
+<p><strong>315 people entered the comparison.</strong> Researchers assigned them to two groups by chance. Both groups continued their CDK4/6 inhibitor.</p>
+<ul>
+<li><strong>157 people</strong> switched from the aromatase inhibitor to camizestrant.</li>
+<li><strong>158 people</strong> continued the aromatase inhibitor.</li>
+</ul>
+<p>The median time until the cancer worsened or the person died was 16 months in the switch group and 9.2 months in the group that continued the aromatase inhibitor.</p>
+<p>Dividing 315 by 3,256 tells you what share entered the comparison. It cannot tell you how common the gene change was. Both groups had blood tests, so the trial did not compare testing with no testing.</p>
+<p><strong>Ask your care team</strong><br>“How does my treatment history compare with this group? What would a blood test tell us that a scan wouldn’t?”</p>
+</details>"""
     if url == DESTINY_BREAST09:
         return f"""<details class="paper-context">
 <summary>What do 40.7 and 26.9 months mean?</summary>
@@ -163,6 +180,8 @@ def paper_context(url):
 
 def paper_schema(url, paper):
     article={'@type':'ScholarlyArticle','@id':url+'#paper-'+anchor(paper['name']),'name':paper['name'],'url':paper['url'],'description':paper['result']}
+    if paper['url'] == SERENA_6:
+        article['sameAs'] = SERENA_PAPER
     if paper['url'] == DESTINY_BREAST09:
         article['sameAs'] = DESTINY_PAPER
     if paper['url'] == GBM_CAR_T:

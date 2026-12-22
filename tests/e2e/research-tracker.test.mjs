@@ -374,3 +374,39 @@ test("DESTINY-Breast09 links both medians to the right groups and separates over
     await browser.close();
   }
 });
+
+test("SERENA-6 separates the tested population from the two randomised groups", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry: "cancer-clinical-trials/", hash: "#research-tracker",
+      signedIn: false, viewport: {width: 320, height: 780}});
+    await p.selectOption("#paper-filter", "Breast cancer");
+    const item = p.locator("#paper-years li:visible").filter({hasText: "PMID 40454637"});
+    await item.locator('a[href$="#serena-6-groups"]').press("Enter");
+    await p.waitForURL(BASE + "breast-cancer-clinical-trials/#serena-6-groups");
+    const note = p.locator(".paper-context:has(#serena-6-groups)");
+    await note.locator("li").first().waitFor();
+    const groups = await note.locator("li").allTextContents();
+    assert.deepEqual(groups.map(line => parseInt(line, 10)), [157, 158]);
+    assert.match(groups[0], /switched.*camizestrant/);
+    assert.match(groups[1], /continued the aromatase inhibitor/);
+    assert.match(await note.innerText(), /3,256 people had blood tests.*ESR1.*scans.*315 people entered.*did not compare testing with no testing/s);
+    const mentions = await p.locator('script[type="application/ld+json"]').first().evaluate(
+      el => JSON.parse(el.textContent).mentions);
+    const paper = mentions.find(a => a.url === "https://pubmed.ncbi.nlm.nih.gov/40454637/");
+    assert.equal(paper.sameAs, "https://doi.org/10.1056/NEJMoa2502929");
+    assert.equal(await note.locator("a").getAttribute("href"), paper.url);
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await p.emulateMedia({media:"print"});
+    assert.equal(await p.locator("#research .paper:visible").count(), 1);
+    assert.ok(await p.locator("#research .scope").isVisible());
+    await p.emulateMedia({media:"screen"});
+    await note.locator("summary").press("Space");
+    assert.ok(await p.locator("#serena-6-groups").isHidden());
+    assert.deepEqual(p.reg.external, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});
