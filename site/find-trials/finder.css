@@ -110,3 +110,7 @@ main:has(.layout[data-guide]:not([data-guide=""])) h1{font-size:20px;text-align:
 #guide-nav .row{justify-content:space-between}
 #guide-skip{margin-left:auto}
 [data-guide=topics] #deeper{border:0;padding:0;margin:0}
+
+.search-reason{margin:12px 0;font-size:15px;line-height:1.5}
+.search-reason.highlighted{padding:10px 14px;border-radius:14px;background:#e0f4ed;color:#135149}
+@media print{.search-reason{display:none}}

@@ -245,6 +245,20 @@ function topicResults(rows) {
   return focused ? related : rows
 }
 
+function explainResult(article, study, topics, hasCaution) {
+  const reasons = []
+  if (cancer.value) reasons.push(study.cancer)
+  if (state.value) reasons.push('Site listed in ' + state.value)
+  if (recruiting.checked) reasons.push(study.studyStatus)
+  if (topics.length) reasons.push('Related topics: ' + topics.map(q => q.label).join(', '))
+  if (!reasons.length) return
+
+  const box = element(article, 'div', '', hasCaution ? 'search-reason' : 'search-reason highlighted')
+  if (!hasCaution) element(box, 'span', '👍 ').setAttribute('aria-hidden', 'true')
+  element(box, 'strong', 'Why you’re seeing this')
+  element(box, 'div', reasons.join(' · '))
+}
+
 function card(study) {
   const article = element(by('results'), 'article', '')
   const title = window.studyBrief?.title(study) || study.name
@@ -266,6 +280,7 @@ function card(study) {
   if (!cancer.value) element(meta, 'small', study.cancer)
   if (!cautions.length) element(article, 'h3', title)
   const other = notes.filter(q => !q.section)
+  explainResult(article, study, other, cautions.length > 0)
   if (other.length) {
     const box = element(article, 'div', '', 'topic-note')
     element(box, 'strong', 'Check with the team')

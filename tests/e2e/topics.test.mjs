@@ -14,6 +14,9 @@ test('Optional study topics stay local and never infer eligibility',async()=>{
     const start = () => p.press('.start-topics','Enter')
     const fits = async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
     assert.ok(await p.isHidden('#deeper'))
+    assert.equal(await p.locator('.search-reason').count(),0)
+    assert.equal(await p.textContent('#guide-skip'),'See all trials')
+    assert.doesNotMatch(await p.textContent('form'),/Your choices stay on this page/)
     for (const [name,count] of Object.entries({'Breast cancer':3,'Brain cancer':4,'Lung cancer':4,'Bowel cancer':3,'Ovarian cancer':4,'Prostate cancer':3,Melanoma:3,
       'Cervical cancer':2,'Kidney cancer':2,Leukaemia:2,'Liver cancer':2,Lymphoma:2,
       'Multiple myeloma':2,'Pancreatic cancer':2,'Skin cancer':2,'Stomach cancer':2})) {
@@ -37,6 +40,9 @@ test('Optional study topics stay local and never infer eligibility',async()=>{
     await answer('Yes')
     await answer('No')
     await answer('I’m not sure')
+    assert.equal(await p.locator('.search-reason.highlighted').count(),2)
+    assert.equal(await p.locator('.search-reason').filter({hasText:'HER2'}).count(),1)
+    assert.doesNotMatch(await p.innerText('#results'),/Related topics: Previous treatment/)
     await p.getByText('Show only these topics',{exact:true}).press('Enter')
     assert.equal(await p.innerText('#count'),'1 study')
     assert.match(await p.innerText('#results'),/Comparing medicines for advanced breast cancer/)
@@ -46,6 +52,8 @@ test('Optional study topics stay local and never infer eligibility',async()=>{
     await answer('No')
     assert.equal(await p.locator('.topic-note').count(),0)
     await p.selectOption('#state','NSW')
+    assert.match(await p.innerText('.search-reason'),/👍.*Why you’re seeing this.*Breast cancer · Site listed in NSW/s)
+    assert.doesNotMatch(await p.innerText('.search-reason'),/HER2|surgery/)
     assert.equal(await p.locator('.revise').count(),1)
     assert.match(await p.innerText('.revise'),/surgery.*I’m not sure/)
     await p.check('#recruiting')
@@ -78,6 +86,9 @@ test('Optional study topics stay local and never infer eligibility',async()=>{
     await answer('No')
     await answer('Yes')
     assert.match(await p.innerText('.topic-note'),/no known BRAF/)
+    const warned = p.locator('#results article:has(.caution)')
+    assert.equal(await warned.locator('.highlighted').count(),0)
+    assert.doesNotMatch(await warned.innerText(),/👍/)
     await p.getByText('Clear answers',{exact:true}).press('Enter')
     assert.ok(await p.isHidden('#topic-tools'))
     assert.equal(p.url(),BASE+'find-trials/')
