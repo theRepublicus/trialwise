@@ -181,17 +181,24 @@
    second.value='VIC'
    const groups=get('state-groups'), download=get('state-export')
    const studies=records.slice().sort((a,b)=>a.cancer.localeCompare(b.cancer)||a.id.localeCompare(b.id))
-   function showStudies(parent,items){
+   function showStudies(parent,items,showHospitals=false){
      const list=add(parent,'dl','')
      for(const {r,sites} of items){
        const title=window.studyBrief?.title(r)||r.name
        add(add(list,'dt',''),'a',title).href=local(r.citationURL)
        const info=add(list,'dd',r.cancer+' · '+r.studyStatus)
        add(info,'div',r.id)
+       if(showHospitals)add(info,'div',r.sites.map(site=>site.name).join(' · '))
        for(const site of sites){
          const link=add(info,'a',site.state+' hospitals')
          link.href=local(site.directoryURL)
          link.setAttribute('aria-label',link.textContent+' for '+title)
+       }
+       if(showHospitals){
+         const original=add(info,'a','Check study source ↗')
+         original.href=r.sourceURL
+         original.rel='noreferrer'
+         original.setAttribute('aria-label',original.textContent+' for '+title)
        }
      }
    }
@@ -269,7 +276,19 @@
      }else if(!buckets[0].length && !buckets[1].length){
        offerLocations(selectedStudies,second,first)
      }
-     if(!count){
+     // A single state in the selected finder records does not imply national coverage.
+     const states=new Set(selectedStudies.flatMap(r=>r.sites.map(site=>site.state)))
+     const singleState=states.size===1 && selectedStudies.every(r=>r.sites.length)
+     if(singleState){
+       const [state]=states
+       const n=selectedStudies.length
+       const missing=[a,b].filter(code=>code!==state).join(' or ')
+       total.textContent=prefix+n+(n===1?' study':' studies')+' with selected hospitals in '+state+
+         '. No finder listings in '+missing+'.'
+       add(groups,'p','Study sources may list more locations. Ask the study team about local openings.')
+       showStudies(groups,selectedStudies.map(r=>({r,sites:[r.sites[0]]})),true)
+       if(!count)return
+     }else if(!count){
        total.textContent=prefix+'No studies listed in '+a+' or '+b+' in this selection.'
        // Other states are suggestions only. Keep them out of the comparison and CSV.
        add(groups,'p','Other locations listed for this cancer type')
@@ -277,21 +296,22 @@
          r,sites:[...new Map(r.sites.map(site=>[site.state,site])).values()]
        })))
        return
+     }else{
+       const coverage=count===1
+         ?'1 study listed in '+(buckets[0].length?'both locations':buckets[1].length?a+' only':b+' only')
+         :count+' distinct studies across '+a+' and '+b+' · '+buckets[0].length+' in both'
+       total.textContent=prefix+coverage
+       const labels=['Both locations',a+' only',b+' only']
+       buckets.forEach((items,i)=>{
+         if(!items.length){
+           add(groups,'p',labels[i]+' · No studies in this selection')
+           return
+         }
+         const panel=add(groups,'details','')
+         add(panel,'summary',labels[i]+' ('+items.length+')')
+         showStudies(panel,items)
+       })
      }
-     const coverage=count===1
-       ?'1 study listed in '+(buckets[0].length?'both locations':buckets[1].length?a+' only':b+' only')
-       :count+' distinct studies across '+a+' and '+b+' · '+buckets[0].length+' in both'
-     total.textContent=prefix+coverage
-     const labels=['Both locations',a+' only',b+' only']
-     buckets.forEach((items,i)=>{
-       if(!items.length){
-         add(groups,'p',labels[i]+' · No studies in this selection')
-         return
-       }
-       const panel=add(groups,'details','')
-       add(panel,'summary',labels[i]+' ('+items.length+')')
-       showStudies(panel,items)
-     })
      download.hidden=false
      download.onclick=()=>{
        const quote=value=>'"'+String(value).replaceAll('"','""')+'"'
