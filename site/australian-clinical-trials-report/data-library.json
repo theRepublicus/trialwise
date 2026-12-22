@@ -936,6 +936,21 @@
   },
   "sampleOverlap": {
     "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#map-and-finder",
+    "example": {
+      "studyId": "NCT07135882",
+      "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25153&isClinicalTrial=True",
+      "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#vic-nct07135882-locations",
+      "mapRows": 10,
+      "finderRows": 3,
+      "vicMapLocalities": [
+        "Ballarat",
+        "Melbourne"
+      ],
+      "finderStates": [
+        "NSW",
+        "QLD"
+      ]
+    },
     "mapSource": "https://trialwise.com.au/australian-clinical-trials-report/locations.csv",
     "snapshotDate": "2026-12-19",
     "finderSource": "https://trialwise.com.au/cancer-trial-hospitals/locations.csv",

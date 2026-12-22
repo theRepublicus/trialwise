@@ -213,7 +213,7 @@
 <details id="map-and-finder">
 <summary>Why can the map and trial finder show different studies?</summary>
 <p>The map is a dated sample. The <a href="../find-trials/">trial finder</a> uses a separate list of locations. Across Australia, <strong>26 study IDs appear in both lists</strong> (26 on the map and 32 in the finder).</p>
-<p>In Victoria, the map lists 22 studies and the finder lists 22. Of these, 16 have a Victorian location in both lists. A study can appear in both lists overall but in just one for your state.</p>
+<p>In Victoria, the map lists 22 studies and the finder lists 22. Of these, 16 have a Victorian location in both lists. <a href="#vic-nct07135882-locations">See how one lung cancer study is counted</a>.</p>
 <table>
 <caption>Study IDs by location · Map sample 19 Dec 2026 · Finder listings checked 18 Dec 2026 · All statuses</caption>
 <thead><tr><th scope="col">Area</th><th scope="col">Map only</th><th scope="col">In both</th><th scope="col">Finder only</th></tr></thead>
@@ -230,7 +230,16 @@
 <tfoot><tr><th scope="row">Overall</th><td>0</td><td>26</td><td>6</td></tr></tfoot>
 </table>
 <p>Add “In both” to either “only” column to get that list’s total. For the overall row, count each ID once per list across all locations. Don’t add the state rows.</p>
-<p>Neither list covers every Australian trial. A difference does not show that a site opened or closed. Give the study team the study ID and ask which hospital is taking people in your group.</p>
+<div id="vic-nct07135882-locations" tabindex="-1">
+<h3>Why is PRIME-Lung missing from the Victorian finder results?</h3>
+<p>Filter both CSVs by <strong>NCT07135882</strong>. Count the ID once per file, even if several hospitals appear.</p>
+<ul>
+<li><strong>Map · 19 Dec 2026</strong> — 10 location rows across Australia, including Ballarat and Melbourne in Victoria.</li>
+<li><strong>Finder · 18 Dec 2026</strong> — 3 selected location rows in NSW and QLD. None are in Victoria.</li>
+</ul>
+<p>That puts this study in “Map only” for Victoria and “In both” overall. Neither list covers every trial. A difference does not show that a site opened or closed. Ask the study team “Which Victorian hospitals are taking people in my group for NCT07135882?”</p>
+<p><a href="https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25153&amp;isClinicalTrial=True" rel="noreferrer">Check recruitment hospitals on ANZCTR</a> · <a href="../lung-cancer-clinical-trials/#nct07135882">Read the study summary</a> · <a href="https://trialwise.com.au/australian-clinical-trials-report/#vic-nct07135882-locations">Cite this example</a></p>
+</div>
 <p>To check a row, filter both files by state and compare unique <code>study_id</code> values in the <a href="locations.csv" download="report-locations.csv">map CSV</a> with <code>trialId</code> values in the <a href="../cancer-trial-hospitals/locations.csv" download="finder-locations.csv">finder CSV</a>.</p>
 <p><a href="data-library.json" download>Download ID lists (JSON, sampleOverlap)</a> · <a href="https://trialwise.com.au/australian-clinical-trials-report/#map-and-finder">Cite this comparison</a></p>
 </details>

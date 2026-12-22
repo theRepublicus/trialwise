@@ -33,6 +33,29 @@ class DataLibrary(unittest.TestCase):
             self.assertEqual(sorted(group['both'] + group['finderOnly']), sorted(b))
             self.assertEqual(group['both'], sorted(a & b))
 
+    def test_victorian_example_traces_one_id_through_both_downloads(self):
+        overlap = self.manifest['sampleOverlap']
+        example = overlap['example']
+        study = example['studyId']
+        self.assertEqual(study, 'NCT07135882')
+        vic = next(r for r in overlap['byState'] if r['state'] == 'VIC')
+        self.assertIn(study, vic['mapOnly'])
+        self.assertIn(study, overlap['overall']['both'])
+        with (self.folder / 'locations.csv').open() as f:
+            mapped = [r for r in csv.DictReader(f) if r['study_id'] == study]
+        with (SITE / 'cancer-trial-hospitals/locations.csv').open() as f:
+            finder = [r for r in csv.DictReader(f) if r['trialId'] == study]
+        self.assertEqual((example['mapRows'], example['finderRows']), (len(mapped), len(finder)))
+        self.assertEqual(example['vicMapLocalities'], sorted({r['locality'] for r in mapped if r['state'] == 'VIC'}))
+        self.assertEqual(example['finderStates'], sorted({r['state'] for r in finder}))
+        self.assertEqual({r['source'] for r in mapped + finder}, {example['source']})
+        anchor = example['citationURL'].split('#')[1]
+        block = (self.folder / 'index.html').read_text().split('id="' + anchor + '"')[1].split('</div>')[0]
+        self.assertIn('does not show that a site opened or closed', block)
+        self.assertIn(example['source'], Document(block).links)
+        self.assertIn(example['citationURL'], Document(block).links)
+        self.assertIn('../lung-cancer-clinical-trials/#' + study.lower(), Document(block).links)
+
     def test_public_files_and_static_library_are_current(self):
         page = (self.folder / 'index.html').read_text()
         section = page.split(START)[1].split(END)[0].strip()

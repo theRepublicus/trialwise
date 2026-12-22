@@ -88,7 +88,7 @@ def report_counts(sample, locations):
                              states=sorted(states[example])))
 
 
-def sample_overlap(snapshot_date, locations, finder_ids, counts):
+def sample_overlap(snapshot_date, locations, finder_ids, counts, finder_rows):
     """Compare membership without changing either selection or inferring site changes."""
     mapped = {state: set() for state in finder_ids}
     for row in locations:
@@ -98,7 +98,20 @@ def sample_overlap(snapshot_date, locations, finder_ids, counts):
         return dict(mapTotal=len(a), finderTotal=len(b), mapOnly=sorted(a-b),
                     both=sorted(a & b), finderOnly=sorted(b-a))
 
-    return dict(citationURL=BASE+REPORT+'#map-and-finder',
+    # Keep the cited example tied to the same study, even if the input order changes.
+    study_id = 'NCT07135882'
+    report = [r for r in locations if r['study_id'] == study_id]
+    finder = [r for r in finder_rows if r['trialId'] == study_id]
+    sources = {r['source'] for r in report + finder}
+    if study_id not in mapped['VIC'] or not finder or study_id in finder_ids['VIC'] or len(sources) != 1:
+        raise ValueError('Review the PRIME-Lung Victorian location example against both CSVs')
+    example = dict(studyId=study_id, source=sources.pop(),
+                   citationURL=BASE+REPORT+'#vic-nct07135882-locations',
+                   mapRows=len(report), finderRows=len(finder),
+                   vicMapLocalities=sorted({r['locality'] for r in report if r['state'] == 'VIC'}),
+                   finderStates=sorted({r['state'] for r in finder}))
+
+    return dict(citationURL=BASE+REPORT+'#map-and-finder', example=example,
                 mapSource=BASE+REPORT+'locations.csv', snapshotDate=snapshot_date,
                 finderSource=BASE+'cancer-trial-hospitals/locations.csv',
                 firstListingCheck=counts['firstListingCheck'], lastListingCheck=counts['lastListingCheck'],
@@ -114,6 +127,8 @@ def render_sample_overlap(data):
                                         for k in ('firstListingCheck', 'lastListingCheck')))
     vic = next(r for r in data['byState'] if r['state'] == 'VIC')
     overall = data['overall']
+    example = data['example']
+    study_id = example['studyId']
 
     def row(label, group):
         return (f'<tr><th scope="row">{label}</th><td>{len(group["mapOnly"])}</td>'
@@ -122,7 +137,7 @@ def render_sample_overlap(data):
     return f"""<details id="map-and-finder">
 <summary>Why can the map and trial finder show different studies?</summary>
 <p>The map is a dated sample. The <a href="../find-trials/">trial finder</a> uses a separate list of locations. Across Australia, <strong>{len(overall['both'])} study IDs appear in both lists</strong> ({overall['mapTotal']} on the map and {overall['finderTotal']} in the finder).</p>
-<p>In Victoria, the map lists {vic['mapTotal']} studies and the finder lists {vic['finderTotal']}. Of these, {len(vic['both'])} have a Victorian location in both lists. A study can appear in both lists overall but in just one for your state.</p>
+<p>In Victoria, the map lists {vic['mapTotal']} studies and the finder lists {vic['finderTotal']}. Of these, {len(vic['both'])} have a Victorian location in both lists. <a href="#vic-nct07135882-locations">See how one lung cancer study is counted</a>.</p>
 <table>
 <caption>Study IDs by location · Map sample {stamp} · Finder listings checked {checked} · All statuses</caption>
 <thead><tr><th scope="col">Area</th><th scope="col">Map only</th><th scope="col">In both</th><th scope="col">Finder only</th></tr></thead>
@@ -132,7 +147,16 @@ def render_sample_overlap(data):
 <tfoot>{row('Overall', overall)}</tfoot>
 </table>
 <p>Add “In both” to either “only” column to get that list’s total. For the overall row, count each ID once per list across all locations. Don’t add the state rows.</p>
-<p>Neither list covers every Australian trial. A difference does not show that a site opened or closed. Give the study team the study ID and ask which hospital is taking people in your group.</p>
+<div id="vic-nct07135882-locations" tabindex="-1">
+<h3>Why is PRIME-Lung missing from the Victorian finder results?</h3>
+<p>Filter both CSVs by <strong>{study_id}</strong>. Count the ID once per file, even if several hospitals appear.</p>
+<ul>
+<li><strong>Map · {stamp}</strong> — {example['mapRows']} location rows across Australia, including {escape(' and '.join(example['vicMapLocalities']))} in Victoria.</li>
+<li><strong>Finder · {checked}</strong> — {example['finderRows']} selected location rows in {' and '.join(example['finderStates'])}. None are in Victoria.</li>
+</ul>
+<p>That puts this study in “Map only” for Victoria and “In both” overall. Neither list covers every trial. A difference does not show that a site opened or closed. Ask the study team “Which Victorian hospitals are taking people in my group for {study_id}?”</p>
+<p><a href="{escape(example['source'])}" rel="noreferrer">Check recruitment hospitals on ANZCTR</a> · <a href="../lung-cancer-clinical-trials/#{study_id.lower()}">Read the study summary</a> · <a href="{example['citationURL']}">Cite this example</a></p>
+</div>
 <p>To check a row, filter both files by state and compare unique <code>study_id</code> values in the <a href="locations.csv" download="report-locations.csv">map CSV</a> with <code>trialId</code> values in the <a href="../cancer-trial-hospitals/locations.csv" download="finder-locations.csv">finder CSV</a>.</p>
 <p><a href="data-library.json" download>Download ID lists (JSON, sampleOverlap)</a> · <a href="{data['citationURL']}">Cite this comparison</a></p>
 </details>"""
@@ -665,7 +689,7 @@ def catalogue(site):
                     firstOnly=len(ids[a] - ids[b]), secondOnly=len(ids[b] - ids[a]),
                     total=len(ids[a] | ids[b])) for a in ids for b in ids if a < b])
     return dict(version=1, url=LIBRARY, scope=LIMIT, reuse=REUSE, reuseTerms=REUSE_URL, files=files, finderCounts=counts,
-                sampleOverlap=sample_overlap(snapshot['date'], inputs[REPORT+'locations.csv'], ids, counts),
+                sampleOverlap=sample_overlap(snapshot['date'], inputs[REPORT+'locations.csv'], ids, counts, rows),
                 reportCounts=report_counts(snapshot, inputs[REPORT+'locations.csv']))
 
 
