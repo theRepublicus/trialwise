@@ -210,12 +210,15 @@
 .library-item:target{outline:2px solid #155c52;outline-offset:4px}
 
 #restore-area, #print-areas { margin: 0 0 1rem; min-height: 44px; max-width: 100% }
+.print-study { display: block; margin-top: 12px; min-height: 44px; max-width: 100%; border-color: #155c52; color: #155c52 }
 #print-areas { background: #155c52; color: white }
 #area-sheet, #restore-area[hidden], #print-areas[hidden] { display: none }
 @media print {
   .areas-only main > :not(#areas), .areas-only #areas > :not(#area-sheet) { display: none !important }
   .areas-only #areas { border: 0; padding: 0 }
   .areas-only #area-sheet { display: block; color: #111; line-height: 1.35 }
+  .print-study { display: none }
+  #area-sheet .area-source { overflow-wrap: anywhere; font-size: 9pt }
   #area-sheet h2 { font-size: 18pt; margin: 0 }
   #area-sheet p { margin: 6pt 0; font-size: 10pt }
   #area-sheet table { table-layout: fixed; width: calc(100% - 2px); margin: 10pt 0 }

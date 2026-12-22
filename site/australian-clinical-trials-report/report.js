@@ -224,13 +224,15 @@ layout();pipeline()
    }
  }
  // Build the print table on demand so unopened screen details remain untouched.
- function printAreas(a,b,rows,ids,sharedCount){
+ let printOrigin=null
+ function printAreas(a,b,rows,ids,{sharedCount,single=false}){
    const date=new Intl.DateTimeFormat('en-AU',{dateStyle:'long',timeZone:'UTC'}).format(new Date(snapshotDate))
    const sample=Object.values(studies).filter(s=>!category.value||s.cancer===category.value)
    sheet.replaceChildren()
    item(sheet,'h2','Trialwise Australia · '+a+' and '+b)
-   item(sheet,'p',(category.value||'All cancer categories')+' · ANZCTR snapshot · '+date)
-   item(sheet,'p','Studies across the two areas · '+ids.length+' of '+sample.length+' in this selection · '+sharedCount+' listed in both')
+   const label=single?'One study · '+studies[ids[0]].cancer:(category.value||'All cancer categories')
+   item(sheet,'p',label+' · ANZCTR snapshot · '+date)
+   if(!single)item(sheet,'p','Studies across the two areas · '+ids.length+' of '+sample.length+' in this selection · '+sharedCount+' listed in both')
    item(sheet,'p','This report covers '+Object.keys(studies).length+' selected studies across all statuses. It cannot confirm local openings or eligibility. A dash means no site listed in that area in this sample.')
    const table=item(sheet,'table','')
    item(table,'caption','Listed sites by study · Open a study ID for its registry record')
@@ -251,6 +253,7 @@ layout();pipeline()
        for(const site of sites)item(cell,'div',site)
      }
    }
+   if(single)item(sheet,'p','Registry record · '+studies[ids[0]].source).className='area-source'
    const notes=item(sheet,'div','')
    notes.className='area-notes'
    item(notes,'h3','Questions for the study team')
@@ -258,12 +261,21 @@ layout();pipeline()
      item(notes,'p',question)
    const url='https://trialwise.com.au/australian-clinical-trials-report/#areas'
    item(notes,'a',url).href=url
+   printOrigin=document.activeElement
    document.body.classList.add('areas-only')
    window.print()
  }
  window.addEventListener('afterprint',()=>{
    document.body.classList.remove('areas-only')
    sheet.replaceChildren()
+   // The button is hidden in print layout. Some browsers restore screen media later.
+   const origin=printOrigin
+   printOrigin=null
+   if(!origin||!el('areas').contains(origin))return
+   const media=window.matchMedia('print')
+   const restoreFocus=()=>origin.focus({preventScroll:true})
+   if(media.matches)media.addEventListener('change',restoreFocus,{once:true})
+   else restoreFocus()
  })
  function compareAreas(openStudies=new Set()){
    const a=first.value,b=second.value
@@ -346,6 +358,11 @@ layout();pipeline()
        const link=item(detail,'a',id+' · Registry source ↗')
        link.href=study.source
        link.rel='noreferrer'
+       const printOne=item(detail,'button','Print this study')
+       printOne.type='button'
+       printOne.className='print-study'
+       printOne.setAttribute('aria-label','Print this study · '+id+' · '+a+' and '+b)
+       printOne.onclick=()=>printAreas(a,b,rows,[id],{single:true})
        // Build the extra controls only for studies the reader opens.
        if(detail.open)otherAreas(detail,id,a,b)
        else detail.addEventListener('toggle',()=>otherAreas(detail,id,a,b),{once:true})
@@ -364,7 +381,7 @@ layout();pipeline()
      group(b+' only',rightOnly,[b])
    }
    printButton.hidden=false
-   printButton.onclick=()=>printAreas(a,b,rows,[...shared,...leftOnly,...rightOnly],shared.length)
+   printButton.onclick=()=>printAreas(a,b,rows,[...shared,...leftOnly,...rightOnly],{sharedCount:shared.length})
  }
  // Keep one prior pair in this tab. Manual first-area or category changes start over.
  const restore=document.createElement('button')
