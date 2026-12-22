@@ -219,9 +219,7 @@ function topicResults(rows) {
   if (cautions.length) {
     element(tools, 'strong', 'Possible exclusion · ' + cautions.map(q => q.label).join(', '), 'caution-title')
     element(tools, 'p', 'A study can appear because it mentions a reason someone may not be able to join. Check the rule with the study team.')
-  } else element(tools, 'p', related.length ?
-    total(related.length) + ' covering at least one topic you marked Yes. Only the study team can tell you if you can join.' :
-    'All studies in your search are still shown. Your answers do not rule out any study.')
+  }
   if (unsure.length) {
     const details = element(tools, 'details', '')
     element(details, 'summary', 'Questions to take to your team (' + unsure.length + ')')
@@ -241,7 +239,8 @@ function topicResults(rows) {
       by('count').focus()
     })
   }
-  if (step >= 0) action(tools, step === questions.length ? 'Edit answers' : 'Continue questions', () => moveTo(step), 'text')
+  if (step >= 0 && step < questions.length) action(tools, 'Continue questions', () => moveTo(step), 'text')
+  tools.hidden = !tools.childElementCount
   return focused ? related : rows
 }
 
@@ -259,8 +258,49 @@ function explainResult(article, study, topics, hasCaution) {
   element(box, 'div', reasons.join(' · '))
 }
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const rotations = []
+setInterval(() => {
+  if (!document.hidden && !reducedMotion.matches) rotations.forEach(rotate => rotate())
+}, 6000)
+
+function locationPanel(parent, places, title) {
+  const panel = element(parent, 'div', '', 'location-panel')
+  panel.setAttribute('role', 'group')
+  panel.setAttribute('aria-label', 'Listed locations for ' + title)
+  const label = element(panel, 'div', 'Listed location', 'places')
+  const names = element(panel, 'div', '', 'site-names')
+  const slides = places.map(place => element(names, 'div', place))
+  if (places.length < 2) return
+  let index = 0, paused = false
+  const controls = element(panel, 'div', '', 'site-controls')
+  function show(next) {
+    index = (next + places.length) % places.length
+    label.textContent = 'Location ' + (index + 1) + ' of ' + places.length
+    slides.forEach((node, i) => node.setAttribute('aria-hidden', String(index !== i)))
+  }
+  function pause(value) {
+    paused = value
+    toggle.textContent = paused ? 'Play' : 'Pause'
+    names.setAttribute('aria-live', paused ? 'polite' : 'off')
+  }
+  function browse(delta) {
+    pause(true)
+    show(index + delta)
+  }
+  action(controls, '‹', () => browse(-1)).setAttribute('aria-label', 'Previous location')
+  const toggle = action(controls, 'Pause', () => pause(!paused), 'text')
+  action(controls, '›', () => browse(1)).setAttribute('aria-label', 'Next location')
+  show(0)
+  rotations.push(() => {
+    if (!paused && panel.offsetWidth) show(index + 1)
+  })
+}
+
 function card(study) {
-  const article = element(by('results'), 'article', '')
+  const card = element(by('results'), 'article', '')
+  const top = element(card, 'div', '', 'study-overview')
+  const article = element(top, 'div', '', 'study-description')
   const title = window.studyBrief?.title(study) || study.name
   const notes = selected.filter(q => q.ids.includes(study.id))
   const cautions = notes.filter(q => q.section)
@@ -281,20 +321,15 @@ function card(study) {
   if (!cautions.length) element(article, 'h3', title)
   const other = notes.filter(q => !q.section)
   explainResult(article, study, other, cautions.length > 0)
-  if (other.length) {
-    const box = element(article, 'div', '', 'topic-note')
-    element(box, 'strong', 'Check with the team')
-    for (const q of other) element(box, 'p', q.check)
-  }
   if (window.studyBrief) {
     studyBrief.summary(article, study)
 
   } else element(article, 'p', study.summary)
   const sites = study.sites.filter(site => !state.value || site.state === state.value)
   const places = sites.map(site => site.name + ' (' + site.state + ')')
-  element(article, 'p', places[0] + (places.length > 1 ? ' + ' + (places.length - 1) + ' more' : ''), 'places')
-  const detail = element(article, 'div', '', 'study-body')
-  studyControls(article, study, save, detail)
+  locationPanel(top, places, title)
+  const detail = element(card, 'div', '', 'study-body')
+  studyControls(card, study, save, detail)
   window.studyBrief?.steps(detail, study, false)
   if (places.length > 1) {
     const locations = element(detail, 'details', '', 'study-locations')
@@ -368,6 +403,7 @@ function update(keepTopics = false) {
     (!recruiting.checked || isRecruiting(study)))
   if (!keepTopics) resetTopics(rows)
   const matches = topicResults(rows)
+  rotations.length = 0
   by('results').replaceChildren()
   by('count').textContent = total(matches.length)
   by('jump').textContent = matches.length ? 'View ' + total(matches.length) + ' →' : 'View other options →'

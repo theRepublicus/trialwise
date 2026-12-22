@@ -60,7 +60,7 @@ for(const entry of ['', 'find-trials/']){
    await p.selectOption(entry?'#state':'#region','NSW')
    await p.click(entry?'#jump':'#quick-find button')
    const card=p.locator(entry?'#results article':'.public-card').first()
-   const summary=card.locator(':scope > .brief-points li:visible')
+   const summary=card.locator(entry ? '.study-description > .brief-points li:visible' : ':scope > .brief-points li:visible')
    await card.locator(".view-study").waitFor()
    assert.equal(await summary.count(),1)
    await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{

@@ -41,7 +41,7 @@ test('16 patient journeys open all 32 briefs without sending answers',async()=>{
    await p.selectOption('#state','')
    for(const row of rows.filter(r=>r.cancer===name)){
     const card=p.locator('#results article').filter({hasText:row.id})
-    assert.equal(await card.locator(':scope > ul.brief-points li').count(),2)
+    assert.equal(await card.locator('.study-description > ul.brief-points li').count(),2)
     const summary=card.locator('.view-study')
     await summary.press('Enter')
     assert.equal(await card.locator('.brief-panel ul li:visible').count(),2)
@@ -97,7 +97,7 @@ test('Guided search uses one question at a time and keeps study codes out of pat
     assert.ok(!titles.has(title) && !title.includes(row.name.split(' · ')[0]))
     titles.add(title)
     assert.doesNotMatch(title,/\b[A-Z0-9-]{3,}\b|[0-9]| · /)
-    const bullets=await card.locator(':scope > .brief-points li').allInnerTexts()
+    const bullets=await card.locator('.study-description > .brief-points li').allInnerTexts()
     assert.equal(bullets.length,2)
     for(const line of [title,...bullets]){
      assert.ok(line.split(/\s+/).length<=18,line)

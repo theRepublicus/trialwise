@@ -145,3 +145,33 @@ test('Flag possible exclusions before recruitment status without dropping or reo
     assert.deepEqual(p.errors,[])
   } finally {await browser.close()}
 })
+
+test('Guided results keep the reasons and cycle through listed sites without extra prompts', async () => {
+  const browser = await launch()
+  try {
+    const p = await openPage(browser,{entry:'find-trials/',hash:'#guided',signedIn:false,viewport:{width:1320,height:900}})
+    await p.emulateMedia({reducedMotion:'reduce'})
+    await p.selectOption('#cancer',{label:'Brain cancer'})
+    await p.press('#guide-next','Enter')
+    await p.press('#guide-next','Enter')
+    for(let i=0;i<4;i++) await p.locator('.answer-options button').first().press('Enter')
+    assert.ok(await p.isHidden('#topic-tools'))
+    assert.doesNotMatch(await p.innerText('#results'),/Check with the team/)
+    assert.equal(await p.locator('.search-reason').count(),2)
+    const card = p.locator('#results article').first()
+    const panel = card.locator('.location-panel')
+    assert.ok((await panel.boundingBox()).x > (await card.locator('h3').boundingBox()).x)
+    assert.ok(await panel.locator('.text').isHidden())
+    const names = await card.locator('.study-locations li').allTextContents()
+    assert.ok(names.length > 1)
+    for(const name of names) {
+      assert.equal(await panel.locator('.site-names [aria-hidden=false]').innerText(),name)
+      await panel.getByRole('button',{name:'Next location'}).press('Enter')
+    }
+    await panel.getByRole('button',{name:'Previous location'}).press('Enter')
+    assert.equal(await panel.locator('.site-names [aria-hidden=false]').innerText(),names.at(-1))
+    await p.selectOption('#state','NSW')
+    assert.equal(await panel.locator('button').count(),0)
+    assert.doesNotMatch(await panel.innerText(),/VIC|QLD/)
+  } finally { await browser.close() }
+})
