@@ -196,12 +196,14 @@
    }
    const total=get('state-total')
    total.tabIndex=-1
-   function changeSecond(code,previous){
-     second.value=code
+   function changeLocation(field,code,remember=false){
+     const previous=remember?{field,code:field.value,pair:first.value+' and '+second.value}:null
+     field.value=code
      update(previous)
      total.focus()
    }
-   function offerLocations(items,a,b){
+   function offerLocations(items,keep,replace){
+     const a=keep.value, b=replace.value
      // Count each study once per location, even when several hospitals are listed.
      const counts=new Map()
      for(const r of items){
@@ -221,7 +223,7 @@
      const label=add(choices,'p','Keep '+a+' and replace '+b+'. Extra studies are those missing from the '+a+' list.')
      label.id='state-options-label'
      choices.setAttribute('aria-labelledby',label.id)
-     for(const option of second.options){
+     for(const option of replace.options){
        const code=option.value
        if(!counts.has(code))continue
        const {total,shared}=counts.get(code)
@@ -232,7 +234,7 @@
        add(button,'strong',title)
        add(button,'span',split)
        button.setAttribute('aria-label',title+' · '+split+' · Replace '+b+' and keep '+a)
-       button.onclick=()=>changeSecond(code,b)
+       button.onclick=()=>changeLocation(replace,code,true)
      }
    }
    function update(previous){
@@ -256,12 +258,15 @@
      const count=rows.length-1
      const prefix=type?type+' · ':''
      if(previous){
-       const undo=add(groups,'button','Undo · Back to '+a+' and '+previous)
+       const undo=add(groups,'button','Undo · Back to '+previous.pair)
        undo.type='button'
        undo.className='state-undo'
-       undo.onclick=()=>changeSecond(previous)
+       undo.onclick=()=>changeLocation(previous.field,previous.code)
      }else if(!buckets[0].length && !buckets[2].length){
-       offerLocations(selectedStudies,a,b)
+       // When both are empty, keep the first location as the starting point.
+       offerLocations(selectedStudies,first,second)
+     }else if(!buckets[0].length && !buckets[1].length){
+       offerLocations(selectedStudies,second,first)
      }
      if(!count){
        total.textContent=prefix+'No studies listed in '+a+' or '+b+' in this selection.'
