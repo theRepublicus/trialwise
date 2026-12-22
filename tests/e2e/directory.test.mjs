@@ -572,3 +572,46 @@ test("Campus notes return to the exact hospital in results, appointments and pre
     assert.deepEqual(p.errors, []);
   } finally { await browser.close(); }
 });
+
+test("Campus notes can open a second listing without clearing or inflating results", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry:"cancer-trial-hospitals/", signedIn:false,
+      viewport:{width:320,height:800}, reducedMotion:"reduce"});
+    await p.waitForSelector("#filter");
+    const requests = [];
+    p.on("request", req => requests.push(req.url()));
+    for (const [query, first, second, guide, outside] of [
+      ["VIC Austin", "vic-nct07070232", "vic-actrn12623000900617", "campus-check", false],
+      ["NSW Blacktown", "nsw-nct07070232", "vic-nct05421663", "st-vincents", true]
+    ]) {
+      await p.fill("#find", query);
+      const count = await p.innerText("#count");
+      const results = () => p.locator("section article:visible").evaluateAll(rows => rows.map(r => r.id));
+      const ids = await results();
+      const source = p.locator('#' + first + ' a[href="#' + guide + '"]');
+      const note = p.locator('#' + guide + ' a[href="#' + second + '"]');
+      await source.press("Enter");
+      await p.waitForSelector("#" + guide + " summary:focus");
+      await note.press("Enter");
+      assert.ok(await p.isVisible(outside ? ".appointment-preview h2:focus" : "#" + second + ":focus"));
+      assert.equal(await p.locator("#" + second).count(), 1);
+      assert.equal(await p.locator(".appointment-preview").count(), Number(outside));
+      assert.equal(await p.inputValue("#find"), query);
+      assert.equal(await p.innerText("#count"), count);
+      assert.deepEqual(await results(), ids);
+      assert.equal(p.url(), BASE + "cancer-trial-hospitals/#" + guide);
+      await p.keyboard.press("Tab");
+      assert.ok(await p.isVisible("#" + second + " .notes-back:focus"));
+      await p.keyboard.press("Enter");
+      assert.ok(await note.evaluate(el => el === document.activeElement));
+      await p.press(".campus-back", "Enter");
+      assert.ok(await source.evaluate(el => el === document.activeElement));
+      assert.equal(await p.locator(".appointment-preview, .notes-back").count(), 0);
+      assert.deepEqual(await results(), ids);
+    }
+    assert.deepEqual(requests, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally { await browser.close(); }
+});

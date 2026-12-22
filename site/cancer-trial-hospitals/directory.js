@@ -42,10 +42,11 @@
   // Keep a listing outside the search separate from the counted results.
   // Move the original article so its checkbox, source and ID stay unique.
   let preview = null;
-  function closePreview() {
+  function closePreview(keepCampus = false) {
     if (!preview) return;
-    if (preview.box.contains(campusOrigin)) clearCampusReturn();
+    if (!keepCampus && preview.box.contains(campusOrigin)) clearCampusReturn();
     const {row, placeholder, box} = preview;
+    if (box.contains(notesBack)) notesBack.remove();
     row.a.hidden = true;
     placeholder.replaceWith(row.a);
     box.remove();
@@ -89,14 +90,23 @@
   const campusBack = document.createElement('button');
   campusBack.type = 'button';
   campusBack.className = 'campus-back';
+  const notesBack = document.createElement('button');
+  notesBack.type = 'button';
+  notesBack.className = 'notes-back';
+  notesBack.textContent = 'Back to campus notes';
   let campusOrigin = null;
   function clearCampusReturn() {
     campusOrigin = null;
     campusBack.remove();
+    notesBack.remove();
   }
   function returnToHospital() {
     const link = campusOrigin;
+    const row = all.find(r => r.a.contains(link));
     clearCampusReturn();
+    // The original hospital may itself have been in an out-of-search preview.
+    if (row?.a.hidden) showListing(row);
+    else if (!preview?.box.contains(link)) closePreview();
     focusOn(link);
   }
   campusBack.onclick = returnToHospital;
@@ -108,10 +118,16 @@
       const link = event.target.closest('a[href^="#"]');
       if (!link || !plainClick(event)) return;
       // The guide's existing link to the originating study also acts as Back.
-      if (campusOrigin && panel.contains(campusBack) && link.hash === campusBack.dataset.listing) {
-        event.preventDefault();
-        returnToHospital();
-      } else resetSearch();
+      if (campusOrigin && panel.contains(campusBack)) {
+        const row = all.find(r => '#' + r.a.id === link.hash);
+        if (row) {
+          event.preventDefault();
+          if (link.hash === campusBack.dataset.listing) returnToHospital();
+          else showListing(row, link);
+          return;
+        }
+      }
+      resetSearch();
     });
   }
   // A second click on the same fragment does not fire hashchange.
@@ -124,6 +140,7 @@
     if (!item) return;
     const id = item.id || item.querySelector('.appointment-show').getAttribute('aria-controls');
     const trial = item.querySelector('small').textContent.split(' · ')[0];
+    notesBack.remove();
     campusOrigin = link;
     campusBack.textContent = 'Back to ' + link.textContent + ' · ' + trial;
     campusBack.dataset.listing = '#' + id;
@@ -182,9 +199,11 @@
     target.scrollIntoView({block: 'center'});
   }
 
-  function showListing(row) {
-    panel.open = false;
-    closePreview();
+  function showListing(row, noteLink = null) {
+    notesBack.remove();
+    // Leave the original appointment list open when following a campus example.
+    if (!noteLink) panel.open = false;
+    closePreview(!!noteLink);
     if (row.a.hidden && !q.value.trim()) {
       row.a.closest('section').querySelector('.more-locations').click();
     }
@@ -201,10 +220,17 @@
       box.append(heading, row.a);
       panel.after(box);
       preview = {row, placeholder, box};
-      focusOn(heading);
-    } else {
-      focusOn(row.check);
     }
+    if (noteLink) {
+      row.a.prepend(notesBack);
+      notesBack.onclick = () => {
+        notesBack.remove();
+        closePreview();
+        noteLink.closest('details').open = true;
+        focusOn(noteLink);
+      };
+    }
+    focusOn(preview ? preview.box.querySelector('h2') : noteLink ? row.a : row.check);
   }
   back.onclick = () => showListing(origin);
 
@@ -303,7 +329,9 @@
     by('appointment-count').textContent = selected.length;
     by('appointment-empty').hidden = selected.length !== 0;
     by('appointment-sheet').hidden = selected.length === 0;
-    if (list.contains(campusOrigin)) clearCampusReturn();
+    // Checking a second study rebuilds the sheet. Reconnect the original
+    // campus link on the same study and state, never by hospital name alone.
+    const fromSheet = list.contains(campusOrigin) ? campusOrigin : null;
     list.replaceChildren();
     for (const row of selected) {
       row.shortcut ??= addListShortcut(row);
@@ -360,7 +388,12 @@
       actions.append(show, remove);
       item.append(actions);
       list.append(item);
+      if (fromSheet && '#' + row.a.id === campusBack.dataset.listing) {
+        campusOrigin = Array.from(item.querySelectorAll('a[data-locality]')).find(link =>
+          link.hash === fromSheet.hash && link.textContent === fromSheet.textContent);
+      }
     }
+    if (fromSheet && !list.contains(campusOrigin)) clearCampusReturn();
   }
   for (const row of all) {
     row.check.checked = false;
