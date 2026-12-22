@@ -37,13 +37,17 @@ class TravelSupport(unittest.TestCase):
                 links = [r['trial_rule_url'], 'tel:1300737073', r['trial_form_url'], r['help_url']]
                 links[3:3] = [r['interstate_rule_url'], r['interstate_letter_url']]
                 pdf = links[0].split('#')[0]
-                links[5:5] = ['#vic-trial-travel', r['flight_form_url'], r['flight_rule_url']]
+                links[5:5] = ['#vic-trial-travel', r['flight_form_url'], r['flight_rule_url'], r['flight_flexible_url']]
                 self.assertEqual(links[6], r['trial_form_url'].replace('specialist-', 'flight-'))
                 self.assertEqual(links[7], pdf+'#page=14')
                 self.assertIn('more than 350 km one way', r['flight_booking'])
                 self.assertIn('referring GP or treating specialist', r['flight_confirmation'])
                 self.assertIn('does not accept boarding passes', r['flight_evidence'])
-                for field in ('flight_booking', 'flight_confirmation', 'flight_evidence', 'flight_review'):
+                self.assertEqual(links[8], pdf+'#page=15')
+                self.assertIn('evidence from your specialist', r['flight_change'])
+                self.assertIn('exceptional circumstances and supporting evidence', r['flight_flexible'])
+                for field in ('flight_booking', 'flight_confirmation', 'flight_evidence', 'flight_review',
+                              'flight_change', 'flight_flexible'):
                     self.assertIn(r[field], help_row)
                 costs = (SITE / 'cancer-clinical-trial-costs/index.html').read_text()
                 self.assertIn('../'+report+'#vic-flights', Document(costs).links)

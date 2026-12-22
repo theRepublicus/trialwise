@@ -638,8 +638,11 @@ def catalogue(site):
             'flight_confirmation': 'VIC clinician confirmation in addition to the usual claim documents.',
             'flight_form_url': 'Victorian Flight Confirmation Form.',
             'flight_evidence': 'Proof of airfare costs for VPTAS.',
-            'flight_rule_url': 'VPTAS commercial flights, page 14. See also pages 12, 13, 15 and 18.',
+            'flight_rule_url': 'VPTAS commercial flights and change charges, page 14. See also pages 12, 13, 15 and 18.',
             'flight_review': 'Date the Victorian flight sources were checked.',
+            'flight_change': 'VIC specialist evidence for extra flight charges after a treatment schedule change.',
+            'flight_flexible': 'VIC exceptional circumstances for flexible fares. Confirm with VPTAS before paying.',
+            'flight_flexible_url': 'VPTAS flexible fare exception, page 15.',
             'limitation': 'Check the trial funding conditions and confirm the visit with the scheme.'})
     add(evidence, 'cancer-research.json', 'Evidence behind the cancer guides', 'cancer guides',
         'pages', 'checked', 'Guides checked', {
