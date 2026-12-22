@@ -248,21 +248,21 @@
  #travel-help li a[href^="https:"]:after{display:block;content:attr(href);font-size:9pt;font-weight:400}
 }
 
-#area-gaps,#study-count,#area-overlap,#area-studies,#hospital-names,#unnamed-sites,#count{scroll-margin-top:100px}
-:is(#study-count,#area-overlap,#area-studies,#hospital-names,#unnamed-sites){max-width:44rem;overflow-wrap:anywhere}
-:is(#study-count,#area-overlap,#area-studies,#hospital-names,#unnamed-sites) summary{color:#155c52;padding:10px 0;min-height:44px}
-#unnamed-sites table,:is(#study-count,#area-overlap,#area-studies,#hospital-names,#unnamed-sites) caption{text-align:left}
-:is(#study-count,#area-overlap,#area-studies,#hospital-names,#unnamed-sites) caption{font-weight:600;padding:8px 0}
-:is(#study-count,#area-overlap,#area-studies,#hospital-names,#unnamed-sites) a{font-size:inherit}
+#area-gaps,#study-count,#studies-by-cancer,#area-overlap,#area-studies,#hospital-names,#unnamed-sites,#count{scroll-margin-top:100px}
+:is(#study-count,#studies-by-cancer,#area-overlap,#area-studies,#hospital-names,#unnamed-sites){max-width:44rem;overflow-wrap:anywhere}
+:is(#study-count,#studies-by-cancer,#area-overlap,#area-studies,#hospital-names,#unnamed-sites) summary{color:#155c52;padding:10px 0;min-height:44px}
+#unnamed-sites table,:is(#study-count,#studies-by-cancer,#area-overlap,#area-studies,#hospital-names,#unnamed-sites) caption{text-align:left}
+:is(#study-count,#studies-by-cancer,#area-overlap,#area-studies,#hospital-names,#unnamed-sites) caption{font-weight:600;padding:8px 0}
+:is(#study-count,#studies-by-cancer,#area-overlap,#area-studies,#hospital-names,#unnamed-sites) a{font-size:inherit}
 #unnamed-sites th:first-child{width:31%}
 #unnamed-sites th:nth-child(2){width:28%}
 @media print{#unnamed-sites a[data-id]{display:none}}
-:is(#study-count,#area-overlap,#area-studies) table{width:100%;text-align:right;overflow-wrap:normal}
-:is(#study-count,#area-overlap,#area-studies) th,:is(#study-count,#area-overlap,#area-studies) td{padding:8px 3px;font-size:clamp(14px,3vw,16px);vertical-align:bottom}
-:is(#study-count,#area-overlap,#area-studies) th:first-child{text-align:left}
-:is(#study-count,#area-overlap,#area-studies) th:last-child{max-width:9em}
+:is(#study-count,#studies-by-cancer,#area-overlap,#area-studies) table{width:100%;text-align:right;overflow-wrap:normal}
+:is(#study-count,#studies-by-cancer,#area-overlap,#area-studies) th,:is(#study-count,#studies-by-cancer,#area-overlap,#area-studies) td{padding:8px 3px;font-size:clamp(14px,3vw,16px);vertical-align:bottom}
+:is(#study-count,#studies-by-cancer,#area-overlap,#area-studies) th:first-child{text-align:left}
+:is(#study-count,#studies-by-cancer,#area-overlap,#area-studies) th:last-child{max-width:9em}
 #area-studies [data-example]:not([hidden]){display:inline-block;padding:10px 0;min-height:44px;font-weight:600}
-@media print{#area-studies [data-example]:not([hidden]){display:none}:is(#study-count,#area-overlap,#area-studies) table{break-inside:avoid}}
+@media print{#area-studies [data-example]:not([hidden]){display:none}:is(#study-count,#studies-by-cancer,#area-overlap,#area-studies) table{break-inside:avoid}}
 .gap-areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
 .gap-areas>div{background:#f6f3ec;border-radius:16px;padding:18px;break-inside:avoid;overflow-wrap:anywhere}
 .gap-areas h4{margin:0;font-size:19px}
@@ -307,3 +307,9 @@
 #state-tool :is(select,summary,a,button){scroll-margin-top:120px}
 #state-export{margin-top:16px;background:white;color:#155c52;border-color:#155c52}
 #state-export:hover{background:#155c52;color:white}
+
+#studies-by-cancer table { overflow-wrap: anywhere }
+#studies-by-cancer th:not(:first-child) { width: 19%; overflow-wrap: normal }
+@media print {
+  #studies-by-cancer th, #studies-by-cancer td { font-size: 10pt; padding: 3pt }
+}

@@ -28,6 +28,10 @@ test("Observatory counts distinct studies per jurisdiction for every category",a
   for(const name of ['',...new Set(Object.values(sample.studies).map(s=>s.cancer))]){
    await p.selectOption('#obs-category',{label:name||'All cancer categories'})
    const expected=Object.keys(sample.studies).filter(id=>!name||sample.studies[id].cancer===name)
+   const multi=expected.filter(id=>new Set(sample.locations.filter(r=>r[0]===id).map(r=>r[1])).size>1).length
+   const summary=await p.innerText('#obs-total')
+   assert.ok(summary.includes(expected.length===1 ? (multi?'in several states':'in one state') :
+     multi+' of '+expected.length+' studies listed sites in more than one state'),summary)
    const output=await p.locator('#obs-bars> *').evaluateAll(nodes=>nodes.map(n=>[n.querySelector('strong').textContent,n.querySelector('b').textContent,[...n.querySelectorAll('a')].map(a=>a.href)]))
    assert.equal(output.length,8)
    for(const [code,label,links] of output){
@@ -180,6 +184,29 @@ test('Full sample study counts stay separate from the selected category and open
   await p.press('#methods a[href="#study-count"]','Enter')
   assert.ok(await panel.locator('table').isVisible())
   assert.equal(await p.inputValue('#obs-category'),'Brain cancer')
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})
+
+test('Cancer breakdown keeps all categories visible when filtering coverage',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#studies-by-cancer',signedIn:false,viewport:{width:320,height:740}})
+  const panel=p.locator('#studies-by-cancer')
+  await panel.locator('table').waitFor()
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  await p.selectOption('#obs-category',{label:'Skin cancer'})
+  assert.equal(await panel.locator('tbody tr').count(),15)
+  assert.deepEqual(await panel.locator('tbody tr').filter({hasText:'Skin cancer'}).locator('td').allTextContents(),['1','1','2'])
+  assert.deepEqual(await panel.locator('tfoot td').allTextContents(),['3','23','26'])
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  await panel.locator('summary').press('Space')
+  await p.press('#methods a[href="#studies-by-cancer"]','Enter')
+  assert.ok(await panel.locator('table').isVisible())
+  assert.equal(await p.inputValue('#obs-category'),'Skin cancer')
+  assert.deepEqual(requests,[])
   assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}

@@ -930,6 +930,99 @@
     "multiStateStudies": 23,
     "scope": "Selected report snapshot, all categories and statuses. Excludes the wider finder. No national coverage or local openings implied.",
     "method": "Count distinct study_id and state pairs, then count each study_id once across the file.",
+    "categoryCitationURL": "https://trialwise.com.au/australian-clinical-trials-report/#studies-by-cancer",
+    "byCategory": [
+      {
+        "category": "Bowel cancer",
+        "singleStateStudies": 0,
+        "multiStateStudies": 2,
+        "distinctStudies": 2
+      },
+      {
+        "category": "Brain cancer",
+        "singleStateStudies": 0,
+        "multiStateStudies": 2,
+        "distinctStudies": 2
+      },
+      {
+        "category": "Breast cancer",
+        "singleStateStudies": 0,
+        "multiStateStudies": 1,
+        "distinctStudies": 1
+      },
+      {
+        "category": "Cervical cancer",
+        "singleStateStudies": 0,
+        "multiStateStudies": 2,
+        "distinctStudies": 2
+      },
+      {
+        "category": "Kidney cancer",
+        "singleStateStudies": 0,
+        "multiStateStudies": 1,
+        "distinctStudies": 1
+      },
+      {
+        "category": "Leukaemia",
+        "singleStateStudies": 0,
+        "multiStateStudies": 2,
+        "distinctStudies": 2
+      },
+      {
+        "category": "Liver cancer",
+        "singleStateStudies": 1,
+        "multiStateStudies": 1,
+        "distinctStudies": 2
+      },
+      {
+        "category": "Lung cancer",
+        "singleStateStudies": 0,
+        "multiStateStudies": 2,
+        "distinctStudies": 2
+      },
+      {
+        "category": "Lymphoma",
+        "singleStateStudies": 0,
+        "multiStateStudies": 2,
+        "distinctStudies": 2
+      },
+      {
+        "category": "Melanoma",
+        "singleStateStudies": 0,
+        "multiStateStudies": 1,
+        "distinctStudies": 1
+      },
+      {
+        "category": "Multiple myeloma",
+        "singleStateStudies": 0,
+        "multiStateStudies": 2,
+        "distinctStudies": 2
+      },
+      {
+        "category": "Ovarian cancer",
+        "singleStateStudies": 0,
+        "multiStateStudies": 2,
+        "distinctStudies": 2
+      },
+      {
+        "category": "Pancreatic cancer",
+        "singleStateStudies": 1,
+        "multiStateStudies": 0,
+        "distinctStudies": 1
+      },
+      {
+        "category": "Skin cancer",
+        "singleStateStudies": 1,
+        "multiStateStudies": 1,
+        "distinctStudies": 2
+      },
+      {
+        "category": "Stomach cancer",
+        "singleStateStudies": 0,
+        "multiStateStudies": 2,
+        "distinctStudies": 2
+      }
+    ],
     "distribution": [
       {
         "jurisdictions": 1,

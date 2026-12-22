@@ -314,3 +314,38 @@ class DataLibrary(unittest.TestCase):
             rows = list(csv.DictReader(f))
         with self.assertRaises(ValueError):
             report_counts(sample, rows[1:])
+
+    def test_one_or_multiple_jurisdictions_per_report_category(self):
+        from scripts.data_library import report_counts, render_category_counts
+        sample = json.loads((self.folder / 'snapshot.json').read_text())
+        counts = self.manifest['reportCounts']
+        page = (self.folder / 'index.html').read_text()
+        panel = render_category_counts(counts, sample)
+        self.assertIn(panel, page)
+        self.assertEqual(counts['categoryCitationURL'], ROOT + REPORT + '#studies-by-cancer')
+        self.assertIn(counts['categoryCitationURL'], Document(panel).links)
+        self.assertIn(counts['categoryCitationURL'], (SITE / 'llms.txt').read_text())
+        self.assertIn('locations.csv', Document(panel).links)
+        groups = {}
+        for study, info in sample['studies'].items():
+            states = {row[1] for row in sample['locations'] if row[0] == study}
+            groups.setdefault(info['cancer'], []).append(states)
+        self.assertEqual(len(counts['byCategory']), len(groups))
+        for result, name in zip(counts['byCategory'], sorted(groups)):
+            sites = groups[name]
+            one = sum(len(codes) == 1 for codes in sites)
+            many = sum(len(codes) > 1 for codes in sites)
+            self.assertEqual(result, dict(category=name, singleStateStudies=one,
+                                          multiStateStudies=many, distinctStudies=len(sites)))
+            self.assertIn(f'<th scope="row">{name}</th><td>{one}</td><td>{many}</td><td>{len(sites)}</td>', panel)
+            self.assertIn(len(sites), (1, 2))
+        for study, places in [('ACTRN12625000197437', ['Brisbane', 'Brisbane']),
+                              ('ACTRN12621000901808', ['Brisbane', 'Brisbane', 'Sydney'])]:
+            self.assertEqual(sample['studies'][study]['cancer'], 'Skin cancer')
+            self.assertEqual(sorted(row[2] for row in sample['locations'] if row[0] == study), places)
+            self.assertIn(sample['studies'][study]['source'], Document(panel).links)
+        with (self.folder / 'locations.csv').open(newline='') as f:
+            rows = list(csv.DictReader(f))
+        rows[0]['category'] = 'wrong category'
+        with self.assertRaisesRegex(ValueError, 'category'):
+            report_counts(sample, rows)

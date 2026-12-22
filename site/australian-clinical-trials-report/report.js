@@ -131,7 +131,12 @@ layout();pipeline()
      const found=ids.filter(id=>locations.some(r=>r[0]===id && r[1]===code))
      return {code,found}
    }).sort((a,b)=>b.found.length-a.found.length)
-   el('obs-total').textContent=ids.length+' selected '+(ids.length===1?'study':'studies')+' · '+rows.filter(r=>r.found.length).length+' of 8 jurisdictions represented'
+   const multiple=ids.filter(id=>rows.filter(r=>r.found.includes(id)).length>1).length
+   const places=rows.filter(r=>r.found.length).length
+   const spread=ids.length===1
+     ? (multiple ? 'This study listed sites in several states or territories.' : 'This study listed sites in one state or territory.')
+     : multiple+' of '+ids.length+' studies listed sites in more than one state or territory.'
+   el('obs-total').textContent=places+' of 8 states and territories represented. '+spread
    bars.replaceChildren()
    for(const {code,found} of rows){
      const row=document.createElement(found.length?'details':'div')
@@ -373,7 +378,7 @@ layout();pipeline()
   function reveal(hash) {
     const target = document.getElementById(hash.slice(1))
     if (!target) return
-    const examples = target.closest('#marker-evidence, #area-gaps, #study-count, #area-overlap, #area-studies, #hospital-names, #unnamed-sites')
+    const examples = target.closest('#marker-evidence, #area-gaps, #study-count, #studies-by-cancer, #area-overlap, #area-studies, #hospital-names, #unnamed-sites')
     if (examples) examples.open = true
     for (const [section, panel] of panels) {
       if (section.contains(target)) panel.open = true
@@ -387,7 +392,7 @@ layout();pipeline()
   })
   const reopen = new Set()
   addEventListener('beforeprint', () => {
-    for (const panel of [...panels.values(), ...document.querySelectorAll("#travel-directory, #travel-help[data-selected], #area-gaps, #study-count, #area-overlap, #area-studies, #hospital-names, #unnamed-sites")]) {
+    for (const panel of [...panels.values(), ...document.querySelectorAll("#travel-directory, #travel-help[data-selected], #area-gaps, #study-count, #studies-by-cancer, #area-overlap, #area-studies, #hospital-names, #unnamed-sites")]) {
       if (!panel.open) reopen.add(panel)
       panel.open = true
     }

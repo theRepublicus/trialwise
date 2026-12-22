@@ -55,10 +55,18 @@ def report_counts(sample, locations):
         study = row['study_id']
         if not row['state'] or row['source'] != sample['studies'][study]['source']:
             raise ValueError(f'Check jurisdiction or registry source for {study}')
+        if row['category'] != sample['studies'][study]['cancer']:
+            raise ValueError(f'Check report category for {study}')
         states[study].add(row['state'])
     if set(states) != set(sample['studies']):
         raise ValueError('Missing snapshot studies in the location file')
     distribution = Counter(map(len, states.values()))
+    categories = defaultdict(list)
+    for study, codes in states.items():
+        categories[sample['studies'][study]['cancer']].append(len(codes))
+    by_category = [dict(category=name, singleStateStudies=sizes.count(1),
+                        multiStateStudies=len(sizes)-sizes.count(1), distinctStudies=len(sizes))
+                   for name, sizes in sorted(categories.items())]
     example = 'NCT07135882'
     return dict(citationURL=BASE+REPORT+'#study-count', snapshotDate=sample['date'],
                 source=BASE+REPORT+'locations.csv', locationRows=len(locations),
@@ -66,6 +74,7 @@ def report_counts(sample, locations):
                 multiStateStudies=len(states)-distribution[1],
                 scope='Selected report snapshot, all categories and statuses. Excludes the wider finder. No national coverage or local openings implied.',
                 method='Count distinct study_id and state pairs, then count each study_id once across the file.',
+                categoryCitationURL=BASE+REPORT+'#studies-by-cancer', byCategory=by_category,
                 distribution=[dict(jurisdictions=n, studies=k) for n, k in sorted(distribution.items())],
                 example=dict(id=example, source=sample['studies'][example]['source'],
                              locationRows=sum(r['study_id'] == example for r in locations),
@@ -91,6 +100,32 @@ def render_study_count(counts):
 <tfoot><tr><th scope="row">Total</th><td>{counts['distinctStudies']}</td><td>{counts['studyStatePairs']}</td></tr></tfoot></table>
 <p>Multiply the first two columns in each row to get the third. To check the numbers, start with all {counts['locationRows']} rows in the <a href="locations.csv" download="report-locations.csv">location file (CSV)</a>. Keep one row for each combination of <code>study_id</code> and <code>state</code> to get {counts['studyStatePairs']} rows. Keep one row per <code>study_id</code> to get {counts['distinctStudies']} studies.</p>
 <p>These counts cover the dated map sample only. They exclude the wider finder and cannot tell you how many trials are available in Australia. <a href="{counts['citationURL']}">Cite this table</a></p>
+</details>"""
+
+
+def render_category_counts(counts, sample):
+    stamp = date.fromisoformat(counts['snapshotDate']).strftime('%d %B %Y')
+    rows = [
+        f'<tr><th scope="row">{escape(r["category"])}</th><td>{r["singleStateStudies"]}</td>'
+        f'<td>{r["multiStateStudies"]}</td><td>{r["distinctStudies"]}</td></tr>'
+        for r in counts['byCategory']
+    ]
+    total, multi = counts['distinctStudies'], counts['multiStateStudies']
+    qld, both = 'ACTRN12625000197437', 'ACTRN12621000901808'
+    sources = sample['studies']
+    return f"""<details id="studies-by-cancer">
+<summary>Compare states and territories per study by cancer type</summary>
+<table><caption>Study counts by number of states or territories listed · {stamp} · all categories and statuses</caption>
+<thead><tr><th scope="col">Cancer type</th><th scope="col">One only</th><th scope="col">Two or more</th><th scope="col">Total</th></tr></thead>
+<tbody>
+{chr(10).join(rows)}
+</tbody>
+<tfoot><tr><th scope="row">All types</th><td>{total-multi}</td><td>{multi}</td><td>{total}</td></tr></tfoot></table>
+<p>Each category has only one or two studies. This selected sample excludes the wider finder. It cannot tell us which cancers have more trials nationally or whether a hospital has places.</p>
+<p><strong>Why count states separately from hospitals?</strong> Both skin cancer studies listed two hospitals in Brisbane. <a href="{escape(sources[qld]['source'])}" rel="noreferrer">{qld}</a> listed only those two. <a href="{escape(sources[both]['source'])}" rel="noreferrer">{both}</a> also listed a Sydney hospital.</p>
+<p><strong>Before travelling, ask</strong> “Is the closer hospital taking people in my study group? Which visits would I need to make there?”</p>
+<p>To check the table, group the <a href="locations.csv" download="report-locations.csv">location records (CSV)</a> by <code>category</code> and <code>study_id</code>. Count different <code>state</code> codes for each ID, including territories. Count each ID once, under “One only” or “Two or more”.</p>
+<p><a href="{counts['categoryCitationURL']}">Cite this table</a> · <a href="#study-count">Check the full sample totals</a> · <a href="../interstate-cancer-trials/">Questions about interstate trials</a></p>
 </details>"""
 
 
@@ -626,6 +661,7 @@ def build_library(site):
     before, body = page.read_text(encoding='utf-8').split(START)
     head, tail = before.split('<!-- study-count:start -->')
     before = (head+'<!-- study-count:start -->\n'+render_study_count(data['reportCounts'])+
+              '\n'+render_category_counts(data['reportCounts'], json.loads((folder / 'snapshot.json').read_text()))+
               '\n<!-- study-count:end -->'+tail.split('<!-- study-count:end -->')[1])
     head, tail = before.split('<!-- gaps:start -->')
     before = head+'<!-- gaps:start -->\n'+section+'\n<!-- gaps:end -->'+tail.split('<!-- gaps:end -->')[1]
