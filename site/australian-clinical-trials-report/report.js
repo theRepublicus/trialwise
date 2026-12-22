@@ -180,6 +180,39 @@ layout();pipeline()
    parent.append(node)
    return node
  }
+ // A preview belongs to one study. Keep the pair, undo history and print sheet intact.
+ function otherAreas(detail,id,a,b){
+   const sites=new Map()
+   for(const row of locations){
+     const area=row[2]
+     if(row[0]!==id||area===a||area===b||!available.includes(area))continue
+     if(!sites.has(area))sites.set(area,new Set())
+     sites.get(area).add(siteLabel(row))
+   }
+   const box=item(detail,'div','')
+   box.className='study-areas'
+   if(!sites.size){
+     box.textContent='No other areas listed for this study in the sample.'
+     return
+   }
+   const label=item(box,'label','Other areas for this study')
+   const select=item(label,'select','')
+   select.setAttribute('aria-label',label.textContent+' · '+id)
+   select.autocomplete='off'
+   select.add(new Option('Choose an area',''))
+   for(const area of [...sites.keys()].sort())
+     select.add(new Option(area+' · '+areas[area][0],area))
+   const preview=item(box,'div','')
+   preview.setAttribute('role','status')
+   preview.setAttribute('aria-atomic','true')
+   select.onchange=()=>{
+     preview.replaceChildren()
+     if(!select.value)return
+     const list=item(preview,'ul','')
+     for(const site of sites.get(select.value))item(list,'li',site)
+     item(preview,'small','Preview only. Confirm local openings with the study team. The printed comparison keeps your two areas.')
+   }
+ }
  // Build the print table on demand so unopened screen details remain untouched.
  function printAreas(a,b,rows,ids,sharedCount){
    const date=new Intl.DateTimeFormat('en-AU',{dateStyle:'long',timeZone:'UTC'}).format(new Date(snapshotDate))
@@ -303,6 +336,9 @@ layout();pipeline()
        const link=item(detail,'a',id+' · Registry source ↗')
        link.href=study.source
        link.rel='noreferrer'
+       // Build the extra controls only for studies the reader opens.
+       if(detail.open)otherAreas(detail,id,a,b)
+       else detail.addEventListener('toggle',()=>otherAreas(detail,id,a,b),{once:true})
      }
    }
    const leftOnly=[...left].filter(id=>!right.has(id))

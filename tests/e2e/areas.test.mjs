@@ -389,3 +389,71 @@ test('Suggested areas preview the same distinct IDs as the resulting comparison'
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('Preview other areas for one study without changing the pair, undo or print',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#areas',signedIn:false,viewport:{width:320,height:780}})
+  await p.waitForSelector('#area-picker')
+  const requests=[],url=p.url()
+  p.on('request',r=>requests.push(r.url()))
+  await p.selectOption('#area-cancer','Brain cancer')
+  await p.selectOption('#area-two','Canberra')
+  const id='ACTRN12619001735145'
+  const row=p.locator('details[data-study="'+id+'"]')
+  const values=()=>p.locator('.area-fields select').evaluateAll(ns=>ns.map(n=>n.value))
+  const summary=await p.innerText('#area-summary')
+  await row.locator('summary').press('Enter')
+  const other=row.getByRole('combobox',{name:'Other areas for this study · '+id})
+  await other.waitFor()
+  assert.deepEqual(await other.locator('option').allTextContents(),
+    ['Choose an area','Adelaide · SA','Brisbane · QLD','Melbourne · VIC','Perth · WA'])
+  await other.press('End')
+  const preview=row.getByRole('status')
+  assert.match(await preview.innerText(),/Sir Charles Gairdner Hospital/)
+  await other.selectOption('Brisbane')
+  assert.equal(await preview.locator('li').count(),3)
+  assert.match(await preview.innerText(),/Confirm local openings/)
+  assert.deepEqual(await values(),['Sydney','Canberra','Brain cancer'])
+  assert.equal(await p.innerText('#area-summary'),summary)
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  await p.press('#print-areas','Enter')
+  assert.doesNotMatch(await p.locator('#area-sheet').textContent(),/Brisbane|Auchenflower|Preview only/)
+  await p.evaluate(()=>window.dispatchEvent(new Event('afterprint')))
+  assert.equal(await other.inputValue(),'Brisbane')
+  await other.press('Home')
+  assert.equal(await preview.textContent(),'')
+  await p.press('#restore-area','Enter')
+  assert.deepEqual(await values(),['Sydney','Melbourne','Brain cancer'])
+  assert.ok(await other.isVisible())
+  assert.equal(await other.inputValue(),'')
+  assert.equal(p.url(),url)
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})
+
+test('Other areas keep unnamed sites with their suburb and omit the picker for a single area',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#areas',signedIn:false})
+  await p.waitForSelector('#area-picker')
+  const open=async id=>{
+   const row=p.locator('#area-lists details[data-study="'+id+'"]')
+   await row.locator('summary').press('Enter')
+   await row.locator('.study-areas').waitFor()
+   return row
+  }
+  const single=await open('ACTRN12623000762651')
+  assert.equal(await single.locator('select').count(),0)
+  assert.match(await single.innerText(),/No other areas listed for this study in the sample/)
+  const study=await open('NCT06921837')
+  const select=study.locator('select')
+  assert.deepEqual(await select.locator('option').allTextContents(),['Choose an area','Sunshine Coast · QLD'])
+  await select.press('End')
+  assert.deepEqual(await study.locator('.study-areas li').allTextContents(),['Unnamed site 1 · Birtinya'])
+  assert.ok(await single.locator('.study-areas').isVisible())
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})

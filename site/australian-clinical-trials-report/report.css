@@ -313,3 +313,14 @@
 @media print {
   #studies-by-cancer th, #studies-by-cancer td { font-size: 10pt; padding: 3pt }
 }
+
+.study-areas {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #eaf4f1;
+  font-size: 15px;
+}
+.study-areas select { display: block; width: 100%; min-height: 44px; margin-top: 6px }
+.study-areas small { display: block; font-size: 14px }
+@media print { .study-areas { display: none } }
