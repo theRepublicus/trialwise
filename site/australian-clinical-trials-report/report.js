@@ -205,12 +205,22 @@ layout();pipeline()
    const preview=item(box,'div','')
    preview.setAttribute('role','status')
    preview.setAttribute('aria-atomic','true')
+   // Keep actions outside the live status. Only an explicit swap changes the sheet.
+   const actions=item(box,'div','')
+   actions.className='area-swap'
    select.onchange=()=>{
      preview.replaceChildren()
+     actions.replaceChildren()
      if(!select.value)return
      const list=item(preview,'ul','')
      for(const site of sites.get(select.value))item(list,'li',site)
-     item(preview,'small','Preview only. Confirm local openings with the study team. The printed comparison keeps your two areas.')
+     item(preview,'small','Preview only. Confirm local openings with the study team. To print this area, replace one below.')
+     const next=select.value
+     for(const area of [a,b]){
+       const button=item(actions,'button','Replace '+area+' with '+next)
+       button.type='button'
+       button.onclick=()=>changePair(area===a?next:a,area===b?next:b)
+     }
    }
  }
  // Build the print table on demand so unopened screen details remain untouched.

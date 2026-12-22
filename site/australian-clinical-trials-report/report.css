@@ -326,6 +326,8 @@
 }
 .study-areas select { display: block; width: 100%; min-height: 44px; margin-top: 6px }
 .study-areas small { display: block; font-size: 14px }
+.area-swap:not(:empty) { display: grid; gap: 8px; margin-top: 10px }
+.area-swap button { min-height: 44px; min-width: 0; padding: 10px; border-color: #155c52; overflow-wrap: anywhere }
 @media print { .study-areas { display: none } }
 
 #nsw-vic-studies table{width:100%;table-layout:fixed}

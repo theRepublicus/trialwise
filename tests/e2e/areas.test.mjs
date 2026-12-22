@@ -457,3 +457,63 @@ test('Other areas keep unnamed sites with their suburb and omit the picker for a
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('Choose either area to replace from a preview, print the new pair and undo',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#areas',signedIn:false,viewport:{width:320,height:780}})
+  await p.waitForSelector('#area-picker')
+  const requests=[],url=p.url()
+  p.on('request',r=>requests.push(r.url()))
+  await p.selectOption('#area-cancer','Brain cancer')
+  await p.selectOption('#area-two','Canberra')
+  const id='ACTRN12619001735145'
+  const row=p.locator('details[data-study="'+id+'"]')
+  const select=row.locator('select')
+  const values=()=>p.locator('.area-fields select').evaluateAll(ns=>ns.map(n=>n.value))
+  await row.locator('summary').press('Enter')
+  await select.waitFor()
+  const source=await row.locator('a').getAttribute('href')
+  for(const side of [0,1]){
+   const pair=['Sydney','Canberra']
+   const old=pair[side]
+   pair[side]='Brisbane'
+   await select.selectOption('Perth')
+   await select.press('Home')
+   assert.equal(await row.locator('button').count(),0)
+   await select.selectOption('Brisbane')
+   await select.focus()
+   await p.keyboard.press('Tab')
+   if(side)await p.keyboard.press('Tab')
+   const action=row.locator('button:focus')
+   assert.equal(await action.innerText(),'Replace '+old+' with Brisbane')
+   assert.ok((await action.boundingBox()).height>=44)
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+   await p.keyboard.press('Enter')
+   assert.deepEqual(await values(),[...pair,'Brain cancer'])
+   assert.ok(await p.isVisible('#area-summary:focus'))
+   assert.ok(await select.isVisible())
+   assert.equal(await select.inputValue(),'')
+   assert.equal(await row.locator('a').getAttribute('href'),source)
+   assert.equal(await p.innerText('#restore-area'),'Back to Sydney and Canberra')
+   await p.press('#print-areas','Enter')
+   const sheet=p.locator('#area-sheet')
+   assert.deepEqual(await sheet.locator('thead th').allTextContents(),
+     ['Study and source',...pair.map(area=>area+' · '+({Sydney:'NSW',Canberra:'ACT',Brisbane:'QLD'})[area])])
+   const printed=sheet.locator('tbody tr').filter({hasText:id})
+   assert.equal(await printed.count(),1)
+   assert.equal(await printed.locator('a').getAttribute('href'),source)
+   assert.match(await printed.locator('td').nth(side).textContent(),/Princess Alexandra Hospital/)
+   assert.doesNotMatch(await sheet.textContent(),/Preview only|Replace /)
+   await p.evaluate(()=>window.dispatchEvent(new Event('afterprint')))
+   await p.press('#restore-area','Space')
+   assert.deepEqual(await values(),['Sydney','Canberra','Brain cancer'])
+   assert.ok(await select.isVisible())
+   assert.ok(await p.isHidden('#restore-area'))
+  }
+  assert.equal(p.url(),url)
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})
