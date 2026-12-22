@@ -17,6 +17,7 @@ class TravelSupport(unittest.TestCase):
         self.assertIn('travel-support.csv', Document(source).links)
         self.assertIn(ROOT + report + 'travel-support.csv', (SITE / 'llms.txt').read_text())
         for r in rows:
+            self.assertNotIn(None, r)  # Reject extra CSV values.
             help_row = source.split('data-home="' + r['home'] + '"')[1].split('</li>')[0]
             links = [r['help_url']]
             if r['home'] == 'NSW':
@@ -36,6 +37,17 @@ class TravelSupport(unittest.TestCase):
                 links = [r['trial_rule_url'], 'tel:1300737073', r['trial_form_url'], r['help_url']]
                 links[3:3] = [r['interstate_rule_url'], r['interstate_letter_url']]
                 pdf = links[0].split('#')[0]
+                links[5:5] = ['#vic-trial-travel', r['flight_form_url'], r['flight_rule_url']]
+                self.assertEqual(links[6], r['trial_form_url'].replace('specialist-', 'flight-'))
+                self.assertEqual(links[7], pdf+'#page=14')
+                self.assertIn('more than 350 km one way', r['flight_booking'])
+                self.assertIn('referring GP or treating specialist', r['flight_confirmation'])
+                self.assertIn('does not accept boarding passes', r['flight_evidence'])
+                for field in ('flight_booking', 'flight_confirmation', 'flight_evidence', 'flight_review'):
+                    self.assertIn(r[field], help_row)
+                costs = (SITE / 'cancer-clinical-trial-costs/index.html').read_text()
+                self.assertIn('../'+report+'#vic-flights', Document(costs).links)
+                self.assertIn('id="vic-flights"', help_row)
                 self.assertEqual(links[3:5], [pdf+'#page=9', pdf+'#page=18'])
                 self.assertIn('rural or regional zones', r['interstate_nearest'])
                 self.assertIn('confirm in writing', r['interstate_steps'])
@@ -69,7 +81,7 @@ class TravelSupport(unittest.TestCase):
             else:
                 self.assertFalse(r['trial_rule_url'] or r['appointment_steps'] or r['accommodation_steps'])
             if r['home'] != 'VIC':
-                self.assertFalse(any(v for k, v in r.items() if k.startswith('interstate_')))
+                self.assertFalse(any(v for k, v in r.items() if k.startswith(('interstate_', 'flight_'))))
             if r['home'] == 'WA':
                 links.append(r['official_url'])
                 self.assertEqual(r['forms_review'], '2026-12-21')

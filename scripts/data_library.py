@@ -583,6 +583,12 @@ def catalogue(site):
             'interstate_rule_url': 'VPTAS interstate referral rules, page 9.',
             'interstate_letter': 'VIC specialist letter for travel beyond the closest service. Separate from online attendance confirmation.',
             'interstate_letter_url': 'VPTAS supporting documents, page 18.',
+            'flight_booking': 'VIC commercial flight questions before paying. Blank flight fields elsewhere mean not reviewed.',
+            'flight_confirmation': 'VIC clinician confirmation in addition to the usual claim documents.',
+            'flight_form_url': 'Victorian Flight Confirmation Form.',
+            'flight_evidence': 'Proof of airfare costs for VPTAS.',
+            'flight_rule_url': 'VPTAS commercial flights, page 14. See also pages 12, 13, 15 and 18.',
+            'flight_review': 'Date the Victorian flight sources were checked.',
             'limitation': 'Check the trial funding conditions and confirm the visit with the scheme.'})
     add(evidence, 'cancer-research.json', 'Evidence behind the cancer guides', 'cancer guides',
         'pages', 'checked', 'Guides checked', {

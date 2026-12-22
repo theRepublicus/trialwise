@@ -29,11 +29,12 @@ const studyTools=(()=>{
  }
  home.onchange=showScheme
  function openTravelLink(){
-   const item=document.getElementById(location.hash.slice(1))
-   if(!item?.matches('#travel-help [data-home]')) return
+   const target=document.getElementById(location.hash.slice(1))
+   const item=target?.closest('#travel-help [data-home]')
+   if(!item) return
    home.value=[...home.options].find(option=>option.text===item.dataset.home).value
    showScheme()
-   item.scrollIntoView()
+   target.scrollIntoView()
  }
  showScheme()
  addEventListener('hashchange',openTravelLink)
