@@ -225,3 +225,28 @@ test('HER2 and BRAF V600E return to the same filtered study without mixing cance
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('Both lung guide terms lead to one exclusion even without the finder data',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'lung-cancer-clinical-trials/',hash:'#marker-egfr',signedIn:false,viewport:{width:320,height:740}})
+  await p.context().route('**/study-index.json',route=>route.abort())
+  const hash='#marker-nct07135882'
+  for(const term of ['EGFR','ALK']){
+   const guide='#marker-'+term.toLowerCase()
+   const link=p.locator(guide+' a[href$="'+hash+'"]')
+   assert.ok((await link.innerText()).includes(term))
+   await link.press('Enter')
+   await p.waitForSelector('#fallback')
+   const example=p.locator(hash)
+   assert.ok(await example.isVisible())
+   assert.match(await example.innerText(),/EGFR\/ALK\/ROS1.*available medicine/)
+   assert.match(await example.innerText(),/exact gene change, the medicine planned for me, or both\?/)
+   assert.equal(await example.locator('a[rel=noreferrer]').getAttribute('href'),'https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25153&isClinicalTrial=True')
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+   await p.goBack()
+   await link.waitFor()
+  }
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})

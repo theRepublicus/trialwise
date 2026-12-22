@@ -82,6 +82,13 @@ class MarkerEvidence(unittest.TestCase):
                 self.assertIn(r['example_url'], (SITE / 'llms.txt').read_text())
                 bowel = (SITE / 'bowel-cancer-clinical-trials/index.html').read_text()
                 self.assertIn('../' + report + '#' + anchor, Document(bowel).links)
+            elif study['id'] == 'NCT07135882':
+                self.assertEqual(r['sample_date'], '2026-12-19')
+                self.assertIn(r['reading_context'], card)
+                self.assertIn('EGFR/ALK/ROS1', r['reading_context'])
+                self.assertIn('plan to use an available medicine', r['reading_context'])
+                self.assertIn('or both?', r['team_question'])
+                self.assertEqual(r['in_summary'], 'no')
             elif term.startswith('BRAF'):
                 self.assertIn(r['reading_context'], card)
                 self.assertIn(r['example_url'], (SITE / 'llms.txt').read_text())
@@ -101,8 +108,8 @@ class MarkerEvidence(unittest.TestCase):
         from scripts.build_priority import marker
         pages = json.loads((SITE / 'cancer-research.json').read_text())['pages']
         with (SITE / 'australian-clinical-trials-report/marker-evidence.csv').open(newline='') as f:
-            examples = [r for r in csv.DictReader(f) if r['term'] in ('HER2', 'BRAF V600E')]
-        self.assertEqual(len(examples), 3)
+            examples = [r for r in csv.DictReader(f) if r['term'] in ('HER2', 'BRAF V600E', 'EGFR', 'ALK')]
+        self.assertEqual(len(examples), 5)
         for row in examples:
             guide = urlsplit(row['term_guide'])
             href = '../' + row['example_url'].removeprefix(ROOT)
