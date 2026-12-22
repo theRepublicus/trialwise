@@ -79,6 +79,11 @@ test('Copied snippets keep the guide accessible on a separate host, including wh
    await frame.locator('article h3').first().waitFor()
    assert.equal(await frame.locator('#saved').innerText(),'Saved (0)')
    await p.goto(host+slug+'/blocked')
+   await p.emulateMedia({media:'print'})
+   assert.ok(await p.isHidden('iframe'))
+   assert.ok(await p.isVisible('a.trialwise-guide'))
+   assert.ok(await p.locator('a.trialwise-guide').evaluate(a=>getComputedStyle(a,'::after').content.includes(a.href)))
+   await p.emulateMedia({media:'screen'})
    assert.ok(await p.isVisible('a'))
    await p.press('a','Enter')
    await p.waitForURL(BASE+guide)
@@ -124,6 +129,17 @@ test('Narrow frames keep sources reachable and print only explicitly saved studi
    await saved.press('Enter')
    await p.keyboard.press('Tab')
    assert.ok(await print.evaluate(button=>button===document.activeElement))
+   // Print the actual host page with the copied stylesheet and a focused frame.
+   const pdf=await p.pdf({format:'A4'})
+   assert.equal(pdf.subarray(0,4).toString(),'%PDF')
+   assert.equal(await p.evaluate(()=>document.activeElement.tagName),'IFRAME')
+   assert.ok(await print.evaluate(button=>button===document.activeElement))
+   assert.equal(await frame.locator('#state').inputValue(),'VIC')
+   assert.equal(await cards.count(),2)
+   assert.equal(await paper.innerHTML(),'')
+   // Emulation affects every frame. Keep the parent in screen layout while
+   // simulating a print request initiated inside the finder alone.
+   await p.locator('style[media="print"]').evaluate(style=>style.disabled=true)
    await paper.evaluate(()=>{
     window.print=()=>window.dispatchEvent(new Event('beforeprint'))
     window.dispatchEvent(new Event('beforeprint'))
