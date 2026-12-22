@@ -14,6 +14,25 @@ class DataLibrary(unittest.TestCase):
         self.manifest = json.loads((self.folder / 'data-library.json').read_text())
         self.files = {entry['filename']: entry for entry in self.manifest['files']}
 
+    def test_map_and_finder_count_each_id_once_at_the_right_scope(self):
+        from scripts.data_library import render_sample_overlap
+        overlap = self.manifest['sampleOverlap']
+        self.assertEqual(overlap['citationURL'], ROOT + REPORT + '#map-and-finder')
+        self.assertIn(render_sample_overlap(overlap), (self.folder / 'index.html').read_text())
+        with (self.folder / 'locations.csv').open() as source:
+            mapped = list(csv.DictReader(source))
+        with (SITE / 'cancer-trial-hospitals/locations.csv').open() as source:
+            finder = list(csv.DictReader(source))
+        self.assertEqual([r['state'] for r in overlap['byState']], 'ACT NSW NT QLD SA TAS VIC WA'.split())
+        for group in [*overlap['byState'], overlap['overall']]:
+            state = group.get('state')
+            a = {r['study_id'] for r in mapped if not state or r['state'] == state}
+            b = {r['trialId'] for r in finder if not state or r['state'] == state}
+            self.assertEqual((group['mapTotal'], group['finderTotal']), (len(a), len(b)))
+            self.assertEqual(sorted(group['both'] + group['mapOnly']), sorted(a))
+            self.assertEqual(sorted(group['both'] + group['finderOnly']), sorted(b))
+            self.assertEqual(group['both'], sorted(a & b))
+
     def test_public_files_and_static_library_are_current(self):
         page = (self.folder / 'index.html').read_text()
         section = page.split(START)[1].split(END)[0].strip()

@@ -208,6 +208,30 @@
 <p>To check the count, filter the <a href="locations.csv" download="report-locations.csv">location CSV</a> to NSW and VIC in <code>state</code>. Keep each <code>study_id</code> once per state. IDs that remain twice are shared.</p>
 <p><a href="https://trialwise.com.au/australian-clinical-trials-report/#nsw-vic-studies">Cite this comparison</a> · <a href="../interstate-cancer-trials/">Plan for interstate visits</a></p>
 </details>
+<details id="map-and-finder">
+<summary>Why can the map and trial finder show different studies?</summary>
+<p>The map is a dated sample. The <a href="../find-trials/">trial finder</a> uses a separate list of locations. Across Australia, <strong>26 study IDs appear in both lists</strong> (26 on the map and 32 in the finder).</p>
+<p>In Victoria, the map lists 22 studies and the finder lists 22. Of these, 16 have a Victorian location in both lists. A study can appear in both lists overall but in just one for your state.</p>
+<table>
+<caption>Study IDs by location · Map sample 19 Dec 2026 · Finder listings checked 18 Dec 2026 · All statuses</caption>
+<thead><tr><th scope="col">Area</th><th scope="col">Map only</th><th scope="col">In both</th><th scope="col">Finder only</th></tr></thead>
+<tbody>
+<tr><th scope="row">ACT</th><td>2</td><td>2</td><td>0</td></tr>
+<tr><th scope="row">NSW</th><td>6</td><td>17</td><td>3</td></tr>
+<tr><th scope="row">NT</th><td>1</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">QLD</th><td>6</td><td>16</td><td>4</td></tr>
+<tr><th scope="row">SA</th><td>8</td><td>6</td><td>1</td></tr>
+<tr><th scope="row">TAS</th><td>3</td><td>3</td><td>0</td></tr>
+<tr><th scope="row">VIC</th><td>6</td><td>16</td><td>6</td></tr>
+<tr><th scope="row">WA</th><td>10</td><td>8</td><td>2</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Overall</th><td>0</td><td>26</td><td>6</td></tr></tfoot>
+</table>
+<p>Add “In both” to either “only” column to get that list’s total. For the overall row, count each ID once per list across all locations. Don’t add the state rows.</p>
+<p>Neither list covers every Australian trial. A difference does not show that a site opened or closed. Give the study team the study ID and ask which hospital is taking people in your group.</p>
+<p>To check a row, filter both files by state and compare unique <code>study_id</code> values in the <a href="locations.csv" download="report-locations.csv">map CSV</a> with <code>trialId</code> values in the <a href="../cancer-trial-hospitals/locations.csv" download="finder-locations.csv">finder CSV</a>.</p>
+<p><a href="data-library.json" download>Download ID lists (JSON, sampleOverlap)</a> · <a href="https://trialwise.com.au/australian-clinical-trials-report/#map-and-finder">Cite this comparison</a></p>
+</details>
 <!-- study-count:end -->
 <div id="postcode-coverage">
 <h3>What can a postcode search miss?</h3>
@@ -589,6 +613,7 @@ Choose your Hospital and Health Service. Ask the office whether the separate vis
 <tfoot><tr><th scope="row">Overall</th><td>32</td><td>108</td><td>45</td></tr></tfoot>
 </table>
 <p>One study can list several sites and appear in several states. Count it once overall. In the ACT listings, 2 studies share one site name. Names can vary across listings. Only the study team can confirm local places.</p>
+<p><a href="#map-and-finder">Compare these listings with the dated map sample</a></p>
 <div id="compare-states" tabindex="-1">
 <h3>Compare two states or territories</h3>
 <p>See which studies list hospitals in both places and which appear in just one of the two. A study may also run elsewhere.</p>

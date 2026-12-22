@@ -88,6 +88,56 @@ def report_counts(sample, locations):
                              states=sorted(states[example])))
 
 
+def sample_overlap(snapshot_date, locations, finder_ids, counts):
+    """Compare membership without changing either selection or inferring site changes."""
+    mapped = {state: set() for state in finder_ids}
+    for row in locations:
+        mapped[row['state']].add(row['study_id'])
+
+    def split(a, b):
+        return dict(mapTotal=len(a), finderTotal=len(b), mapOnly=sorted(a-b),
+                    both=sorted(a & b), finderOnly=sorted(b-a))
+
+    return dict(citationURL=BASE+REPORT+'#map-and-finder',
+                mapSource=BASE+REPORT+'locations.csv', snapshotDate=snapshot_date,
+                finderSource=BASE+'cancer-trial-hospitals/locations.csv',
+                firstListingCheck=counts['firstListingCheck'], lastListingCheck=counts['lastListingCheck'],
+                method='Compare distinct study_id and trialId values within each state. Repeat across both full files for overall, ignoring state.',
+                scope='Two selected lists, all statuses. Differences cannot establish changes over time, local openings or national coverage.',
+                byState=[dict(state=s, **split(mapped[s], finder_ids[s])) for s in finder_ids],
+                overall=split(set().union(*mapped.values()), set().union(*finder_ids.values())))
+
+
+def render_sample_overlap(data):
+    stamp = date.fromisoformat(data['snapshotDate']).strftime('%d %b %Y')
+    checked = ' to '.join(dict.fromkeys(date.fromisoformat(data[k]).strftime('%d %b %Y')
+                                        for k in ('firstListingCheck', 'lastListingCheck')))
+    vic = next(r for r in data['byState'] if r['state'] == 'VIC')
+    overall = data['overall']
+
+    def row(label, group):
+        return (f'<tr><th scope="row">{label}</th><td>{len(group["mapOnly"])}</td>'
+                f'<td>{len(group["both"])}</td><td>{len(group["finderOnly"])}</td></tr>')
+
+    return f"""<details id="map-and-finder">
+<summary>Why can the map and trial finder show different studies?</summary>
+<p>The map is a dated sample. The <a href="../find-trials/">trial finder</a> uses a separate list of locations. Across Australia, <strong>{len(overall['both'])} study IDs appear in both lists</strong> ({overall['mapTotal']} on the map and {overall['finderTotal']} in the finder).</p>
+<p>In Victoria, the map lists {vic['mapTotal']} studies and the finder lists {vic['finderTotal']}. Of these, {len(vic['both'])} have a Victorian location in both lists. A study can appear in both lists overall but in just one for your state.</p>
+<table>
+<caption>Study IDs by location · Map sample {stamp} · Finder listings checked {checked} · All statuses</caption>
+<thead><tr><th scope="col">Area</th><th scope="col">Map only</th><th scope="col">In both</th><th scope="col">Finder only</th></tr></thead>
+<tbody>
+{chr(10).join(row(r['state'], r) for r in data['byState'])}
+</tbody>
+<tfoot>{row('Overall', overall)}</tfoot>
+</table>
+<p>Add “In both” to either “only” column to get that list’s total. For the overall row, count each ID once per list across all locations. Don’t add the state rows.</p>
+<p>Neither list covers every Australian trial. A difference does not show that a site opened or closed. Give the study team the study ID and ask which hospital is taking people in your group.</p>
+<p>To check a row, filter both files by state and compare unique <code>study_id</code> values in the <a href="locations.csv" download="report-locations.csv">map CSV</a> with <code>trialId</code> values in the <a href="../cancer-trial-hospitals/locations.csv" download="finder-locations.csv">finder CSV</a>.</p>
+<p><a href="data-library.json" download>Download ID lists (JSON, sampleOverlap)</a> · <a href="{data['citationURL']}">Cite this comparison</a></p>
+</details>"""
+
+
 def render_study_count(counts):
     stamp = date.fromisoformat(counts['snapshotDate']).strftime('%d %B %Y')
     example = counts['example']
@@ -416,6 +466,7 @@ def render_finder_counts(data):
 <tfoot>{row('Overall', total)}</tfoot>
 </table>
 <p>One study can list several sites and appear in several states. Count it once overall. {note}Names can vary across listings. Only the study team can confirm local places.</p>
+<p><a href="#map-and-finder">Compare these listings with the dated map sample</a></p>
 {render_comparison(counts, dates)}
 {render_interstate(counts, dates)}
 <h4>How to reproduce the totals</h4>
@@ -611,6 +662,7 @@ def catalogue(site):
                     firstOnly=len(ids[a] - ids[b]), secondOnly=len(ids[b] - ids[a]),
                     total=len(ids[a] | ids[b])) for a in ids for b in ids if a < b])
     return dict(version=1, url=LIBRARY, scope=LIMIT, reuse=REUSE, reuseTerms=REUSE_URL, files=files, finderCounts=counts,
+                sampleOverlap=sample_overlap(snapshot['date'], inputs[REPORT+'locations.csv'], ids, counts),
                 reportCounts=report_counts(snapshot, inputs[REPORT+'locations.csv']))
 
 
@@ -711,6 +763,7 @@ def build_library(site):
     before = (head+'<!-- study-count:start -->\n'+render_study_count(data['reportCounts'])+
               '\n'+render_category_counts(data['reportCounts'], sample)+
               '\n'+render_state_example(data['reportCounts'], sample)+
+              '\n'+render_sample_overlap(data['sampleOverlap'])+
               '\n<!-- study-count:end -->'+tail.split('<!-- study-count:end -->')[1])
     head, tail = before.split('<!-- gaps:start -->')
     before = head+'<!-- gaps:start -->\n'+section+'\n<!-- gaps:end -->'+tail.split('<!-- gaps:end -->')[1]

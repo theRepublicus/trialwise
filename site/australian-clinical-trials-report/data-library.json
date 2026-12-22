@@ -931,6 +931,269 @@
       ]
     }
   },
+  "sampleOverlap": {
+    "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#map-and-finder",
+    "mapSource": "https://trialwise.com.au/australian-clinical-trials-report/locations.csv",
+    "snapshotDate": "2026-12-19",
+    "finderSource": "https://trialwise.com.au/cancer-trial-hospitals/locations.csv",
+    "firstListingCheck": "2026-12-18",
+    "lastListingCheck": "2026-12-18",
+    "method": "Compare distinct study_id and trialId values within each state. Repeat across both full files for overall, ignoring state.",
+    "scope": "Two selected lists, all statuses. Differences cannot establish changes over time, local openings or national coverage.",
+    "byState": [
+      {
+        "state": "ACT",
+        "mapTotal": 4,
+        "finderTotal": 2,
+        "mapOnly": [
+          "ACTRN12623000900617",
+          "NCT07135882"
+        ],
+        "both": [
+          "ACTRN12619001735145",
+          "NCT07222566"
+        ],
+        "finderOnly": []
+      },
+      {
+        "state": "NSW",
+        "mapTotal": 23,
+        "finderTotal": 20,
+        "mapOnly": [
+          "ACTRN12620000291987",
+          "ACTRN12623000900617",
+          "ACTRN12625000824460",
+          "NCT06921837",
+          "NCT07413939",
+          "NCT07489495"
+        ],
+        "both": [
+          "ACTRN12619001735145",
+          "ACTRN12621000901808",
+          "ACTRN12621001444875",
+          "ACTRN12623000096651",
+          "NCT03635567",
+          "NCT05421663",
+          "NCT06297226",
+          "NCT06330064",
+          "NCT06682988",
+          "NCT06731478",
+          "NCT07070232",
+          "NCT07082803",
+          "NCT07135882",
+          "NCT07213804",
+          "NCT07221357",
+          "NCT07222566",
+          "NCT07659795"
+        ],
+        "finderOnly": [
+          "ANZUP 1606",
+          "ANZUP 2205",
+          "NCT05866458"
+        ]
+      },
+      {
+        "state": "NT",
+        "mapTotal": 1,
+        "finderTotal": 0,
+        "mapOnly": [
+          "ACTRN12621001444875"
+        ],
+        "both": [],
+        "finderOnly": []
+      },
+      {
+        "state": "QLD",
+        "mapTotal": 22,
+        "finderTotal": 20,
+        "mapOnly": [
+          "ACTRN12619001735145",
+          "ACTRN12623000900617",
+          "ACTRN12625000824460",
+          "NCT06921837",
+          "NCT07070232",
+          "NCT07222566"
+        ],
+        "both": [
+          "ACTRN12620000291987",
+          "ACTRN12621000901808",
+          "ACTRN12621001444875",
+          "ACTRN12623000096651",
+          "ACTRN12625000197437",
+          "NCT03635567",
+          "NCT06297226",
+          "NCT06330064",
+          "NCT06682988",
+          "NCT06731478",
+          "NCT07082803",
+          "NCT07135882",
+          "NCT07213804",
+          "NCT07221357",
+          "NCT07489495",
+          "NCT07659795"
+        ],
+        "finderOnly": [
+          "ANZUP 1606",
+          "ANZUP 2102",
+          "ANZUP 2205",
+          "NCT05866458"
+        ]
+      },
+      {
+        "state": "SA",
+        "mapTotal": 14,
+        "finderTotal": 7,
+        "mapOnly": [
+          "ACTRN12620000291987",
+          "ACTRN12623000096651",
+          "ACTRN12623000900617",
+          "ACTRN12625000824460",
+          "NCT07070232",
+          "NCT07135882",
+          "NCT07221357",
+          "NCT07222566"
+        ],
+        "both": [
+          "ACTRN12619001735145",
+          "ACTRN12621001444875",
+          "NCT03635567",
+          "NCT06731478",
+          "NCT07555587",
+          "NCT07659795"
+        ],
+        "finderOnly": [
+          "ANZUP 1606"
+        ]
+      },
+      {
+        "state": "TAS",
+        "mapTotal": 6,
+        "finderTotal": 3,
+        "mapOnly": [
+          "ACTRN12620000291987",
+          "NCT07135882",
+          "NCT07222566"
+        ],
+        "both": [
+          "ACTRN12623000096651",
+          "NCT07213804",
+          "NCT07659795"
+        ],
+        "finderOnly": []
+      },
+      {
+        "state": "VIC",
+        "mapTotal": 22,
+        "finderTotal": 22,
+        "mapOnly": [
+          "ACTRN12621001444875",
+          "NCT03635567",
+          "NCT07135882",
+          "NCT07221357",
+          "NCT07222566",
+          "NCT07659795"
+        ],
+        "both": [
+          "ACTRN12619001735145",
+          "ACTRN12620000291987",
+          "ACTRN12623000096651",
+          "ACTRN12623000762651",
+          "ACTRN12623000900617",
+          "ACTRN12625000824460",
+          "NCT05421663",
+          "NCT06297226",
+          "NCT06682988",
+          "NCT06731478",
+          "NCT06921837",
+          "NCT07070232",
+          "NCT07082803",
+          "NCT07213804",
+          "NCT07413939",
+          "NCT07489495"
+        ],
+        "finderOnly": [
+          "ANZUP 1606",
+          "ANZUP 2102",
+          "ANZUP 2205",
+          "NCT05866458",
+          "NCT06163820",
+          "NCT06673017"
+        ]
+      },
+      {
+        "state": "WA",
+        "mapTotal": 18,
+        "finderTotal": 10,
+        "mapOnly": [
+          "ACTRN12619001735145",
+          "ACTRN12620000291987",
+          "ACTRN12623000900617",
+          "ACTRN12625000824460",
+          "NCT06682988",
+          "NCT07070232",
+          "NCT07082803",
+          "NCT07135882",
+          "NCT07221357",
+          "NCT07413939"
+        ],
+        "both": [
+          "ACTRN12621001444875",
+          "ACTRN12623000096651",
+          "NCT03635567",
+          "NCT05421663",
+          "NCT06330064",
+          "NCT06731478",
+          "NCT07222566",
+          "NCT07489495"
+        ],
+        "finderOnly": [
+          "ANZUP 2205",
+          "NCT05866458"
+        ]
+      }
+    ],
+    "overall": {
+      "mapTotal": 26,
+      "finderTotal": 32,
+      "mapOnly": [],
+      "both": [
+        "ACTRN12619001735145",
+        "ACTRN12620000291987",
+        "ACTRN12621000901808",
+        "ACTRN12621001444875",
+        "ACTRN12623000096651",
+        "ACTRN12623000762651",
+        "ACTRN12623000900617",
+        "ACTRN12625000197437",
+        "ACTRN12625000824460",
+        "NCT03635567",
+        "NCT05421663",
+        "NCT06297226",
+        "NCT06330064",
+        "NCT06682988",
+        "NCT06731478",
+        "NCT06921837",
+        "NCT07070232",
+        "NCT07082803",
+        "NCT07135882",
+        "NCT07213804",
+        "NCT07221357",
+        "NCT07222566",
+        "NCT07413939",
+        "NCT07489495",
+        "NCT07555587",
+        "NCT07659795"
+      ],
+      "finderOnly": [
+        "ANZUP 1606",
+        "ANZUP 2102",
+        "ANZUP 2205",
+        "NCT05866458",
+        "NCT06163820",
+        "NCT06673017"
+      ]
+    }
+  },
   "reportCounts": {
     "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#study-count",
     "snapshotDate": "2026-12-19",
