@@ -34,6 +34,16 @@ class TravelSupport(unittest.TestCase):
                 self.assertIn(r['travel_review'], help_row)
             elif r['home'] == 'VIC':
                 links = [r['trial_rule_url'], 'tel:1300737073', r['trial_form_url'], r['help_url']]
+                links[3:3] = [r['interstate_rule_url'], r['interstate_letter_url']]
+                pdf = links[0].split('#')[0]
+                self.assertEqual(links[3:5], [pdf+'#page=9', pdf+'#page=18'])
+                self.assertIn('rural or regional zones', r['interstate_nearest'])
+                self.assertIn('confirm in writing', r['interstate_steps'])
+                self.assertIn('not the closest', r['interstate_letter'])
+                for field in ('interstate_nearest', 'interstate_steps', 'interstate_letter'):
+                    self.assertIn(r[field], help_row)
+                guide = (SITE / 'interstate-cancer-trials/index.html').read_text()
+                self.assertIn('../'+report+'#vic-trial-travel', Document(guide).links)
                 self.assertIn('id="vic-trial-travel"', help_row)
                 self.assertTrue(links[0].endswith('vptas-guidelines_0.pdf#page=7'))
                 self.assertTrue(links[2].endswith('vptas-specialist-confirmation-form_0.pdf'))
@@ -58,6 +68,8 @@ class TravelSupport(unittest.TestCase):
                     self.assertIn(r[field], help_row)
             else:
                 self.assertFalse(r['trial_rule_url'] or r['appointment_steps'] or r['accommodation_steps'])
+            if r['home'] != 'VIC':
+                self.assertFalse(any(v for k, v in r.items() if k.startswith('interstate_')))
             if r['home'] == 'WA':
                 links.append(r['official_url'])
                 self.assertEqual(r['forms_review'], '2026-12-21')

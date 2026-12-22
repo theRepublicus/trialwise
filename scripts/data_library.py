@@ -542,6 +542,11 @@ def catalogue(site):
             'travel_review': 'Date the trial rule and claim steps were checked.',
             'trial_form_url': 'NSW Form 1, page 2, or VIC Specialist Confirmation Form for online claims.',
             'forms_checker_url': 'NSW IPTAAS form selection tool.',
+            'interstate_nearest': 'Nearest interstate service for Victorian rural and regional zones. Blank interstate fields mean not reviewed.',
+            'interstate_steps': 'Written confirmation for a service unavailable in Victoria, for all Victorian zones.',
+            'interstate_rule_url': 'VPTAS interstate referral rules, page 9.',
+            'interstate_letter': 'VIC specialist letter for travel beyond the closest service. Separate from online attendance confirmation.',
+            'interstate_letter_url': 'VPTAS supporting documents, page 18.',
             'limitation': 'Check the trial funding conditions and confirm the visit with the scheme.'})
     add(evidence, 'cancer-research.json', 'Evidence behind the cancer guides', 'cancer guides',
         'pages', 'checked', 'Guides checked', {

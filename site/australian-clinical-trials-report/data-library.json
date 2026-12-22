@@ -246,7 +246,7 @@
       "url": "https://trialwise.com.au/australian-clinical-trials-report/travel-support.csv",
       "filename": "travel-support.csv",
       "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#data-library-travel-support-csv",
-      "sha256": "f5184e2c164e247b9b713c71fed6f043bc0c40db16ada48b42ec1a1fddc4026b",
+      "sha256": "7e97da661bc2632a574e7dd3d84cac4808d8b985d8be1fcfcb3413f06fdb7cbc",
       "collection": "CSV rows excluding header",
       "count": 8,
       "unit": "home jurisdictions",
@@ -278,6 +278,11 @@
         "travel_review": "Date the trial rule and claim steps were checked.",
         "trial_form_url": "NSW Form 1, page 2, or VIC Specialist Confirmation Form for online claims.",
         "forms_checker_url": "NSW IPTAAS form selection tool.",
+        "interstate_nearest": "Nearest interstate service for Victorian rural and regional zones. Blank interstate fields mean not reviewed.",
+        "interstate_steps": "Written confirmation for a service unavailable in Victoria, for all Victorian zones.",
+        "interstate_rule_url": "VPTAS interstate referral rules, page 9.",
+        "interstate_letter": "VIC specialist letter for travel beyond the closest service. Separate from online attendance confirmation.",
+        "interstate_letter_url": "VPTAS supporting documents, page 18.",
         "limitation": "Check the trial funding conditions and confirm the visit with the scheme."
       }
     },

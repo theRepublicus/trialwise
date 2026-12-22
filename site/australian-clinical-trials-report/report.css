@@ -168,7 +168,7 @@
  .travel-only #travel :is(#scheme a,#travel-help,#travel-questions){max-width:none}
  .travel-only #travel-help{padding:4pt 0}
  .travel-only #travel-help .wa-forms a{display:none}
- .travel-only #travel-questions li{break-inside:avoid}
+ .travel-only #travel-questions,.travel-only #travel-questions li{break-inside:avoid}
  .travel-only #scheme a{padding:0;color:inherit;text-decoration:none}
  .travel-only #scheme a:after{display:block;content:attr(href);font-size:9pt;overflow-wrap:anywhere;margin-top:4pt}
  .travel-only #travel-questions li{margin-bottom:8pt;border-bottom:1px solid #aaa;padding-bottom:12pt}
