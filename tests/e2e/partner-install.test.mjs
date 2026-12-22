@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {launch,openPage,BASE} from './harness.mjs'
+import {launch,openPage,BASE,SITE_DIR} from './harness.mjs'
 
 const host='https://review.invalid/'
 const root='https://trialwise.com.au/'
@@ -257,5 +257,41 @@ test('Standalone links work without host styles or frames and copy no page state
   }
   assert.deepEqual(p.errors,[])
   assert.deepEqual(p.reg.external,[])
+ }finally{await browser.close()}
+})
+
+test('Paper checklist gives a usable guide address without scripts or frames',async()=>{
+ const browser=await launch()
+ try{
+  const p=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:740}})
+  const files=new Map([
+   ['partners/','partners/index.html'],
+   ['partners/finder.css','partners/finder.css'],
+   [guide.split('#')[0],'breast-cancer-clinical-trials/index.html']
+  ])
+  await p.route('**/*',route=>{
+   const url=new URL(route.request().url())
+   const file=url.origin===new URL(root).origin && files.get(url.pathname.slice(1))
+   return file ? route.fulfill({path:SITE_DIR+'/'+file}) : route.abort()
+  })
+  await p.goto(root+'partners/#review')
+  const address=p.locator('#review .address')
+  assert.ok(await address.isHidden())
+  await p.emulateMedia({media:'print'})
+  assert.ok(await address.isVisible())
+  const printed=await address.innerText()
+  assert.equal(printed,root+guide)
+  assert.equal(await p.locator('#review nav a:visible').count(),1)
+  assert.equal(await p.locator('iframe:visible,textarea:visible,button:visible').count(),0)
+  const instructions=await p.innerText('#review nav')
+  const pdf=await p.pdf({format:'A4'})
+  assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,1)
+  await p.emulateMedia({media:'screen'})
+  await p.goto(printed)
+  const heading=await p.innerText('#studies h2')
+  assert.ok(instructions.includes(heading))
+  for(const id of ['NCT05866458','NCT07413939']){
+   assert.ok((await p.innerText('#studies')).includes(id))
+  }
  }finally{await browser.close()}
 })

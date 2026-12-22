@@ -21,11 +21,17 @@ summary{min-height:44px}
 #review button{margin-top:18px}
 #review p{margin:12px 0}
 
+#review .paper-only{display:none}
 @media print{
+ @page{size:A4;margin:14mm}
+ #review .paper-only{display:block}
+ #review nav{display:block;break-inside:avoid;border-block:1px solid #666;padding:7pt 0}
+ #review nav .guide{display:block;padding:0;color:inherit;overflow-wrap:anywhere;text-decoration:none}
+ #review p{margin:7pt 0;max-width:none}
  main{display:block;width:100%;padding:0;font-size:11pt}
- main>:not(#review),#review button,#review nav,#review .scope{display:none}
- #review{border:0;padding:0}
- #review label{font-size:11pt;break-inside:avoid}
+ main>:not(#review),#review button,#review nav a:not(.guide),#review .scope,#review .screen-only{display:none}
+ #review{border:0;padding:0;line-height:1.3}
+ #review label{font-size:11pt;padding:6pt 0;break-inside:avoid}
  #review::after{content:"Trialwise Australia  ·  trialwise.com.au/partners/#review";display:block;margin-top:16pt}
 }
 </style></head>
@@ -67,7 +73,7 @@ a.trialwise-guide::after { content:" " attr(href); display:block; overflow-wrap:
 </article>
 <section id="review" tabindex="-1" aria-labelledby="review-title">
 <h2 id="review-title">Installation checklist</h2>
-<p>Test on a draft page with no member details. If your site blocks frames, <a href="#standalone">use a standalone link</a>. The breast cancer guide also works without scripts.</p>
+<p>Test on a draft page with no member details. <span class="screen-only">If your site blocks frames, <a href="#standalone">use a standalone link</a>. The breast cancer guide also works without scripts.</span><span class="paper-only">Get the organisation’s approval before using a branded preview.</span></p>
 <p class="scope">Tick each check as you go. Checks stay on this page and clear on reload.</p>
 <label><input type="checkbox" autocomplete="off"><span><strong>Install the whole snippet.</strong> Paste it into a custom HTML block. Keep the guide link above the frame, the descriptive title, scrolling and the no-referrer setting. Check that the guide still opens if the frame is blocked.</span></label>
 <label><input type="checkbox" autocomplete="off"><span><strong>Check the starting view.</strong> Confirm the logo and study focus match the chosen preview. Try another state, then return to All Australia. An empty result only describes the selected listings.</span></label>
@@ -77,7 +83,8 @@ a.trialwise-guide::after { content:" " attr(href); display:block; overflow-wrap:
 <label><input type="checkbox" autocomplete="off"><span><strong>Test both print options.</strong> Save a study, then print the host page. Check that the guide address appears and the finder and your choices stay off the page. Cancel and check keyboard focus. Open Saved and use “Print saved studies” inside the finder to print your list. If your editor strips the print styles, use the standalone link instead.</span></label>
 <label><input type="checkbox" autocomplete="off"><span><strong>Plan for problems.</strong> Block the finder script and check that study records still open. If the entire frame is blocked, use the guide link above it. Check the privacy and corrections links. Report problems using the public page, study ID and what went wrong. Leave out personal details and patient screenshots.</span></label>
 <nav aria-label="Check the finder’s sources and policies">
-<a href="../breast-cancer-clinical-trials/#studies">Breast cancer guide</a>
+<a class="guide" href="../breast-cancer-clinical-trials/#studies"><span class="screen-only">Breast cancer guide</span><span class="paper-only"><strong>Breast cancer guide without the finder</strong><br><span class="address">https://trialwise.com.au/breast-cancer-clinical-trials/#studies</span></span></a>
+<span class="paper-only">Look for “Australian breast cancer trials and hospitals” and compare the study ID.</span>
 <a href="https://www.breastcancertrials.org.au/trials/rosalie/" rel="noreferrer">ROSALIE · NCT05866458 ↗</a>
 <a href="https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials" rel="noreferrer">BREnnA · NCT07413939 ↗</a>
 <a href="../how-trialwise-works/#privacy">Privacy</a>
