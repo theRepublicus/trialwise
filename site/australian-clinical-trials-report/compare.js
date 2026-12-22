@@ -69,9 +69,11 @@
    if(!example)return
    const link=add(card,'a',label)
    link.href='#'+example.id
-   const back=add(example,'button','Back to '+term+' result')
+   addReturn(example,link,'Back to '+term+' result'+(term==='HER2'?' · '+r.cancer.toLowerCase():''))
+ }
+ function addReturn(example,link,label){
+   const back=add(example,'button',label)
    back.type='button'
-   if(term==='HER2')back.textContent+=' · '+r.cancer.toLowerCase()
    back.className='back-to-result'
    back.onclick=()=>{
      link.focus({preventScroll:true})
@@ -84,6 +86,13 @@
      .sort((a,b)=>Number(b.studyStatus==='Listed as recruiting')-Number(a.studyStatus==='Listed as recruiting')||a.cancer.localeCompare(b.cancer))
    get('matches').textContent=rows.length+' of '+records.length+' studies'
    get('marker-evidence').querySelectorAll('.back-to-result').forEach(b=>b.remove())
+   // An exclusion is reading context, never an additional search result.
+   const lung=get('lung-context')
+   if(lung){
+     lung.hidden=condition.value!=='Lung cancer'
+     const link=lung.querySelector('a')
+     if(!lung.hidden)addReturn(get(link.hash.slice(1)),link,'Back to lung cancer filters')
+   }
    cards.replaceChildren()
    if(!rows.length){
      const empty=add(cards,'div','No matches in these listings. Other studies may exist. ')

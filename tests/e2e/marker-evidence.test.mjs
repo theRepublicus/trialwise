@@ -250,3 +250,48 @@ test('Both lung guide terms lead to one exclusion even without the finder data',
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('Lung filter links to the exclusion example even with no results and keeps the comparison',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry,hash:'#observatory',signedIn:false,viewport:{width:320,height:740}})
+  await p.waitForSelector('#chooser')
+  const link=p.locator('#lung-context a'),example=p.locator('#marker-nct07135882')
+  const back=example.locator('.back-to-result')
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  assert.ok(await link.isHidden())
+  await p.selectOption('#condition','Lung cancer')
+  assert.ok(await link.isVisible())
+  assert.match(await p.innerText('#lung-context'),/EGFR or ALK.*PRIME-Lung.*exclusion criteria/)
+  assert.equal(await link.getAttribute('href'),'#marker-nct07135882')
+  assert.equal(await p.locator('#choices article').count(),2)
+  await p.press('[data-study="NCT07135882"]','Enter')
+  await p.press('#markers summary','Enter')
+  for(const term of ['HER2','']){
+   await p.selectOption('#marker',term)
+   const count=term?0:2
+   await link.press('Enter')
+   assert.ok(await example.isVisible())
+   assert.equal(await back.count(),1)
+   await back.press('Space')
+   assert.ok(await link.evaluate(a=>document.activeElement===a))
+   assert.equal(await p.inputValue('#condition'),'Lung cancer')
+   assert.equal(await p.inputValue('#marker'),term)
+   assert.equal(await p.locator('#choices article').count(),count)
+   assert.match(await p.innerText('#matches'),new RegExp('^'+count+' of '))
+   assert.match(await p.innerText('#chosen'),/PRIME-Lung/)
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  }
+  await p.selectOption('#condition','Breast cancer')
+  assert.ok(await link.isHidden())
+  assert.equal(await back.count(),0)
+  await p.selectOption('#condition','Lung cancer')
+  await p.press('#clear-choices','Enter')
+  assert.ok(await link.isHidden())
+  assert.equal(await back.count(),0)
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(requests,[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})
