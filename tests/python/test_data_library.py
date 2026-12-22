@@ -315,6 +315,30 @@ class DataLibrary(unittest.TestCase):
         with self.assertRaises(ValueError):
             report_counts(sample, rows[1:])
 
+    def test_nsw_victoria_overlap_uses_distinct_report_ids(self):
+        from scripts.data_library import render_state_example
+        sample = json.loads((self.folder / 'snapshot.json').read_text())
+        counts = self.manifest['reportCounts']
+        pair = counts['nswVic']
+        panel = render_state_example(counts, sample)
+        self.assertIn(panel, (self.folder / 'index.html').read_text())
+        self.assertEqual(pair['citationURL'], ROOT + REPORT + '#nsw-vic-studies')
+        self.assertIn(pair['citationURL'], (SITE / 'llms.txt').read_text())
+        links = Document(panel).links
+        self.assertIn(pair['citationURL'], links)
+        self.assertIn('locations.csv', links)
+        nsw, vic = [{r[0] for r in sample['locations'] if r[1] == code} for code in ('NSW', 'VIC')]
+        self.assertEqual(pair['both'], sorted(nsw & vic))
+        self.assertEqual(pair['nswOnly'], sorted(nsw - vic))
+        self.assertEqual(pair['vicOnly'], sorted(vic - nsw))
+        self.assertEqual(pair['distinctStudies'], len(nsw | vic))
+        self.assertIn(f'{len(nsw & vic)} of {len(nsw | vic)} studies', panel)
+        self.assertEqual(panel.count('scope="row"'), len(nsw | vic))
+        for study in nsw | vic:
+            self.assertIn(sample['studies'][study]['source'], links)
+            label = 'Both' if study in nsw & vic else 'NSW only' if study in nsw else 'VIC only'
+            self.assertIn(f'<span>{study}</span></a></th><td>{label}</td>', panel)
+
     def test_one_or_multiple_jurisdictions_per_report_category(self):
         from scripts.data_library import report_counts, render_category_counts
         sample = json.loads((self.folder / 'snapshot.json').read_text())

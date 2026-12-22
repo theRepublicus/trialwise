@@ -930,6 +930,41 @@
     "snapshotDate": "2026-12-19",
     "source": "https://trialwise.com.au/australian-clinical-trials-report/locations.csv",
     "locationRows": 215,
+    "nswVic": {
+      "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#nsw-vic-studies",
+      "scope": "NSW and VIC within this snapshot only. IDs can also occur elsewhere.",
+      "nswOnly": [
+        "ACTRN12621000901808",
+        "NCT06330064"
+      ],
+      "vicOnly": [
+        "ACTRN12623000762651"
+      ],
+      "both": [
+        "ACTRN12619001735145",
+        "ACTRN12620000291987",
+        "ACTRN12621001444875",
+        "ACTRN12623000096651",
+        "ACTRN12623000900617",
+        "ACTRN12625000824460",
+        "NCT03635567",
+        "NCT05421663",
+        "NCT06297226",
+        "NCT06682988",
+        "NCT06731478",
+        "NCT06921837",
+        "NCT07070232",
+        "NCT07082803",
+        "NCT07135882",
+        "NCT07213804",
+        "NCT07221357",
+        "NCT07222566",
+        "NCT07413939",
+        "NCT07489495",
+        "NCT07659795"
+      ],
+      "distinctStudies": 24
+    },
     "studyStatePairs": 110,
     "distinctStudies": 26,
     "multiStateStudies": 23,

@@ -248,12 +248,12 @@
  #travel-help li a[href^="https:"]:after{display:block;content:attr(href);font-size:9pt;font-weight:400}
 }
 
-#area-gaps,#study-count,#studies-by-cancer,#area-overlap,#area-studies,#hospital-names,#unnamed-sites,#count{scroll-margin-top:100px}
-:is(#study-count,#studies-by-cancer,#area-overlap,#area-studies,#hospital-names,#unnamed-sites){max-width:44rem;overflow-wrap:anywhere}
-:is(#study-count,#studies-by-cancer,#area-overlap,#area-studies,#hospital-names,#unnamed-sites) summary{color:#155c52;padding:10px 0;min-height:44px}
-#unnamed-sites table,:is(#study-count,#studies-by-cancer,#area-overlap,#area-studies,#hospital-names,#unnamed-sites) caption{text-align:left}
-:is(#study-count,#studies-by-cancer,#area-overlap,#area-studies,#hospital-names,#unnamed-sites) caption{font-weight:600;padding:8px 0}
-:is(#study-count,#studies-by-cancer,#area-overlap,#area-studies,#hospital-names,#unnamed-sites) a{font-size:inherit}
+#area-gaps,#study-count,#studies-by-cancer,#nsw-vic-studies,#area-overlap,#area-studies,#hospital-names,#unnamed-sites,#count{scroll-margin-top:100px}
+:is(#study-count,#studies-by-cancer,#nsw-vic-studies,#area-overlap,#area-studies,#hospital-names,#unnamed-sites){max-width:44rem;overflow-wrap:anywhere}
+:is(#study-count,#studies-by-cancer,#nsw-vic-studies,#area-overlap,#area-studies,#hospital-names,#unnamed-sites) summary{color:#155c52;padding:10px 0;min-height:44px}
+#unnamed-sites table,:is(#study-count,#studies-by-cancer,#nsw-vic-studies,#area-overlap,#area-studies,#hospital-names,#unnamed-sites) caption{text-align:left}
+:is(#study-count,#studies-by-cancer,#nsw-vic-studies,#area-overlap,#area-studies,#hospital-names,#unnamed-sites) caption{font-weight:600;padding:8px 0}
+:is(#study-count,#studies-by-cancer,#nsw-vic-studies,#area-overlap,#area-studies,#hospital-names,#unnamed-sites) a{font-size:inherit}
 #unnamed-sites th:first-child{width:31%}
 #unnamed-sites th:nth-child(2){width:28%}
 @media print{#unnamed-sites a[data-id]{display:none}}
@@ -327,3 +327,10 @@
 .study-areas select { display: block; width: 100%; min-height: 44px; margin-top: 6px }
 .study-areas small { display: block; font-size: 14px }
 @media print { .study-areas { display: none } }
+
+#nsw-vic-studies table{width:100%;table-layout:fixed}
+#nsw-vic-studies th,#nsw-vic-studies td{text-align:left;padding:4px;font-size:clamp(14px,3vw,16px)}
+#nsw-vic-studies th:last-child{width:29%}
+#nsw-vic-studies th a{display:inline-block;min-height:44px;padding:4px 0;text-decoration:none}
+#nsw-vic-studies th a span{font-weight:400;text-decoration:underline;text-underline-offset:3px}
+@media print{#nsw-vic-studies th a{min-height:0;padding:0}#nsw-vic-studies tr{break-inside:avoid}}

@@ -211,3 +211,35 @@ test('Cancer breakdown keeps all categories visible when filtering coverage',asy
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('NSW and Victoria evidence keeps the dated IDs separate from finder and category filters',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#nsw-vic-studies',signedIn:false,viewport:{width:320,height:740}})
+  const panel=p.locator('#nsw-vic-studies')
+  await panel.locator('details summary').waitFor()
+  await p.waitForSelector('#state-tool')
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  await p.selectOption('#obs-category',{label:'Brain cancer'})
+  await p.selectOption('#state-second','QLD')
+  await panel.locator('details summary').press('Enter')
+  const rows=panel.locator('tbody tr')
+  assert.equal(await rows.count(),24)
+  assert.equal(await rows.filter({hasText:'Both'}).count(),21)
+  assert.equal(await rows.filter({hasText:'NSW only'}).count(),2)
+  assert.equal(await rows.filter({hasText:'VIC only'}).count(),1)
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  await panel.locator(':scope > summary').press('Space')
+  await p.press('#methods a[href="#nsw-vic-studies"]','Enter')
+  assert.ok(await panel.locator('table').isVisible())
+  assert.equal(await p.inputValue('#obs-category'),'Brain cancer')
+  assert.equal(await p.inputValue('#state-second'),'QLD')
+  await panel.locator('a[href="#compare-states"]').press('Enter')
+  await p.waitForURL('**/#compare-states')
+  assert.equal(await p.inputValue('#state-second'),'QLD')
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})

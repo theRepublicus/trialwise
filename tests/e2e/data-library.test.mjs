@@ -118,7 +118,7 @@ test('Two-state finder separates shared IDs, keeps choices local and links to ho
  try{
   const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#data-library',signedIn:false,viewport:{width:320,height:740}})
   await p.waitForSelector('#state-tool')
-  await p.press('a[href="#compare-states"]','Enter')
+  await p.press('#data-library nav a[href="#compare-states"]','Enter')
   await p.waitForURL('**/#compare-states')
   const requests=[]
   p.on('request',r=>requests.push(r.url()))

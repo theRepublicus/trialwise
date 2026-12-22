@@ -67,9 +67,16 @@ def report_counts(sample, locations):
     by_category = [dict(category=name, singleStateStudies=sizes.count(1),
                         multiStateStudies=len(sizes)-sizes.count(1), distinctStudies=len(sizes))
                    for name, sizes in sorted(categories.items())]
+    # Count each ID once per side even when a study lists several hospitals.
+    nsw = {key for key, codes in states.items() if 'NSW' in codes}
+    vic = {key for key, codes in states.items() if 'VIC' in codes}
+    pair = dict(citationURL=BASE+REPORT+'#nsw-vic-studies',
+                scope='NSW and VIC within this snapshot only. IDs can also occur elsewhere.',
+                nswOnly=sorted(nsw-vic), vicOnly=sorted(vic-nsw), both=sorted(nsw & vic),
+                distinctStudies=len(nsw | vic))
     example = 'NCT07135882'
     return dict(citationURL=BASE+REPORT+'#study-count', snapshotDate=sample['date'],
-                source=BASE+REPORT+'locations.csv', locationRows=len(locations),
+                source=BASE+REPORT+'locations.csv', locationRows=len(locations), nswVic=pair,
                 studyStatePairs=sum(map(len, states.values())), distinctStudies=len(states),
                 multiStateStudies=len(states)-distribution[1],
                 scope='Selected report snapshot, all categories and statuses. Excludes the wider finder. No national coverage or local openings implied.',
@@ -126,6 +133,35 @@ def render_category_counts(counts, sample):
 <p><strong>Before travelling, ask</strong> “Is the closer hospital taking people in my study group? Which visits would I need to make there?”</p>
 <p>To check the table, group the <a href="locations.csv" download="report-locations.csv">location records (CSV)</a> by <code>category</code> and <code>study_id</code>. Count different <code>state</code> codes for each ID, including territories. Count each ID once, under “One only” or “Two or more”.</p>
 <p><a href="{counts['categoryCitationURL']}">Cite this table</a> · <a href="#study-count">Check the full sample totals</a> · <a href="../interstate-cancer-trials/">Questions about interstate trials</a></p>
+</details>"""
+
+
+def render_state_example(counts, sample):
+    pair = counts['nswVic']
+    stamp = date.fromisoformat(counts['snapshotDate']).strftime('%d %B %Y')
+    shared = len(pair['both'])
+    nsw, vic = len(pair['nswOnly']), len(pair['vicOnly'])
+    rows = []
+    for key, label in [('nswOnly', 'NSW only'), ('vicOnly', 'VIC only'), ('both', 'Both')]:
+        for study in sorted(pair[key], key=lambda i: (sample['studies'][i]['cancer'], i)):
+            record = sample['studies'][study]
+            rows.append(f'<tr><th scope="row"><a href="{escape(record["source"])}" rel="noreferrer">'
+                        f'{escape(record["cancer"])}<br><span>{escape(study)}</span></a></th><td>{label}</td></tr>')
+    return f"""<details id="nsw-vic-studies">
+<summary>Which studies did NSW and Victoria share?</summary>
+<p><strong>{shared} of {pair['distinctStudies']} studies appeared in both states.</strong> In the {stamp} sample, NSW listed {nsw+shared} studies and Victoria listed {vic+shared}. Counting the shared IDs once gives {nsw+shared} + {vic+shared} − {shared} = {pair['distinctStudies']} distinct studies.</p>
+<p>Within this pair, {nsw} appeared only in NSW and {vic} only in Victoria. A study could also have sites elsewhere. This comparison covers all statuses in the {counts['distinctStudies']}-study report sample, separate from the <a href="#compare-states">wider finder</a>. It cannot confirm local openings.</p>
+<p><strong>Before travelling, ask the study team</strong> “I found the same study ID in both states. Is the closer hospital taking people in my group, and which visits could I have there?”</p>
+<details>
+<summary>Check the {pair['distinctStudies']} study IDs on ANZCTR</summary>
+<table><caption>Locations in the {stamp} sample · registry records may have changed</caption>
+<thead><tr><th scope="col">Cancer type and study ID</th><th scope="col">Listed in</th></tr></thead>
+<tbody>
+{chr(10).join(rows)}
+</tbody></table>
+</details>
+<p>To check the count, filter the <a href="locations.csv" download="report-locations.csv">location CSV</a> to NSW and VIC in <code>state</code>. Keep each <code>study_id</code> once per state. IDs that remain twice are shared.</p>
+<p><a href="{pair['citationURL']}">Cite this comparison</a> · <a href="../interstate-cancer-trials/">Plan for interstate visits</a></p>
 </details>"""
 
 
@@ -665,8 +701,10 @@ def build_library(site):
     page = folder / 'index.html'
     before, body = page.read_text(encoding='utf-8').split(START)
     head, tail = before.split('<!-- study-count:start -->')
+    sample = json.loads((folder / 'snapshot.json').read_text())
     before = (head+'<!-- study-count:start -->\n'+render_study_count(data['reportCounts'])+
-              '\n'+render_category_counts(data['reportCounts'], json.loads((folder / 'snapshot.json').read_text()))+
+              '\n'+render_category_counts(data['reportCounts'], sample)+
+              '\n'+render_state_example(data['reportCounts'], sample)+
               '\n<!-- study-count:end -->'+tail.split('<!-- study-count:end -->')[1])
     head, tail = before.split('<!-- gaps:start -->')
     before = head+'<!-- gaps:start -->\n'+section+'\n<!-- gaps:end -->'+tail.split('<!-- gaps:end -->')[1]
