@@ -520,3 +520,55 @@ test("Each multi-site listing puts the requested hospital first and restores the
     await browser.close();
   }
 });
+
+test("Campus notes return to the exact hospital in results, appointments and previews", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry:"cancer-trial-hospitals/", signedIn:false,
+      viewport:{width:320,height:800}, reducedMotion:"reduce"});
+    await p.waitForSelector("#filter");
+    const requests = [];
+    p.on("request", req => requests.push(req.url()));
+    async function roundTrip(link, useStudyLink = false) {
+      const hash = await link.getAttribute("href");
+      const name = await link.textContent();
+      const query = await p.inputValue("#find");
+      const count = await p.innerText("#count");
+      await link.press("Enter");
+      await p.waitForSelector(hash + " summary:focus");
+      await p.keyboard.press("Tab");
+      const back = p.locator(hash + " .campus-back:focus");
+      assert.ok((await back.innerText()).includes(name));
+      assert.ok((await back.boundingBox()).height >= 44);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      if (useStudyLink) await p.press(hash + ' a[href="#vic-nct07070232"]', "Enter");
+      else await p.keyboard.press("Space");
+      assert.ok(await link.evaluate(el => el === document.activeElement));
+      assert.equal(await p.inputValue("#find"), query);
+      assert.equal(await p.innerText("#count"), count);
+      assert.equal(await p.locator(".campus-back").count(), 0);
+      assert.equal(p.url(), BASE + "cancer-trial-hospitals/" + hash);
+    }
+    await p.fill("#find", "VIC Austin");
+    const austin = p.locator("#vic-nct07070232 a[data-locality]");
+    await roundTrip(austin);
+    await roundTrip(austin, true);
+    await austin.press("Enter");
+    await p.fill("#find", "NSW Blacktown");
+    assert.equal(await p.locator(".campus-back").count(), 0);
+    const card = p.locator("#nsw-nct07070232");
+    await card.locator("input").press("Space");
+    await card.locator(".appointment-view").press("Enter");
+    const sheet = p.locator("#appointment-rows");
+    await sheet.locator("select").selectOption("St Vincent’s Hospital Sydney");
+    await p.fill("#find", "VIC");
+    await roundTrip(sheet.locator("a[data-locality]"));
+    await sheet.locator(".appointment-show").press("Enter");
+    await roundTrip(card.locator(".chosen-hospital a"));
+    assert.ok(await card.locator("input").isChecked());
+    assert.equal(await sheet.locator("select").inputValue(), "St Vincent’s Hospital Sydney");
+    assert.deepEqual(requests, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally { await browser.close(); }
+});

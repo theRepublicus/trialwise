@@ -44,6 +44,7 @@
   let preview = null;
   function closePreview() {
     if (!preview) return;
+    if (preview.box.contains(campusOrigin)) clearCampusReturn();
     const {row, placeholder, box} = preview;
     row.a.hidden = true;
     placeholder.replaceWith(row.a);
@@ -52,6 +53,7 @@
   }
 
   function filter(compact = false) {
+    clearCampusReturn();
     closePreview();
     const terms = normalise(q.value).split(/\s+/).filter(Boolean);
     let n = 0;
@@ -82,15 +84,54 @@
   q.oninput = () => filter(!q.value.trim());
   function resetSearch() { q.value = ''; filter(); }
   document.querySelector('.regions').onclick = resetSearch;
+  // Keep the exact link in memory. The same study can appear in several
+  // states, in the appointment list and in a preview outside the search.
+  const campusBack = document.createElement('button');
+  campusBack.type = 'button';
+  campusBack.className = 'campus-back';
+  let campusOrigin = null;
+  function clearCampusReturn() {
+    campusOrigin = null;
+    campusBack.remove();
+  }
+  function returnToHospital() {
+    const link = campusOrigin;
+    clearCampusReturn();
+    focusOn(link);
+  }
+  campusBack.onclick = returnToHospital;
+  function plainClick(event) {
+    return !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+  }
   for (const panel of [by('location-evidence'), by('campus-check'), by('st-vincents')]) {
     panel?.addEventListener('click', event => {
-      if (event.target.closest('a[href^="#"]')) resetSearch();
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || !plainClick(event)) return;
+      // The guide's existing link to the originating study also acts as Back.
+      if (campusOrigin && panel.contains(campusBack) && link.hash === campusBack.dataset.listing) {
+        event.preventDefault();
+        returnToHospital();
+      } else resetSearch();
     });
   }
   // A second click on the same fragment does not fire hashchange.
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href="#st-vincents"], a[href="#campus-check"]');
-    if (link) by(link.hash.slice(1)).open = true;
+    if (!link || !plainClick(event)) return;
+    const guide = by(link.hash.slice(1));
+    guide.open = true;
+    const item = link.closest('article, #appointment-rows li');
+    if (!item) return;
+    const id = item.id || item.querySelector('.appointment-show').getAttribute('aria-controls');
+    const trial = item.querySelector('small').textContent.split(' · ')[0];
+    campusOrigin = link;
+    campusBack.textContent = 'Back to ' + link.textContent + ' · ' + trial;
+    campusBack.dataset.listing = '#' + id;
+    const heading = guide.querySelector('summary');
+    heading.after(campusBack);
+    requestAnimationFrame(() => {
+      if (campusOrigin === link) heading.focus({preventScroll: true});
+    });
   });
   function revealCampusCheck() {
     for (const id of ['campus-check', 'st-vincents']) {
@@ -131,6 +172,7 @@
     back.hidden = true;
   }
   panel.addEventListener('toggle', () => {
+    if (panel.contains(campusOrigin)) clearCampusReturn();
     if (panel.open) closePreview();
     else forgetOrigin();
   });
@@ -194,6 +236,7 @@
   function showHospital(row) {
     const id = row.a.id + '-hospital';
     const current = row.a.querySelector('p');
+    if (current.contains(campusOrigin)) clearCampusReturn();
     if (!row.hospital) {
       if (current !== row.places) current.replaceWith(row.places);
       row.check.removeAttribute('aria-describedby');
@@ -260,6 +303,7 @@
     by('appointment-count').textContent = selected.length;
     by('appointment-empty').hidden = selected.length !== 0;
     by('appointment-sheet').hidden = selected.length === 0;
+    if (list.contains(campusOrigin)) clearCampusReturn();
     list.replaceChildren();
     for (const row of selected) {
       row.shortcut ??= addListShortcut(row);
