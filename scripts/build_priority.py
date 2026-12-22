@@ -78,7 +78,25 @@ NADINA = "https://pubmed.ncbi.nlm.nih.gov/38828984/"
 NADINA_PAPER = "https://www.nejm.org/doi/10.1056/NEJMoa2402604"
 NADINA_RECORD = "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=19797&isClinicalTrial=True"
 
+DESTINY_BREAST09 = "https://pubmed.ncbi.nlm.nih.gov/41160818/"
+DESTINY_PAPER = "https://doi.org/10.1056/NEJMoa2508668"
+DESTINY_REVIEW = ("https://www.fda.gov/drugs/drug-approvals-and-databases/"
+                  "fda-approves-fam-trastuzumab-deruxtecan-nxki-pertuzumab-unresectable-or-metastatic-her2-positive")
+
 def paper_context(url):
+    if url == DESTINY_BREAST09:
+        return f"""<details class="paper-context">
+<summary>What do 40.7 and 26.9 months mean?</summary>
+<p id="destiny-breast09-outcomes">The <a href="{DESTINY_PAPER}" rel="external noreferrer">first DESTINY-Breast09 paper</a> measured time until the cancer worsened or the person died, whichever came first. Researchers call this <strong>progression-free survival</strong>.</p>
+<p>Each number is a median, the estimated time by which half the group had reached one of those outcomes.</p>
+<ul>
+<li><strong>40.7 months</strong> for the 383 people assigned to trastuzumab deruxtecan plus pertuzumab.</li>
+<li><strong>26.9 months</strong> for the 387 people assigned to a taxane plus trastuzumab and pertuzumab.</li>
+</ul>
+<p>The paper used data up to 26 February 2025. It did not report results for the third group, who received trastuzumab deruxtecan plus a placebo.</p>
+<p><strong>Did people live longer?</strong> If a scan shows the cancer has grown, progression-free survival ends, even if the person lives for years afterwards. Overall survival counts time until death. The <a href="{DESTINY_REVIEW}" rel="external noreferrer">US FDA review of 15 December 2025</a> found it was too early to tell whether people lived longer. The difference between these medians cannot predict extra time for one person.</p>
+<p><strong>Ask your care team</strong><br>“Is there a later report on overall survival? How do the lung side effects compare between groups?”</p>
+</details>"""
     if url == GBM_CAR_T:
         return f"""<details class="paper-context">
 <summary>Why 8 cases of shrinkage but only 1 confirmed response?</summary>
@@ -145,6 +163,8 @@ def paper_context(url):
 
 def paper_schema(url, paper):
     article={'@type':'ScholarlyArticle','@id':url+'#paper-'+anchor(paper['name']),'name':paper['name'],'url':paper['url'],'description':paper['result']}
+    if paper['url'] == DESTINY_BREAST09:
+        article['sameAs'] = DESTINY_PAPER
     if paper['url'] == GBM_CAR_T:
         article.update(sameAs=GBM_FULL_TEXT, citation=MODIFIED_RANO)
     if paper['url'] == INDIGO_FOLLOWUP:

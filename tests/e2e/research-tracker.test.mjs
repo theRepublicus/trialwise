@@ -338,3 +338,39 @@ test("CAR T scan results distinguish people treated, measurable tumours and conf
     await browser.close();
   }
 });
+
+test("DESTINY-Breast09 links both medians to the right groups and separates overall survival", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry: "cancer-clinical-trials/", hash: "#research-tracker",
+      signedIn: false, viewport: {width: 320, height: 780}});
+    await p.selectOption("#paper-filter", "Breast cancer");
+    const item = p.locator("#paper-years li:visible").filter({hasText: "PMID 41160818"});
+    await item.locator('a[href$="#destiny-breast09-outcomes"]').press("Enter");
+    await p.waitForURL(BASE + "breast-cancer-clinical-trials/#destiny-breast09-outcomes");
+    const note = p.locator(".paper-context:has(#destiny-breast09-outcomes)");
+    await note.locator("li").first().waitFor();
+    const groups = await note.locator("li").allTextContents();
+    assert.equal(groups.length, 2);
+    assert.match(groups[0], /40\.7 months.*383.*deruxtecan plus pertuzumab/);
+    assert.match(groups[1], /26\.9 months.*387.*taxane plus trastuzumab and pertuzumab/);
+    assert.match(await note.innerText(), /26 February 2025.*did not report results for the third group.*Overall survival.*too early/s);
+    const mentions = await p.locator('script[type="application/ld+json"]').first().evaluate(
+      el => JSON.parse(el.textContent).mentions);
+    const paper = mentions.find(a => a.url === "https://pubmed.ncbi.nlm.nih.gov/41160818/");
+    assert.equal(paper.sameAs, "https://doi.org/10.1056/NEJMoa2508668");
+    assert.equal(await note.locator("a").first().getAttribute("href"), paper.sameAs);
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await p.emulateMedia({media: "print"});
+    assert.equal(await p.locator("#research .paper:visible").count(), 1);
+    assert.ok(await p.locator("#research .scope").isVisible());
+    await p.emulateMedia({media: "screen"});
+    await note.locator("summary").press("Space");
+    assert.ok(await p.locator("#destiny-breast09-outcomes").isHidden());
+    assert.deepEqual(p.reg.external, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});
