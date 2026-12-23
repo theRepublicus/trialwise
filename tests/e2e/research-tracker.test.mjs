@@ -451,3 +451,40 @@ test("FLAURA2 distinguishes survival by assignment from safety by treatment rece
     await browser.close();
   }
 });
+
+test("ALINA links both stage groups to the same disease-free survival analysis", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry:"cancer-clinical-trials/", hash:"#research-tracker",
+      signedIn:false, viewport:{width:320,height:780}});
+    await p.selectOption("#paper-filter", "Lung cancer");
+    const item = p.locator("#paper-years li:visible").filter({hasText:"PMID 38598794"});
+    const doi = "https://doi.org/10.1056/NEJMoa2310532";
+    assert.equal(await item.locator('a[href^="https://doi.org/"]').getAttribute("href"), doi);
+    await item.locator('a[href$="#alina-groups"]').press("Enter");
+    await p.waitForURL(BASE + "lung-cancer-clinical-trials/#alina-groups");
+    const note = p.locator(".paper-context:has(#alina-groups)");
+    await note.locator("li").first().waitFor();
+    const rows = await note.locator("li").allTextContents();
+    assert.equal(rows.length, 2);
+    assert.match(rows[0], /257 people.*IB, II and IIIA.*Alectinib 93\.6% \(130 assigned\).*Chemotherapy 63\.7% \(127 assigned\)/);
+    assert.match(rows[1], /231 people.*II and IIIA.*Alectinib 93\.8% \(116 assigned\).*Chemotherapy 63\.0% \(115 assigned\)/);
+    assert.match(await note.innerText(), /26 people.*at least 4 cm.*Disease-free survival.*new non-small cell.*stage IB alone.*Overall survival.*too early/s);
+    assert.equal(await note.locator("a").getAttribute("href"), doi);
+    const articles = await p.locator('script[type="application/ld+json"]').first().evaluate(
+      el => JSON.parse(el.textContent).mentions);
+    assert.equal(articles.find(a => a.url === "https://pubmed.ncbi.nlm.nih.gov/38598794/").sameAs, doi);
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await p.emulateMedia({media:"print"});
+    assert.equal(await p.locator("#research .paper:visible").count(), 1);
+    assert.ok(await note.isVisible());
+    await p.emulateMedia({media:"screen"});
+    await note.locator("summary").press("Space");
+    assert.ok(await p.locator("#alina-groups").isHidden());
+    await p.locator('#marker-alk a[href="#alina-groups"]').press("Enter");
+    await p.locator("#alina-groups").waitFor({timeout:3000});
+    assert.deepEqual(p.reg.external, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally { await browser.close(); }
+});

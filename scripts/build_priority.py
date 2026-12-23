@@ -54,6 +54,8 @@ def marker(m, slug):
         after_source = f'<p><a href="../australian-clinical-trials-report/#marker-nct07135882">What should I ask about {m["name"]} and planned treatment in PRIME-Lung?</a></p>'
     if slug == 'lung-cancer' and m['name'] == 'EGFR':
         after_source += '<p><a href="#flaura2-groups">Which EGFR changes did FLAURA2 study?</a></p>'
+    if slug == 'lung-cancer' and m['name'] == 'ALK':
+        after_source += '<p><a href="#alina-groups">Which stages did ALINA study after surgery?</a></p>'
     if slug == 'stomach-cancer' and m['name'] == 'HER2':
         after_source = '<p><a href="../australian-clinical-trials-report/#marker-nct06731478">Could the study lab use a stored sample for HER2 testing?</a></p>'
     if slug == 'breast-cancer' and m['name'] == 'HER2':
@@ -82,6 +84,9 @@ NADINA = "https://pubmed.ncbi.nlm.nih.gov/38828984/"
 NADINA_PAPER = "https://www.nejm.org/doi/10.1056/NEJMoa2402604"
 NADINA_RECORD = "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=19797&isClinicalTrial=True"
 
+ALINA = "https://pubmed.ncbi.nlm.nih.gov/38598794/"
+ALINA_PAPER = "https://doi.org/10.1056/NEJMoa2310532"
+
 FLAURA2 = "https://pubmed.ncbi.nlm.nih.gov/41104938/"
 FLAURA2_PAPER = "https://doi.org/10.1056/NEJMoa2510308"
 
@@ -94,6 +99,19 @@ DESTINY_REVIEW = ("https://www.fda.gov/drugs/drug-approvals-and-databases/"
                   "fda-approves-fam-trastuzumab-deruxtecan-nxki-pertuzumab-unresectable-or-metastatic-her2-positive")
 
 def paper_context(url):
+    if url == ALINA:
+        return f"""<details class="paper-context">
+<summary>Why does ALINA report two sets of two-year results?</summary>
+<p id="alina-groups">The same 231 people with stage II or IIIA cancer appear in both analyses. The full group also included 26 people with stage IB tumours at least 4 cm across. ALINA used the seventh edition of the staging system.</p>
+<p><strong>Disease-free survival at two years</strong> estimates the share of people alive two years after treatment assignment without the cancer returning or a new non-small cell lung cancer starting.</p>
+<ul>
+<li><strong>All 257 people (stages IB, II and IIIA)</strong><br>Alectinib 93.6% (130 assigned) · Chemotherapy 63.7% (127 assigned)</li>
+<li><strong>231 people (stages II and IIIA)</strong><br>Alectinib 93.8% (116 assigned) · Chemotherapy 63.0% (115 assigned)</li>
+</ul>
+<p>Neither row gives a result for stage IB alone. <strong>Overall survival</strong> counts people who are alive even if cancer returns. It was too early in this report to tell whether either group lived longer.</p>
+<p><strong>Ask your care team</strong><br>“How does the stage on my surgery report compare with the stages used in ALINA? Which result are we discussing?”</p>
+<p><a href="{ALINA_PAPER}" rel="external noreferrer">ALINA paper, methods and Figure 1</a> · Published online 10 April 2024 using data up to 26 June 2023.</p>
+</details>"""
     if url == FLAURA2:
         return f"""<details class="paper-context">
 <summary>Why did FLAURA2 count 557 people for survival and 551 for safety?</summary>
@@ -205,6 +223,8 @@ def paper_context(url):
 
 def paper_schema(url, paper):
     article={'@type':'ScholarlyArticle','@id':url+'#paper-'+anchor(paper['name']),'name':paper['name'],'url':paper['url'],'description':paper['result']}
+    if paper['url'] == ALINA:
+        article['sameAs'] = ALINA_PAPER
     if paper['url'] == FLAURA2:
         article['sameAs'] = FLAURA2_PAPER
     if paper['url'] == SERENA_6:
