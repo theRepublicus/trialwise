@@ -373,3 +373,54 @@ test('Both BRAF examples return to the current search after a cancer change',asy
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('Print both BRAF records from either example without changing the shortlist or filters',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry,hash:'#marker-nct07070232',signedIn:false,viewport:{width:320,height:740}})
+  await p.waitForSelector('#chooser')
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  await p.selectOption('#condition','Melanoma')
+  await p.press('#choices [data-study="NCT07070232"]','Enter')
+  await p.press('#markers summary','Enter')
+  await p.selectOption('#marker','BRAF V600E')
+  const cards=p.locator('.marker-cards article:visible')
+  for(const id of ['nct07070232','nct07221357']){
+   const button=p.locator('#marker-'+id).getByRole('button',{name:'Print both BRAF examples'})
+   assert.ok((await button.boundingBox()).height>=44)
+   await button.press('Enter')
+   await p.emulateMedia({media:'print'})
+   assert.equal(await cards.count(),2)
+   assert.ok(await p.isHidden('#map'))
+   assert.ok(await p.isHidden('#chosen'))
+   assert.match(await p.innerText('.braf-heading'),/20 December 2026.*eligibility and local openings/s)
+   for(const [i,study,source,context] of [
+    [0,'NCT07221357','24365',/ROSETTA.*no known BRAF V600E.*local test report/s],
+    [1,'NCT07070232','24418',/BNT326-01.*Cohort 1A.*prior treatment.*medicines and dates/s]
+   ]){
+    const card=cards.nth(i)
+    const text=await card.innerText()
+    assert.match(text,context)
+    assert.ok(text.includes(study))
+    assert.doesNotMatch(text,/MSI-high|Compare BRAF/)
+    const url='https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id='+source+'&isClinicalTrial=True'
+    const link=card.locator('a[rel=noreferrer]')
+    assert.equal(await link.getAttribute('href'),url)
+    assert.ok((await link.evaluate(a=>getComputedStyle(a,'::after').content)).includes(url))
+   }
+   await p.evaluate(()=>window.dispatchEvent(new Event('afterprint')))
+   await p.emulateMedia({media:'screen'})
+   await p.waitForSelector('#marker-'+id+' [data-braf-example]+button:focus',{timeout:3000})
+   assert.equal(await cards.count(),7)
+   assert.equal(await p.inputValue('#marker'),'BRAF V600E')
+   assert.equal(await p.inputValue('#condition'),'Melanoma')
+   assert.match(await p.innerText('#chosen'),/BNT326-01/)
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  }
+  assert.equal(await p.evaluate(()=>window.__printed),2)
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(requests,[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})

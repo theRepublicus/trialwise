@@ -144,6 +144,25 @@
 .marker-cards article:target{outline:2px solid #155c52}
 .marker-cards article>a,#marker-evidence>a{display:block;width:fit-content;padding:10px 0;min-height:44px}
 
+.braf-heading { display: none }
+[data-braf-example] + button { min-height: 44px; margin-top: 6px }
+@media print {
+ .braf-only main > :not(#observatory), .braf-only #observatory > :not(#marker-evidence),
+ .braf-only #marker-evidence > :not(.braf-heading,.marker-cards),
+ .braf-only .marker-cards article:not(:has([data-braf-example])),
+ .braf-only .marker-cards :is(.other-marker,[data-braf-example]) { display: none }
+ .braf-only #observatory:not(:has(dialog[open])), .braf-only .braf-heading,
+ .braf-only .marker-cards { display: block }
+ .braf-only #observatory, .braf-only #marker-evidence { padding: 0; border: 0 }
+ .braf-only #marker-evidence { font-size: 11pt; line-height: 1.3 }
+ .braf-only #marker-evidence p { max-width: none; margin: 5pt 0 }
+ .braf-only .braf-heading h2 { font-size: 18pt; margin: 0 }
+ .braf-only .marker-cards article { margin-top: 10pt; padding: 10pt; background: white; outline: none; font-size: inherit }
+ .braf-only .marker-cards h3 { margin: 0; font-weight: bold }
+ .braf-only .marker-cards article > a { padding: 0; min-height: 0; font-size: 10pt }
+ .braf-only .marker-cards a[rel=noreferrer]::after { content: " " attr(href); font-size: 9pt }
+ .braf-only .marker-cards article::after { content: "Next step"; display: block; margin-top: 12pt; border-bottom: 1px solid #888; padding-bottom: 8pt }
+}
 #travel-picker label{display:block;font-weight:600}
 #home-state{display:block;margin:6px 0 12px;width:min(100%,420px);font-size:16px}
 #scheme:empty{display:none}

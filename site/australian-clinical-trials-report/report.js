@@ -133,6 +133,24 @@ el('focus').onchange=el('active').onchange=pipeline
 el('print').onclick=()=>{document.body.classList.add('only');window.print()}
 el('reportprint').onclick=()=>{document.body.classList.remove('only');window.print()}
 window.addEventListener('afterprint',()=>document.body.classList.remove('only'))
+// Print the two cited examples directly, independent of the live finder selection.
+for(const link of document.querySelectorAll('[data-braf-example]')){
+ const button=document.createElement('button')
+ button.type='button'
+ button.textContent='Print both BRAF examples'
+ button.onclick=()=>{
+   document.body.classList.add('braf-only')
+   window.addEventListener('afterprint',()=>{
+     document.body.classList.remove('braf-only')
+     const media=window.matchMedia('print')
+     const restore=()=>button.focus({preventScroll:true})
+     if(media.matches)media.addEventListener('change',restore,{once:true})
+     else restore()
+   },{once:true})
+   window.print()
+ }
+ link.after(button)
+}
 const compact=matchMedia('(max-width:849px)')
 function layout(){
  el('aus').setAttribute('aria-hidden',String(compact.matches))
