@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {launch,openPage,BASE} from './harness.mjs'
+import {readFile} from 'node:fs/promises'
+import {launch,openPage,BASE,SITE_DIR} from './harness.mjs'
 test('Partner previews and embeds use only public studies and temporary saves',async()=>{
  const browser=await launch()
  try{
@@ -231,6 +232,51 @@ test('Appointment sheets give a guide route with or without saved studies',async
    assert.deepEqual(requests,[])
    assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
   }
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})
+
+test('Single study print explains the dated hospital lists without disclosing other saves or filters',async()=>{
+ const csv=await readFile(SITE_DIR+'/breast-cancer-clinical-trials/hospital-list-comparison.csv','utf8')
+ const rows=csv.trim().split(/\r?\n/).slice(1).map(line=>line.split(','))
+ const comparison='https://trialwise.com.au/breast-cancer-clinical-trials/#more-hospitals'
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'partners/sobrave/',hash:'',signedIn:false,viewport:{width:320,height:740}})
+  await p.waitForSelector('#list article')
+  await p.evaluate(()=>window.print=()=>dispatchEvent(new Event('beforeprint')))
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  for(const [focus,id,source] of [['early','NCT05866458','Breast Cancer Trials'],['advanced','NCT07413939','ANZCTR']]){
+   await p.selectOption('#focus',focus)
+   await p.press('.actions button+button','Enter')
+   await p.selectOption('#state','ACT')
+   await p.press('#saved','Enter')
+   await p.press('#print-saved','Enter')
+   await p.emulateMedia({media:'print'})
+   const paper=p.locator('#paper')
+   const text=await paper.innerText()
+   const data=rows.filter(r=>r[1]===id)
+   assert.ok(data.length && data.every(r=>r[0]==='2026-12-21'))
+   const counts=data.map(r=>r[2]+' '+r[4]).join(', ')
+   const total=i=>data.reduce((sum,r)=>sum+Number(r[i]),0)
+   assert.ok(text.includes('On 21 Dec 2026, '+source+' listed '+total(4)+' Australian sites ('+counts+'). Trialwise showed '+total(3)))
+   assert.equal(await paper.locator('a').first().getAttribute('href'),data[0][6])
+   const link=paper.locator('a[href$="#more-hospitals"]')
+   assert.equal(await link.getAttribute('href'),comparison)
+   assert.ok((await link.evaluate(a=>getComputedStyle(a,'::after').content)).includes(comparison))
+   assert.match(text,/study ID.*closest to me.*referral/)
+   assert.doesNotMatch(text,/\bACT\b/)
+   assert.deepEqual(text.match(/NCT\d+/g),[id])
+   await p.evaluate(()=>dispatchEvent(new Event('afterprint')))
+   await p.emulateMedia({media:'screen'})
+   assert.equal(await paper.innerHTML(),'')
+   await p.press('.actions button+button','Enter')
+   await p.press('#saved','Enter')
+   await p.selectOption('#state','')
+  }
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
