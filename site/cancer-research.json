@@ -305,7 +305,7 @@
         {
           "name": "ENZA-p · Adding targeted radiation to hormone therapy",
           "year": 2025,
-          "experiment": "At 15 Australian hospitals, 162 people with advanced, PSMA-positive prostate cancer that resisted hormone therapy received enzalutamide alone or with lutetium-177 PSMA treatment.",
+          "experiment": "At 15 Australian hospitals, 162 people with advanced, PSMA-positive prostate cancer that resisted hormone therapy were assigned to enzalutamide alone or with lutetium-177 PSMA treatment.",
           "result": "Median survival was 34 months with the combination and 26 months with enzalutamide alone.",
           "meaning": "This phase 2 study involved a selected high-risk group. Ask whether your scan and past treatments resemble those of the participants. Group results cannot predict an individual outcome.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/39956124/"

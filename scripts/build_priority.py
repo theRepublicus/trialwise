@@ -56,6 +56,8 @@ def marker(m, slug):
         after_source += '<p><a href="#flaura2-groups">Which EGFR changes did FLAURA2 study?</a></p>'
     if slug == 'lung-cancer' and m['name'] == 'ALK':
         after_source += '<p><a href="#alina-groups">Which stages did ALINA study after surgery?</a></p>'
+    if slug == 'prostate-cancer' and m['name'] == 'PSMA':
+        after_source = '<p><a href="#enza-p-reports">What do the two ENZA-p reports measure?</a></p>'
     if slug == 'prostate-cancer' and m['name'] == 'BRCA1 and BRCA2':
         after_source = '<p><a href="#amplitude-groups">Why did AMPLITUDE report BRCA results separately?</a></p>'
     if slug == 'stomach-cancer' and m['name'] == 'HER2':
@@ -102,7 +104,23 @@ DESTINY_REVIEW = ("https://www.fda.gov/drugs/drug-approvals-and-databases/"
 
 AMPLITUDE = "https://www.nature.com/articles/s41591-025-03961-8"
 
+ENZA_P_FOLLOWUP = "https://pubmed.ncbi.nlm.nih.gov/39956124/"
+ENZA_P_PRIMARY = "https://pubmed.ncbi.nlm.nih.gov/38621400/"
+ENZA_P_PRIMARY_PDF = "https://anzup.org.au/wp-content/uploads/2024/04/ENZAp-Lancet-Onc.pdf"
+ENZA_P_FOLLOWUP_PDF = "https://anzup.org.au/wp-content/uploads/2025/03/Emmett-ENZA-p-Lancet-Oncol-2025.pdf"
+
 def paper_context(url):
+    if url == ENZA_P_FOLLOWUP:
+        return f"""<details class="paper-context">
+<summary>What do the two ENZA-p reports measure?</summary>
+<p id="enza-p-reports">Both papers describe one study (NCT04419402). Researchers assigned 83 people by chance to enzalutamide plus lutetium-177 PSMA treatment and 79 to enzalutamide alone. The survival analysis included all 162; safety included the 160 who started treatment (81 and 79).</p>
+<ul>
+<li><a href="{ENZA_P_PRIMARY_PDF}" rel="external noreferrer">First report (12 April 2024, PDF)</a> · Median follow-up 20 months. <strong>PSA progression-free survival:</strong> median time until PSA rose according to study rules, another cancer treatment outside the study began, or death was 13.0 months with the combination and 7.8 months with enzalutamide alone.</li>
+<li><a href="{ENZA_P_FOLLOWUP_PDF}" rel="external noreferrer">Follow-up (13 February 2025, PDF)</a> · Median follow-up 34 months. <strong>Overall survival (a secondary outcome):</strong> median time from assignment to death from any cause was 34 months with the combination and 26 months with enzalutamide alone; 43 of 83 and 53 of 79 people died, respectively.</li>
+</ul>
+<p>These are different measures in the same selected, high-risk phase 2 group. The difference between medians cannot predict extra time for one person.</p>
+<p><strong>Ask your care team</strong><br>“Which result are we discussing, and how do my scans and previous treatment compare with this group?”</p>
+</details>"""
     if url == AMPLITUDE:
         return f"""<details class="paper-context">
 <summary>Why did AMPLITUDE report BRCA results separately?</summary>
@@ -258,6 +276,8 @@ def paper_schema(url, paper):
         article['citation'] = ABC_PRIMARY
     if paper['url'] == AGILE_FOLLOWUP:
         article.update(sameAs=AGILE_FULL_TEXT, citation=AGILE_PRIMARY)
+    if paper['url'] == ENZA_P_FOLLOWUP:
+        article.update(sameAs=ENZA_P_FOLLOWUP_PDF, citation=ENZA_P_PRIMARY)
     return article
 
 def paper(r):

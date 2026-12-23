@@ -106,6 +106,9 @@ def item(row):
     if row["doi"] == "10.1038/s41591-025-03961-8":
         evidence += ('<br><a href="../prostate-cancer-clinical-trials/#amplitude-groups">'
                      'Why did AMPLITUDE report BRCA results separately?</a>')
+    if row["pmid"] == "39956124":
+        evidence += ('<br><a href="../prostate-cancer-clinical-trials/#enza-p-reports">'
+                     'ENZA-p · What do the two reports measure?</a>')
     if row["pmid"] == "38598794":
         evidence += ('<br><a href="../lung-cancer-clinical-trials/#alina-groups">'
                      'Why does ALINA report two sets of two-year results?</a>')
@@ -137,7 +140,7 @@ def item(row):
     cancer = escape(row["cancer"])
     topic = escape(row["guide_topic"])
     link = escape(row["guide_url"].removeprefix(BASE))
-    paper_label = "2025 follow-up on PubMed" if row["doi"] == AGILE or row["pmid"] in ("39978375", "41175888") else "Original paper"
+    paper_label = "2025 follow-up on PubMed" if row["doi"] == AGILE or row["pmid"] in ("39978375", "41175888", "39956124") else "Original paper"
     return f'''<li data-cancer="{cancer}">
 <small>{cancer} · Issue <time datetime="{month}">{label}</time> · {online_label}</small>
 <a href="../{link}">{topic}</a>

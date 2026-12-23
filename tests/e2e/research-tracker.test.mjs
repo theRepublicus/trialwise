@@ -523,3 +523,42 @@ test("AMPLITUDE explains overlapping DNA repair groups and scan outcomes", async
     assert.deepEqual(p.errors, []);
   } finally { await browser.close(); }
 });
+
+test("ENZA-p reports distinguish survival, PSA progression, and safety denominators", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry:"cancer-clinical-trials/", hash:"#research-tracker",
+      signedIn:false, viewport:{width:320,height:780}});
+    await p.selectOption("#paper-filter", "Prostate cancer");
+    const item = p.locator("#paper-years li:visible").filter({hasText:"PMID 39956124"});
+    assert.equal(await item.locator('a[href^="https://doi.org/"]').getAttribute("href"), "https://doi.org/10.1016/S1470-2045(25)00009-9");
+    await item.locator('a[href$="#enza-p-reports"]').press("Enter");
+    await p.waitForURL(BASE + "prostate-cancer-clinical-trials/#enza-p-reports");
+    const note = p.locator(".paper-context:has(#enza-p-reports)");
+    await note.locator("li").first().waitFor();
+    const rows = await note.locator("li").allTextContents();
+    assert.equal(rows.length, 2);
+    assert.match(rows[0], /12 April 2024.*20 months.*13\.0 months.*7\.8 months/);
+    assert.match(rows[1], /13 February 2025.*34 months.*death from any cause.*34 months.*26 months.*43 of 83 and 53 of 79/);
+    assert.match(await note.innerText(), /one study \(NCT04419402\).*83 people.*79 to enzalutamide alone.*all 162.*160 who started treatment \(81 and 79\).*different measures.*cannot predict extra time/s);
+    assert.deepEqual(await note.locator("a").evaluateAll(links => links.map(a => a.href)), [
+      "https://anzup.org.au/wp-content/uploads/2024/04/ENZAp-Lancet-Onc.pdf",
+      "https://anzup.org.au/wp-content/uploads/2025/03/Emmett-ENZA-p-Lancet-Oncol-2025.pdf"
+    ]);
+    for (const width of [320,390,768,1280]) {
+      await p.setViewportSize({width,height:780});
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    }
+    await p.emulateMedia({media:"print"});
+    assert.equal(await p.locator("#research .paper:visible").count(), 1);
+    assert.ok(await note.isVisible());
+    await p.emulateMedia({media:"screen"});
+    await note.locator("summary").press("Space");
+    assert.ok(await p.locator("#enza-p-reports").isHidden());
+    await p.locator('#marker-psma a[href="#enza-p-reports"]').press("Enter");
+    await p.locator("#enza-p-reports").waitFor({timeout:3000});
+    assert.deepEqual(p.reg.external, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally { await browser.close(); }
+});

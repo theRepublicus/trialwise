@@ -101,3 +101,29 @@ class ResearchTracker(unittest.TestCase):
         self.assertEqual(html.count('id="agile-reports"'), 1)
         self.assertIn('NCT03173248', paper(article))
         self.assertNotIn(primary, (SITE / HUB / 'research.csv').read_text())
+
+    def test_enza_p_reports_share_one_trial_and_distinguish_outcomes(self):
+        from scripts.build_priority import paper, paper_schema
+        from test_discovery import Document
+        guide = 'prostate-cancer-clinical-trials/'
+        html = (SITE / guide / 'index.html').read_text()
+        hub = (SITE / HUB / 'index.html').read_text()
+        papers = json.loads((SITE / 'cancer-research.json').read_text())['pages']['prostate-cancer']['papers']
+        primary = 'https://pubmed.ncbi.nlm.nih.gov/38621400/'
+        followup = 'https://pubmed.ncbi.nlm.nih.gov/39956124/'
+        first_pdf = 'https://anzup.org.au/wp-content/uploads/2024/04/ENZAp-Lancet-Onc.pdf'
+        second_pdf = 'https://anzup.org.au/wp-content/uploads/2025/03/Emmett-ENZA-p-Lancet-Oncol-2025.pdf'
+        article = next(r for r in papers if r['url'] == followup)
+        self.assertIn('were assigned to', article['experiment'])
+        self.assertIn(paper(article), html)
+        schema = paper_schema(BASE + guide, article)
+        self.assertIn(schema, Document(html).schemas[0]['mentions'])
+        self.assertEqual(schema['sameAs'], second_pdf)
+        self.assertEqual(schema['citation'], primary)
+        self.assertEqual(schema['url'], followup)
+        for source in (first_pdf, second_pdf, followup):
+            self.assertIn(source, Document(paper(article)).links)
+        self.assertIn('../' + guide + '#enza-p-reports', Document(hub).links)
+        self.assertEqual(html.count('id="enza-p-reports"'), 1)
+        self.assertIn('NCT04419402', paper(article))
+        self.assertNotIn(primary, (SITE / HUB / 'research.csv').read_text())
