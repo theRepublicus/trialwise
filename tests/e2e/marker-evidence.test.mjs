@@ -204,7 +204,8 @@ test('HER2 and BRAF V600E return to the same filtered study without mixing cance
    await link.press('Enter')
    await card.waitFor()
    assert.ok((await card.innerText()).includes(question))
-   assert.equal(await p.locator('.back-to-result').count(),count)
+   assert.equal(await card.locator('.back-to-result').count(),1)
+   assert.equal(await p.locator('.back-to-result').count(),term==='BRAF V600E'?2:count)
    if(term==='HER2'){
     const cancer=id==='NCT06731478'?'stomach cancer':'breast cancer'
     assert.equal(await card.locator('.back-to-result').innerText(),'Back to HER2 result · '+cancer)
@@ -326,8 +327,47 @@ test('Melanoma BRAF guide and empty filter lead to the prior treatment example w
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
   await p.selectOption('#condition','Bowel cancer')
   assert.ok(await link.isHidden())
-  assert.equal(await example.locator('.back-to-result').count(),0)
+  assert.equal(await example.locator('.back-to-result').innerText(),'Back to BRAF V600E result')
   assert.match(await p.innerText('#choices'),/ROSETTA CRC-203/)
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(requests,[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})
+
+test('Both BRAF examples return to the current search after a cancer change',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry,hash:'#observatory',signedIn:false,viewport:{width:320,height:740}})
+  await p.waitForSelector('#chooser')
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  await p.selectOption('#condition','Melanoma')
+  await p.press('#choices [data-study="NCT07070232"]','Enter')
+  await p.press('#markers summary','Enter')
+  await p.selectOption('#marker','BRAF V600E')
+  const melanoma='#marker-nct07070232',bowel='#marker-nct07221357'
+  for(const [cancer,first,second,origin,label,count] of [
+   ['Melanoma',melanoma,bowel,'#melanoma-context a','Back to melanoma filters',0],
+   ['Bowel cancer',bowel,melanoma,'#choices a[href="'+bowel+'"]','Back to BRAF V600E result',1],
+   ['Melanoma',melanoma,bowel,'#melanoma-context a','Back to melanoma filters',0]
+  ]){
+   await p.selectOption('#condition',cancer)
+   await p.press(origin,'Enter')
+   await p.press(first+' a[href="'+second+'"]','Enter')
+   assert.equal(await p.evaluate(()=>document.activeElement.id),second.slice(1))
+   const back=p.locator(second+' .back-to-result')
+   assert.equal(await back.innerText(),label)
+   await back.press('Space')
+   assert.ok(await p.locator(origin).evaluate(a=>a===document.activeElement))
+   assert.equal(await p.inputValue('#condition'),cancer)
+   assert.equal(await p.inputValue('#marker'),'BRAF V600E')
+   assert.equal(await p.locator('#choices article').count(),count)
+   assert.match(await p.innerText('#chosen'),/BNT326-01/)
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  }
+  await p.selectOption('#condition','Breast cancer')
+  assert.equal(await p.locator('.back-to-result').count(),0)
   assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
   assert.deepEqual(requests,[])
   assert.deepEqual(p.errors,[])

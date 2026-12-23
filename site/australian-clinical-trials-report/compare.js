@@ -72,6 +72,15 @@
    addReturn(example,link,'Back to '+term+' result'+(term==='HER2'?' · '+r.cancer.toLowerCase():''))
  }
  function addReturn(example,link,label){
+   // Both BRAF examples lead back to the same visible search, even after a category change.
+   const other=example.querySelector('a[data-braf-example]')
+   if(other&&(marker.value==='BRAF V600E'||condition.value==='Melanoma')){
+     const paired=get(other.hash.slice(1))
+     if(paired)returnButton(paired,link,label)
+   }
+   returnButton(example,link,label)
+ }
+ function returnButton(example,link,label){
    const back=add(example,'button',label)
    back.type='button'
    back.className='back-to-result'
