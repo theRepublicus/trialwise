@@ -192,12 +192,20 @@
   back.className = 'appointment-back';
   back.textContent = 'Back to listing';
   back.hidden = true;
-  summary.after(back);
+  const searchBack = document.createElement('button');
+  searchBack.type = 'button';
+  searchBack.className = 'appointment-search-back';
+  searchBack.textContent = 'Back to search';
+  searchBack.hidden = true;
+  summary.after(searchBack, back);
   let origin = null;
+  let originFromIndex = false;
 
   function forgetOrigin() {
     origin = null;
+    originFromIndex = false;
     back.hidden = true;
+    searchBack.hidden = true;
   }
   panel.addEventListener('toggle', () => {
     if (panel.contains(campusOrigin)) clearCampusReturn();
@@ -221,7 +229,7 @@
     notesBack.onclick = returnToSearch;
     row.a.prepend(notesBack);
   }
-  function showListing(row, noteLink = null) {
+  function showListing(row, noteLink = null, restoreIndex = false) {
     notesBack.remove();
     // Leave the original appointment list open when following a campus example.
     if (!noteLink) panel.open = false;
@@ -243,7 +251,7 @@
       panel.after(box);
       preview = {row, placeholder, box};
     }
-    if (noteLink && hospitalIndex.contains(noteLink)) {
+    if (restoreIndex || (noteLink && hospitalIndex.contains(noteLink))) {
       addSearchReturn(row);
     } else if (noteLink) {
       notesBack.textContent = 'Back to campus notes';
@@ -255,9 +263,14 @@
         focusOn(noteLink);
       };
     }
-    focusOn(preview ? preview.box.querySelector('h2') : noteLink ? row.a : row.check);
+    focusOn(preview ? preview.box.querySelector('h2') : (noteLink || restoreIndex) ? row.a : row.check);
   }
-  back.onclick = () => showListing(origin);
+  back.onclick = () => showListing(origin, null, originFromIndex);
+  searchBack.onclick = () => {
+    panel.open = false;
+    forgetOrigin();
+    returnToSearch();
+  };
 
   function addListShortcut(row) {
     const button = document.createElement('button');
@@ -265,15 +278,22 @@
     button.className = 'appointment-view';
     button.setAttribute('aria-controls', panel.id);
     button.onclick = () => {
+      // A listing opened through the hospital index has an extra return
+      // route. Retain it when moving between the listing and its sheet.
+      const fromIndex = row.a.contains(notesBack) && notesBack.onclick === returnToSearch;
       if (preview?.row === row) {
         closePreview();
-        forgetOrigin();
-        panel.open = true;
-        focusOn(row.show);
-        return;
+        if (!fromIndex) {
+          forgetOrigin();
+          panel.open = true;
+          focusOn(row.show);
+          return;
+        }
       }
       origin = row;
+      originFromIndex = fromIndex;
       back.hidden = false;
+      searchBack.hidden = !fromIndex;
       panel.open = true;
       summary.focus({preventScroll: true});
       summary.scrollIntoView({block: 'start'});
@@ -395,7 +415,7 @@
       show.textContent = 'Show listing';
       show.setAttribute('aria-label', 'Show listing for ' + trial + ' in ' + row.state);
       show.setAttribute('aria-controls', row.a.id);
-      show.onclick = () => showListing(row);
+      show.onclick = () => showListing(row, null, origin === row && originFromIndex);
       row.show = show;
       const remove = document.createElement('button');
       remove.type = 'button';

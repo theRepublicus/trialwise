@@ -172,7 +172,7 @@
 }
 
 .hospitals #appointment-list summary { scroll-margin-top: 6rem }
-.hospitals :is(.appointment-view, .appointment-back, .campus-back, .notes-back, .appointment-show) {
+.hospitals :is(.appointment-view, .appointment-back, .appointment-search-back, .campus-back, .notes-back, .appointment-show) {
   min-height: 44px;
   max-width: 100%;
   padding: 9px 14px;
@@ -184,10 +184,11 @@
   white-space: normal;
   cursor: pointer;
 }
-.hospitals .appointment-back { margin-top: 8px }
+.hospitals :is(.appointment-back, .appointment-search-back) { margin-top: 8px }
+.hospitals .appointment-search-back { margin-inline-end: 8px }
 .hospitals .appointment-view { background: #74304a; color: white }
 @media print {
-  .hospitals :is(.appointment-view, .appointment-back, .campus-back, .notes-back, .appointment-preview, .appointment-actions) { display: none !important }
+  .hospitals :is(.appointment-view, .appointment-back, .appointment-search-back, .campus-back, .notes-back, .appointment-preview, .appointment-actions) { display: none !important }
 }
 
 /* Homepage card borders cross adjacent lines when directory links wrap. */

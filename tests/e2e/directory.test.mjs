@@ -703,3 +703,73 @@ test("Hospital index keeps Back to search after campus notes and a second study"
     assert.deepEqual(p.errors, []);
   } finally { await browser.close(); }
 });
+
+test("Appointment list opened from the hospital index keeps the direct return to search", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry:"cancer-trial-hospitals/", signedIn:false,
+      hash:"#location-evidence", viewport:{width:320,height:800}, reducedMotion:"reduce"});
+    await p.waitForSelector("#filter");
+    const index = p.locator("#location-evidence"), panel = p.locator("#appointment-list");
+    const requests = [];
+    p.on("request", r => requests.push(r.url()));
+    const results = () => p.locator("section article:visible").evaluateAll(rows => rows.map(r => r.id));
+    const id = "vic-nct07070232", card = p.locator("#" + id);
+    const source = await card.locator("small a").getAttribute("href");
+    for (const [query, outside] of [["NSW", true], ["VIC Austin", false]]) {
+      await p.fill("#find", query);
+      const before = await results(), count = await p.innerText("#count"), url = p.url();
+      await index.locator(":scope > summary").press("Enter");
+      const entry = index.locator('a[href="#' + id + '"]').first();
+      if (!await entry.isVisible()) await index.locator("details summary").filter({hasText:"VIC"}).press("Enter");
+      await entry.press("Enter");
+      assert.equal(await p.locator(".appointment-preview").count(), Number(outside));
+      await card.locator("input").check();
+      await card.locator(".appointment-view").press("Enter");
+      assert.ok(await panel.locator("summary:focus").isVisible());
+      await p.keyboard.press("Tab");
+      const searchBack = panel.getByRole("button", {name:"Back to search", exact:true});
+      assert.ok(await searchBack.evaluate(el => el === document.activeElement));
+      assert.ok((await searchBack.boundingBox()).height >= 44);
+      const select = panel.locator("select");
+      await select.press("End");
+      const choice = await select.inputValue();
+      assert.ok(choice);
+      // Returning to the listing must also restore its original search shortcut.
+      await panel.locator(".appointment-back").press("Enter");
+      assert.ok(await card.locator(".notes-back").isVisible());
+      assert.equal(await p.locator(".appointment-preview").count(), Number(outside));
+      assert.ok(await card.locator("input").isChecked());
+      assert.equal(await card.locator("small a").getAttribute("href"), source);
+      await card.locator(".appointment-view").press("Enter");
+      assert.equal(await select.inputValue(), choice);
+      // The sheet's own Show listing route should return to the same index view.
+      await panel.getByRole("button",{name:"Show listing for NCT07070232 in VIC"}).press("Enter");
+      assert.ok(await card.locator(".notes-back").isVisible());
+      await card.locator(".appointment-view").press("Enter");
+      for (const width of [320,390,768,1280]) {
+        await p.setViewportSize({width,height:800});
+        assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      }
+      await p.emulateMedia({media:"print"});
+      assert.ok(await searchBack.isHidden());
+      await p.emulateMedia({media:"screen"});
+      await searchBack.press("Space");
+      assert.ok(await p.isVisible("#find:focus"));
+      assert.ok(!await panel.locator("ol").isVisible());
+      assert.equal(await p.inputValue("#find"), query);
+      assert.deepEqual(await results(), before);
+      assert.equal(await p.innerText("#count"), count);
+      assert.ok(await card.locator("input").isChecked());
+      assert.equal(await p.locator(".appointment-preview, .notes-back").count(), 0);
+      assert.equal(p.url(), url);
+    }
+    // A regular appointment flow must not inherit an old index return.
+    await p.fill("#find", "VIC Austin");
+    await card.locator(".appointment-view").press("Enter");
+    assert.ok(await panel.getByRole("button", {name:"Back to search",exact:true}).isHidden());
+    assert.deepEqual(requests, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally { await browser.close(); }
+});
