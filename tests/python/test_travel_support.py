@@ -38,6 +38,15 @@ class TravelSupport(unittest.TestCase):
                 links[3:3] = [r['interstate_rule_url'], r['interstate_letter_url']]
                 pdf = links[0].split('#')[0]
                 links[5:5] = ['#vic-trial-travel', r['flight_form_url'], r['flight_rule_url'], r['flight_flexible_url']]
+                links[9:9] = ['#vic-trial-travel', r['accommodation_rule_url'], r['accommodation_invoice_url']]
+                self.assertEqual(links[10:12], [pdf+'#page=16', pdf+'#page=12'])
+                self.assertIn('airline delay alone does not guarantee payment', r['accommodation_steps'])
+                self.assertIn('how many nights', r['accommodation_steps'])
+                for phrase in ('tax invoice', 'address', 'ABN', 'booking name and dates', 'nightly rate', 'total cost'):
+                    self.assertIn(phrase, r['accommodation_invoice'])
+                for field in ('accommodation_steps', 'accommodation_invoice', 'accommodation_review'):
+                    self.assertTrue(r[field])
+                    self.assertIn(r[field], help_row)
                 self.assertEqual(links[6], r['trial_form_url'].replace('specialist-', 'flight-'))
                 self.assertEqual(links[7], pdf+'#page=14')
                 self.assertIn('more than 350 km one way', r['flight_booking'])
@@ -52,6 +61,8 @@ class TravelSupport(unittest.TestCase):
                 costs = (SITE / 'cancer-clinical-trial-costs/index.html').read_text()
                 self.assertIn('../'+report+'#vic-flights', Document(costs).links)
                 self.assertIn('id="vic-flights"', help_row)
+                self.assertIn('../'+report+'#vic-extra-night', Document(costs).links)
+                self.assertIn('id="vic-extra-night"', help_row)
                 self.assertEqual(links[3:5], [pdf+'#page=9', pdf+'#page=18'])
                 self.assertIn('rural or regional zones', r['interstate_nearest'])
                 self.assertIn('confirm in writing', r['interstate_steps'])
@@ -85,7 +96,7 @@ class TravelSupport(unittest.TestCase):
             else:
                 self.assertFalse(r['trial_rule_url'] or r['appointment_steps'] or r['accommodation_steps'])
             if r['home'] != 'VIC':
-                self.assertFalse(any(v for k, v in r.items() if k.startswith(('interstate_', 'flight_'))))
+                self.assertFalse(any(v for k, v in r.items() if k.startswith(('interstate_', 'flight_', 'accommodation_invoice', 'accommodation_review', 'accommodation_rule_'))))
             if r['home'] == 'WA':
                 links.append(r['official_url'])
                 self.assertEqual(r['forms_review'], '2026-12-21')

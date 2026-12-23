@@ -649,7 +649,7 @@ def catalogue(site):
             'trial_rule_url': 'NSW and VIC non-commercial trial rules or QLD section 2.2 exclusion. For VIC see pages 6, 7 and 21. Blank means no rule recorded.',
             'office_url': 'Queensland contact directory for separate specialist visits.',
             'appointment_steps': 'NSW trial and referral questions on Form 1 or QLD attendance evidence for separate specialist visits, or VIC online claim steps.',
-            'accommodation_steps': 'QLD confirmation for approved stays only.',
+            'accommodation_steps': 'QLD confirmation for approved stays or VIC questions about an extra night before flying home.',
             'travel_review': 'Date the trial rule and claim steps were checked.',
             'trial_form_url': 'NSW Form 1, page 2, or VIC Specialist Confirmation Form for online claims.',
             'forms_checker_url': 'NSW IPTAAS form selection tool.',
@@ -667,6 +667,10 @@ def catalogue(site):
             'flight_change': 'VIC specialist evidence for extra flight charges after a treatment schedule change.',
             'flight_flexible': 'VIC exceptional circumstances for flexible fares. Confirm with VPTAS before paying.',
             'flight_flexible_url': 'VPTAS flexible fare exception, page 15.',
+            'accommodation_rule_url': 'VIC overnight stay conditions and specialist confirmation, pages 16–18.',
+            'accommodation_invoice': 'VIC commercial accommodation tax invoice details.',
+            'accommodation_invoice_url': 'VPTAS invoice checklist, page 12.',
+            'accommodation_review': 'Date the separate Victorian accommodation guidance was checked.',
             'limitation': 'Check the trial funding conditions and confirm the visit with the scheme.'})
     add(evidence, 'cancer-research.json', 'Evidence behind the cancer guides', 'cancer guides',
         'pages', 'checked', 'Guides checked', {

@@ -190,3 +190,32 @@ test('Costs guide opens the Victorian flight form and keeps it out of other stat
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('Extra night checklist opens from costs and prints only for Victoria',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'cancer-clinical-trial-costs/',hash:'',signedIn:false,viewport:{width:320,height:740}})
+  await p.press('a[href$="#vic-extra-night"]','Enter')
+  await p.waitForURL(BASE+entry+'#vic-extra-night')
+  const stay=p.locator('#vic-extra-night')
+  await stay.waitFor()
+  assert.equal(await p.innerText('#home-state option:checked'),'VIC')
+  assert.match(await stay.innerText(),/excludes commercial trials.*fit to fly.*airline delay alone does not guarantee payment.*treating specialist.*how many nights/)
+  await stay.locator('a[href="#vic-trial-travel"]').focus()
+  for(const page of [16,12]){
+   await p.keyboard.press('Tab')
+   assert.ok(await stay.locator('a[href$="#page='+page+'"]:focus').isVisible())
+  }
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  await p.press('#print-trip','Enter')
+  await p.emulateMedia({media:'print'})
+  assert.ok(await stay.isVisible())
+  assert.match(await stay.innerText(),/tax invoice.*ABN.*booking name and dates.*nightly rate.*total cost/)
+  await p.evaluate(()=>dispatchEvent(new Event('afterprint')))
+  await p.emulateMedia({media:'screen'})
+  await p.selectOption('#home-state',{label:'QLD'})
+  assert.ok(await stay.isHidden())
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})
