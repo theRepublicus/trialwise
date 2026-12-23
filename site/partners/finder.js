@@ -131,6 +131,16 @@ window.onbeforeprint=()=>{
  if(!document.body.classList.contains('finder-ready')||(window.top!==window&&!printingFinder))return
  node(paper,'h2','Questions for my appointment')
  paper.append(document.querySelector('.questions ul').cloneNode(true))
+ if(!selected.size){
+  node(paper,'h3','Find a study to discuss')
+  link(paper,'Australian breast cancer trials and hospitals','https://trialwise.com.au/breast-cancer-clinical-trials/#studies')
+  node(paper,'p','Copy the study ID from the guide. Give it to the hospital’s trials team and ask “Are you taking people in my study group? Do I need a referral?”')
+  for(const label of ['Study ID','Hospital','Who to call','Next step']){
+   node(paper,'p',label).className='contact-line'
+  }
+  node(paper,'small','The guide lists selected studies. Only the study team can confirm places and eligibility. Keep this copy private.')
+  return
+ }
  for(const t of studies.filter(t=>selected.has(t.id))){
   const entry=node(paper,'article','')
   node(entry,'h3',window.studyBrief?.title(t)||groups[t.id][1])
@@ -142,9 +152,9 @@ window.onbeforeprint=()=>{
   node(entry,'p','Who should I call?').className='contact-line'
   const section=t.id==='NCT05866458'?'Participate in the ROSALIE clinical trial':'Recruitment hospital'
   link(entry,'Study record · Look for “'+section+'”',records.get(t.id)||t.sourceURL)
-  link(entry,'Trialwise summary',t.citationURL)
+  link(entry,'If the record won’t open, see the breast cancer guide',t.citationURL)
  }
- if(selected.size)node(paper,'small','Selected studies only. Study records may list other sites. Keep this copy private.')
+ node(paper,'small','Selected studies only. Study records may list other sites. Keep this copy private.')
 }
 window.onafterprint=()=>el('paper').replaceChildren()
 // Keep the source links and appointment questions usable until search is ready.

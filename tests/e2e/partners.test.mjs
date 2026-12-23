@@ -186,3 +186,51 @@ test('Removing saved studies keeps the other study open and returns to the filte
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('Appointment sheets give a guide route with or without saved studies',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'partners/sobrave/',hash:'',signedIn:false,viewport:{width:320,height:780}})
+  const guide='https://trialwise.com.au/breast-cancer-clinical-trials/#'
+  const paper=p.locator('#paper')
+  for(const slug of ['sobrave','mbcaction']){
+   await p.goto(BASE+'partners/'+slug+'/')
+   await p.waitForSelector('#list article')
+   const requests=[]
+   const record=r=>requests.push(r.url())
+   p.on('request',record)
+   await p.evaluate(()=>window.print=()=>dispatchEvent(new Event('beforeprint')))
+   await p.press('.questions summary','Enter')
+   await p.press('#print','Enter')
+   await p.emulateMedia({media:'print'})
+   const link=paper.locator('a')
+   assert.equal(await link.getAttribute('href'),guide+'studies')
+   assert.equal(await link.getAttribute('rel'),'noopener noreferrer')
+   assert.ok((await link.evaluate(a=>getComputedStyle(a,'::after').content)).includes(guide+'studies'))
+   assert.deepEqual(await paper.locator('.contact-line').allTextContents(),['Study ID','Hospital','Who to call','Next step'])
+   assert.match(await paper.innerText(),/study group/)
+   assert.doesNotMatch(await paper.innerText(),/NCT\d|BREnnA|ROSALIE/)
+   assert.equal(await paper.locator('input,textarea,form').count(),0)
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   await p.evaluate(()=>dispatchEvent(new Event('afterprint')))
+   await p.emulateMedia({media:'screen'})
+   assert.equal(await paper.innerHTML(),'')
+   await p.selectOption('#focus','advanced')
+   await p.press('.actions button+button','Enter')
+   await p.press('#saved','Enter')
+   await p.press('#print-saved','Enter')
+   await p.emulateMedia({media:'print'})
+   assert.equal(await paper.locator('article').count(),1)
+   assert.equal(await paper.locator('.contact-line').count(),1)
+   assert.equal(await paper.locator('article a').last().getAttribute('href'),guide+'nct07413939')
+   assert.doesNotMatch(await paper.innerText(),/ROSALIE/)
+   await p.evaluate(()=>dispatchEvent(new Event('afterprint')))
+   await p.emulateMedia({media:'screen'})
+   assert.equal(await paper.innerHTML(),'')
+   p.off('request',record)
+   assert.deepEqual(requests,[])
+   assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  }
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})
