@@ -56,6 +56,8 @@ def marker(m, slug):
         after_source += '<p><a href="#flaura2-groups">Which EGFR changes did FLAURA2 study?</a></p>'
     if slug == 'lung-cancer' and m['name'] == 'ALK':
         after_source += '<p><a href="#alina-groups">Which stages did ALINA study after surgery?</a></p>'
+    if slug == 'prostate-cancer' and m['name'] == 'BRCA1 and BRCA2':
+        after_source = '<p><a href="#amplitude-groups">Why did AMPLITUDE report BRCA results separately?</a></p>'
     if slug == 'stomach-cancer' and m['name'] == 'HER2':
         after_source = '<p><a href="../australian-clinical-trials-report/#marker-nct06731478">Could the study lab use a stored sample for HER2 testing?</a></p>'
     if slug == 'breast-cancer' and m['name'] == 'HER2':
@@ -98,7 +100,22 @@ DESTINY_PAPER = "https://doi.org/10.1056/NEJMoa2508668"
 DESTINY_REVIEW = ("https://www.fda.gov/drugs/drug-approvals-and-databases/"
                   "fda-approves-fam-trastuzumab-deruxtecan-nxki-pertuzumab-unresectable-or-metastatic-her2-positive")
 
+AMPLITUDE = "https://www.nature.com/articles/s41591-025-03961-8"
+
 def paper_context(url):
+    if url == AMPLITUDE:
+        return f"""<details class="paper-context">
+<summary>Why did AMPLITUDE report BRCA results separately?</summary>
+<p id="amplitude-groups">The 387 people with BRCA1 or BRCA2 changes were part of the full group of 696, not a separate trial. The researchers compared adding niraparib or a placebo to abiraterone and prednisone.</p>
+<p><strong>Radiographic progression-free survival</strong> measured time from assignment until scans showed cancer progression or the person died.</p>
+<ul>
+<li><strong>BRCA subgroup (387 people)</strong> · Median not reached with niraparib (191 assigned); 26 months with placebo (196 assigned).</li>
+<li><strong>Full DNA repair-change group (696 people)</strong> · Median not reached with niraparib (348 assigned); 29.5 months with placebo (348 assigned).</li>
+</ul>
+<p>“Not reached” means the researchers could not yet estimate the time by which half the group would have reached that outcome. It does not mean the cancer stopped progressing permanently. The full group includes the BRCA subgroup, so its result does not isolate people with other gene changes. Whether people lived longer was not established in this report.</p>
+<p><strong>Ask your care team</strong><br>“Which gene change is on my report, and which group in this paper are we discussing?”</p>
+<p><a href="{AMPLITUDE}" rel="external noreferrer">AMPLITUDE paper, Figure 2 and methods</a> · Published 7 October 2025; data cut-off 7 January 2025.</p>
+</details>"""
     if url == ALINA:
         return f"""<details class="paper-context">
 <summary>Why does ALINA report two sets of two-year results?</summary>

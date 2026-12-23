@@ -103,6 +103,9 @@ def item(row):
     if row["doi"] == AGILE:
         evidence += ('<br>July and October refer to the same follow-up paper. '
                      '<a href="../leukaemia-clinical-trials/#agile-reports">Why do AGILE reports count 146 or 148 people?</a>')
+    if row["doi"] == "10.1038/s41591-025-03961-8":
+        evidence += ('<br><a href="../prostate-cancer-clinical-trials/#amplitude-groups">'
+                     'Why did AMPLITUDE report BRCA results separately?</a>')
     if row["pmid"] == "38598794":
         evidence += ('<br><a href="../lung-cancer-clinical-trials/#alina-groups">'
                      'Why does ALINA report two sets of two-year results?</a>')

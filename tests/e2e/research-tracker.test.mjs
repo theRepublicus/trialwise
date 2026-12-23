@@ -488,3 +488,38 @@ test("ALINA links both stage groups to the same disease-free survival analysis",
     assert.deepEqual(p.errors, []);
   } finally { await browser.close(); }
 });
+
+test("AMPLITUDE explains overlapping DNA repair groups and scan outcomes", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry:"cancer-clinical-trials/", hash:"#research-tracker",
+      signedIn:false, viewport:{width:320,height:780}});
+    await p.selectOption("#paper-filter", "Prostate cancer");
+    const item = p.locator("#paper-years li:visible").filter({hasText:"PMID 41057655"});
+    const doi = "https://doi.org/10.1038/s41591-025-03961-8";
+    const paper = "https://www.nature.com/articles/s41591-025-03961-8";
+    assert.equal(await item.locator('a[href^="https://doi.org/"]').getAttribute("href"), doi);
+    await item.locator('a[href$="#amplitude-groups"]').press("Enter");
+    await p.waitForURL(BASE + "prostate-cancer-clinical-trials/#amplitude-groups");
+    const note = p.locator(".paper-context:has(#amplitude-groups)");
+    await note.locator("li").first().waitFor();
+    const rows = await note.locator("li").allTextContents();
+    assert.equal(rows.length, 2);
+    assert.match(rows[0], /387 people.*not reached.*191 assigned.*26 months.*196 assigned/);
+    assert.match(rows[1], /696 people.*not reached.*348 assigned.*29\.5 months.*348 assigned/);
+    assert.match(await note.innerText(), /part of the full group.*not a separate trial.*scans showed cancer progression or the person died.*“Not reached” means.*does not isolate.*Whether people lived longer was not established.*7 January 2025/s);
+    assert.equal(await note.locator("a").getAttribute("href"), paper);
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await p.emulateMedia({media:"print"});
+    assert.equal(await p.locator("#research .paper:visible").count(), 1);
+    assert.ok(await note.isVisible());
+    await p.emulateMedia({media:"screen"});
+    await note.locator("summary").press("Space");
+    assert.ok(await p.locator("#amplitude-groups").isHidden());
+    await p.locator('#marker-brca1-and-brca2 a[href="#amplitude-groups"]').press("Enter");
+    await p.locator("#amplitude-groups").waitFor({timeout:3000});
+    assert.deepEqual(p.reg.external, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally { await browser.close(); }
+});
