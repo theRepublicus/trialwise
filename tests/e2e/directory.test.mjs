@@ -115,7 +115,7 @@ test("Public appointment list is temporary, state-specific and printable on mobi
   }
 });
 
-test("Exact location labels lead to the right dated study even after a conflicting search", async () => {
+test("Exact location labels preserve a conflicting search and still deep-link when unfiltered", async () => {
   const browser = await launch();
   try {
     const p = await openPage(browser, {entry:"cancer-trial-hospitals/", signedIn:false,
@@ -134,7 +134,40 @@ test("Exact location labels lead to the right dated study even after a conflicti
     }
     const target = records.find(r => r.sites.includes("Austin Health"));
     const hash = new URL(target.link).hash;
-    await index.locator('a[href="' + hash + '"]').first().press("Enter");
+    const link = index.locator('a[href="' + hash + '"]').first();
+    const results = () => p.locator("section article:visible").evaluateAll(rows => rows.map(r => r.id));
+    const before = await results(), count = await p.innerText("#count"), url = p.url();
+    const requests = [];
+    p.on("request", req => requests.push(req.url()));
+    await link.press("Enter");
+    assert.ok(await p.isVisible(".appointment-preview h2:focus"));
+    assert.equal(await p.locator(hash).count(), 1);
+    assert.equal(await p.locator(hash + " small a").getAttribute("href"), target.source);
+    assert.equal(await p.innerText("#count"), count);
+    assert.deepEqual(await results(), before);
+    await p.locator(hash + " input").check();
+    await p.locator(".appointment-preview h2").press("Tab");
+    assert.ok(await p.isVisible(".notes-back:focus"));
+    assert.equal(await p.innerText(".notes-back"), "Back to search");
+    await p.keyboard.press("Enter");
+    assert.ok(await p.isVisible("#find:focus"));
+    assert.equal(await p.inputValue("#find"), "NSW");
+    assert.equal(await p.locator(".appointment-preview, .notes-back").count(), 0);
+    assert.equal(await p.innerText("#appointment-count"), "1");
+    assert.deepEqual(await results(), before);
+    await p.fill("#find", "VIC Austin");
+    await index.locator(":scope > summary").press("Enter");
+    await link.press("Enter");
+    assert.ok(await p.isVisible(hash + ":focus"));
+    assert.equal(await p.locator(".appointment-preview").count(), 0);
+    assert.ok(await p.isChecked(hash + " input"));
+    await p.press(".notes-back", "Space");
+    assert.equal(await p.inputValue("#find"), "VIC Austin");
+    assert.equal(p.url(), url);
+    assert.deepEqual(requests, []);
+    await p.fill("#find", "");
+    await index.locator(":scope > summary").press("Enter");
+    await link.press("Enter");
     await p.waitForURL(BASE + "cancer-trial-hospitals/" + hash);
     assert.equal(await p.inputValue("#find"), "");
     assert.ok(await p.locator("article:target").isVisible());

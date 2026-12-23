@@ -93,7 +93,6 @@
   const notesBack = document.createElement('button');
   notesBack.type = 'button';
   notesBack.className = 'notes-back';
-  notesBack.textContent = 'Back to campus notes';
   let campusOrigin = null;
   function clearCampusReturn() {
     campusOrigin = null;
@@ -113,17 +112,23 @@
   function plainClick(event) {
     return !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
   }
-  for (const panel of [by('location-evidence'), by('campus-check'), by('st-vincents')]) {
+  const hospitalIndex = by('location-evidence');
+  for (const panel of [hospitalIndex, by('campus-check'), by('st-vincents')]) {
     panel?.addEventListener('click', event => {
       const link = event.target.closest('a[href^="#"]');
       if (!link || !plainClick(event)) return;
-      // The guide's existing link to the originating study also acts as Back.
-      if (campusOrigin && panel.contains(campusBack)) {
+      // Keep native fragment links for unfiltered browsing and modified clicks.
+      const fromIndex = panel === hospitalIndex && q.value.trim() !== '';
+      if (fromIndex || (campusOrigin && panel.contains(campusBack))) {
         const row = all.find(r => '#' + r.a.id === link.hash);
         if (row) {
           event.preventDefault();
-          if (link.hash === campusBack.dataset.listing) returnToHospital();
-          else showListing(row, link);
+          if (!fromIndex && link.hash === campusBack.dataset.listing) {
+            returnToHospital();
+          } else {
+            if (fromIndex) clearCampusReturn();
+            showListing(row, link);
+          }
           return;
         }
       }
@@ -222,12 +227,19 @@
       preview = {row, placeholder, box};
     }
     if (noteLink) {
+      const fromIndex = hospitalIndex.contains(noteLink);
+      notesBack.textContent = fromIndex ? 'Back to search' : 'Back to campus notes';
       row.a.prepend(notesBack);
       notesBack.onclick = () => {
         notesBack.remove();
         closePreview();
-        noteLink.closest('details').open = true;
-        focusOn(noteLink);
+        if (fromIndex) {
+          hospitalIndex.open = false;
+          focusOn(q);
+        } else {
+          noteLink.closest('details').open = true;
+          focusOn(noteLink);
+        }
       };
     }
     focusOn(preview ? preview.box.querySelector('h2') : noteLink ? row.a : row.check);
