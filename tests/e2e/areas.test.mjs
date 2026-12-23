@@ -62,8 +62,16 @@ test('Print the selected areas with each source once, then restore the report',a
    assert.equal(await p.locator('main>section:visible').count(),1)
    assert.ok(await p.locator('#area-picker').isHidden())
    const text=await sheet.innerText()
-   assert.match(text,/19 December 2026/)
-   assert.ok(text.includes(cancer||'All cancer categories'))
+   const context=sheet.locator('thead td[colspan="3"]')
+   const scope=await context.innerText()
+   assert.ok(scope.includes(cancer||'All cancer categories'))
+   assert.equal(await sheet.locator('.area-notes strong').innerText(),
+     a+' and '+b+' · '+(cancer||'All cancer categories')+' · 19 December 2026')
+   assert.match(scope,/ANZCTR snapshot · 19 December 2026.*26 selected studies across all statuses.*A dash means no site listed.*cannot confirm local openings or eligibility/s)
+   assert.equal(await sheet.locator('thead').evaluate(head=>getComputedStyle(head).display),'table-header-group')
+   assert.deepEqual(await sheet.locator('thead th[scope="col"]').allTextContents(),
+     ['Study and source',a+' · '+locations.find(r=>r[2]===a)[1],b+' · '+locations.find(r=>r[2]===b)[1]])
+   assert.ok(await sheet.locator('tbody tr').evaluateAll(rows=>rows.every(row=>getComputedStyle(row).breakInside==='avoid')))
    assert.ok(text.includes(ids.length+' of '+sample.length+' in this selection · '+shared.length+' listed in both'))
    const records=await sheet.locator('tbody tr').evaluateAll(trs=>trs.map(tr=>{
      const link=tr.querySelector('th a')
@@ -546,7 +554,7 @@ test('Print one area study with both columns, without losing previews or changin
    assert.ok(text.includes(source))
    assert.match(text,/One study.*19 December 2026.*cannot confirm local openings or eligibility/s)
    assert.doesNotMatch(text,/Sunshine Coast|Birtinya|listed in both|in this selection/)
-   if(key===only)assert.deepEqual(await sheet.locator('td').allTextContents(),['—','Austin Health - Austin Hospital'])
+   if(key===only)assert.deepEqual(await sheet.locator('tbody td').allTextContents(),['—','Austin Health - Austin Hospital'])
    else assert.match(text,/Unnamed site 2 · /)
    await p.evaluate(()=>window.dispatchEvent(new Event('afterprint')))
    await p.emulateMedia({media:'screen'})

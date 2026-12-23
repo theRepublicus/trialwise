@@ -231,12 +231,17 @@ layout();pipeline()
    sheet.replaceChildren()
    item(sheet,'h2','Trialwise Australia · '+a+' and '+b)
    const label=single?'One study · '+studies[ids[0]].cancer:(category.value||'All cancer categories')
-   item(sheet,'p',label+' · ANZCTR snapshot · '+date)
    if(!single)item(sheet,'p','Studies across the two areas · '+ids.length+' of '+sample.length+' in this selection · '+sharedCount+' listed in both')
-   item(sheet,'p','This report covers '+Object.keys(studies).length+' selected studies across all statuses. It cannot confirm local openings or eligibility. A dash means no site listed in that area in this sample.')
    const table=item(sheet,'table','')
    item(table,'caption','Listed sites by study · Open a study ID for its registry record')
-   const head=item(item(table,'thead',''),'tr','')
+   const header=item(table,'thead','')
+   // Keep the snapshot and limits with the column headings on loose printed pages.
+   const context=item(item(header,'tr',''),'td','')
+   context.colSpan=3
+   item(context,'strong','Trialwise · '+label+' · ANZCTR snapshot · '+date)
+   item(context,'div','Full sample · '+Object.keys(studies).length+' selected studies across all statuses. A dash means no site listed here in this sample.')
+   item(context,'div','A listing cannot confirm local openings or eligibility.')
+   const head=item(header,'tr','')
    for(const label of ['Study and source',a+' · '+areas[a][0],b+' · '+areas[b][0]])
      item(head,'th',label).scope='col'
    const body=item(table,'tbody','')
@@ -257,6 +262,8 @@ layout();pipeline()
    const notes=item(sheet,'div','')
    notes.className='area-notes'
    item(notes,'h3','Questions for the study team')
+   // A long comparison can leave the questions on their own page.
+   if(!single)item(notes,'strong',a+' and '+b+' · '+label+' · '+date)
    for(const question of ['Which sites are accepting people for my group?', 'Which visits need travel and which campus would I visit?', 'Which costs are covered and what would I pay?'])
      item(notes,'p',question)
    const url='https://trialwise.com.au/australian-clinical-trials-report/#areas'
