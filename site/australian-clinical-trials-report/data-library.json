@@ -1142,6 +1142,140 @@
       }
     ],
     "victoriaFinderOnlyCitationURL": "https://trialwise.com.au/australian-clinical-trials-report/#vic-finder-only",
+    "newSouthWalesMapOnly": [
+      {
+        "studyId": "NCT07413939",
+        "title": "RO7771950 compared with a tucatinib combination",
+        "cancer": "Breast cancer",
+        "mapSource": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25020&isClinicalTrial=True",
+        "localities": [
+          "Blacktown",
+          "Macquarie Park"
+        ],
+        "finderListings": [
+          {
+            "state": "VIC",
+            "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#vic-nct07413939"
+          }
+        ],
+        "finderSources": [
+          "https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials"
+        ]
+      },
+      {
+        "studyId": "NCT07489495",
+        "title": "LITESPARK-034 · A medicine combination for advanced kidney cancer",
+        "cancer": "Kidney cancer",
+        "mapSource": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24885&isClinicalTrial=True",
+        "localities": [
+          "Macquarie University"
+        ],
+        "finderListings": [
+          {
+            "state": "QLD",
+            "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#qld-nct07489495"
+          },
+          {
+            "state": "VIC",
+            "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#vic-nct07489495"
+          },
+          {
+            "state": "WA",
+            "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#wa-nct07489495"
+          }
+        ],
+        "finderSources": [
+          "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24885&isClinicalTrial=True"
+        ]
+      },
+      {
+        "studyId": "ACTRN12623000900617",
+        "title": "ADAPT · First treatment for acute myeloid leukaemia",
+        "cancer": "Leukaemia",
+        "mapSource": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=385534&isReview=true",
+        "localities": [
+          "St Leonards",
+          "Waratah"
+        ],
+        "finderListings": [
+          {
+            "state": "VIC",
+            "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#vic-actrn12623000900617"
+          }
+        ],
+        "finderSources": [
+          "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=385534&isReview=true"
+        ]
+      },
+      {
+        "studyId": "ACTRN12625000824460",
+        "title": "INTERCEPT · PHI-101 for AML with an FLT3 gene change",
+        "cancer": "Leukaemia",
+        "mapSource": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=ACTRN12625000824460",
+        "localities": [
+          "Camperdown",
+          "Concord",
+          "St Leonards",
+          "Waratah",
+          "Westmead"
+        ],
+        "finderListings": [
+          {
+            "state": "VIC",
+            "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#vic-actrn12625000824460"
+          }
+        ],
+        "finderSources": [
+          "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN=ACTRN12625000824460"
+        ]
+      },
+      {
+        "studyId": "ACTRN12620000291987",
+        "title": "SeaLAND · Maintenance treatment after transplant",
+        "cancer": "Multiple myeloma",
+        "mapSource": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=379290",
+        "localities": [
+          "Albury",
+          "Concord",
+          "Darlinghurst",
+          "Lismore",
+          "Orange"
+        ],
+        "finderListings": [
+          {
+            "state": "QLD",
+            "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#qld-actrn12620000291987"
+          },
+          {
+            "state": "VIC",
+            "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#vic-actrn12620000291987"
+          }
+        ],
+        "finderSources": [
+          "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=379290"
+        ]
+      },
+      {
+        "studyId": "NCT06921837",
+        "title": "BDC-4182 in gastric and gastroesophageal cancers",
+        "cancer": "Stomach cancer",
+        "mapSource": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=23793&isClinicalTrial=True",
+        "localities": [
+          "Darlinghurst",
+          "Westmead"
+        ],
+        "finderListings": [
+          {
+            "state": "VIC",
+            "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#vic-nct06921837"
+          }
+        ],
+        "finderSources": [
+          "https://www.petermac.org/component/content/article/upper-gastrointestinal-cancer-clinical-trials"
+        ]
+      }
+    ],
+    "newSouthWalesMapOnlyCitationURL": "https://trialwise.com.au/australian-clinical-trials-report/#nsw-map-only",
     "mapSource": "https://trialwise.com.au/australian-clinical-trials-report/locations.csv",
     "snapshotDate": "2026-12-19",
     "finderSource": "https://trialwise.com.au/cancer-trial-hospitals/locations.csv",

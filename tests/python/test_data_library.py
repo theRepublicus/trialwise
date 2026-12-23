@@ -56,6 +56,46 @@ class DataLibrary(unittest.TestCase):
             self.assertEqual(Document(row).links, [item['source']])
             self.assertIn(', '.join(item['localities']), row)
 
+    def test_nsw_map_only_preserves_distinct_source_routes(self):
+        with (self.folder / 'locations.csv').open() as f:
+            mapped = [r for r in csv.DictReader(f) if r['state'] == 'NSW']
+        with (SITE / 'cancer-trial-hospitals/locations.csv').open() as f:
+            finder = list(csv.DictReader(f))
+        expected = {r['study_id'] for r in mapped} - {r['trialId'] for r in finder if r['state'] == 'NSW'}
+        overlap = self.manifest['sampleOverlap']
+        records = overlap['newSouthWalesMapOnly']
+        self.assertCountEqual([r['studyId'] for r in records], expected)
+        anchor = overlap['newSouthWalesMapOnlyCitationURL']
+        self.assertEqual(anchor, ROOT + REPORT + '#nsw-map-only')
+        self.assertIn(anchor, (SITE / 'llms.txt').read_text())
+        panel = (self.folder / 'index.html').read_text().split('id="nsw-map-only"')[1].split('</div>')[0]
+        self.assertIn(anchor, Document(panel).links)
+        self.assertIn('does not confirm an opening', panel)
+        self.assertIn('do not show a site opened or closed', panel)
+        different = []
+        for item in records:
+            key = item['studyId']
+            map_rows = [r for r in mapped if r['study_id'] == key]
+            finder_rows = [r for r in finder if r['trialId'] == key]
+            self.assertEqual({r['source'] for r in map_rows}, {item['mapSource']})
+            self.assertEqual(item['localities'], sorted({r['locality'] for r in map_rows}))
+            self.assertEqual(item['finderSources'], sorted({r['source'] for r in finder_rows}))
+            self.assertEqual(item['finderListings'], [
+                dict(state=state, directoryURL=next(iter({r['link'] for r in finder_rows if r['state'] == state})))
+                for state in sorted({r['state'] for r in finder_rows})])
+            extras = [url for url in item['finderSources'] if url != item['mapSource']]
+            if extras:
+                different.append(key)
+            row, = [li.split('<li>')[-1] for li in panel.split('</li>') if f'ANZCTR map record · {key}<' in li]
+            self.assertIn(', '.join(item['localities']), row)
+            self.assertEqual([urljoin(ROOT + REPORT, href) for href in Document(row).links],
+                             [r['directoryURL'] for r in item['finderListings']] + [item['mapSource']] + extras)
+            for listing in item['finderListings']:
+                path, target = listing['directoryURL'].removeprefix(ROOT).split('#')
+                self.assertIn('id="' + target + '"', (SITE / path / 'index.html').read_text())
+        self.assertCountEqual(different, ['NCT06921837', 'NCT07413939'])
+        self.assertIn(f'{len(different)} use different source URLs', panel)
+
     def test_victorian_finder_only_sources_match_both_location_files(self):
         with (self.folder / 'locations.csv').open() as f:
             mapped = list(csv.DictReader(f))
