@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trialwise communities | Australian clinical trial finders</title>
+<meta name="description" content="Explore Eva Health for breast cancer trials and meet Trialwise’s upcoming dermatology and Alzheimer’s research communities.">
+<link rel="canonical" href="https://trialwise.com.au/communities/"><link rel="icon" href="../trialwise-mark.svg"><link rel="stylesheet" href="communities.css">
+</head><body id="top">
+<header><a class="word" href="/"><img alt="" src="../trialwise-mark.svg">Trialwise</a><a class="cta" href="https://evahealth.com.au/coordinators/">For study teams →</a></header>
+<main>
+<section class="lead"><div class="kicker">Trialwise communities</div>
+<h1>Find research that fits <em>your life.</em></h1>
+<p>Each Trialwise community focuses on one health condition, so you can see who a study is for, where it runs and what it asks of you.</p></section>
+<section aria-label="Our brands">
+<div class="families">
+<article class="family rose" id="eva-health">
+<div class="identity"><span>Live now</span><div><img src="eva.svg" alt="">eva</div></div>
+<div class="familyBody"><h3>Breast cancer</h3><p>Eva Health helps people compare Australian trials by breast cancer type, treatment history and distance from home.</p><a href="https://evahealth.com.au/">Visit Eva Health <span aria-hidden="true">→</span></a></div>
+</article>
+<article class="family fern" id="folia">
+<div class="identity"><span>Coming soon</span><div><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#33664a" d="M28 53Q-2 51 5 15Q36 21 28 53"/><path fill="#7da546" d="M30 52Q26 6 55 4Q62 38 30 52"/></svg>Folia <small>Skin</small></div></div>
+<div class="familyBody"><h3>Dermatology</h3><p>Folia Skin will help people with eczema, psoriasis and other skin conditions explore studies and compare visit schedules.</p><small>Study search coming soon</small></div>
+</article>
+<article class="family dawn" id="wattlelight">
+<div class="identity"><span>Coming soon</span><div><svg viewBox="0 0 66 64" aria-hidden="true"><g fill="none" stroke="#975014" stroke-width="3.4" stroke-linecap="round"><path d="M4 35H62M7 43H59M16 51H50M29 59H37M6 21L12 24M18 9L21 15M33 5V12M48 9L45 15M60 21L54 24"/></g><path fill="#ee963b" d="M17 30a16 16 0 0 1 32 0Z"/></svg>Wattlelight</div></div>
+<div class="familyBody"><h3>Alzheimer’s disease</h3><p>Wattlelight will help people and their care partners understand memory studies, what visits involve and when a study partner is needed.</p><small>Study search coming soon</small></div>
+</article>
+</div>
+
+</section>
+<section class="choice" id="privacy">
+<div><div class="kicker">Patient choice</div><h2>You decide who hears from you.</h2>
+<p>Today, Eva’s quiz answers stay in your browser. You can explore studies without signing up. Study teams cannot see your answers.</p>
+<p>We’re designing optional study alerts. Here’s how the choices would work.</p></div>
+<div class="example"><strong>Alert preferences · Design preview</strong>
+<p>Try the switches. Nothing is saved or sent.</p>
+<label><input type="checkbox" autocomplete="off">Save my answers for matching</label>
+<label><input type="checkbox" autocomplete="off">Include me in grouped audience estimates</label>
+<label><input type="checkbox" autocomplete="off">Email me about relevant studies</label>
+<p id="feedback" role="status">All options are off. You can still search.</p>
+<small>Sharing contact details would require a separate choice for each study and hospital.</small></div>
+</section>
+<section class="teams"><div class="kicker">For research sites</div><h2>Plan recruitment with Trialwise</h2>
+<p>Explore breast cancer studies by hospital, try audience filters with sample counts and preview an invitation.</p>
+<a class="cta" href="https://evahealth.com.au/coordinators/#audience">Try the recruitment planner →</a></section>
+</main>
+<footer><a class="word" href="/"><img alt="" src="../trialwise-mark.svg">Trialwise</a><a href="/find-trials/">Find cancer trials</a><a href="#privacy">Patient choice</a><a href="/how-trialwise-works/#privacy">Privacy</a><a href="#top">Back to top ↑</a></footer>
+<script>
+const switches=document.querySelectorAll('.example input')
+function showChoices(){
+ const [save,group,email]=Array.from(switches,x=>x.checked)
+ document.getElementById('feedback').textContent=!save&&!group&&!email?'All options are off. You can still search.':
+ [save?'Saved matching profile.':'No saved profile.',group?'Included in grouped estimates.':'Excluded from estimates.',email?'Study emails on.':'Study emails off.'].join(' ')
+}
+switches.forEach(x=>x.onchange=showChoices)
+showChoices()
+</script></body></html>
