@@ -381,3 +381,8 @@
 @media print{#vic-nct07135882-locations a,#vic-map-only a,#vic-finder-only a{padding:0;min-height:0}}
 #map-and-finder th,#map-and-finder td{padding:6px 2px;font-size:clamp(14px,3vw,16px)}
 #map-and-finder tfoot{background:#e6f1ed;font-weight:600}
+
+/* Return between a study in the dated map and its existing comparison. */
+.area-to-map,.map-to-area{display:block;margin-top:12px;min-height:44px;max-width:100%;border-color:#155c52;color:#155c52;overflow-wrap:anywhere}
+#results details[data-map-study]>summary,#area-lists details[data-study]>summary{scroll-margin-top:100px}
+@media print{.area-to-map,.map-to-area{display:none!important}}

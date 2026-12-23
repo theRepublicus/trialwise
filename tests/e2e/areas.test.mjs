@@ -630,3 +630,87 @@ test('Printed area IDs recover the registry record even when map filters hide th
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('Map and area comparison round trip preserves the pair, category and open study previews',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#areas',signedIn:false,viewport:{width:320,height:800}})
+  await p.waitForSelector('#area-picker')
+  const {locations,studies}=await p.evaluate(()=>JSON.parse(document.getElementById('dataset').textContent))
+  const requests=[],url=p.url()
+  p.on('request',r=>requests.push(r.url()))
+  const id='ACTRN12619001735145',excluded='NCT07555587'
+  const row=p.locator('#area-lists details[data-study="'+id+'"]')
+  const result=p.locator('#results details[data-map-study="'+id+'"]')
+  const values=()=>p.locator('.area-fields select').evaluateAll(ns=>ns.map(n=>n.value))
+  await p.selectOption('#area-cancer','Brain cancer')
+  await p.selectOption('#area-two','Canberra')
+  await row.locator('summary').press('Enter')
+  await row.locator('select').selectOption('Brisbane')
+  const preview=await row.locator('.study-areas').innerText()
+  assert.equal(await p.innerText('#restore-area'),'Back to Sydney and Melbourne')
+  const map=row.getByRole('button',{name:'Show all map sites · '+id})
+  const back=result.getByRole('button',{name:'Show in area comparison · '+id+' · Sydney and Canberra'})
+  for(const width of [320,390,768,1280]){
+   await p.setViewportSize({width,height:800})
+   await p.check('#recruit')
+   await p.fill('#query','Westmead')
+   await map.press('Enter')
+   assert.equal(await p.inputValue('#query'),id)
+   assert.ok(!await p.isChecked('#recruit'))
+   assert.equal(await p.locator('#results details').count(),1)
+   assert.ok(await result.locator('summary:focus').isVisible())
+   assert.equal(await result.locator('li').count(),locations.filter(r=>r[0]===id).length)
+   assert.equal(await result.locator('a').first().getAttribute('href'),studies[id].source)
+   assert.ok((await back.boundingBox()).height>=44)
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+   await back.press('Enter')
+   assert.ok(await row.locator('summary:focus').isVisible())
+   assert.deepEqual(await values(),['Sydney','Canberra','Brain cancer'])
+   assert.equal(await row.locator('select').inputValue(),'Brisbane')
+   assert.equal(await row.locator('.study-areas').innerText(),preview)
+   assert.equal(await p.innerText('#restore-area'),'Back to Sydney and Melbourne')
+   assert.ok((await map.boundingBox()).height>=44)
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  }
+  // A normal map search also returns to a matching row. An excluded study must
+  // not cause a hidden change to the category or pair.
+  await p.fill('#query',excluded)
+  assert.equal(await p.locator('#results .map-to-area').count(),0)
+  await p.fill('#query',id)
+  await back.press('Enter')
+  assert.ok(await row.locator('summary:focus').isVisible())
+  await row.getByRole('button',{name:'Print this study · '+id+' · Sydney and Canberra'}).press('Enter')
+  await p.emulateMedia({media:'print'})
+  assert.deepEqual(await p.locator('#area-sheet thead th').allTextContents(),['Study and source','Sydney · NSW','Canberra · ACT'])
+  assert.equal(await p.locator('#area-sheet tbody a').getAttribute('href'),studies[id].source)
+  assert.doesNotMatch(await p.locator('#area-sheet').innerText(),/Show all map sites|Show in area comparison|Brisbane/)
+  await p.evaluate(()=>window.dispatchEvent(new Event('afterprint')))
+  await p.emulateMedia({media:'screen'})
+  await p.selectOption('#area-cancer','Pancreatic cancer')
+  assert.equal(await p.locator('#results .map-to-area').count(),0)
+  await p.selectOption('#area-cancer','Brain cancer')
+  assert.equal(await back.count(),1)
+  await back.press('Enter')
+  assert.ok(await row.locator('summary:focus').isVisible())
+  assert.deepEqual(await values(),['Sydney','Canberra','Brain cancer'])
+  // Match the button to the actual comparison for every ID, including map-only
+  // records and a same-area selection with no comparison results.
+  await p.selectOption('#area-cancer','')
+  for(const pair of [['Sydney','Melbourne'],['Adelaide','Perth'],['Sydney','Sydney']]){
+   await p.selectOption('#area-one',pair[0])
+   await p.selectOption('#area-two',pair[1])
+   for(const key of Object.keys(studies)){
+    await p.fill('#query',key)
+    const included=pair[0]!==pair[1]&&locations.some(r=>r[0]===key&&pair.includes(r[2]))
+    const button=p.locator('#results .map-to-area')
+    assert.equal(await button.count(),included?1:0)
+    if(included)assert.equal(await button.getAttribute('aria-label'),'Show in area comparison · '+key+' · '+pair.join(' and '))
+   }
+  }
+  assert.equal(p.url(),url)
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})

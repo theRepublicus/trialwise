@@ -42,6 +42,8 @@ function showRecord(q,hasSites){
  record.append(link,document.createTextNode(studies[id].title))
  if(!hasSites)record.append(document.createElement('br'),'Map filters hide this study’s sites.')
 }
+// Only the existing area comparison decides which map records can return to it.
+let syncMapComparison=()=>{}
 function update(expanded=false){
  const showAll=expanded===true
 
@@ -69,11 +71,12 @@ function update(expanded=false){
  }
  el('results').innerHTML=ids.slice(0,showAll?ids.length:6).map((id,i)=>{
  const t=studies[id],sites=list.filter(r=>r[0]===id).sort((a,b)=>a[1].localeCompare(b[1])||a[3].localeCompare(b[3]))
- return '<details '+(i===0||ids.length<4?'open':'')+'><summary><small>'+t.cancer+' · '+t.status+'</small>'+esc(t.agent)+' ('+sites.length+')</summary><ul>'+sites.map(([,st,area,sub,pc,site])=>'<li><strong>'+esc(site)+'</strong><br>'+esc(sub)+' · '+st+' '+pc+'</li>').join('')+'</ul><a href="'+esc(t.source)+'">'+id+' · Registry & contacts ↗</a>'
+ return '<details data-map-study="'+esc(id)+'" '+(i===0||ids.length<4?'open':'')+'><summary><small>'+t.cancer+' · '+t.status+'</small>'+esc(t.agent)+' ('+sites.length+')</summary><ul>'+sites.map(([,st,area,sub,pc,site])=>'<li><strong>'+esc(site)+'</strong><br>'+esc(sub)+' · '+st+' '+pc+'</li>').join('')+'</ul><a href="'+esc(t.source)+'">'+id+' · Registry & contacts ↗</a>'
    +(sites.some(r=>r[5].startsWith('Unnamed site '))?'<p><a href="#unnamed-sites">How to confirm this location</a></p>':'')+'</details>'
  }).join('')||(showSites.hidden
    ? '<p>No matches in this sample. Clear a filter or search for a nearby area. <a href="#hospital-names">Try a shorter hospital name</a>.</p>'
    : '<p>No sites for this ID match the current filters.</p>')
+ syncMapComparison()
  el('results').scrollTop=0
 }
 function clearAll(){city.value=state.value=query.value=cancer.value='';recruit.checked=false}
@@ -228,6 +231,41 @@ layout();pipeline()
    node.textContent=content
    parent.append(node)
    return node
+ }
+ // Cross-navigation stays within the same dated sample and never changes either area.
+ function focusStudy(detail){
+   detail.open=true
+   const summary=detail.querySelector('summary')
+   summary.focus({preventScroll:true})
+   summary.scrollIntoView({block:'start'})
+ }
+ function showMapStudy(id){
+   // "All map sites" explicitly replaces the map search and clears its filters.
+   clearAll()
+   query.value=id
+   update()
+   const result=[...el('results').querySelectorAll('details[data-map-study]')]
+     .find(detail=>detail.dataset.mapStudy===id)
+   if(result)focusStudy(result)
+ }
+ syncMapComparison=()=>{
+   const compared=new Map([...el('area-lists').querySelectorAll('details[data-study]')]
+     .map(detail=>[detail.dataset.study,detail]))
+   for(const result of el('results').querySelectorAll('details[data-map-study]')){
+     const id=result.dataset.mapStudy,target=compared.get(id)
+     let button=result.querySelector('.map-to-area')
+     if(!target){
+       button?.remove()
+       continue
+     }
+     if(!button){
+       button=item(result,'button','Show in area comparison')
+       button.type='button'
+       button.className='map-to-area'
+     }
+     button.setAttribute('aria-label','Show in area comparison · '+id+' · '+first.value+' and '+second.value)
+     button.onclick=()=>focusStudy(target)
+   }
  }
  // A preview belongs to one study. Keep the pair, undo history and print sheet intact.
  function otherAreas(detail,id,a,b){
@@ -420,6 +458,11 @@ layout();pipeline()
        printOne.className='print-study'
        printOne.setAttribute('aria-label','Print this study · '+id+' · '+a+' and '+b)
        printOne.onclick=()=>printAreas(a,b,rows,[id],{single:true})
+       const mapButton=item(detail,'button','Show all map sites')
+       mapButton.type='button'
+       mapButton.className='area-to-map'
+       mapButton.setAttribute('aria-label','Show all map sites · '+id)
+       mapButton.onclick=()=>showMapStudy(id)
        // Build the extra controls only for studies the reader opens.
        if(detail.open)otherAreas(detail,id,a,b)
        else detail.addEventListener('toggle',()=>otherAreas(detail,id,a,b),{once:true})
@@ -466,11 +509,13 @@ layout();pipeline()
    restore.hidden=!previous
    restore.textContent=previous?'Back to '+previous.join(' and '):''
    compareAreas(expanded)
+   syncMapComparison()
  }
  restore.onclick=()=>changePair(...previous,true)
  second.onchange=()=>updateComparison(true)
  first.onchange=category.onchange=()=>updateComparison(false)
  compareAreas()
+ syncMapComparison()
  el('area-picker').hidden=false
 })()
 
