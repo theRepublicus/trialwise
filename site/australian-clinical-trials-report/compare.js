@@ -190,10 +190,11 @@
    second.value='VIC'
    const groups=get('state-groups'), download=get('state-export')
    const studies=records.slice().sort((a,b)=>a.cancer.localeCompare(b.cancer)||a.id.localeCompare(b.id))
+   const studyTitle=r=>window.studyBrief?.title(r)||r.name
    function showStudies(parent,items,showHospitals=false){
      const list=add(parent,'dl','')
      for(const {r,sites} of items){
-       const title=window.studyBrief?.title(r)||r.name
+       const title=studyTitle(r)
        add(add(list,'dt',''),'a',title).href=local(r.citationURL)
        const info=add(list,'dd',r.cancer+' · '+r.studyStatus)
        add(info,'div',r.id)
@@ -265,14 +266,14 @@
      }
      const buckets=[[],[],[]]
      const rows=[['study_id','cancer',a+'_listed',b+'_listed','study_status','listing_checked','source','local_places',
-       a+'_hospitals_url',b+'_hospitals_url']]
+       a+'_hospitals_url',b+'_hospitals_url','study_title','study_name','study_summary_url']]
      const selectedStudies=studies.filter(r=>!type||r.cancer===type)
      for(const r of selectedStudies){
        const left=r.sites.find(s=>s.state===a), right=r.sites.find(s=>s.state===b)
        if(!left&&!right)continue
        buckets[left&&right?0:left?1:2].push({r,sites:[left,right].filter(Boolean)})
        rows.push([r.id,r.cancer,Number(!!left),Number(!!right),r.studyStatus,r.listingChecked,r.sourceURL,'Unconfirmed',
-         left?.directoryURL||'',right?.directoryURL||''])
+         left?.directoryURL||'',right?.directoryURL||'',studyTitle(r),r.name,r.citationURL])
      }
      const count=rows.length-1
      const prefix=type?type+' · ':''

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import {launch,openPage} from './harness.mjs'
+const parseComparisonRow=line=>Array.from(line.matchAll(/"((?:[^"]|"")*)"(?:,|$)/g),m=>m[1].replaceAll('""','"'))
 
 test('Library works by keyboard, with no scripts, and links separate finder and report evidence',async()=>{
  const browser=await launch()
@@ -226,7 +227,8 @@ test('Alternative second locations preserve the first state, type and separate t
   const lines=(await readFile(await file.path(),'utf8')).trim().split('\r\n')
   assert.equal(lines.length,2)
   assert.match(lines[0],/"NSW_listed","SA_listed"/)
-  assert.match(lines[1],/^"NCT07555587","Pancreatic cancer","0","1",.*"Unconfirmed","","https:\/\/trialwise\.com\.au\/cancer-trial-hospitals\/#sa-nct07555587"$/)
+  assert.match(lines[1],/^"NCT07555587","Pancreatic cancer","0","1",/)
+  assert.deepEqual(parseComparisonRow(lines[1]).slice(7,10),['Unconfirmed','','https://trialwise.com.au/cancer-trial-hospitals/#sa-nct07555587'])
   await p.press('.state-undo','Space')
   assert.equal(await p.inputValue('#state-second'),'QLD')
   assert.ok(await p.isHidden('#state-export'))
@@ -377,7 +379,7 @@ test('Saved comparison links open the exact study in each listed state',async()=
   }
   const directory='https://trialwise.com.au/cancer-trial-hospitals/#'
   const [header,...rows]=await download()
-  assert.ok(header.endsWith('"NSW_hospitals_url","VIC_hospitals_url"'))
+  assert.deepEqual(parseComparisonRow(header).slice(8,10),['NSW_hospitals_url','VIC_hospitals_url'])
   const prostate=rows.find(row=>row.startsWith('"ANZUP 2205",'))
   const nsw=directory+'nsw-anzup-2205'
   assert.ok(prostate.includes('"'+nsw+'"'))
@@ -385,9 +387,9 @@ test('Saved comparison links open the exact study in each listed state',async()=
   await p.selectOption('#state-first','VIC')
   await p.selectOption('#state-second','NSW')
   const [reversed,shared,single]=await download()
-  assert.ok(reversed.endsWith('"VIC_hospitals_url","NSW_hospitals_url"'))
-  assert.ok(shared.endsWith('"'+directory+'vic-nct05866458","'+directory+'nsw-nct05866458"'))
-  assert.ok(single.endsWith('"'+directory+'vic-nct07413939",""'))
+  assert.deepEqual(parseComparisonRow(reversed).slice(8,10),['VIC_hospitals_url','NSW_hospitals_url'])
+  assert.deepEqual(parseComparisonRow(shared).slice(8,10),[directory+'vic-nct05866458',directory+'nsw-nct05866458'])
+  assert.deepEqual(parseComparisonRow(single).slice(8,10),[directory+'vic-nct07413939',''])
   assert.deepEqual(requests,[])
   assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
   // Reopen the saved URL under the test server's Pages base after leaving the comparison.
@@ -397,5 +399,65 @@ test('Saved comparison links open the exact study in each listed state',async()=
   assert.ok(await card.isVisible())
   assert.match(await card.innerText(),/Westmead Hospital.*ANZUP 2205/s)
   assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})
+
+test('Comparison CSV finds each study by its patient title, study name and stable summary URL',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#compare-states',signedIn:false,viewport:{width:320,height:740}})
+  await p.waitForSelector('#state-tool')
+  const records=await p.evaluate(async()=> (await (await fetch('../study-index.json')).json()).studies.map(r=>({
+   id:r.id,title:window.studyBrief.title(r),name:r.name,url:r.citationURL,
+   states:[...new Set(r.sites.map(s=>s.state))]
+  })))
+  const found=new Set(), requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  const csv=async()=>{
+   const [file]=await Promise.all([p.waitForEvent('download'),p.press('#state-export','Enter')])
+   return readFile(await file.path(),'utf8')
+  }
+  // Keep the existing CSV columns in place. Exercise two pairs and cover every public study.
+  for(const [first,second] of [['NSW','VIC'],['ACT','WA'],['SA','QLD'],['NT','TAS']]){
+   await p.selectOption('#state-first',first)
+   await p.selectOption('#state-second',second)
+   const expected=records.filter(r=>r.states.includes(first)||r.states.includes(second))
+   if(!expected.length){
+    assert.ok(await p.isHidden('#state-export'))
+    continue
+   }
+   const [header,...lines]=(await csv()).trimEnd().split('\r\n').map(parseComparisonRow)
+   assert.deepEqual(header.slice(-3),['study_title','study_name','study_summary_url'])
+   assert.equal(lines.length,expected.length)
+   for(const fields of lines){
+    const [id]=fields
+    const r=expected.find(r=>r.id===id)
+    assert.ok(r,id)
+    assert.deepEqual(fields.slice(-3),[r.title,r.name,r.url])
+    found.add(id)
+    assert.equal(fields[7],'Unconfirmed')
+   }
+  }
+  assert.equal(found.size,records.length)
+  await p.selectOption('#state-first','NSW')
+  await p.selectOption('#state-second','VIC')
+  await p.selectOption('#state-cancer','Breast cancer')
+  const exported=await csv()
+  const line=exported.split('\r\n').find(row=>row.includes('Comparing medicines for advanced breast cancer'))
+  assert.ok(line.includes('"NCT07413939"')&&line.includes('"BREnnA"'))
+  assert.equal(await p.locator('#state-groups dt a').filter({hasText:'Comparing medicines for advanced breast cancer'}).getAttribute('href'),'../breast-cancer-clinical-trials/#nct07413939')
+  for(const width of [320,390,768,1280]){
+   await p.setViewportSize({width,height:740})
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  }
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+  // If the optional reading aids fail to load, export the name used on screen.
+  await p.context().route('**/study-briefs.js',r=>r.abort())
+  await p.reload()
+  await p.waitForSelector('#state-tool')
+  await p.selectOption('#state-cancer','Breast cancer')
+  assert.match(await csv(),/"BREnnA","BREnnA","https:\/\/trialwise.com.au\/breast-cancer-clinical-trials\/#nct07413939"/)
  }finally{await browser.close()}
 })

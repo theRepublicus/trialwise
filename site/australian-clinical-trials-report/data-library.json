@@ -711,6 +711,11 @@
     },
     "comparison": {
       "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#compare-states",
+      "exportFields": {
+        "study_title": "Title shown in the comparison and patient study sheet, or study name if the title is unavailable.",
+        "study_name": "Study name in study-index.json.",
+        "study_summary_url": "Canonical Trialwise study summary anchor. Join by study_id, not by title."
+      },
       "method": "The published pairs include all cancer types. To reproduce a filtered comparison, first select study-index.json studies whose cancer field exactly matches the chosen label. Count distinct finder IDs per jurisdiction. For each pair, group by inclusion in both, first alone or second alone. Other jurisdictions are ignored.",
       "pairs": [
         {
