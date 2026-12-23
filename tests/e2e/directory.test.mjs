@@ -648,3 +648,58 @@ test("Campus notes can open a second listing without clearing or inflating resul
     assert.deepEqual(p.errors, []);
   } finally { await browser.close(); }
 });
+
+test("Hospital index keeps Back to search after campus notes and a second study", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry:"cancer-trial-hospitals/", signedIn:false,
+      hash:"#location-evidence", viewport:{width:320,height:800}, reducedMotion:"reduce"});
+    await p.waitForSelector("#filter");
+    const requests = [];
+    p.on("request", req => requests.push(req.url()));
+    const index = p.locator("#location-evidence");
+    const results = () => p.locator("section article:visible").evaluateAll(rows => rows.map(r => r.id));
+    for (const [query, id, guide, second] of [
+      ["NSW", "vic-nct07070232", "campus-check", null],
+      ["VIC Austin", "nsw-nct07070232", "st-vincents", "vic-nct05421663"],
+      ["VIC Austin", "vic-nct07070232", "campus-check", "vic-actrn12623000900617"]
+    ]) {
+      await p.fill("#find", query);
+      const before = await results(), count = await p.innerText("#count");
+      await index.locator(":scope > summary").press("Enter");
+      const entry = index.locator('a[href="#' + id + '"]').first();
+      if (!await entry.isVisible()) {
+        await index.locator("details summary").filter({hasText:id.slice(0,3).toUpperCase()}).press("Enter");
+      }
+      await entry.press("Enter");
+      const card = p.locator("#" + id);
+      const link = card.locator('a[href="#' + guide + '"]');
+      const source = await card.locator("small a").getAttribute("href");
+      await card.locator("input").check();
+      await link.press("Enter");
+      await p.waitForSelector("#" + guide + " summary:focus");
+      if (second) {
+        await p.press('#' + guide + ' a[href="#' + second + '"]', "Enter");
+        await p.press("#" + second + " .notes-back", "Enter");
+        await p.press('#' + guide + ' a[href="#' + id + '"]', "Enter");
+      } else {
+        await p.press(".campus-back", "Space");
+      }
+      assert.ok(await link.evaluate(a => a === document.activeElement));
+      assert.equal(await card.locator(".notes-back").count(), 1);
+      assert.equal(await card.locator(".notes-back").innerText(), "Back to search");
+      assert.equal(await card.locator("small a").getAttribute("href"), source);
+      await card.locator(".notes-back").press("Enter");
+      assert.ok(await p.isVisible("#find:focus"));
+      assert.equal(await p.inputValue("#find"), query);
+      assert.equal(await p.innerText("#count"), count);
+      assert.deepEqual(await results(), before);
+      assert.ok(await card.locator("input").isChecked());
+      assert.equal(await p.locator(".appointment-preview,.campus-back,.notes-back").count(), 0);
+      assert.equal(p.url(), BASE + "cancer-trial-hospitals/#" + guide);
+    }
+    assert.deepEqual(requests, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally { await browser.close(); }
+});

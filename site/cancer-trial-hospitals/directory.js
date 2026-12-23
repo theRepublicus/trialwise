@@ -94,18 +94,22 @@
   notesBack.type = 'button';
   notesBack.className = 'notes-back';
   let campusOrigin = null;
+  let campusFromIndex = false;
   function clearCampusReturn() {
     campusOrigin = null;
+    campusFromIndex = false;
     campusBack.remove();
     notesBack.remove();
   }
   function returnToHospital() {
     const link = campusOrigin;
     const row = all.find(r => r.a.contains(link));
+    const restoreSearch = campusFromIndex;
     clearCampusReturn();
     // The original hospital may itself have been in an out-of-search preview.
     if (row?.a.hidden) showListing(row);
     else if (!preview?.box.contains(link)) closePreview();
+    if (restoreSearch && row) addSearchReturn(row);
     focusOn(link);
   }
   campusBack.onclick = returnToHospital;
@@ -145,6 +149,8 @@
     if (!item) return;
     const id = item.id || item.querySelector('.appointment-show').getAttribute('aria-controls');
     const trial = item.querySelector('small').textContent.split(' · ')[0];
+    // The shared button may be reused for another study while the notes are open.
+    campusFromIndex = item.contains(notesBack) && notesBack.onclick === returnToSearch;
     notesBack.remove();
     campusOrigin = link;
     campusBack.textContent = 'Back to ' + link.textContent + ' · ' + trial;
@@ -204,6 +210,17 @@
     target.scrollIntoView({block: 'center'});
   }
 
+  function returnToSearch() {
+    notesBack.remove();
+    closePreview();
+    hospitalIndex.open = false;
+    focusOn(q);
+  }
+  function addSearchReturn(row) {
+    notesBack.textContent = 'Back to search';
+    notesBack.onclick = returnToSearch;
+    row.a.prepend(notesBack);
+  }
   function showListing(row, noteLink = null) {
     notesBack.remove();
     // Leave the original appointment list open when following a campus example.
@@ -226,20 +243,16 @@
       panel.after(box);
       preview = {row, placeholder, box};
     }
-    if (noteLink) {
-      const fromIndex = hospitalIndex.contains(noteLink);
-      notesBack.textContent = fromIndex ? 'Back to search' : 'Back to campus notes';
+    if (noteLink && hospitalIndex.contains(noteLink)) {
+      addSearchReturn(row);
+    } else if (noteLink) {
+      notesBack.textContent = 'Back to campus notes';
       row.a.prepend(notesBack);
       notesBack.onclick = () => {
         notesBack.remove();
         closePreview();
-        if (fromIndex) {
-          hospitalIndex.open = false;
-          focusOn(q);
-        } else {
-          noteLink.closest('details').open = true;
-          focusOn(noteLink);
-        }
+        noteLink.closest('details').open = true;
+        focusOn(noteLink);
       };
     }
     focusOn(preview ? preview.box.querySelector('h2') : noteLink ? row.a : row.check);
