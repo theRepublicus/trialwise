@@ -14,6 +14,34 @@ function drawMap(rows){
   return '<g class="pin" data-area="'+name+'" tabindex="0" role="button" aria-label="'+name+', '+n+' studies" aria-pressed="'+(city.value===name)+'"><path d="M'+x+' '+y+'L'+tx+' '+ty+'"/><circle cx="'+x+'" cy="'+y+'" r="5"/><rect x="'+(tx-w/2)+'" y="'+(ty-13)+'" width="'+w+'" height="26" rx="13"/><text x="'+tx+'" y="'+(ty+5)+'">'+name+' · '+n+'</text></g>'
  }).join('')
 }
+// A printed ID refers to the whole snapshot, independent of the current map filters.
+const record=document.createElement('div')
+record.id='study-record'
+record.setAttribute('role','status')
+const showSites=document.createElement('button')
+showSites.type='button'
+showSites.textContent='Clear filters and keep this ID'
+showSites.onclick=()=>{
+ const id=query.value
+ clearAll()
+ query.value=id
+ update()
+ el('count').focus()
+}
+query.closest('label').after(record,showSites)
+function showRecord(q,hasSites){
+ record.replaceChildren()
+ const id=q.toUpperCase()
+ const match=Object.prototype.hasOwnProperty.call(studies,id)
+ showSites.hidden=!match||hasSites
+ if(!match)return
+ const link=document.createElement('a')
+ link.href=studies[id].source
+ link.rel='noreferrer'
+ link.textContent='Open '+id+' on ANZCTR ↗'
+ record.append(link,document.createTextNode(studies[id].title))
+ if(!hasSites)record.append(document.createElement('br'),'Map filters hide this study’s sites.')
+}
 function update(expanded=false){
  const showAll=expanded===true
 
@@ -27,6 +55,7 @@ function update(expanded=false){
  drawMap(all)
  const list=all.filter(r=>!city.value||city.value===r[2])
  const ids=[...new Set(list.map(r=>r[0]))].sort((a,b)=>(studies[b].status==='Recruiting')-(studies[a].status==='Recruiting')||studies[a].cancer.localeCompare(studies[b].cancer))
+ showRecord(q,list.length>0)
  el('count').textContent=(city.value||state.value||'Australia')+' · '+ids.length+(ids.length===1?' study':' studies')+' · '+list.length+(list.length===1?' entry':' entries')
  el('more').hidden=ids.length<=6||showAll
  el('city-buttons').replaceChildren()
@@ -42,7 +71,9 @@ function update(expanded=false){
  const t=studies[id],sites=list.filter(r=>r[0]===id).sort((a,b)=>a[1].localeCompare(b[1])||a[3].localeCompare(b[3]))
  return '<details '+(i===0||ids.length<4?'open':'')+'><summary><small>'+t.cancer+' · '+t.status+'</small>'+esc(t.agent)+' ('+sites.length+')</summary><ul>'+sites.map(([,st,area,sub,pc,site])=>'<li><strong>'+esc(site)+'</strong><br>'+esc(sub)+' · '+st+' '+pc+'</li>').join('')+'</ul><a href="'+esc(t.source)+'">'+id+' · Registry & contacts ↗</a>'
    +(sites.some(r=>r[5].startsWith('Unnamed site '))?'<p><a href="#unnamed-sites">How to confirm this location</a></p>':'')+'</details>'
- }).join('')||'<p>No matches in this sample. Clear a filter or search for a nearby area. <a href="#hospital-names">Try a shorter hospital name</a>.</p>'
+ }).join('')||(showSites.hidden
+   ? '<p>No matches in this sample. Clear a filter or search for a nearby area. <a href="#hospital-names">Try a shorter hospital name</a>.</p>'
+   : '<p>No sites for this ID match the current filters.</p>')
  el('results').scrollTop=0
 }
 function clearAll(){city.value=state.value=query.value=cancer.value='';recruit.checked=false}
@@ -241,6 +272,7 @@ layout();pipeline()
    item(context,'strong','Trialwise · '+label+' · ANZCTR snapshot · '+date)
    item(context,'div','Full sample · '+Object.keys(studies).length+' selected studies across all statuses. A dash means no site listed here in this sample.')
    item(context,'div','A listing cannot confirm local openings or eligibility.')
+   item(context,'div','From a paper copy, enter the full study ID at trialwise.com.au/australian-clinical-trials-report/#query')
    const head=item(header,'tr','')
    for(const label of ['Study and source',a+' · '+areas[a][0],b+' · '+areas[b][0]])
      item(head,'th',label).scope='col'

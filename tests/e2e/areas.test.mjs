@@ -572,3 +572,61 @@ test('Print one area study with both columns, without losing previews or changin
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('Printed area IDs recover the registry record even when map filters hide the study',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#areas',signedIn:false,viewport:{width:320,height:780}})
+  await p.waitForSelector('#print-areas')
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  await p.press('#print-areas','Enter')
+  const lookup='trialwise.com.au/australian-clinical-trials-report/#query'
+  assert.ok((await p.textContent('#area-sheet thead')).includes(lookup))
+  const printed=await p.locator('#area-sheet tbody th a').evaluateAll(links=>links.map(a=>a.textContent))
+  await p.evaluate(()=>window.dispatchEvent(new Event('afterprint')))
+  await p.evaluate(()=>{location.hash='query'})
+  await p.waitForSelector('#query:focus',{timeout:3000})
+  const {studies}=await p.evaluate(()=>JSON.parse(document.getElementById('dataset').textContent))
+  const link=p.locator('#study-record a')
+  await p.check('#recruit')
+  for(const id of Object.keys(studies)){
+   await p.fill('#query',id.toLowerCase().replace(/(actrn|nct)/,'$1- '))
+   assert.equal(await link.getAttribute('href',{timeout:2000}),studies[id].source)
+   assert.ok((await link.innerText()).includes(id))
+   assert.ok((await p.innerText('#study-record')).includes(studies[id].title))
+   assert.equal(await link.getAttribute('rel'),'noreferrer')
+   assert.ok(await p.isChecked('#recruit'))
+   if(studies[id].status!=='Recruiting'){
+    assert.equal(await p.locator('#results details').count(),0)
+    assert.match(await p.innerText('#study-record'),/filters hide/)
+   }
+  }
+  const reveal=p.getByRole('button',{name:'Clear filters and keep this ID'})
+  await p.fill('#query','NCT07555587')
+  assert.doesNotMatch(await p.innerText('#results'),/No matches in this sample/)
+  await reveal.press('Enter')
+  assert.ok(await p.isVisible('#count:focus'))
+  assert.equal(await p.inputValue('#query'),'NCT07555587')
+  assert.ok(!await p.isChecked('#recruit'))
+  assert.equal(await p.locator('#results a').first().getAttribute('href'),studies.NCT07555587.source)
+  assert.ok(await reveal.isHidden())
+  for(const id of printed){
+   await p.fill('#query',id)
+   await p.keyboard.press('Tab')
+   assert.ok(await p.isVisible('#study-record a:focus'))
+   assert.equal(await link.getAttribute('href'),studies[id].source)
+  }
+  assert.ok((await link.boundingBox()).height>=44)
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  await p.press('#reset','Enter')
+  assert.equal(await link.count(),0)
+  for(const text of ['NCT0722135','NCT07221350','Westmead','2000']){
+   await p.fill('#query',text)
+   assert.equal(await link.count(),0)
+  }
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})

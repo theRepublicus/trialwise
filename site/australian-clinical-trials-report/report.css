@@ -212,6 +212,12 @@
 #restore-area, #print-areas { margin: 0 0 1rem; min-height: 44px; max-width: 100% }
 .print-study { display: block; margin-top: 12px; min-height: 44px; max-width: 100%; border-color: #155c52; color: #155c52 }
 #print-areas { background: #155c52; color: white }
+#query { scroll-margin-top: 5rem }
+#study-record:not(:empty) { margin-top: 8px; padding: 0 14px 12px; background: #e4f1ed; border-radius: 12px; overflow-wrap: anywhere; font-size: 16px }
+#study-record + button[hidden] { display: none }
+#study-record + button { margin-top: 8px }
+#study-record a { display: block; min-height: 44px; padding: 10px 0; font-weight: 600; color: #155c52 }
+@media print { #study-record { display: none } }
 #area-sheet, #restore-area[hidden], #print-areas[hidden] { display: none }
 @media print {
   .areas-only main > :not(#areas), .areas-only #areas > :not(#area-sheet) { display: none !important }
