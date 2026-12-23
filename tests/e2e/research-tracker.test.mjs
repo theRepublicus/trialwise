@@ -410,3 +410,44 @@ test("SERENA-6 separates the tested population from the two randomised groups", 
     await browser.close();
   }
 });
+
+test("FLAURA2 distinguishes survival by assignment from safety by treatment received", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry: "cancer-clinical-trials/", hash: "#research-tracker",
+      signedIn: false, viewport: {width: 320, height: 780}});
+    await p.selectOption("#paper-filter", "Lung cancer");
+    const item = p.locator("#paper-years li:visible").filter({hasText: "PMID 41104938"});
+    const doi = await item.locator('a[href^="https://doi.org/"]').getAttribute("href");
+    assert.equal(doi, "https://doi.org/10.1056/NEJMoa2510308");
+    await item.locator('a[href$="#flaura2-groups"]').press("Enter");
+    await p.waitForURL(BASE + "lung-cancer-clinical-trials/#flaura2-groups");
+    const note = p.locator(".paper-context:has(#flaura2-groups)");
+    await note.locator("li").first().waitFor();
+    assert.match(await note.innerText(), /exon 19 deletion or L858R.*557 people.*551 people.*at least one dose.*regardless of cause/s);
+    const groups = await note.locator("li").allTextContents();
+    assert.equal(groups.length, 4);
+    assert.match(groups[0], /with chemotherapy.*279 people.*47\.5 months/);
+    assert.match(groups[1], /alone.*278 people.*37\.6 months/);
+    assert.match(groups[2], /With chemotherapy.*193 of 276 people \(70%\)/);
+    assert.match(groups[3], /alone.*94 of 275 people \(34%\)/);
+    const mentions = await p.locator('script[type="application/ld+json"]').first().evaluate(
+      el => JSON.parse(el.textContent).mentions);
+    assert.equal(mentions.find(a => a.url === "https://pubmed.ncbi.nlm.nih.gov/41104938/").sameAs, doi);
+    assert.equal(await note.locator("a").getAttribute("href"), doi);
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await p.emulateMedia({media:"print"});
+    assert.equal(await p.locator("#research .paper:visible").count(), 1);
+    assert.ok(await p.locator("#research .scope").isVisible());
+    await p.emulateMedia({media:"screen"});
+    await note.locator("summary").press("Space");
+    assert.ok(await p.locator("#flaura2-groups").isHidden());
+    await p.locator('#marker-egfr a[href="#flaura2-groups"]').press("Enter");
+    await p.locator("#flaura2-groups").waitFor({timeout:3000});
+    assert.deepEqual(p.reg.external, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+  } finally {
+    await browser.close();
+  }
+});

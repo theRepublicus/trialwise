@@ -52,6 +52,8 @@ def marker(m, slug):
     after_source = ''
     if slug == 'lung-cancer' and m['name'] in ('EGFR', 'ALK'):
         after_source = f'<p><a href="../australian-clinical-trials-report/#marker-nct07135882">What should I ask about {m["name"]} and planned treatment in PRIME-Lung?</a></p>'
+    if slug == 'lung-cancer' and m['name'] == 'EGFR':
+        after_source += '<p><a href="#flaura2-groups">Which EGFR changes did FLAURA2 study?</a></p>'
     if slug == 'stomach-cancer' and m['name'] == 'HER2':
         after_source = '<p><a href="../australian-clinical-trials-report/#marker-nct06731478">Could the study lab use a stored sample for HER2 testing?</a></p>'
     if slug == 'breast-cancer' and m['name'] == 'HER2':
@@ -80,6 +82,9 @@ NADINA = "https://pubmed.ncbi.nlm.nih.gov/38828984/"
 NADINA_PAPER = "https://www.nejm.org/doi/10.1056/NEJMoa2402604"
 NADINA_RECORD = "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=19797&isClinicalTrial=True"
 
+FLAURA2 = "https://pubmed.ncbi.nlm.nih.gov/41104938/"
+FLAURA2_PAPER = "https://doi.org/10.1056/NEJMoa2510308"
+
 SERENA_6 = "https://pubmed.ncbi.nlm.nih.gov/40454637/"
 SERENA_PAPER = "https://doi.org/10.1056/NEJMoa2502929"
 
@@ -89,6 +94,24 @@ DESTINY_REVIEW = ("https://www.fda.gov/drugs/drug-approvals-and-databases/"
                   "fda-approves-fam-trastuzumab-deruxtecan-nxki-pertuzumab-unresectable-or-metastatic-her2-positive")
 
 def paper_context(url):
+    if url == FLAURA2:
+        return f"""<details class="paper-context">
+<summary>Why did FLAURA2 count 557 people for survival and 551 for safety?</summary>
+<p id="flaura2-groups">People in FLAURA2 had advanced non-squamous non-small cell lung cancer with an <strong>EGFR exon 19 deletion or L858R change</strong>. They had received no previous treatment for advanced disease.</p>
+<p><strong>Survival included all 557 people</strong> in the groups assigned by chance. Researchers measured time from assignment to death from any cause.</p>
+<ul>
+<li><strong>Osimertinib with chemotherapy</strong> · 279 people assigned. Median survival was 47.5 months.</li>
+<li><strong>Osimertinib alone</strong> · 278 people assigned. Median survival was 37.6 months.</li>
+</ul>
+<p><strong>Safety included 551 people</strong> who took at least one dose. Researchers grouped them by the treatment they received. They counted severe or worse health events (grade 3 or higher) regardless of cause.</p>
+<ul>
+<li><strong>With chemotherapy</strong> · 193 of 276 people (70%).</li>
+<li><strong>Osimertinib alone</strong> · 94 of 275 people (34%).</li>
+</ul>
+<p>The difference between the medians cannot tell one person how much longer they would live. The safety figures include events that may have other causes.</p>
+<p><strong>Ask your care team</strong><br>“Which EGFR change does my report show? How does my previous treatment compare with the people in this study?”</p>
+<p><a href="{FLAURA2_PAPER}" rel="external noreferrer">FLAURA2 paper, Figure 1 and Table 1</a> · Published online 17 October 2025 using data up to 12 June 2025.</p>
+</details>"""
     if url == SERENA_6:
         return f"""<details class="paper-context">
 <summary>Why did SERENA-6 test 3,256 people but compare treatments in 315?</summary>
@@ -182,6 +205,8 @@ def paper_context(url):
 
 def paper_schema(url, paper):
     article={'@type':'ScholarlyArticle','@id':url+'#paper-'+anchor(paper['name']),'name':paper['name'],'url':paper['url'],'description':paper['result']}
+    if paper['url'] == FLAURA2:
+        article['sameAs'] = FLAURA2_PAPER
     if paper['url'] == SERENA_6:
         article['sameAs'] = SERENA_PAPER
     if paper['url'] == DESTINY_BREAST09:
