@@ -461,3 +461,51 @@ test('Comparison CSV finds each study by its patient title, study name and stabl
   assert.match(await csv(),/"BREnnA","BREnnA","https:\/\/trialwise.com.au\/breast-cancer-clinical-trials\/#nct07413939"/)
  }finally{await browser.close()}
 })
+
+test('Victorian finder-only records link to selected hospitals and study sources at four widths',async()=>{
+ const browser=await launch()
+ try{
+  for(const width of [320,390,768,1280]){
+   const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#vic-finder-only',signedIn:false,viewport:{width,height:800}})
+   await p.waitForSelector('#chooser')
+   const panel=p.locator('#vic-finder-only')
+   const data=await p.evaluate(async()=> (await (await fetch('data-library.json')).json()).sampleOverlap)
+   assert.ok(await panel.isVisible())
+   const requests=[]
+   p.on('request',r=>requests.push(r.url()))
+   const rows=panel.locator('li')
+   assert.equal(await rows.count(),data.victoriaFinderOnly.length)
+   for(const [i,study] of data.victoriaFinderOnly.entries()){
+    const row=rows.nth(i)
+    assert.ok((await row.innerText()).includes(study.studyStatus))
+    assert.ok((await row.innerText()).includes(study.hospitals.join(', ')))
+    assert.deepEqual(await row.locator('a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),[
+      '../'+study.directoryURL.replace('https://trialwise.com.au/',''),
+      '../'+study.summaryURL.replace('https://trialwise.com.au/',''),
+      study.source
+    ])
+    await row.locator('a').first().focus()
+    assert.ok(await row.locator('a').first().evaluate(a=>a===document.activeElement))
+   }
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+   assert.deepEqual(requests,[])
+   assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+   for(const [i,study] of data.victoriaFinderOnly.entries()){
+    await rows.nth(i).getByRole('link',{name:'Victorian hospital listing'}).press('Enter')
+    await p.waitForURL('**/'+study.directoryURL.replace('https://trialwise.com.au/',''))
+    assert.ok(await p.locator('#'+study.directoryURL.split('#')[1]).isVisible())
+    await p.goBack()
+    assert.ok(await panel.isVisible())
+   }
+   await p.context().route('**/*.js',r=>r.abort())
+   await p.reload()
+   if(!await panel.isVisible()) await p.locator('#map-and-finder summary').press('Enter')
+   await p.locator('#map-and-finder a[href="#vic-finder-only"]').press('Enter')
+   assert.equal(await panel.locator('li:visible').count(),data.victoriaFinderOnly.length)
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+   assert.deepEqual(p.reg.external,[])
+   assert.deepEqual(p.errors,[])
+   await p.context().close()
+  }
+ }finally{await browser.close()}
+})

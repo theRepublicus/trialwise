@@ -1058,6 +1058,88 @@
         ]
       }
     ],
+    "victoriaFinderOnly": [
+      {
+        "studyId": "NCT05866458",
+        "title": "ROSALIE",
+        "cancer": "Breast cancer",
+        "studyStatus": "Check with team",
+        "source": "https://www.breastcancertrials.org.au/trials/rosalie/",
+        "hospitals": [
+          "St Vincent’s Hospital Melbourne"
+        ],
+        "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#vic-nct05866458",
+        "summaryURL": "https://trialwise.com.au/breast-cancer-clinical-trials/#nct05866458",
+        "mapStates": []
+      },
+      {
+        "studyId": "ANZUP 1606",
+        "title": "RAMPART · Immunotherapy after kidney cancer surgery",
+        "cancer": "Kidney cancer",
+        "studyStatus": "In follow-up, not recruiting",
+        "source": "https://anzup.org.au/clinical-trial/rampart/",
+        "hospitals": [
+          "Box Hill Hospital"
+        ],
+        "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#vic-anzup-1606",
+        "summaryURL": "https://trialwise.com.au/kidney-cancer-clinical-trials/#anzup-1606",
+        "mapStates": []
+      },
+      {
+        "studyId": "NCT06163820",
+        "title": "BETTER",
+        "cancer": "Melanoma",
+        "studyStatus": "Listed as recruiting",
+        "source": "https://www.masc.org.au/better/",
+        "hospitals": [
+          "The Alfred Hospital"
+        ],
+        "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#vic-nct06163820",
+        "summaryURL": "https://trialwise.com.au/melanoma-clinical-trials/#nct06163820",
+        "mapStates": []
+      },
+      {
+        "studyId": "NCT06673017",
+        "title": "PTM-101 with chemotherapy",
+        "cancer": "Pancreatic cancer",
+        "studyStatus": "Listed as recruiting",
+        "source": "https://www.alfredhealth.org.au/research/clinical-trials/find-clinical-trials/a-phase-ib-dose-escalation-dose-expansion-study-of-ptm-101-as-an-adjunct-to-neoadjuvant-therapy-for-treatment-naive-borderline-resectable-and-locally-advanced-pancreatic-ductal-adenocarcinoma-pdac",
+        "hospitals": [
+          "The Alfred"
+        ],
+        "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#vic-nct06673017",
+        "summaryURL": "https://trialwise.com.au/pancreatic-cancer-clinical-trials/#nct06673017",
+        "mapStates": []
+      },
+      {
+        "studyId": "ANZUP 2102",
+        "title": "GenI-AIRSPACE",
+        "cancer": "Prostate cancer",
+        "studyStatus": "Listed as recruiting",
+        "source": "https://anzup.org.au/clinical-trial/geni-airspace/",
+        "hospitals": [
+          "Footscray Hospital",
+          "Royal Melbourne Hospital"
+        ],
+        "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#vic-anzup-2102",
+        "summaryURL": "https://trialwise.com.au/prostate-cancer-clinical-trials/#anzup-2102",
+        "mapStates": []
+      },
+      {
+        "studyId": "ANZUP 2205",
+        "title": "DARO-LIPID",
+        "cancer": "Prostate cancer",
+        "studyStatus": "Listed as recruiting",
+        "source": "https://anzup.org.au/clinical-trial/daro-lipid/",
+        "hospitals": [
+          "Box Hill Hospital"
+        ],
+        "directoryURL": "https://trialwise.com.au/cancer-trial-hospitals/#vic-anzup-2205",
+        "summaryURL": "https://trialwise.com.au/prostate-cancer-clinical-trials/#anzup-2205",
+        "mapStates": []
+      }
+    ],
+    "victoriaFinderOnlyCitationURL": "https://trialwise.com.au/australian-clinical-trials-report/#vic-finder-only",
     "mapSource": "https://trialwise.com.au/australian-clinical-trials-report/locations.csv",
     "snapshotDate": "2026-12-19",
     "finderSource": "https://trialwise.com.au/cancer-trial-hospitals/locations.csv",
