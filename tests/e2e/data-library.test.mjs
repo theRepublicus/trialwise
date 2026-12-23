@@ -421,9 +421,42 @@ test('Comparison CSV preserves study fields and explains blank hospital links in
   assert.match(comparison.exportFields['<state>_hospitals_note'],/no listing in this finder selection, not no hospitals/)
   assert.match(comparison.exportFields.comparison_url,/separate from the dated map sample/)
   p.on('request',r=>requests.push(r.url()))
+  // Read the actual blob and filename handed to the download link. Browsers may
+  // suppress repeated automatic file downloads; the preceding tests still check
+  // real keyboard-triggered downloads for individual and reversed state pairs.
   const csv=async()=>{
-   const [file]=await Promise.all([p.waitForEvent('download'),p.press('#state-export','Enter')])
-   return readFile(await file.path(),'utf8')
+   await p.evaluate(()=>{
+    const create=URL.createObjectURL, click=HTMLAnchorElement.prototype.click
+    let output=null
+    URL.createObjectURL=function(blob){
+     const href=create.call(URL,blob)
+     if(blob.type==='text/csv;charset=utf-8')output={blob,href}
+     return href
+    }
+    HTMLAnchorElement.prototype.click=function(){
+     if(output?.href===this.href && this.download.startsWith('trialwise-finder-')){
+      output.filename=this.download
+      return
+     }
+     return click.call(this)
+    }
+    window.__readComparison=async()=>output?.filename
+     ? {text:await output.blob.text(),filename:output.filename}
+     : null
+    window.__restoreComparison=()=>{
+     URL.createObjectURL=create
+     HTMLAnchorElement.prototype.click=click
+     delete window.__readComparison
+     delete window.__restoreComparison
+    }
+   })
+   try{
+    await p.press('#state-export','Enter')
+    const result=await p.evaluate(()=>window.__readComparison())
+    assert.ok(result,'Keyboard activation must create and click a CSV download link')
+    assert.equal(result.filename,'trialwise-finder-'+await p.inputValue('#state-first')+'-'+await p.inputValue('#state-second')+'.csv')
+    return result.text
+   }finally{await p.evaluate(()=>window.__restoreComparison())}
   }
   // Keep the existing 13 CSV columns in place. Exercise all 28 jurisdiction pairs.
   const states=['ACT','NSW','NT','QLD','SA','TAS','VIC','WA']
