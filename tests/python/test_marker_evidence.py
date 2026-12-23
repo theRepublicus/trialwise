@@ -124,3 +124,24 @@ class MarkerEvidence(unittest.TestCase):
                     block = marker(term, slug)
                     self.assertIn(block, html)
                     self.assertIn(href, Document(block).links)
+
+    def test_her2_contacts_are_study_specific(self):
+        source = (SITE / 'australian-clinical-trials-report/index.html').read_text()
+        breast = source.split('<article id="marker-nct07413939"')[1].split('</article>')[0]
+        stomach = source.split('<article id="marker-nct06731478"')[1].split('</article>')[0]
+        routes = {
+            'https://forpatients.roche.com/en/studies/cancer/bc/ro7771950-versus-tucatinib-in-combination-with-trastuzu-54968.html': breast,
+            'https://www.genesiscare.com/au/clinical-trials/listings/destiny-gastric-05': stomach,
+        }
+        for link, card in routes.items():
+            self.assertIn(link, Document(card).links)
+            other = stomach if card == breast else breast
+            self.assertNotIn(link, Document(other).links)
+            self.assertIn('Confirm local study availability with the hospital', card)
+            self.assertIn('securely', card)
+            self.assertIn('Contact routes checked', card)
+            self.assertNotIn('mailto:', card)
+        self.assertIn('WO46069', breast)
+        self.assertIn('central lab check', breast)
+        self.assertIn('NCT06731478', stomach)
+        self.assertIn('stored tissue', stomach)

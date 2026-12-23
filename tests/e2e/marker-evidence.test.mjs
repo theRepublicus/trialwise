@@ -424,3 +424,39 @@ test('Print both BRAF records from either example without changing the shortlist
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('HER2 examples link to the right study enquiry route from both cancer guides',async()=>{
+ const browser=await launch()
+ try{
+  const pairs=[
+   ['breast','NCT07413939','WO46069','https://forpatients.roche.com/en/studies/cancer/bc/ro7771950-versus-tucatinib-in-combination-with-trastuzu-54968.html'],
+   ['stomach','NCT06731478','stored tissue','https://www.genesiscare.com/au/clinical-trials/listings/destiny-gastric-05']
+  ]
+  for(const [cancer,id,word,source] of pairs){
+   const p=await openPage(browser,{entry:cancer+'-cancer-clinical-trials/',hash:'#marker-her2',signedIn:false,viewport:{width:320,height:740}})
+   await p.context().route('**/study-index.json',route=>route.abort())
+   const hash='#marker-'+id.toLowerCase()
+   await p.press('#marker-her2 a[href$="'+hash+'"]','Enter')
+   await p.waitForSelector('#fallback')
+   const card=p.locator(hash)
+   await card.waitFor()
+   const link=card.locator('a[href="'+source+'"]')
+   assert.equal(await link.count(),1)
+   assert.ok((await card.innerText()).includes(word))
+   assert.match(await card.innerText(),/Confirm local study availability.*does not confirm an opening/)
+   assert.match(await card.innerText(),/securely/)
+   assert.equal(await card.locator('a[href^="mailto:"]').count(),0)
+   assert.equal(await p.locator('#marker-evidence article').count(),7)
+   await link.focus()
+   assert.ok(await link.evaluate(a=>a===document.activeElement))
+   for(const width of [320,390,768,1280]){
+    await p.setViewportSize({width,height:740})
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+   }
+   assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+   assert.deepEqual(p.reg.external,[])
+   assert.deepEqual(p.errors,[])
+   await p.context().close()
+  }
+ }finally{await browser.close()}
+})
