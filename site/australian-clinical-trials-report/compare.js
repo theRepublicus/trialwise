@@ -191,6 +191,12 @@
    const groups=get('state-groups'), download=get('state-export')
    const studies=records.slice().sort((a,b)=>a.cancer.localeCompare(b.cancer)||a.id.localeCompare(b.id))
    const studyTitle=r=>window.studyBrief?.title(r)||r.name
+   // Explain the URLs even when the CSV is opened without the comparison page.
+   const hospitalNote=(site,state)=>!site
+     ? 'No selected finder listing in '+state+'; the study source may list other hospitals.'
+     : site.directoryURL
+       ? 'Selected finder listing in '+state+'; confirm local openings with the study team.'
+       : 'Finder listing in '+state+' but no hospital link; check the study source.'
    function showStudies(parent,items,showHospitals=false){
      const list=add(parent,'dl','')
      for(const {r,sites} of items){
@@ -266,14 +272,16 @@
      }
      const buckets=[[],[],[]]
      const rows=[['study_id','cancer',a+'_listed',b+'_listed','study_status','listing_checked','source','local_places',
-       a+'_hospitals_url',b+'_hospitals_url','study_title','study_name','study_summary_url']]
+       a+'_hospitals_url',b+'_hospitals_url','study_title','study_name','study_summary_url',
+       a+'_hospitals_note',b+'_hospitals_note','comparison_url']]
      const selectedStudies=studies.filter(r=>!type||r.cancer===type)
      for(const r of selectedStudies){
        const left=r.sites.find(s=>s.state===a), right=r.sites.find(s=>s.state===b)
        if(!left&&!right)continue
        buckets[left&&right?0:left?1:2].push({r,sites:[left,right].filter(Boolean)})
        rows.push([r.id,r.cancer,Number(!!left),Number(!!right),r.studyStatus,r.listingChecked,r.sourceURL,'Unconfirmed',
-         left?.directoryURL||'',right?.directoryURL||'',studyTitle(r),r.name,r.citationURL])
+         left?.directoryURL||'',right?.directoryURL||'',studyTitle(r),r.name,r.citationURL,
+         hospitalNote(left,a),hospitalNote(right,b),'https://trialwise.com.au/australian-clinical-trials-report/#compare-states'])
      }
      const count=rows.length-1
      const prefix=type?type+' · ':''

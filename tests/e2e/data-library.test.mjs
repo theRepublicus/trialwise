@@ -390,6 +390,11 @@ test('Saved comparison links open the exact study in each listed state',async()=
   assert.deepEqual(parseComparisonRow(reversed).slice(8,10),['VIC_hospitals_url','NSW_hospitals_url'])
   assert.deepEqual(parseComparisonRow(shared).slice(8,10),[directory+'vic-nct05866458',directory+'nsw-nct05866458'])
   assert.deepEqual(parseComparisonRow(single).slice(8,10),[directory+'vic-nct07413939',''])
+  assert.deepEqual(parseComparisonRow(single).slice(13),[
+   'Selected finder listing in VIC; confirm local openings with the study team.',
+   'No selected finder listing in NSW; the study source may list other hospitals.',
+   'https://trialwise.com.au/australian-clinical-trials-report/#compare-states'
+  ])
   assert.deepEqual(requests,[])
   assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
   // Reopen the saved URL under the test server's Pages base after leaving the comparison.
@@ -402,23 +407,28 @@ test('Saved comparison links open the exact study in each listed state',async()=
  }finally{await browser.close()}
 })
 
-test('Comparison CSV finds each study by its patient title, study name and stable summary URL',async()=>{
+test('Comparison CSV preserves study fields and explains blank hospital links in each state',async()=>{
  const browser=await launch()
  try{
   const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#compare-states',signedIn:false,viewport:{width:320,height:740}})
   await p.waitForSelector('#state-tool')
   const records=await p.evaluate(async()=> (await (await fetch('../study-index.json')).json()).studies.map(r=>({
-   id:r.id,title:window.studyBrief.title(r),name:r.name,url:r.citationURL,
-   states:[...new Set(r.sites.map(s=>s.state))]
+   id:r.id,title:window.studyBrief.title(r),name:r.name,url:r.citationURL,source:r.sourceURL,
+   states:[...new Set(r.sites.map(s=>s.state))],sites:r.sites,status:r.studyStatus,checked:r.listingChecked
   })))
   const found=new Set(), requests=[]
+  const comparison=await p.evaluate(async()=> (await (await fetch('data-library.json')).json()).finderCounts.comparison)
+  assert.match(comparison.exportFields['<state>_hospitals_note'],/no listing in this finder selection, not no hospitals/)
+  assert.match(comparison.exportFields.comparison_url,/separate from the dated map sample/)
   p.on('request',r=>requests.push(r.url()))
   const csv=async()=>{
    const [file]=await Promise.all([p.waitForEvent('download'),p.press('#state-export','Enter')])
    return readFile(await file.path(),'utf8')
   }
-  // Keep the existing CSV columns in place. Exercise two pairs and cover every public study.
-  for(const [first,second] of [['NSW','VIC'],['ACT','WA'],['SA','QLD'],['NT','TAS']]){
+  // Keep the existing 13 CSV columns in place. Exercise all 28 jurisdiction pairs.
+  const states=['ACT','NSW','NT','QLD','SA','TAS','VIC','WA']
+  let blank=0, listed=0
+  for(const [first,second] of states.flatMap((state,i)=>states.slice(i+1).map(other=>[state,other]))){
    await p.selectOption('#state-first',first)
    await p.selectOption('#state-second',second)
    const expected=records.filter(r=>r.states.includes(first)||r.states.includes(second))
@@ -427,18 +437,32 @@ test('Comparison CSV finds each study by its patient title, study name and stabl
     continue
    }
    const [header,...lines]=(await csv()).trimEnd().split('\r\n').map(parseComparisonRow)
-   assert.deepEqual(header.slice(-3),['study_title','study_name','study_summary_url'])
+   assert.deepEqual(header,['study_id','cancer',first+'_listed',second+'_listed','study_status',
+    'listing_checked','source','local_places',first+'_hospitals_url',second+'_hospitals_url',
+    'study_title','study_name','study_summary_url',first+'_hospitals_note',second+'_hospitals_note','comparison_url'])
    assert.equal(lines.length,expected.length)
    for(const fields of lines){
     const [id]=fields
     const r=expected.find(r=>r.id===id)
     assert.ok(r,id)
-    assert.deepEqual(fields.slice(-3),[r.title,r.name,r.url])
+    assert.equal(fields.length,header.length)
+    assert.deepEqual(fields.slice(10,13),[r.title,r.name,r.url])
+    assert.deepEqual(fields.slice(4,8),[r.status,r.checked,r.source,'Unconfirmed'])
+    for (const [i,state] of [first,second].entries()){
+     const site=r.sites.find(s=>s.state===state)
+     assert.equal(fields[2+i],site?'1':'0')
+     assert.equal(fields[8+i],site?.directoryURL||'')
+     assert.equal(fields[13+i],site
+      ? 'Selected finder listing in '+state+'; confirm local openings with the study team.'
+      : 'No selected finder listing in '+state+'; the study source may list other hospitals.')
+     if(site)listed++;else blank++
+    }
+    assert.equal(fields[15],comparison.citationURL)
     found.add(id)
-    assert.equal(fields[7],'Unconfirmed')
    }
   }
   assert.equal(found.size,records.length)
+  assert.ok(blank>0 && listed>0)
   await p.selectOption('#state-first','NSW')
   await p.selectOption('#state-second','VIC')
   await p.selectOption('#state-cancer','Breast cancer')

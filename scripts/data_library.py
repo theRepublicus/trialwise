@@ -525,7 +525,7 @@ def render_comparison(counts, dates):
 <p>See which studies list hospitals in both places and which appear in just one of the two. A study may also run elsewhere.</p>
 <p id="state-example">Of the {example['total']} distinct studies listed across NSW and Victoria, {example['both']} appear in both, {example['firstOnly']} in NSW alone and {example['secondOnly']} in Victoria alone. Use the state links above to check hospitals.</p>
 <div id="state-tool" hidden>
-<p>Filter both lists by cancer type. In the CSV, find a study by the title on your appointment sheet (<code>study_title</code>), short study name (<code>study_name</code>) or ID. Open the summary or hospital links to check the source. A blank hospital link means the finder has no listing there for that study.</p>
+<p>Filter both lists by cancer type. In the CSV, find a study by the title on your appointment sheet (<code>study_title</code>), short study name (<code>study_name</code>) or ID. Open the summary or hospital links to check the source. The saved CSV includes a hospital note for each state: a blank link with no listing does not rule out other hospitals. It also links back to this comparison.</p>
 <div class="state-fields"><label>First location<select id="state-first" autocomplete="off"></select></label>
 <label>Second location<select id="state-second" autocomplete="off"></select></label>
 <label class="state-type">Cancer type<select id="state-cancer" autocomplete="off"><option value="">All cancer types</option></select></label></div>
@@ -767,7 +767,9 @@ def catalogue(site):
         citationURL=BASE+REPORT+'#compare-states',
         exportFields=dict(study_title='Title shown in the comparison and patient study sheet, or study name if the title is unavailable.',
                           study_name='Study name in study-index.json.',
-                          study_summary_url='Canonical Trialwise study summary anchor. Join by study_id, not by title.'),
+                          study_summary_url='Canonical Trialwise study summary anchor. Join by study_id, not by title.',
+                          **{'<state>_hospitals_note': 'A note for each selected jurisdiction explaining its hospital link or absence of a link. A zero in <state>_listed means no listing in this finder selection, not no hospitals. A listed hospital does not confirm local availability.',
+                             'comparison_url': 'Stable comparison tool URL. Selected finder listings only, separate from the dated map sample.'}),
         method='The published pairs include all cancer types. To reproduce a filtered comparison, first select study-index.json studies whose cancer field exactly matches the chosen label. Count distinct finder IDs per jurisdiction. For each pair, group by inclusion in both, first alone or second alone. Other jurisdictions are ignored.',
         pairs=[dict(first=a, second=b, both=len(ids[a] & ids[b]),
                     firstOnly=len(ids[a] - ids[b]), secondOnly=len(ids[b] - ids[a]),

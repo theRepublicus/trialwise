@@ -285,6 +285,9 @@ class DataLibrary(unittest.TestCase):
         studies = json.loads((SITE / 'study-index.json').read_text())['studies']
         comparison = self.manifest['finderCounts']['comparison']
         self.assertIn(comparison['citationURL'], (SITE / 'llms.txt').read_text())
+        self.assertIn('no listing in this finder selection, not no hospitals',
+                      comparison['exportFields']['<state>_hospitals_note'])
+        self.assertIn('separate from the dated map sample', comparison['exportFields']['comparison_url'])
         states = 'ACT NSW NT QLD SA TAS VIC WA'.split()
         ids = {state: {s['id'] for s in studies if any(site['state'] == state for site in s['sites'])}
                for state in states}
