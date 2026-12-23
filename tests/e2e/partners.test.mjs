@@ -280,3 +280,66 @@ test('Single study print explains the dated hospital lists without disclosing ot
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('Two saved studies each keep a dated state comparison on one printable page',async()=>{
+ const csv=await readFile(SITE_DIR+'/breast-cancer-clinical-trials/hospital-list-comparison.csv','utf8')
+ const rows=csv.trim().split(/\r?\n/).slice(1).map(line=>line.split(','))
+ const guide='https://trialwise.com.au/breast-cancer-clinical-trials/#'
+ const browser=await launch()
+ try{
+  for(const entry of ['partners/sobrave/','partners/mbcaction/','embed/sobrave/','embed/mbcaction/']){
+   const p=await openPage(browser,{entry,hash:'',signedIn:false,viewport:{width:320,height:780}})
+   await p.waitForSelector('#list article')
+   await p.selectOption('#focus','')
+   const requests=[]
+   p.on('request',r=>requests.push(r.url()))
+   await p.evaluate(()=>window.print=()=>dispatchEvent(new Event('beforeprint')))
+   for(const card of await p.locator('#list article').all())await card.locator('.actions button+button').press('Enter')
+   // Filters do not leak into the appointment sheet or hide saved studies.
+   await p.selectOption('#state','ACT')
+   await p.press('#saved','Enter')
+   const paper=p.locator('#paper')
+   for(const width of [320,390,768,1280]){
+    await p.setViewportSize({width,height:780})
+    await p.press('#print-saved','Enter')
+    await p.emulateMedia({media:'print'})
+    assert.equal(await paper.locator('article').count(),2)
+    for(const [id,source] of [['NCT05866458','Breast Cancer Trials'],['NCT07413939','ANZCTR']]){
+     const item=paper.locator('article').filter({hasText:id})
+     const data=rows.filter(r=>r[1]===id)
+     const counts=data.map(r=>r[2]+' '+r[4]).join(', ')
+     const total=i=>data.reduce((sum,r)=>sum+Number(r[i]),0)
+     assert.ok((await item.innerText()).includes('On 21 Dec 2026, '+source+' listed '+total(4)+' Australian sites ('+counts+'). Trialwise showed '+total(3)))
+     assert.equal(await item.locator('a').first().getAttribute('href'),data[0][6])
+     assert.equal(await item.locator('a').last().getAttribute('href'),guide+id.toLowerCase())
+     const compare=item.locator('a[href$="#more-hospitals"]')
+     assert.equal(await compare.getAttribute('href'),guide+'more-hospitals')
+     assert.match(await compare.evaluate(a=>getComputedStyle(a,'::after').content),/#more-hospitals/)
+     assert.match(await item.innerText(),/Hospital openings and eligibility unconfirmed/)
+    }
+    assert.match(await paper.innerText(),/For each study ID.*referral/)
+    assert.doesNotMatch(await paper.innerText(),/\bACT\b/)
+    assert.equal(await paper.locator('.contact-line').count(),2)
+    assert.equal(await paper.locator('input,textarea,form').count(),0)
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+    await p.evaluate(()=>dispatchEvent(new Event('afterprint')))
+    await p.emulateMedia({media:'screen'})
+    assert.equal(await paper.innerHTML(),'')
+    assert.equal(await p.inputValue('#state'),'ACT')
+   }
+   await p.emulateMedia({media:null})
+   for(const format of ['A4','Letter']){
+    await p.locator('#print-saved').focus()
+    const pdf=await p.pdf({format})
+    assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,1)
+    assert.equal(await paper.innerHTML(),'')
+    assert.ok(await p.locator('#print-saved').evaluate(button=>button===document.activeElement))
+   }
+   assert.deepEqual(requests,[])
+   assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+   assert.deepEqual(p.reg.external,[])
+   assert.deepEqual(p.errors,[])
+   await p.context().close()
+  }
+ }finally{await browser.close()}
+})

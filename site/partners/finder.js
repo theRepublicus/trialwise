@@ -26,10 +26,10 @@ const comparisons={
  NCT05866458:'Breast Cancer Trials listed 16 Australian sites (NSW 6, QLD 2, VIC 6, WA 2). Trialwise showed 5.',
  NCT07413939:'ANZCTR listed 7 Australian sites (NSW 2, VIC 4, WA 1). Trialwise showed 1 in Victoria.'
 }
-function otherHospitals(entry,id){
- node(entry,'b','Hospital missing from this list?')
+function otherHospitals(entry,id,compact=false){
+ if(!compact)node(entry,'b','Hospital missing from this list?')
  node(entry,'p','On 21 Dec 2026, '+comparisons[id])
- node(entry,'p','Check the study record above for your state. Give the trials team the study ID and ask “Which hospital closest to me is taking people in my group? Do I need a referral?”')
+ if(!compact)node(entry,'p','Check the study record above for your state. Give the trials team the study ID and ask “Which hospital closest to me is taking people in my group? Do I need a referral?”')
  link(entry,'Compare hospital lists by state','https://trialwise.com.au/breast-cancer-clinical-trials/#more-hospitals')
 }
 function clear(){
@@ -164,9 +164,10 @@ window.onbeforeprint=()=>{
   node(entry,'p','Who should I call?').className='contact-line'
   const section=t.id==='NCT05866458'?'Participate in the ROSALIE clinical trial':'Recruitment hospital'
   link(entry,'Study record · Look for “'+section+'”',records.get(t.id)||t.sourceURL)
-  if(selected.size===1&&comparisons[t.id])otherHospitals(entry,t.id)
+  if(comparisons[t.id])otherHospitals(entry,t.id,selected.size>1)
   link(entry,'If the record won’t open, see the breast cancer guide',t.citationURL)
  }
+ if(selected.size>1)node(paper,'p','For each study ID, ask which nearby hospital is taking people in your group and whether you need a referral.')
  node(paper,'small','Selected studies only. Study records may list other sites. Keep this copy private.')
 }
 window.onafterprint=()=>el('paper').replaceChildren()

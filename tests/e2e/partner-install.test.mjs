@@ -154,6 +154,10 @@ test('Narrow frames keep sources reachable and print only explicitly saved studi
    assert.match(await paper.innerText(),/Study records may list other sites/)
    assert.match(await paper.innerText(),/Participate in the ROSALIE clinical trial/)
    assert.match(await paper.innerText(),/Recruitment hospital/)
+   assert.equal(await paper.locator('article a[href$="#more-hospitals"]').count(),2)
+   assert.match(await paper.locator('article').filter({hasText:'NCT05866458'}).innerText(),/On 21 Dec 2026, Breast Cancer Trials listed 16 Australian sites/)
+   assert.match(await paper.locator('article').filter({hasText:'NCT07413939'}).innerText(),/On 21 Dec 2026, ANZCTR listed 7 Australian sites/)
+   assert.match(await paper.innerText(),/For each study ID.*referral/)
    assert.deepEqual(await paper.locator('article li').allTextContents(),[
     'Liverpool Hospital (NSW)','Westmead Hospital (NSW)','St Vincent’s Hospital Melbourne (VIC)',
     'Princess Alexandra Hospital (QLD)','Royal Perth Hospital (WA)','Peter MacCallum Cancer Centre (VIC)'
