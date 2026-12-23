@@ -955,6 +955,102 @@
         "QLD"
       ]
     },
+    "victoriaMapOnly": [
+      {
+        "studyId": "NCT07221357",
+        "title": "ROSETTA CRC-203 · Advanced or metastatic colorectal cancer",
+        "cancer": "Bowel cancer",
+        "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24365&isClinicalTrial=True",
+        "localities": [
+          "Ballarat Central",
+          "Epping",
+          "Malvern",
+          "Shepparton",
+          "St Albans"
+        ],
+        "finderStates": [
+          "NSW",
+          "QLD"
+        ]
+      },
+      {
+        "studyId": "NCT07659795",
+        "title": "VS-7375 for bowel cancer with KRAS G12D",
+        "cancer": "Bowel cancer",
+        "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25142&isClinicalTrial=True",
+        "localities": [
+          "Melbourne"
+        ],
+        "finderStates": [
+          "NSW",
+          "QLD",
+          "SA",
+          "TAS"
+        ]
+      },
+      {
+        "studyId": "NCT03635567",
+        "title": "KEYNOTE-826 · Immunotherapy with chemotherapy",
+        "cancer": "Cervical cancer",
+        "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=17938&isClinicalTrial=True",
+        "localities": [
+          "Clayton"
+        ],
+        "finderStates": [
+          "NSW",
+          "QLD",
+          "SA",
+          "WA"
+        ]
+      },
+      {
+        "studyId": "ACTRN12621001444875",
+        "title": "SOCRATES HCC · Focused radiotherapy for early liver cancer",
+        "cancer": "Liver cancer",
+        "source": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=381818",
+        "localities": [
+          "Box Hill",
+          "Clayton",
+          "Heidelberg",
+          "Melbourne",
+          "Parkville"
+        ],
+        "finderStates": [
+          "NSW",
+          "QLD",
+          "SA",
+          "WA"
+        ]
+      },
+      {
+        "studyId": "NCT07135882",
+        "title": "PRIME-Lung",
+        "cancer": "Lung cancer",
+        "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25153&isClinicalTrial=True",
+        "localities": [
+          "Ballarat",
+          "Melbourne"
+        ],
+        "finderStates": [
+          "NSW",
+          "QLD"
+        ]
+      },
+      {
+        "studyId": "NCT07222566",
+        "title": "Symbiotic-Lung-01",
+        "cancer": "Lung cancer",
+        "source": "https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24621&isClinicalTrial=True",
+        "localities": [
+          "Fitzroy"
+        ],
+        "finderStates": [
+          "ACT",
+          "NSW",
+          "WA"
+        ]
+      }
+    ],
     "mapSource": "https://trialwise.com.au/australian-clinical-trials-report/locations.csv",
     "snapshotDate": "2026-12-19",
     "finderSource": "https://trialwise.com.au/cancer-trial-hospitals/locations.csv",

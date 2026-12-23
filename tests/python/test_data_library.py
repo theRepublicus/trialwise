@@ -33,6 +33,29 @@ class DataLibrary(unittest.TestCase):
             self.assertEqual(sorted(group['both'] + group['finderOnly']), sorted(b))
             self.assertEqual(group['both'], sorted(a & b))
 
+    def test_victorian_map_only_sources_match_both_location_files(self):
+        with (self.folder / 'locations.csv').open() as f:
+            mapped = [r for r in csv.DictReader(f) if r['state'] == 'VIC']
+        with (SITE / 'cancer-trial-hospitals/locations.csv').open() as f:
+            finder = list(csv.DictReader(f))
+        expected = {r['study_id'] for r in mapped} - {r['trialId'] for r in finder if r['state'] == 'VIC'}
+        records = self.manifest['sampleOverlap']['victoriaMapOnly']
+        self.assertCountEqual((r['studyId'] for r in records), expected)
+        page = (self.folder / 'index.html').read_text()
+        panel = page.split('id="vic-map-only"')[1].split('</div>')[0]
+        self.assertIn(ROOT + REPORT + '#vic-map-only', Document(panel).links)
+        self.assertIn('does not confirm an opening', panel)
+        for item in records:
+            key = item['studyId']
+            source_rows = [r for r in mapped if r['study_id'] == key]
+            other_rows = [r for r in finder if r['trialId'] == key]
+            self.assertEqual({r['source'] for r in source_rows + other_rows}, {item['source']})
+            self.assertEqual(item['localities'], sorted({r['locality'] for r in source_rows}))
+            self.assertEqual(item['finderStates'], sorted({r['state'] for r in other_rows}))
+            row, = [li for li in panel.split('</li>') if key in li]
+            self.assertEqual(Document(row).links, [item['source']])
+            self.assertIn(', '.join(item['localities']), row)
+
     def test_victorian_example_traces_one_id_through_both_downloads(self):
         overlap = self.manifest['sampleOverlap']
         example = overlap['example']
