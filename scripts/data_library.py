@@ -704,6 +704,8 @@ def catalogue(site):
             'accommodation_invoice': 'VIC commercial accommodation tax invoice details.',
             'accommodation_invoice_url': 'VPTAS invoice checklist, page 12.',
             'accommodation_review': 'Date the separate Victorian accommodation guidance was checked.',
+            'accommodation_change': 'Victorian evidence rule and practical questions for an unused room charge after a specialist changes treatment dates.',
+            'accommodation_change_url': 'Victorian guidance on charges for unused accommodation after a schedule change.',
             'limitation': 'Check the trial funding conditions and confirm the visit with the scheme.'})
     add(evidence, 'cancer-research.json', 'Evidence behind the cancer guides', 'cancer guides',
         'pages', 'checked', 'Guides checked', {

@@ -166,6 +166,11 @@
 #travel-picker label{display:block;font-weight:600}
 #home-state{display:block;margin:6px 0 12px;width:min(100%,420px);font-size:16px}
 #scheme:empty{display:none}
+@media screen{
+ #vic-changes:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:4px 0 12px}
+ #vic-changes a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media print{#vic-changes{display:none}}
 #scheme a{text-decoration:none;display:block;max-width:72ch;background:#e6f1ed;padding:18px;border-radius:16px;overflow-wrap:anywhere}
 #scheme strong{margin-right:8px;text-decoration:underline}
 #scheme a:hover strong,.travel a:hover strong{text-decoration:underline double}

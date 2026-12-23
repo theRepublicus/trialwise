@@ -19,6 +19,7 @@ const studyTools=(()=>{
    $('scheme').replaceChildren()
    if(chosen) $('scheme').append(chosen.cloneNode(true))
    const code=chosen ? home.selectedOptions[0].text : ''
+   if($('vic-changes')) $('vic-changes').hidden=code!=='VIC'
    const help=$('travel-help')
    for(const item of help.querySelectorAll('[data-home]')){
      item.hidden=!!code && item.dataset.home!==code

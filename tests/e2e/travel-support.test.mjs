@@ -219,3 +219,47 @@ test('Extra night checklist opens from costs and prints only for Victoria',async
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('Victorian unused room evidence opens from costs and the keyboard shortcuts, and prints with the plan',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'cancer-clinical-trial-costs/',hash:'',signedIn:false,viewport:{width:320,height:740}})
+  await p.press('a[href$="#vic-unused-room"]','Enter')
+  await p.waitForURL(BASE+entry+'#vic-unused-room')
+  const room=p.locator('#vic-unused-room')
+  await room.waitFor()
+  assert.equal(await p.innerText('#home-state option:checked'),'VIC')
+  assert.match(await room.innerText(),/excludes commercial trials.*evidence of why the schedule changed/)
+  await p.waitForSelector('#chooser')
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  await p.selectOption('#jurisdiction','NSW')
+  await p.locator('#budget input').first().fill('3')
+  await p.selectOption('#home-state',{label:'QLD'})
+  assert.ok(await p.isHidden('#vic-changes'))
+  assert.ok(await room.isHidden())
+  await p.selectOption('#home-state',{label:'VIC'})
+  await p.focus('#scheme a')
+  for(const id of ['vic-flights','vic-extra-night','vic-unused-room']){
+   await p.keyboard.press('Tab')
+   assert.ok(await p.isVisible('#vic-changes a[href="#'+id+'"]:focus'))
+  }
+  await p.press('#vic-changes a[href="#vic-flights"]','Enter')
+  await p.waitForURL(BASE+entry+'#vic-flights')
+  await p.press('#vic-changes a[href="#vic-unused-room"]','Enter')
+  await p.waitForURL(BASE+entry+'#vic-unused-room')
+  await p.keyboard.press('Tab')
+  assert.ok(await room.locator('a[href$="#page=17"]:focus').isVisible())
+  assert.equal(await p.inputValue('#jurisdiction'),'NSW')
+  assert.equal(await p.locator('#budget input').first().inputValue(),'3')
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  await p.press('#print-trip','Enter')
+  await p.emulateMedia({media:'print'})
+  assert.ok(await p.isHidden('#vic-changes'))
+  assert.ok(await room.isVisible())
+  assert.match(await room.innerText(),/original dates.*itemised bill.*1300 737 073/)
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})

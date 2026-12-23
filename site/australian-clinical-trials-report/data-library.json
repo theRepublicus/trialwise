@@ -246,7 +246,7 @@
       "url": "https://trialwise.com.au/australian-clinical-trials-report/travel-support.csv",
       "filename": "travel-support.csv",
       "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#data-library-travel-support-csv",
-      "sha256": "0341d294f1e7240c5130039c73109782e48157ec296550c5dd237c107cdbeaa5",
+      "sha256": "854c7ab3ba81e30ceb06a559ca8d8f656627daad1a3962d4b0a7f0b178478576",
       "collection": "CSV rows excluding header",
       "count": 8,
       "unit": "home jurisdictions",
@@ -296,6 +296,8 @@
         "accommodation_invoice": "VIC commercial accommodation tax invoice details.",
         "accommodation_invoice_url": "VPTAS invoice checklist, page 12.",
         "accommodation_review": "Date the separate Victorian accommodation guidance was checked.",
+        "accommodation_change": "Victorian evidence rule and practical questions for an unused room charge after a specialist changes treatment dates.",
+        "accommodation_change_url": "Victorian guidance on charges for unused accommodation after a schedule change.",
         "limitation": "Check the trial funding conditions and confirm the visit with the scheme."
       }
     },
