@@ -246,7 +246,7 @@
       "url": "https://trialwise.com.au/australian-clinical-trials-report/travel-support.csv",
       "filename": "travel-support.csv",
       "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#data-library-travel-support-csv",
-      "sha256": "854c7ab3ba81e30ceb06a559ca8d8f656627daad1a3962d4b0a7f0b178478576",
+      "sha256": "ab4f47bbb9c9224cc403782657d0b75545278fb70c8228bef34560df6c2c6e02",
       "collection": "CSV rows excluding header",
       "count": 8,
       "unit": "home jurisdictions",
@@ -298,6 +298,11 @@
         "accommodation_review": "Date the separate Victorian accommodation guidance was checked.",
         "accommodation_change": "Victorian evidence rule and practical questions for an unused room charge after a specialist changes treatment dates.",
         "accommodation_change_url": "Victorian guidance on charges for unused accommodation after a schedule change.",
+        "support_admission": "VIC patient and support-person accommodation during hospital admission. Blank for other jurisdictions.",
+        "support_admission_url": "VPTAS accommodation during admission, page 17; see also pages 16 and 18.",
+        "support_travel": "VIC specialist confirmation and separate drop-off and pick-up travel questions.",
+        "support_travel_url": "VPTAS support-person travel rules, page 10; see also page 13.",
+        "support_review": "Date the support-person guidance was checked.",
         "limitation": "Check the trial funding conditions and confirm the visit with the scheme."
       }
     },

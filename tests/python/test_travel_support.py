@@ -42,6 +42,18 @@ class TravelSupport(unittest.TestCase):
                 self.assertEqual(links[10:12], [pdf+'#page=16', pdf+'#page=12'])
                 links.insert(12, r['accommodation_change_url'])
                 self.assertEqual(links[12], pdf+'#page=17')
+                links[13:13] = [r['support_admission_url'], r['support_travel_url']]
+                self.assertEqual(links[13:15], [pdf+'#page=17', pdf+'#page=10'])
+                support = help_row.split('id="vic-support-person"')[1].split('</div>')[0]
+                for key in ('support_admission', 'support_travel', 'support_review'):
+                    self.assertIn(r[key], support)
+                for phrase in ('cannot claim accommodation for yourself', 'commercial accommodation', 'specialist confirms', 'how many nights'):
+                    self.assertIn(phrase, r['support_admission'])
+                for phrase in ('up to two return journeys', 'your home, not theirs', 'just to visit you in hospital are not covered', 'over 18'):
+                    self.assertIn(phrase, r['support_travel'])
+                self.assertEqual(r['support_review'], '2026-12-24')
+                self.assertIn('../'+report+'#vic-support-person', Document((SITE / 'cancer-clinical-trial-costs/index.html').read_text()).links)
+
                 change = help_row.split('id="vic-unused-room"')[1].split('</dl>')[0]
                 self.assertEqual(r['accommodation_change'], ' '.join(
                     part.split('</dd>')[0].split('<a ')[0].strip() for part in change.split('<dd>')[1:]))
@@ -104,7 +116,7 @@ class TravelSupport(unittest.TestCase):
             else:
                 self.assertFalse(r['trial_rule_url'] or r['appointment_steps'] or r['accommodation_steps'])
             if r['home'] != 'VIC':
-                self.assertFalse(any(v for k, v in r.items() if k.startswith(('interstate_', 'flight_', 'accommodation_invoice', 'accommodation_review', 'accommodation_rule_', 'accommodation_change'))))
+                self.assertFalse(any(v for k, v in r.items() if k.startswith(('interstate_', 'flight_', 'accommodation_invoice', 'accommodation_review', 'accommodation_rule_', 'accommodation_change', 'support_'))))
             if r['home'] == 'WA':
                 links.append(r['official_url'])
                 self.assertEqual(r['forms_review'], '2026-12-21')

@@ -803,6 +803,11 @@ def catalogue(site):
             'accommodation_review': 'Date the separate Victorian accommodation guidance was checked.',
             'accommodation_change': 'Victorian evidence rule and practical questions for an unused room charge after a specialist changes treatment dates.',
             'accommodation_change_url': 'Victorian guidance on charges for unused accommodation after a schedule change.',
+            'support_admission': 'VIC patient and support-person accommodation during hospital admission. Blank for other jurisdictions.',
+            'support_admission_url': 'VPTAS accommodation during admission, page 17; see also pages 16 and 18.',
+            'support_travel': 'VIC specialist confirmation and separate drop-off and pick-up travel questions.',
+            'support_travel_url': 'VPTAS support-person travel rules, page 10; see also page 13.',
+            'support_review': 'Date the support-person guidance was checked.',
             'limitation': 'Check the trial funding conditions and confirm the visit with the scheme.'})
     add(evidence, 'cancer-research.json', 'Evidence behind the cancer guides', 'cancer guides',
         'pages', 'checked', 'Guides checked', {
