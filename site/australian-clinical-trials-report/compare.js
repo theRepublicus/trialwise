@@ -264,13 +264,15 @@
        return
      }
      const buckets=[[],[],[]]
-     const rows=[['study_id','cancer',a+'_listed',b+'_listed','study_status','listing_checked','source','local_places']]
+     const rows=[['study_id','cancer',a+'_listed',b+'_listed','study_status','listing_checked','source','local_places',
+       a+'_hospitals_url',b+'_hospitals_url']]
      const selectedStudies=studies.filter(r=>!type||r.cancer===type)
      for(const r of selectedStudies){
        const left=r.sites.find(s=>s.state===a), right=r.sites.find(s=>s.state===b)
        if(!left&&!right)continue
        buckets[left&&right?0:left?1:2].push({r,sites:[left,right].filter(Boolean)})
-       rows.push([r.id,r.cancer,Number(!!left),Number(!!right),r.studyStatus,r.listingChecked,r.sourceURL,'Unconfirmed'])
+       rows.push([r.id,r.cancer,Number(!!left),Number(!!right),r.studyStatus,r.listingChecked,r.sourceURL,'Unconfirmed',
+         left?.directoryURL||'',right?.directoryURL||''])
      }
      const count=rows.length-1
      const prefix=type?type+' · ':''

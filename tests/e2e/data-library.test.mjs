@@ -226,7 +226,7 @@ test('Alternative second locations preserve the first state, type and separate t
   const lines=(await readFile(await file.path(),'utf8')).trim().split('\r\n')
   assert.equal(lines.length,2)
   assert.match(lines[0],/"NSW_listed","SA_listed"/)
-  assert.match(lines[1],/^"NCT07555587","Pancreatic cancer","0","1",.*"Unconfirmed"$/)
+  assert.match(lines[1],/^"NCT07555587","Pancreatic cancer","0","1",.*"Unconfirmed","","https:\/\/trialwise\.com\.au\/cancer-trial-hospitals\/#sa-nct07555587"$/)
   await p.press('.state-undo','Space')
   assert.equal(await p.inputValue('#state-second'),'QLD')
   assert.ok(await p.isHidden('#state-export'))
@@ -360,6 +360,42 @@ test('A single finder state shows named hospitals and study sources without hidi
   const target=new URL(studies[0].sites[0].directoryURL).hash
   await p.waitForURL('**/cancer-trial-hospitals/'+target)
   assert.ok(await p.isVisible(target))
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})
+
+test('Saved comparison links open the exact study in each listed state',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#compare-states',signedIn:false,viewport:{width:320,height:740}})
+  await p.waitForSelector('#state-tool')
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  const download=async()=>{
+   const [file]=await Promise.all([p.waitForEvent('download'),p.press('#state-export','Enter')])
+   return (await readFile(await file.path(),'utf8')).trim().split('\r\n')
+  }
+  const directory='https://trialwise.com.au/cancer-trial-hospitals/#'
+  const [header,...rows]=await download()
+  assert.ok(header.endsWith('"NSW_hospitals_url","VIC_hospitals_url"'))
+  const prostate=rows.find(row=>row.startsWith('"ANZUP 2205",'))
+  const nsw=directory+'nsw-anzup-2205'
+  assert.ok(prostate.includes('"'+nsw+'"'))
+  await p.selectOption('#state-cancer','Breast cancer')
+  await p.selectOption('#state-first','VIC')
+  await p.selectOption('#state-second','NSW')
+  const [reversed,shared,single]=await download()
+  assert.ok(reversed.endsWith('"VIC_hospitals_url","NSW_hospitals_url"'))
+  assert.ok(shared.endsWith('"'+directory+'vic-nct05866458","'+directory+'nsw-nct05866458"'))
+  assert.ok(single.endsWith('"'+directory+'vic-nct07413939",""'))
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  // Reopen the saved URL under the test server's Pages base after leaving the comparison.
+  const saved=new URL(prostate.split('"').find(value=>value.startsWith(directory)))
+  await p.goto(new URL('..'+saved.pathname+saved.hash,p.url()).href)
+  const card=p.locator(saved.hash)
+  assert.ok(await card.isVisible())
+  assert.match(await card.innerText(),/Westmead Hospital.*ANZUP 2205/s)
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })

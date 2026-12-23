@@ -450,7 +450,7 @@ def render_comparison(counts, dates):
 <p>See which studies list hospitals in both places and which appear in just one of the two. A study may also run elsewhere.</p>
 <p id="state-example">Of the {example['total']} distinct studies listed across NSW and Victoria, {example['both']} appear in both, {example['firstOnly']} in NSW alone and {example['secondOnly']} in Victoria alone. Use the state links above to check hospitals.</p>
 <div id="state-tool" hidden>
-<p>Choose a cancer type to narrow both lists and the CSV.</p>
+<p>Filter both lists by cancer type. The CSV links each study to its listed hospitals. A blank link means the finder has no listing there for that study.</p>
 <div class="state-fields"><label>First location<select id="state-first" autocomplete="off"></select></label>
 <label>Second location<select id="state-second" autocomplete="off"></select></label>
 <label class="state-type">Cancer type<select id="state-cancer" autocomplete="off"><option value="">All cancer types</option></select></label></div>
