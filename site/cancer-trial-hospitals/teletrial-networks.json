@@ -200,5 +200,28 @@
       ]
     }
   ],
-  "patientSource": "https://australianteletrialprogram.gov.au/patients/"
+  "patientSource": "https://australianteletrialprogram.gov.au/patients/",
+  "finderEvidence": [
+    {
+      "studyId": "ACTRN12621001444875",
+      "studyName": "SOCRATES HCC",
+      "sourcePublishedOn": "2025-07-30",
+      "sourceReviewedOn": "2026-12-25",
+      "sourcePublisher": "Australian Clinical Trials Alliance (ACTA)",
+      "sourceURL": "https://clinicaltrialsalliance.org.au/resource/teletrial-insights-socrates-trial/",
+      "studySource": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=381818",
+      "coordinatorSource": "https://trog.com.au/trials/trog-21-07-socrates-hcc/",
+      "primary": {
+        "name": "Flinders Medical Centre",
+        "state": "SA"
+      },
+      "satellite": {
+        "name": "Royal Darwin Hospital",
+        "state": "NT"
+      },
+      "reportedArrangement": "ACTA reported that Royal Darwin had opened as a satellite of Flinders Medical Centre for this trial and described local follow-up as possible. A satellite supervision plan was developed.",
+      "limitations": "Historical account only. Current approval, local openings, eligibility, specific visits, treatment location and video arrangements are unconfirmed. Not included in the six-study GI Cancer Trials sample or the dated access report. No change to the finder registry listing.",
+      "citationURL": "https://trialwise.com.au/liver-cancer-clinical-trials/#socrates-teletrial"
+    }
+  ]
 }

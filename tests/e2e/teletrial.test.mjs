@@ -77,3 +77,32 @@ for (const entry of ['', 'find-trials/']) {
     } finally {await b.close()}
   });
 }
+
+test('Dated SOCRATES case links from the liver study and remains separate from network counts', async()=>{
+  const b=await launch();
+  try {
+    const p=await openPage(b,{entry:'liver-cancer-clinical-trials/',hash:'#actrn12621001444875',signedIn:false,viewport:{width:320,height:800}});
+    await p.getByRole('link',{name:'Historical teletrial example: follow-up closer to home'}).press('Enter');
+    assert.equal(new URL(p.url()).hash,'#socrates-teletrial');
+    const section=p.locator('#socrates-teletrial');
+    assert.match(await section.innerText(),/30 July 2025/);
+    assert.match(await section.innerText(),/Royal Darwin Hospital.*Flinders Medical Centre/s);
+    assert.match(await section.innerText(),/not confirmation of a current satellite opening/);
+    assert.equal(await section.getByRole('link',{name:'Read the dated ACTA teletrial account'}).getAttribute('href'),'https://clinicaltrialsalliance.org.au/resource/teletrial-insights-socrates-trial/');
+    for(const width of [320,390,768,1280]){
+      await p.setViewportSize({width,height:800});
+      assert.ok(await section.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    }
+    assert.deepEqual(p.errors,[]);
+    await p.getByRole('link',{name:'More teletrial examples'}).press('Enter');
+    await p.locator('#teletrial-network').waitFor();
+    assert.equal(await p.locator('.teletrial-study').count(),6);
+    const link=p.getByRole('link',{name:'SOCRATES HCC: Royal Darwin Hospital and Flinders Medical Centre'});
+    assert.ok(await link.isVisible());
+    assert.equal(await link.getAttribute('href'),'https://trialwise.com.au/liver-cancer-clinical-trials/#socrates-teletrial');
+    await p.selectOption('#teletrial-state','WA');
+    assert.ok(await link.isVisible());
+    assert.equal(await p.locator('.teletrial-study:visible').count(),0);
+    assert.deepEqual(p.errors,[]);
+  } finally {await b.close()}
+});
