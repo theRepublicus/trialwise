@@ -372,13 +372,13 @@
 #nsw-vic-studies th a span{font-weight:400;text-decoration:underline;text-underline-offset:3px}
 @media print{#nsw-vic-studies th a{min-height:0;padding:0}#nsw-vic-studies tr{break-inside:avoid}}
 #map-and-finder table{table-layout:fixed}
-#vic-map-only,#vic-finder-only{scroll-margin-top:105px}
-#vic-map-only ul,#vic-finder-only ul{list-style:none;padding:0}
-#vic-map-only li,#vic-finder-only li{break-inside:avoid;border-top:1px solid #decec3;padding-top:10px}
+#vic-map-only,#vic-finder-only,#nsw-finder-only{scroll-margin-top:105px}
+#vic-map-only ul,#vic-finder-only ul,#nsw-finder-only ul{list-style:none;padding:0}
+#vic-map-only li,#vic-finder-only li,#nsw-finder-only li{break-inside:avoid;border-top:1px solid #decec3;padding-top:10px}
 @media print{#vic-map-only{break-inside:avoid}}
 #vic-nct07135882-locations{scroll-margin-top:105px;break-inside:avoid}
-#vic-nct07135882-locations a,#vic-map-only a,#vic-finder-only a{display:inline-block;padding:10px 0;min-height:44px}
-@media print{#vic-nct07135882-locations a,#vic-map-only a,#vic-finder-only a{padding:0;min-height:0}}
+#vic-nct07135882-locations a,#vic-map-only a,#vic-finder-only a,#nsw-finder-only a{display:inline-block;padding:10px 0;min-height:44px}
+@media print{#vic-nct07135882-locations a,#vic-map-only a,#vic-finder-only a,#nsw-finder-only a{padding:0;min-height:0}}
 #map-and-finder th,#map-and-finder td{padding:6px 2px;font-size:clamp(14px,3vw,16px)}
 #map-and-finder tfoot{background:#e6f1ed;font-weight:600}
 

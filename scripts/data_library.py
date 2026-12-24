@@ -149,25 +149,30 @@ def sample_overlap(snapshot, locations, finder_ids, counts, finder_rows, studies
 
     # The reverse comparison uses the finder index, not the dated report titles.
     index = {study['id']: study for study in studies}
-    vic_finder = []
-    for key in sorted(finder_ids['VIC'] - mapped['VIC']):
-        study = index[key]
-        local = [r for r in finder_rows if r['state'] == 'VIC' and r['trialId'] == key]
-        map_states = sorted(state for state, ids in mapped.items() if key in ids)
-        links = {r['link'] for r in local}
-        if len(links) != 1 or any(r['source'] != study['sourceURL'] for r in local):
-            raise ValueError(f'Review Victorian finder links for {key} before comparing locations')
-        vic_finder.append(dict(studyId=key, title=study['name'], cancer=study['cancer'],
-                               studyStatus=study['studyStatus'], source=study['sourceURL'],
-                               hospitals=sorted({r['listedName'] for r in local}),
-                               directoryURL=links.pop(), summaryURL=study['citationURL'],
-                               mapStates=map_states))
-    vic_finder.sort(key=lambda r: (r['cancer'], r['studyId']))
+    def finder_only(state):
+        records = []
+        for key in sorted(finder_ids[state] - mapped[state]):
+            study = index[key]
+            local = [r for r in finder_rows if r['state'] == state and r['trialId'] == key]
+            map_states = sorted(code for code, ids in mapped.items() if key in ids)
+            links = {r['link'] for r in local}
+            if len(links) != 1 or any(r['source'] != study['sourceURL'] for r in local):
+                raise ValueError(f'Review {state} finder links for {key} before comparing locations')
+            records.append(dict(studyId=key, title=study['name'], cancer=study['cancer'],
+                                studyStatus=study['studyStatus'], source=study['sourceURL'],
+                                hospitals=sorted({r['listedName'] for r in local}),
+                                directoryURL=links.pop(), summaryURL=study['citationURL'],
+                                mapStates=map_states))
+        return sorted(records, key=lambda r: (r['cancer'], r['studyId']))
+
+    vic_finder = finder_only('VIC')
+    nsw_finder = finder_only('NSW')
 
     return dict(citationURL=BASE+REPORT+'#map-and-finder', example=example,
                 victoriaMapOnly=vic_sources, victoriaFinderOnly=vic_finder,
                 victoriaFinderOnlyCitationURL=BASE+REPORT+'#vic-finder-only',
                 newSouthWalesMapOnly=nsw_sources, newSouthWalesMapOnlyCitationURL=BASE+REPORT+'#nsw-map-only',
+                newSouthWalesFinderOnly=nsw_finder, newSouthWalesFinderOnlyCitationURL=BASE+REPORT+'#nsw-finder-only',
                 mapSource=BASE+REPORT+'locations.csv', snapshotDate=snapshot['date'],
                 finderSource=BASE+'cancer-trial-hospitals/locations.csv',
                 firstListingCheck=counts['firstListingCheck'], lastListingCheck=counts['lastListingCheck'],
@@ -211,15 +216,15 @@ def render_sample_overlap(data):
                 f'<br><a href="{escape(record["mapSource"])}" rel="noreferrer">'
                 f'ANZCTR map record · {escape(record["studyId"])}</a>{other_sources}</li>')
 
-    def finder_item(record):
+    def finder_item(record, area="Victorian"):
         states = ', '.join(record['mapStates']) or 'No matching ID in the full map sample'
         places = ', '.join(record['hospitals'])
         return (f'<li><strong>{escape(record["cancer"])} · {escape(record["title"])}</strong>'
                 f'<br>Study ID · {escape(record["studyId"])}'
-                f'<br>Victorian finder listings · {escape(places)}'
+                f'<br>{area} finder listings · {escape(places)}'
                 f'<br>Finder study status · {escape(record["studyStatus"])}'
                 f'<br>Map locations · {escape(states)}'
-                f'<br><a href="{escape("../"+record["directoryURL"].removeprefix(BASE))}">Victorian hospital listing</a> · '
+                f'<br><a href="{escape("../"+record["directoryURL"].removeprefix(BASE))}">{area} hospital listing</a> · '
                 f'<a href="{escape("../"+record["summaryURL"].removeprefix(BASE))}">Study summary</a> · '
                 f'<a href="{escape(record["source"])}" rel="noreferrer">Original source</a></li>')
 
@@ -233,6 +238,12 @@ def render_sample_overlap(data):
                     if not nsw_absent else
                     f'{nsw_elsewhere} have finder locations in other jurisdictions; {nsw_absent} have no matching ID anywhere in the finder.')
 
+    nsw_finder_elsewhere = sum(bool(r['mapStates']) for r in data['newSouthWalesFinderOnly'])
+    nsw_finder_absent = len(data['newSouthWalesFinderOnly']) - nsw_finder_elsewhere
+    nsw_finder_presence = (f'All {nsw_finder_absent} have no matching ID anywhere in the map.'
+                           if nsw_finder_absent and not nsw_finder_elsewhere else
+                           f'Of these, {nsw_finder_elsewhere} appear in another map jurisdiction and {nsw_finder_absent} have no matching ID anywhere in the map.')
+
     def row(label, group):
         return (f'<tr><th scope="row">{label}</th><td>{len(group["mapOnly"])}</td>'
                 f'<td>{len(group["both"])}</td><td>{len(group["finderOnly"])}</td></tr>')
@@ -240,7 +251,7 @@ def render_sample_overlap(data):
     return f"""<details id="map-and-finder">
 <summary>Why can the map and trial finder show different studies?</summary>
 <p>The map is a dated sample. The <a href="../find-trials/">trial finder</a> uses a separate list of locations. Across Australia, <strong>{len(overall['both'])} study IDs appear in both lists</strong> ({overall['mapTotal']} on the map and {overall['finderTotal']} in the finder).</p>
-<p>In Victoria, the map lists {vic['mapTotal']} studies and the finder lists {vic['finderTotal']}. Of these, {len(vic['both'])} have a Victorian location in both lists. <a href="#vic-nct07135882-locations">See how one lung cancer study is counted</a> or <a href="#vic-map-only">check the {len(vic['mapOnly'])} Victorian map-only records</a> and <a href="#vic-finder-only">{len(vic['finderOnly'])} Victorian finder-only records</a>. For NSW, see <a href="#nsw-map-only">{len(nsw["mapOnly"])} map-only records and their sources</a>.</p>
+<p>In Victoria, the map lists {vic['mapTotal']} studies and the finder lists {vic['finderTotal']}. Of these, {len(vic['both'])} have a Victorian location in both lists. <a href="#vic-nct07135882-locations">See how one lung cancer study is counted</a> or <a href="#vic-map-only">check the {len(vic['mapOnly'])} Victorian map-only records</a> and <a href="#vic-finder-only">{len(vic['finderOnly'])} Victorian finder-only records</a>. For NSW, see <a href="#nsw-map-only">{len(nsw["mapOnly"])} map-only records and their sources</a> or <a href="#nsw-finder-only">{len(nsw["finderOnly"])} NSW finder-only records</a>.</p>
 <table>
 <caption>Study IDs by location · Map sample {stamp} · Finder listings checked {checked} · All statuses</caption>
 <thead><tr><th scope="col">Area</th><th scope="col">Map only</th><th scope="col">In both</th><th scope="col">Finder only</th></tr></thead>
@@ -286,6 +297,15 @@ def render_sample_overlap(data):
 {chr(10).join(nsw_source_item(record) for record in data['newSouthWalesMapOnly'])}
 </ul>
 <a href="{data['newSouthWalesMapOnlyCitationURL']}">Cite these NSW records</a>
+</div>
+<div id="nsw-finder-only" tabindex="-1">
+<h3>Which NSW finder studies have no NSW map location?</h3>
+<p>Of the {nsw['finderTotal']} distinct study IDs with NSW finder listings (checked {checked}), {len(nsw['finderOnly'])} have no NSW location in the {stamp} map sample. {nsw_finder_presence} Different identifiers can refer to the same study; a missing ID in this sample does not mean the study is unavailable.</p>
+<p>These source-linked finder records include all study statuses, not just recruiting studies. The hospital listings and study status shown below are from the dated finder, not a confirmation of local availability. Check the original source for context. For a study listed as recruiting or with unclear status, ask the team whether the NSW hospital is taking new participants before planning a visit. A follow-up listing is not an invitation to enrol.</p>
+<ul>
+{chr(10).join(finder_item(record, 'NSW') for record in data['newSouthWalesFinderOnly'])}
+</ul>
+<a href="{data['newSouthWalesFinderOnlyCitationURL']}">Cite these NSW finder records</a>
 </div>
 <p>To check a row, filter both files by state and compare unique <code>study_id</code> values in the <a href="locations.csv" download="report-locations.csv">map CSV</a> with <code>trialId</code> values in the <a href="../cancer-trial-hospitals/locations.csv" download="finder-locations.csv">finder CSV</a>.</p>
 <p><a href="data-library.json" download>Download ID lists (JSON, sampleOverlap)</a> · <a href="{data['citationURL']}">Cite this comparison</a></p>

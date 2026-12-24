@@ -131,6 +131,48 @@ class DataLibrary(unittest.TestCase):
                 path, anchor = url.removeprefix(ROOT).split('#')
                 self.assertIn('id="' + anchor + '"', (SITE / path / 'index.html').read_text())
 
+    def test_nsw_finder_only_checks_full_map_and_preserves_sources(self):
+        with (self.folder / 'locations.csv').open() as f:
+            mapped = list(csv.DictReader(f))
+        with (SITE / 'cancer-trial-hospitals/locations.csv').open() as f:
+            finder = [r for r in csv.DictReader(f) if r['state'] == 'NSW']
+        index = {s['id']: s for s in json.loads((SITE / 'study-index.json').read_text())['studies']}
+        expected = {r['trialId'] for r in finder} - {r['study_id'] for r in mapped if r['state'] == 'NSW'}
+        overlap = self.manifest['sampleOverlap']
+        records = overlap['newSouthWalesFinderOnly']
+        self.assertCountEqual([r['studyId'] for r in records], expected)
+        self.assertCountEqual(expected, ['ANZUP 1606', 'ANZUP 2205', 'NCT05866458'])
+        anchor = ROOT + REPORT + '#nsw-finder-only'
+        self.assertEqual(overlap['newSouthWalesFinderOnlyCitationURL'], anchor)
+        self.assertIn(anchor, (SITE / 'llms.txt').read_text())
+        panel = (self.folder / 'index.html').read_text().split('id="nsw-finder-only"')[1].split('</div>')[0]
+        self.assertIn(anchor, Document(panel).links)
+        self.assertIn('20 distinct study IDs', panel)
+        self.assertIn('All 3 have no matching ID anywhere in the map', panel)
+        self.assertIn('does not mean the study is unavailable', panel)
+        self.assertIn('not a confirmation of local availability', panel)
+        self.assertIn('A follow-up listing is not an invitation to enrol', panel)
+        for item in records:
+            key = item['studyId']
+            rows = [r for r in finder if r['trialId'] == key]
+            study = index[key]
+            self.assertEqual(item['mapStates'], sorted({r['state'] for r in mapped if r['study_id'] == key}))
+            self.assertEqual(item['mapStates'], [])
+            self.assertEqual(item['hospitals'], sorted({r['listedName'] for r in rows}))
+            self.assertEqual({r['source'] for r in rows}, {study['sourceURL'], item['source']})
+            self.assertEqual({r['link'] for r in rows}, {item['directoryURL']})
+            self.assertEqual(item['summaryURL'], study['citationURL'])
+            self.assertEqual(item['title'], study['name'])
+            self.assertEqual(item['studyStatus'], study['studyStatus'])
+            row, = [li for li in panel.split('</li>') if f'Study ID · {key}<' in li]
+            self.assertIn(study['studyStatus'], row)
+            self.assertIn(', '.join(item['hospitals']), row)
+            self.assertEqual([urljoin(ROOT + REPORT, href) for href in Document(row).links],
+                             [item['directoryURL'], item['summaryURL'], item['source']])
+            for url in (item['directoryURL'], item['summaryURL']):
+                path, fragment = url.removeprefix(ROOT).split('#')
+                self.assertIn('id="' + fragment + '"', (SITE / path / 'index.html').read_text())
+
     def test_victorian_example_traces_one_id_through_both_downloads(self):
         overlap = self.manifest['sampleOverlap']
         example = overlap['example']

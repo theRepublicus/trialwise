@@ -619,3 +619,58 @@ test('NSW map-only records retain distinct source routes and accessible finder l
   assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })
+
+test('NSW finder-only records keep original study routes accessible at four widths',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#nsw-finder-only',signedIn:false,viewport:{width:320,height:800}})
+  await p.waitForSelector('#chooser')
+  const panel=p.locator('#nsw-finder-only')
+  const data=await p.evaluate(async()=> (await (await fetch('data-library.json')).json()).sampleOverlap)
+  assert.ok(await panel.isVisible())
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  const rows=panel.locator('li')
+  assert.equal(await rows.count(),3)
+  for(const [i,study] of data.newSouthWalesFinderOnly.entries()){
+   const row=rows.nth(i)
+   assert.ok((await row.innerText()).includes(study.studyStatus))
+   assert.ok((await row.innerText()).includes(study.hospitals.join(', ')))
+   assert.ok((await row.innerText()).includes('No matching ID in the full map sample'))
+   assert.deepEqual(await row.locator('a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),[
+    '../'+study.directoryURL.replace('https://trialwise.com.au/',''),
+    '../'+study.summaryURL.replace('https://trialwise.com.au/',''),
+    study.source
+   ])
+   for(const link of await row.locator('a').all()){
+    await link.focus()
+    assert.ok(await link.evaluate(a=>a===document.activeElement))
+    assert.ok((await link.boundingBox()).height>=44)
+   }
+  }
+  for(const width of [320,390,768,1280]){
+   await p.setViewportSize({width,height:800})
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  }
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  await p.setViewportSize({width:320,height:800})
+  for(const [i,study] of data.newSouthWalesFinderOnly.entries()){
+   for(const [label,url] of [['NSW hospital listing',study.directoryURL],['Study summary',study.summaryURL]]){
+    await rows.nth(i).getByRole('link',{name:label,exact:true}).press('Enter')
+    await p.waitForURL('**/'+url.replace('https://trialwise.com.au/',''))
+    assert.ok(await p.locator('#'+url.split('#')[1]).isVisible())
+    await p.goBack()
+    assert.ok(await panel.isVisible())
+   }
+  }
+  await p.context().route('**/*.js',r=>r.abort())
+  await p.reload()
+  if(!await panel.isVisible())await p.locator('#map-and-finder summary').press('Enter')
+  await p.locator('#map-and-finder a[href="#nsw-finder-only"]').press('Enter')
+  assert.equal(await panel.locator('li:visible').count(),3)
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  assert.deepEqual(p.reg.external,[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})
