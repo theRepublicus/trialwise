@@ -332,7 +332,29 @@
      }
    }
  }
+ // No verified study-specific satellite arrangement is attached to our current finder records.
+ // Do not derive one from a matching hospital name or a study-wide status.
+ const networkURL = new URL('cancer-trial-hospitals/#teletrial-network', document.currentScript.src).href
+ function travelQuestions(panel, closed) {
+   const box=add(panel,'details','','teletrial-visit-plan')
+   add(box,'summary',closed?'Exploring a similar study closer to home?':'Could I do some visits closer to home?')
+   add(box,'p','Teletrial access is not verified for this listing. Ask the study team what its approved plan allows.')
+   const items=[
+     ['Local hospital','Could blood tests, scans or other required visits be done at an approved local hospital?'],
+     ['Video','Which consultations, if any, could be done by video?'],
+     ['Primary hospital','Which visits require travel to the main hospital, and how often?']
+   ]
+   for(const [label, question] of items) {
+     const p=add(box,'p','')
+     add(p,'strong',label+' · ')
+     p.append(document.createTextNode(question))
+   }
+   add(box,'p','Can my local hospital participate as a satellite site?')
+   const link=add(box,'a','Explore documented teletrial networks →')
+   link.href=networkURL
+ }
  window.studyBrief = {
+   accessBadge(parent) { add(parent,'span','Teletrial access not verified','teletrial-badge') },
    title(study) { return briefs[study.id]?.[5] || study.name },
    overview(study) { return briefs[study.id]?.slice(0,2).join(' ') || study.summary },
    summary(parent, study) {
@@ -363,6 +385,7 @@
        add(list,'li',first)
        add(list,'li','Give your team the study number '+study.id+' and ask “'+row[4]+'”')
      }
+     travelQuestions(panel,closed)
      const reference=add(panel,'details','','study-reference')
      add(reference,'summary',fold?'Study name and details for your doctor':'Details for your doctor')
      add(reference,'strong',study.name)

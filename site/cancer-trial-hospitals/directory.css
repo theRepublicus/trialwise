@@ -212,3 +212,20 @@
 }
 
 .hospitals .notes-back { margin-bottom: 12px }
+
+/* Separate source-documented network examples, not finder results. */
+.hospitals .teletrial-network {margin:32px 0;padding:20px;border:1px solid #d8c7cc;border-radius:16px;overflow-wrap:anywhere}
+.hospitals .teletrial-network [hidden] {display:none!important}
+.hospitals .teletrial-network h2 {margin-top:0}
+.hospitals .teletrial-note {background:#faf3ed;padding:12px;border-radius:8px;color:#543522}
+.hospitals #teletrial-filter label {display:block;font-weight:650}
+.hospitals #teletrial-state {max-width:100%;width:100%;padding:10px;font:inherit;border:1px solid #917783;border-radius:8px;background:white;color:#34232b}
+.hospitals .teletrial-study {margin:10px 0;padding:12px;border:1px solid #ddd0d5;border-radius:10px}
+.hospitals .teletrial-study summary {cursor:pointer;font-weight:700;color:#652e47;line-height:1.5}
+.hospitals .teletrial-study summary span {font-size:.9em;font-weight:500}
+.hospitals .teletrial-cluster {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;margin:10px 0}
+.hospitals .teletrial-cluster > div {min-width:0;background:#f7f3f4;padding:12px;border-radius:8px}
+.hospitals .teletrial-cluster > div:nth-child(2) {border-inline-start:3px solid #843452}
+.hospitals .teletrial-cluster p,.hospitals .teletrial-cluster ul {margin:6px 0 0}
+.hospitals .teletrial-cluster ul {padding-inline-start:20px}
+@media(max-width:560px){.hospitals .teletrial-network{padding:12px}.hospitals .teletrial-cluster{grid-template-columns:1fr}}

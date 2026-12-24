@@ -27,7 +27,7 @@ function createShortlist(container) {
   close.onclick = () => dialog.close();
   add(dialog, 'p', 'Locations reflect your filters when each study was added. Confirm local openings and eligibility with the study team.');
   const content = add(dialog, 'div', '');
-  add(dialog, 'p', 'Ask the team which visits require travel and who can confirm the next step.');
+  add(dialog, 'p', 'Ask the team: Can my local hospital participate as a satellite for this or a similar open study? Which visits require travel, and which can happen locally or by video?');
   const print = add(dialog, 'button', 'Print list');
   print.onclick = () => window.print();
   add(dialog, 'small', 'Temporary list · Clears on reload. Keep printed copies private.');

@@ -317,6 +317,7 @@ function card(study) {
   }
   const meta = element(article, 'div', '', 'meta')
   element(meta, 'span', study.studyStatus, isRecruiting(study) ? 'open' : '')
+  window.studyBrief?.accessBadge(meta)
   if (!cancer.value) element(meta, 'small', study.cancer)
   if (!cautions.length) element(article, 'h3', title)
   const other = notes.filter(q => !q.section)
@@ -392,6 +393,8 @@ function empty() {
       element(alternatives, 'small', 'One study can appear in several states. Check local openings with the study team.')
     }
   }
+  element(panel, 'p', 'A listed city hospital may not be the only place to ask about. No local arrangements are inferred.')
+  element(panel, 'a', 'Explore teletrial hospital networks →', 'registry').href = '../cancer-trial-hospitals/#teletrial-network'
   element(panel, 'a', 'Search ANZCTR →', 'registry').href = 'https://www.anzctr.org.au/TrialSearch.aspx'
 }
 

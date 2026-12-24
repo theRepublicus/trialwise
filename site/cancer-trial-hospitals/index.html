@@ -10,6 +10,7 @@
     </div></header>
     <main class="wrap twguide hospitals"><h1>Cancer trial hospitals in Australia</h1><div class="tw-refresh">Listings checked · <time datetime="2026-12-18">18 Dec 2026</time></div>
     <p>Selected studies only. Status applies to the whole study. Confirm places and eligibility with the hospital.</p>
+    <p><a href="#teletrial-network">Regional patients: explore teletrial hospital networks →</a></p>
     <div hidden id="filter"><label for="find">State, hospital, cancer or trial ID</label><input id="find" type="search" placeholder="Search listings" autocomplete="off">
     <div role="status" id="count"></div></div>
     <details id="location-evidence">
@@ -401,8 +402,54 @@
             <h3><a href="../lung-cancer-clinical-trials/#nct07222566">Symbiotic-Lung-01 →</a></h3>
             <p>Canberra Hospital</p><small>NCT07222566 · <a href="https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=24621&amp;isClinicalTrial=True" rel="noreferrer">Source</a> · Checked 18 Dec 2026</small>
             <label class="appointment-choice" hidden><input type="checkbox" autocomplete="off" aria-label="Add to appointment list: NCT07222566 in ACT">Add to appointment list</label></article></section><section id="nt"><h2>Northern Territory cancer trials</h2><p>Our sample has no sites here. Ask your care team about local trials or <a href="../interstate-cancer-trials/">explore interstate options</a>.</p></section><div class="twgo"><a class="resume" href="../#locations">Browse by state →</a><a href="../how-trialwise-works/">How we select studies</a><a href="../how-trialwise-works/#privacy">Privacy</a><a href="../how-trialwise-works/#corrections">Corrections</a></div>
+    <!-- teletrials:start -->
+    <div id="teletrial-network" class="teletrial-network" aria-labelledby="teletrial-heading">
+      <h2 id="teletrial-heading">Australian teletrial hospital networks</h2>
+      <p>Some trials can use a local hospital working with a primary trial hospital. The study team must confirm which visits can happen locally or by video and which require travel.</p>
+      <p><strong>6 documented studies · 18 primary-to-satellite relationships</strong> from <a href="https://gicancer.org.au/health-professionals/teletrial-model/" rel="noreferrer">GI Cancer Trials</a>. Sources read <time datetime="2026-12-24">24 Dec 2026</time>.</p>
+      <p class="teletrial-note">Includes historical and follow-up studies; this is not a list of currently recruiting satellite sites. Local availability and visit arrangements are unconfirmed. The examples are separate from our trial finder and the dated access report.</p>
+      <div id="teletrial-filter" hidden><label for="teletrial-state">Filter by satellite location</label><select id="teletrial-state" autocomplete="off"><option value="">All states and territories</option><option value="ACT">Australian Capital Territory</option><option value="NSW">New South Wales</option><option value="NT">Northern Territory</option><option value="QLD">Queensland</option><option value="SA">South Australia</option><option value="TAS">Tasmania</option><option value="VIC">Victoria</option><option value="WA">Western Australia</option></select><p id="teletrial-count" role="status"></p></div>
+      <details class="teletrial-study" id="teletrial-stopnet" data-satellite-states="NSW QLD SA VIC" open>
+        <summary>STOPNET <span>· Study page: Open</span></summary>
+        <p><a href="https://gicancer.org.au/clinical-trial/stopnet/" rel="noreferrer">Original study group page →</a> · not confirmation of a local opening.</p>
+        <div class="teletrial-cluster" data-satellite-states="QLD"><div><strong>Primary hospital</strong><p>Royal Brisbane and Women’s Hospital (QLD)</p></div><div><strong>Documented satellite hospitals</strong><ul><li>Toowoomba Hospital (QLD)</li></ul></div></div>
+        <div class="teletrial-cluster" data-satellite-states="SA"><div><strong>Primary hospital</strong><p>Queen Elizabeth Hospital (SA)</p></div><div><strong>Documented satellite hospitals</strong><ul><li>Whyalla Hospital and Health Service (SA)</li><li>Port Pirie Regional Health Service (SA)</li><li>Mount Gambier and Districts Health Service (SA)</li></ul></div></div>
+        <div class="teletrial-cluster" data-satellite-states="NSW"><div><strong>Primary hospital</strong><p>Wollongong Hospital, Illawarra Shoalhaven Local Health District (NSW)</p></div><div><strong>Documented satellite hospitals</strong><ul><li>Shoalhaven Cancer Care Centre (NSW)</li></ul></div></div>
+        <div class="teletrial-cluster" data-satellite-states="VIC"><div><strong>Primary hospital</strong><p>Peter MacCallum Cancer Centre (VIC)</p></div><div><strong>Documented satellite hospitals</strong><ul><li>South West HealthCare, Warrnambool (VIC)</li></ul></div></div>
+      </details>
+      <details class="teletrial-study" id="teletrial-ascend" data-satellite-states="NT" >
+        <summary>ASCEND <span>· Study page: Closed</span></summary>
+        <p><a href="https://gicancer.org.au/clinical-trial/ascend/" rel="noreferrer">Original study group page →</a> · not confirmation of a local opening.</p>
+        <div class="teletrial-cluster" data-satellite-states="NT"><div><strong>Primary hospital</strong><p>The Queen Elizabeth Hospital (SA)</p></div><div><strong>Documented satellite hospitals</strong><ul><li>Royal Darwin Hospital (NT)</li></ul></div></div>
+      </details>
+      <details class="teletrial-study" id="teletrial-ascolt" data-satellite-states="NSW" >
+        <summary>ASCOLT <span>· Study page: Closed</span></summary>
+        <p><a href="https://gicancer.org.au/clinical-trial/ascolt/" rel="noreferrer">Original study group page →</a> · not confirmation of a local opening.</p>
+        <div class="teletrial-cluster" data-satellite-states="NSW"><div><strong>Primary hospital</strong><p>Orange Hospital (NSW)</p></div><div><strong>Documented satellite hospitals</strong><ul><li>Dubbo Hospital (NSW)</li></ul></div></div>
+      </details>
+      <details class="teletrial-study" id="teletrial-monarcc" data-satellite-states="QLD" >
+        <summary>MONARCC <span>· Study page: Closed</span></summary>
+        <p><a href="https://gicancer.org.au/clinical-trial/monarcc/" rel="noreferrer">Original study group page →</a> · not confirmation of a local opening.</p>
+        <div class="teletrial-cluster" data-satellite-states="QLD"><div><strong>Primary hospital</strong><p>Royal Brisbane and Women’s Hospital (QLD)</p></div><div><strong>Documented satellite hospitals</strong><ul><li>Townsville Hospital (QLD)</li><li>Hervey Bay Hospital (QLD)</li><li>Bundaberg Hospital (QLD)</li></ul></div></div>
+      </details>
+      <details class="teletrial-study" id="teletrial-reno" data-satellite-states="SA" >
+        <summary>RENO <span>· Study page: Conflicting labels on study page</span></summary>
+        <p><a href="https://gicancer.org.au/clinical-trial/reno/" rel="noreferrer">Original study group page →</a> · not confirmation of a local opening.</p>
+        <div class="teletrial-cluster" data-satellite-states="SA"><div><strong>Primary hospital</strong><p>Flinders Medical Centre (SA)</p></div><div><strong>Documented satellite hospitals</strong><ul><li>Mount Gambier Hospital (SA)</li></ul></div></div>
+      </details>
+      <details class="teletrial-study" id="teletrial-resolute" data-satellite-states="NSW VIC" >
+        <summary>RESOLUTE <span>· Study page: In follow-up</span></summary>
+        <p><a href="https://gicancer.org.au/clinical-trial/resolute/" rel="noreferrer">Original study group page →</a> · not confirmation of a local opening.</p>
+        <div class="teletrial-cluster" data-satellite-states="NSW VIC"><div><strong>Primary hospital</strong><p>Peter MacCallum Cancer Centre (VIC)</p></div><div><strong>Documented satellite hospitals</strong><ul><li>Barwon Health (VIC)</li><li>Bendigo Health (VIC)</li><li>Border Medical Oncology Research Unit (NSW)</li><li>Northeast Health Wangaratta (VIC)</li><li>Western Health (VIC)</li></ul></div></div>
+        <div class="teletrial-cluster" data-satellite-states="VIC"><div><strong>Primary hospital</strong><p>St Vincent’s Hospital Melbourne (VIC)</p></div><div><strong>Documented satellite hospitals</strong><ul><li>Peninsula Health (VIC)</li></ul></div></div>
+      </details>
+      <p id="teletrial-empty" hidden>No documented examples for this state in this sample. That does not mean there are no teletrials. Ask the study team about a local hospital.</p>
+      <p><strong>Ask your oncologist:</strong> Can my local hospital participate as a satellite for this study, and which visits would still need travel?</p>
+      <p><a href="https://australianteletrialprogram.gov.au/sponsors/" rel="noreferrer">Australian Teletrial Program: model and supervision</a> · <a href="https://australianteletrialprogram.gov.au/patients/" rel="noreferrer">Patient information</a> · <a href="teletrial-networks.json" download>Download evidence (JSON)</a> · <a href="../australian-clinical-trials-report/#travel">Travel support</a></p>
+    </div>
+    <!-- teletrials:end -->
     <small>Trialwise · General information pending clinical review. <a href="../trial-sites.json">Study site data (JSON)</a></small></main>
-    <script src="../study-briefs.js"></script><script src="directory.js"></script><footer class="site-foot">
+    <script src="../study-briefs.js"></script><script src="directory.js"></script><script src="teletrial-networks.js"></script><footer class="site-foot">
       <div class="site-columns"><div class="foot-brand"><a class="brand" href="../"><img src="../trialwise.svg" width="438" height="100" alt="Trialwise"></a><p>Helping patients and carers explore cancer clinical trials in Australia.</p></div>
       <div><h2>Find a trial</h2><a href="../find-trials/">Guided trial finder</a><a href="../#trial-finder">Search trials</a><a href="../cancer-clinical-trials/">Cancer types</a><a href="../my-trials/#resume">Saved trials</a><a href="../cancer-trial-hospitals/">Hospital directory</a><a href="../australian-clinical-trials-report/#observatory">Compare studies</a></div>
 <div><h2>Research &amp; tools</h2><a href="../cancer-clinical-trials/#research-tracker">Research tracker</a><a href="../australian-clinical-trials-report/#map">Trial map</a><a href="../australian-clinical-trials-report/#postcode">Postcode search</a><a href="../#study-sources">Study sources</a><a href="../australian-clinical-trials-report/#report">Access report</a></div>

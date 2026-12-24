@@ -1,0 +1,204 @@
+{
+  "collection": "GI Cancer Trials published teletrial cluster examples",
+  "reviewedOn": "2026-12-24",
+  "networkSource": "https://gicancer.org.au/health-professionals/teletrial-model/",
+  "modelSource": "https://australianteletrialprogram.gov.au/sponsors/",
+  "coverage": "Six study examples from one Australian research group, including historic and follow-up studies. Source reviewed date is not a site verification date. Source status is for the study overall, not a local opening. No current satellite availability or visit arrangements confirmed. Not a national directory or a subset of the Trialwise finder or dated report.",
+  "studies": [
+    {
+      "name": "ASCEND",
+      "studySource": "https://gicancer.org.au/clinical-trial/ascend/",
+      "sourceStatus": "Closed",
+      "clusters": [
+        {
+          "primary": {
+            "name": "The Queen Elizabeth Hospital",
+            "state": "SA"
+          },
+          "satellites": [
+            {
+              "name": "Royal Darwin Hospital",
+              "state": "NT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ASCOLT",
+      "studySource": "https://gicancer.org.au/clinical-trial/ascolt/",
+      "sourceStatus": "Closed",
+      "clusters": [
+        {
+          "primary": {
+            "name": "Orange Hospital",
+            "state": "NSW"
+          },
+          "satellites": [
+            {
+              "name": "Dubbo Hospital",
+              "state": "NSW"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MONARCC",
+      "studySource": "https://gicancer.org.au/clinical-trial/monarcc/",
+      "sourceStatus": "Closed",
+      "clusters": [
+        {
+          "primary": {
+            "name": "Royal Brisbane and Women’s Hospital",
+            "state": "QLD"
+          },
+          "satellites": [
+            {
+              "name": "Townsville Hospital",
+              "state": "QLD"
+            },
+            {
+              "name": "Hervey Bay Hospital",
+              "state": "QLD"
+            },
+            {
+              "name": "Bundaberg Hospital",
+              "state": "QLD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RENO",
+      "studySource": "https://gicancer.org.au/clinical-trial/reno/",
+      "sourceStatus": "Conflicting labels on study page",
+      "clusters": [
+        {
+          "primary": {
+            "name": "Flinders Medical Centre",
+            "state": "SA"
+          },
+          "satellites": [
+            {
+              "name": "Mount Gambier Hospital",
+              "state": "SA"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RESOLUTE",
+      "studySource": "https://gicancer.org.au/clinical-trial/resolute/",
+      "sourceStatus": "In follow-up",
+      "clusters": [
+        {
+          "primary": {
+            "name": "Peter MacCallum Cancer Centre",
+            "state": "VIC"
+          },
+          "satellites": [
+            {
+              "name": "Barwon Health",
+              "state": "VIC"
+            },
+            {
+              "name": "Bendigo Health",
+              "state": "VIC"
+            },
+            {
+              "name": "Border Medical Oncology Research Unit",
+              "state": "NSW"
+            },
+            {
+              "name": "Northeast Health Wangaratta",
+              "state": "VIC"
+            },
+            {
+              "name": "Western Health",
+              "state": "VIC"
+            }
+          ]
+        },
+        {
+          "primary": {
+            "name": "St Vincent’s Hospital Melbourne",
+            "state": "VIC"
+          },
+          "satellites": [
+            {
+              "name": "Peninsula Health",
+              "state": "VIC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "STOPNET",
+      "studySource": "https://gicancer.org.au/clinical-trial/stopnet/",
+      "sourceStatus": "Open",
+      "clusters": [
+        {
+          "primary": {
+            "name": "Royal Brisbane and Women’s Hospital",
+            "state": "QLD"
+          },
+          "satellites": [
+            {
+              "name": "Toowoomba Hospital",
+              "state": "QLD"
+            }
+          ]
+        },
+        {
+          "primary": {
+            "name": "Queen Elizabeth Hospital",
+            "state": "SA"
+          },
+          "satellites": [
+            {
+              "name": "Whyalla Hospital and Health Service",
+              "state": "SA"
+            },
+            {
+              "name": "Port Pirie Regional Health Service",
+              "state": "SA"
+            },
+            {
+              "name": "Mount Gambier and Districts Health Service",
+              "state": "SA"
+            }
+          ]
+        },
+        {
+          "primary": {
+            "name": "Wollongong Hospital, Illawarra Shoalhaven Local Health District",
+            "state": "NSW"
+          },
+          "satellites": [
+            {
+              "name": "Shoalhaven Cancer Care Centre",
+              "state": "NSW"
+            }
+          ]
+        },
+        {
+          "primary": {
+            "name": "Peter MacCallum Cancer Centre",
+            "state": "VIC"
+          },
+          "satellites": [
+            {
+              "name": "South West HealthCare, Warrnambool",
+              "state": "VIC"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "patientSource": "https://australianteletrialprogram.gov.au/patients/"
+}

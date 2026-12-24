@@ -550,6 +550,11 @@ def build():
         page.write_text(public_entry(s,slug))
     hospitals(data,index)
     if __package__:
+        from .teletrial_networks import build_networks
+    else:
+        from teletrial_networks import build_networks
+    build_networks(ROOT)
+    if __package__:
         from .site_navigation import render
     else:
         from site_navigation import render

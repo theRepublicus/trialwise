@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {launch,openPage,BASE} from './harness.mjs';
+
+test('Documented teletrial networks filter independently by satellite state and preserve source evidence',async()=>{
+  const b=await launch();
+  try {
+    const p=await openPage(b,{entry:'cancer-trial-hospitals/',hash:'#teletrial-network',signedIn:false,viewport:{width:320,height:800}});
+    const panel=p.locator('#teletrial-network');
+    assert.match(await panel.innerText(),/6 documented studies · 18 primary-to-satellite relationships/);
+    assert.match(await panel.innerText(),/Local availability and visit arrangements are unconfirmed/);
+    assert.equal(await panel.locator('.teletrial-study').count(),6);
+    const requests=[];
+    p.on('request',r=>requests.push(r.url()));
+    await p.locator('#teletrial-state').focus();
+    await p.selectOption('#teletrial-state','NT');
+    assert.equal(await panel.locator('.teletrial-study:visible').count(),1);
+    assert.ok(await panel.locator('#teletrial-ascend').isVisible());
+    assert.match(await panel.locator('#teletrial-ascend').innerText(),/Royal Darwin Hospital/);
+    await p.selectOption('#teletrial-state','QLD');
+    assert.equal(await panel.locator('.teletrial-study:visible').count(),2);
+    assert.equal(await panel.locator('.teletrial-cluster:visible').count(),2);
+    assert.match(await panel.locator('#teletrial-stopnet').innerText(),/Toowoomba Hospital/);
+    await p.selectOption('#teletrial-state','WA');
+    assert.ok(await p.locator('#teletrial-empty').isVisible());
+    assert.match(await p.locator('#teletrial-count').innerText(),/0 documented study examples/);
+    await p.selectOption('#teletrial-state','');
+    assert.equal(await panel.locator('.teletrial-study:visible').count(),6);
+    await p.fill('#find','Austin Health');
+    assert.equal(await p.locator('article:visible').count(),2);
+    assert.equal(await panel.locator('.teletrial-study:visible').count(),6);
+    for(const width of [320,390,768,1280]){
+      await p.setViewportSize({width,height:800});
+      assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    }
+    assert.equal(p.url(),BASE+'cancer-trial-hospitals/#teletrial-network');
+    assert.deepEqual(requests,[]);
+    assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[]);
+    assert.deepEqual(p.errors,[]);
+    await p.route('**/teletrial-networks.js', route=>route.abort());
+    await p.reload();
+    assert.equal(await panel.locator('.teletrial-study').count(),6);
+    assert.ok(await p.locator('#teletrial-filter').isHidden());
+    await panel.locator('#teletrial-ascolt summary').press('Enter');
+    assert.match(await panel.locator('#teletrial-ascolt').innerText(),/Dubbo Hospital/);
+  } finally {await b.close()}
+});
+
+for (const entry of ['', 'find-trials/']) {
+  test('Teletrial access is not assumed; shortlist prompts about local, video and primary visits on /'+entry,async()=>{
+    const b=await launch();
+    try {
+      const p=await openPage(b,{entry,hash:'',signedIn:false,viewport:{width:320,height:800}});
+      await p.selectOption(entry?'#cancer':'#pick',{label:'Brain cancer'});
+      await p.selectOption(entry?'#state':'#region','NT');
+      if (!entry) await p.click('#quick-find button');
+      const emptyLink=p.getByRole('link',{name:'Explore teletrial hospital networks →'});
+      assert.ok(await emptyLink.isVisible());
+      assert.equal(new URL(await emptyLink.getAttribute('href'),p.url()).href,BASE+'cancer-trial-hospitals/#teletrial-network');
+      await p.selectOption(entry?'#state':'#region','NSW');
+      if (!entry) await p.click('#quick-find button');
+      const card=p.locator(entry?'#results article':'#browse-list article').first();
+      assert.equal(await card.locator('.teletrial-badge').innerText(),'Teletrial access not verified');
+      await card.locator('.view-study').press('Enter');
+      const visit=card.locator('.teletrial-visit-plan');
+      await visit.locator('summary').press('Enter');
+      assert.match(await visit.innerText(),/Local hospital.*Video.*Primary hospital/s);
+      assert.match(await visit.innerText(),/Can my local hospital participate as a satellite site/);
+      assert.equal(await visit.locator('a').getAttribute('href'), BASE+'cancer-trial-hospitals/#teletrial-network');
+      await card.locator('.tw-pick').press('Enter');
+      await p.locator('.tw-tray button').press('Enter');
+      assert.match(await p.locator('.tw-review').innerText(),/Can my local hospital participate as a satellite/);
+      assert.ok(await p.locator('.tw-review').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      assert.deepEqual(p.errors,[]);
+      assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[]);
+    } finally {await b.close()}
+  });
+}

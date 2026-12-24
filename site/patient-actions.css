@@ -134,3 +134,12 @@ dialog.tw-review .tw-review-top button:not(#close),dialog.tw-review .tw-review-r
 .copy-questions + small textarea{display:block;width:100%;box-sizing:border-box;font-size:16px}
 .study-body > details.study-locations summary{cursor:pointer;padding:12px 0;color:#742944;font-weight:600}
 :is(#browse-list,#results) .study-choices .view-study[aria-expanded="true"]{background:white;color:#742944;border-color:#bd91a2}
+
+/* Neutral access label; separate from recruitment status. */
+#results .meta .teletrial-badge,#browse-list .listing-meta .teletrial-badge {
+  display:inline-block;background:#f0edf0;color:#4e4650;border:1px solid #d8d1d8;
+  border-radius:16px;font-size:12px;font-weight:550;padding:4px 8px;white-space:normal;
+}
+.teletrial-visit-plan {margin:12px 0;padding:0 12px;border:1px solid #d8c7ce;border-radius:10px;background:#fff}
+.teletrial-visit-plan p {margin:8px 0}
+.teletrial-visit-plan a {display:inline-block;margin:8px 0 12px;overflow-wrap:anywhere}

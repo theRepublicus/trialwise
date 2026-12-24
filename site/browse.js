@@ -37,6 +37,7 @@
    registry.rel='noreferrer';registry.target='_blank'
    text(panel,'p','The Australian New Zealand Clinical Trials Registry (ANZCTR) lists more trials. Enter your search there to check its records.')
    text(panel,'blockquote','Try asking “Are there other trials near me, or could I do some visits locally?”')
+   link(panel,'Explore teletrial hospital networks →','./cancer-trial-hospitals/#teletrial-network')
  }
  function matching(term,onlyRecruiting){
    const slug=pick.value.split('/')[1]?.replace('-clinical-trials','')||''
@@ -81,6 +82,7 @@
      const card=text(list,'article','','public-card')
      const meta=text(card,'div','','listing-meta')
      text(meta,'span',r.studyStatus,'listing-status')
+     window.studyBrief?.accessBadge(meta)
      const stamp=text(meta,'time','Reviewed '+dateFormat.format(new Date(r.listingChecked)))
      stamp.dateTime=r.listingChecked
      text(card,'h3',window.studyBrief?.title(r)||r.name)
