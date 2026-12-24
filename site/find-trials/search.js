@@ -331,7 +331,7 @@ function card(study) {
   locationPanel(top, places, title)
   const detail = element(card, 'div', '', 'study-body')
   studyControls(card, study, save, detail)
-  window.studyBrief?.steps(detail, study, false)
+  window.studyBrief?.steps(detail, study, false, true)
   if (places.length > 1) {
     const locations = element(detail, 'details', '', 'study-locations')
     element(locations, 'summary', 'All ' + places.length + ' matching sites')

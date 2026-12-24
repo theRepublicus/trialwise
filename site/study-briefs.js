@@ -334,7 +334,8 @@
  }
  // No verified study-specific satellite arrangement is attached to our current finder records.
  // Do not derive one from a matching hospital name or a study-wide status.
- const networkURL = new URL('cancer-trial-hospitals/#teletrial-network', document.currentScript.src).href
+ // Cancer guides also dynamically import this script, where currentScript is null.
+ const networkURL = document.currentScript ? new URL('cancer-trial-hospitals/#teletrial-network', document.currentScript.src).href : null
  function travelQuestions(panel, closed) {
    const box=add(panel,'details','','teletrial-visit-plan')
    add(box,'summary',closed?'Exploring a similar study closer to home?':'Could I do some visits closer to home?')
@@ -362,7 +363,7 @@
      if(row) bullets(parent,row.slice(0,2),'plain-summary brief-points')
      else add(parent,'p',study.summary,'plain-summary')
    },
-   steps(parent, study, fold=true) {
+   steps(parent, study, fold=true, includeTravel=false) {
      const row=briefs[study.id]
      if(!row) return
      const panel=add(parent,fold?'details':'div','','brief-panel')
@@ -385,7 +386,7 @@
        add(list,'li',first)
        add(list,'li','Give your team the study number '+study.id+' and ask “'+row[4]+'”')
      }
-     travelQuestions(panel,closed)
+     if(includeTravel && networkURL) travelQuestions(panel,closed)
      const reference=add(panel,'details','','study-reference')
      add(reference,'summary',fold?'Study name and details for your doctor':'Details for your doctor')
      add(reference,'strong',study.name)

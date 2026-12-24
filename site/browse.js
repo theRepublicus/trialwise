@@ -99,7 +99,7 @@
        }
        else if(active===open){active=null;if(history.state?.browse)history.back()}
      })
-     window.studyBrief?.steps(detail,r,false)
+     window.studyBrief?.steps(detail,r,false,true)
      if(r.sites.length>1){
        const locations=text(detail,'details','','study-locations')
        text(locations,'summary','All '+r.sites.length+' matching sites')

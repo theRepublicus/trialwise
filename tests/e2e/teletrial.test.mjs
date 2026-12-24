@@ -55,6 +55,7 @@ for (const entry of ['', 'find-trials/']) {
       await p.selectOption(entry?'#state':'#region','NT');
       if (!entry) await p.click('#quick-find button');
       const emptyLink=p.getByRole('link',{name:'Explore teletrial hospital networks →'});
+      await emptyLink.waitFor({state:"visible"});
       assert.ok(await emptyLink.isVisible());
       assert.equal(new URL(await emptyLink.getAttribute('href'),p.url()).href,BASE+'cancer-trial-hospitals/#teletrial-network');
       await p.selectOption(entry?'#state':'#region','NSW');
