@@ -55,3 +55,22 @@ nav.patient-nav{display:none}
  body:has(.patient-nav):has(.tw-tray:not([hidden])) :is(button,input,a,select){scroll-margin-bottom:120px}
  body:has(.patient-nav) :is(input,select){font-size:16px}
 }
+
+/* Floating mobile nav: Pylon standard (YouTube-style translucent pill, icons only). */
+@media (max-width:760px){
+body nav.patient-nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:center;gap:2px;position:fixed;z-index:60;box-sizing:border-box;
+  left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));top:auto;transform:none;width:auto;max-width:420px;margin:0 auto;
+  bottom:calc(10px + env(safe-area-inset-bottom,0px));height:58px;padding:4px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(15,15,15,.72);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:0 8px 28px rgba(0,0,0,.28)}
+body nav.patient-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;height:48px;min-height:44px;min-width:0;margin:0;padding:0;
+  border:0;border-radius:999px;background:transparent;color:#fff;-webkit-tap-highlight-color:transparent}
+body nav.patient-nav a svg{width:25px;height:25px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+body nav.patient-nav a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body nav.patient-nav a[aria-current]{background:rgba(255,255,255,.17);color:#fff}
+body nav.patient-nav a[aria-current] svg{stroke:currentColor;stroke-width:2.4}
+body nav.patient-nav a:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+}
+@media (prefers-reduced-transparency:reduce){body nav.patient-nav{background:#0f0f0f;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (max-width:760px){body nav.patient-nav a{position:relative}body nav.patient-nav a small{position:absolute;right:6px;top:2px}body:has(.patient-nav){padding-bottom:calc(86px + env(safe-area-inset-bottom))}}
+@media (max-width:760px){body nav.patient-nav a:has(small) svg{margin-bottom:11px}body nav.patient-nav a small{top:auto;right:auto;bottom:1px;left:50%;transform:translateX(-50%);padding:0 5px;font-size:9px}}

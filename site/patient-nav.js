@@ -15,7 +15,9 @@
     link.href = new URL(path, root)
     if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page')
     link.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+shape+'"/></svg>'
-    link.append(label)
+    const text = document.createElement('span')
+    text.textContent = label
+    link.append(text)
     if (label === 'Concierge') {
       const badge = document.createElement('small')
       badge.textContent = 'Soon'
