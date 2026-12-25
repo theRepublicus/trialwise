@@ -87,6 +87,8 @@ test('Copied snippets keep the guide accessible on a separate host, including wh
    assert.ok(await p.isVisible('a'))
    await p.press('a','Enter')
    await p.waitForURL(BASE+guide)
+   // The URL can update before the destination DOM is ready. Wait for the actual guide.
+   await p.locator('#studies').waitFor({state:'visible'})
    assert.ok(await p.isVisible('#studies'))
   }
   assert.deepEqual(p.errors,[])
