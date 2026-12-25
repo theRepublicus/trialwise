@@ -23,14 +23,15 @@ function hospitalGuide(parent){
 // Dated comparison from breast-cancer-clinical-trials/hospital-list-comparison.csv.
 // Keep this separate from the current shortlist and its filters.
 const comparisons={
- NCT05866458:'Breast Cancer Trials listed 16 Australian sites (NSW 6, QLD 2, VIC 6, WA 2). Trialwise showed 5.',
- NCT07413939:'ANZCTR listed 7 Australian sites (NSW 2, VIC 4, WA 1). Trialwise showed 1 in Victoria.'
+ NCT05866458:{text:'Breast Cancer Trials listed 16 Australian sites (NSW 6, QLD 2, VIC 6, WA 2). Trialwise showed 5.',anchor:'hospitals-rosalie',name:'ROSALIE'},
+ NCT07413939:{text:'ANZCTR listed 7 Australian sites (NSW 2, VIC 4, WA 1). Trialwise showed 1 in Victoria.',anchor:'hospitals-brenna',name:'BREnnA'}
 }
 function otherHospitals(entry,id,compact=false){
  if(!compact)node(entry,'b','Hospital missing from this list?')
- node(entry,'p','On 21 Dec 2026, '+comparisons[id])
+ const comparison=comparisons[id]
+ node(entry,'p','On 21 Dec 2026, '+comparison.text)
  if(!compact)node(entry,'p','Check the study record above for your state. Give the trials team the study ID and ask “Which hospital closest to me is taking people in my group? Do I need a referral?”')
- link(entry,'Compare hospital lists by state','https://trialwise.com.au/breast-cancer-clinical-trials/#more-hospitals')
+ link(entry,comparison.name+' hospital list','https://trialwise.com.au/breast-cancer-clinical-trials/#'+comparison.anchor)
 }
 function clear(){
  el('state').value=el('focus').value=''

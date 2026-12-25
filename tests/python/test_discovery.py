@@ -92,6 +92,22 @@ class Discovery(unittest.TestCase):
                 self.assertIn(r['source_url'], links)
                 self.assertEqual(int(r['finder_entries']), sum(s['state']==r['state'] for s in sites))
 
+    def test_study_specific_hospital_comparison_links(self):
+        from scripts.build_priority import breast_hospitals
+        html = (SITE/'breast-cancer-clinical-trials/index.html').read_text()
+        panel = html[html.index('<div class="hub" id="more-hospitals"'):html.index('<div class="hub" id="biomarkers"')]
+        self.assertEqual(panel, breast_hospitals())
+        script = (SITE/'partners/finder.js').read_text()
+        for name, study in [('rosalie','NCT05866458'),('brenna','NCT07413939')]:
+            anchor = 'hospitals-'+name
+            self.assertEqual(html.count(f'id="{anchor}"'), 1)
+            self.assertIn(f'href="#{anchor}"', panel)
+            section = panel.split(f'id="{anchor}"',1)[1].split('</section>',1)[0]
+            self.assertIn(study, section)
+            self.assertIn('Current hospital openings unconfirmed', section)
+            self.assertIn(f"anchor:'{anchor}'", script)
+        self.assertIn('id="more-hospitals"', panel)
+
     def test_public_graph(self):
         entries = json.loads((SITE/"public-guides.json").read_text())["pages"]
         urls = {row["url"] for row in entries}

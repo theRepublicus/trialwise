@@ -239,7 +239,7 @@ test('Appointment sheets give a guide route with or without saved studies',async
 test('Single study print explains the dated hospital lists without disclosing other saves or filters',async()=>{
  const csv=await readFile(SITE_DIR+'/breast-cancer-clinical-trials/hospital-list-comparison.csv','utf8')
  const rows=csv.trim().split(/\r?\n/).slice(1).map(line=>line.split(','))
- const comparison='https://trialwise.com.au/breast-cancer-clinical-trials/#more-hospitals'
+ const comparison='https://trialwise.com.au/breast-cancer-clinical-trials/#hospitals-'
  const browser=await launch()
  try{
   const p=await openPage(browser,{entry:'partners/sobrave/',hash:'',signedIn:false,viewport:{width:320,height:740}})
@@ -262,9 +262,10 @@ test('Single study print explains the dated hospital lists without disclosing ot
    const total=i=>data.reduce((sum,r)=>sum+Number(r[i]),0)
    assert.ok(text.includes('On 21 Dec 2026, '+source+' listed '+total(4)+' Australian sites ('+counts+'). Trialwise showed '+total(3)))
    assert.equal(await paper.locator('a').first().getAttribute('href'),data[0][6])
-   const link=paper.locator('a[href$="#more-hospitals"]')
-   assert.equal(await link.getAttribute('href'),comparison)
-   assert.ok((await link.evaluate(a=>getComputedStyle(a,'::after').content)).includes(comparison))
+   const anchor=focus==='early'?'rosalie':'brenna'
+   const link=paper.locator('a[href$="#hospitals-'+anchor+'"]')
+   assert.equal(await link.getAttribute('href'),comparison+anchor)
+   assert.ok((await link.evaluate(a=>getComputedStyle(a,'::after').content)).includes(comparison+anchor))
    assert.match(text,/study ID.*closest to me.*referral/)
    assert.doesNotMatch(text,/\bACT\b/)
    assert.deepEqual(text.match(/NCT\d+/g),[id])
@@ -312,9 +313,10 @@ test('Two saved studies each keep a dated state comparison on one printable page
      assert.ok((await item.innerText()).includes('On 21 Dec 2026, '+source+' listed '+total(4)+' Australian sites ('+counts+'). Trialwise showed '+total(3)))
      assert.equal(await item.locator('a').first().getAttribute('href'),data[0][6])
      assert.equal(await item.locator('a').last().getAttribute('href'),guide+id.toLowerCase())
-     const compare=item.locator('a[href$="#more-hospitals"]')
-     assert.equal(await compare.getAttribute('href'),guide+'more-hospitals')
-     assert.match(await compare.evaluate(a=>getComputedStyle(a,'::after').content),/#more-hospitals/)
+     const anchor=id==='NCT05866458'?'hospitals-rosalie':'hospitals-brenna'
+     const compare=item.locator('a[href$="#'+anchor+'"]')
+     assert.equal(await compare.getAttribute('href'),guide+anchor)
+     assert.ok((await compare.evaluate(a=>getComputedStyle(a,'::after').content)).includes(guide+anchor))
      assert.match(await item.innerText(),/Hospital openings and eligibility unconfirmed/)
     }
     assert.match(await paper.innerText(),/For each study ID.*referral/)
@@ -341,5 +343,64 @@ test('Two saved studies each keep a dated state comparison on one printable page
    assert.deepEqual(p.errors,[])
    await p.context().close()
   }
+ }finally{await browser.close()}
+})
+
+
+test('Printed hospital links take a scripts-off visitor to the correct dated source comparison',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'partners/sobrave/',hash:'',signedIn:false,viewport:{width:320,height:780}})
+  await p.waitForSelector('#list article')
+  await p.evaluate(()=>window.print=()=>dispatchEvent(new Event('beforeprint')))
+  for(const card of await p.locator('#list article').all())await card.locator('.actions button+button').press('Enter')
+  await p.press('#saved','Enter')
+  await p.press('#print-saved','Enter')
+  await p.emulateMedia({media:'print'})
+  const urls=await p.locator('#paper article a[href*="#hospitals-"]').evaluateAll(links=>links.map(a=>a.href))
+  assert.equal(urls.length,2)
+  const guide=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:780},reducedMotion:'reduce'})
+  const root='https://trialwise.com.au/'
+  await guide.route('**/*',route=>{
+   const url=new URL(route.request().url())
+   if(url.origin!==new URL(root).origin)return route.abort()
+   const file=url.pathname.slice(1)+(url.pathname.endsWith('/')?'index.html':'')
+   if(!file.endsWith('index.html')&&!file.endsWith('.css'))return route.abort()
+   return route.fulfill({path:SITE_DIR+'/'+file,contentType:file.endsWith('.css')?'text/css':'text/html'})
+  })
+  for(const [index,id,name,source,marker] of [
+   [0,'NCT05866458','ROSALIE','https://www.breastcancertrials.org.au/trials/rosalie/','Participate in the ROSALIE clinical trial'],
+   [1,'NCT07413939','BREnnA','https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?id=25020&isClinicalTrial=True','Recruitment hospital']
+  ]){
+   const url=urls.find(u=>u.endsWith('#hospitals-'+name.toLowerCase()))
+   assert.ok(url)
+   await guide.goto(url)
+   const section=guide.locator('section:target')
+   assert.ok(await section.isVisible())
+   assert.match(await section.getByRole('heading').innerText(),new RegExp(name))
+   assert.ok((await section.innerText()).includes(id))
+   assert.ok((await section.innerText()).includes(marker))
+   assert.match(await section.innerText(),/21 December 2026.*Current hospital openings unconfirmed/s)
+   assert.match(await section.innerText(),/Source listings by state: NSW/)
+   assert.equal(await section.locator('a').getAttribute('href'),source)
+   assert.equal(await section.locator('a').count(),1)
+   assert.ok(await section.evaluate(s=>s.scrollWidth<=s.clientWidth+1))
+   assert.doesNotMatch(await section.innerText(),new RegExp(index===0?'NCT07413939':'NCT05866458'))
+   for(const width of [390,768,1280]){
+    await guide.setViewportSize({width,height:780})
+    assert.ok(await section.evaluate(s=>s.scrollWidth<=s.clientWidth+1))
+   }
+   await guide.setViewportSize({width:320,height:780})
+  }
+  // The established unspecific route still offers both paths.
+  await guide.goto(root+'breast-cancer-clinical-trials/#more-hospitals')
+  for(const name of ['rosalie','brenna']){
+   await guide.locator('#more-hospitals a[href="#hospitals-'+name+'"]').press('Enter')
+   assert.equal(new URL(guide.url()).hash,'#hospitals-'+name)
+   assert.equal(await guide.locator('section:target').count(),1)
+  }
+  await guide.close()
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
  }finally{await browser.close()}
 })

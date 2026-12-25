@@ -87,3 +87,8 @@
   .focus #research .paper-context a::after { content:" (" attr(href) ")"; font-size:9pt }
   .focus #research .refline a::after { content:" " attr(href); font-size:9pt }
 }
+
+/* Study-specific destinations from printed appointment sheets. */
+#more-hospitals .hospital-list-route{scroll-margin-top:16px;padding:12px 0;border-top:1px solid var(--line)}
+#more-hospitals .hospital-list-route:target{background:var(--wash);border-radius:12px;padding-inline:12px}
+#more-hospitals .hospital-list-route .scope{margin-top:0;margin-bottom:8px}

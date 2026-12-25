@@ -30,18 +30,27 @@ def breast_hospitals():
         items = [r for r in rows if r['study_id'] == study]
         total = sum(int(r['source_entries']) for r in items)
         shown = sum(int(r['finder_entries']) for r in items)
-        return f'<a class="refs" href="{h(items[0]["source_url"])}" rel="noreferrer">{label}</a> listed {total} sites. Trialwise showed {shown}.'
+        by_state = ' · '.join(f'{h(r["state"])} {int(r["source_entries"])}' for r in items)
+        return f'<a class="refs" href="{h(items[0]["source_url"])}" rel="noreferrer">{label}</a> listed {total} sites. Trialwise showed {shown}. <span>Source listings by state: {by_state}.</span>'
 
     return f"""<div class="hub" id="more-hospitals" tabindex="-1">
         <h2>Can’t find a hospital near you?</h2>
         <p>Trialwise shows selected hospitals. A search can come up empty even when a study lists a hospital in your state.</p>
-        <h3>Radiation after breast surgery</h3>
+        <p><a class="refs" href="#hospitals-rosalie">ROSALIE hospital list</a> · <a class="refs" href="#hospitals-brenna">BREnnA hospital list</a></p>
+        <section id="hospitals-rosalie" class="hospital-list-route" tabindex="-1" aria-labelledby="hospitals-rosalie-heading">
+        <h3 id="hospitals-rosalie-heading">ROSALIE · Radiation after breast surgery</h3>
+        <p class="scope">NCT05866458 · Comparison on 21 December 2026 · Current hospital openings unconfirmed.</p>
         <p>{comparison('NCT05866458', 'Breast Cancer Trials')} Find “Participate in the ROSALIE clinical trial” and look under your state. The hospital names are links.</p>
-        <h3>Medicines for advanced breast cancer</h3>
+        </section>
+        <section id="hospitals-brenna" class="hospital-list-route" tabindex="-1" aria-labelledby="hospitals-brenna-heading">
+        <h3 id="hospitals-brenna-heading">BREnnA · Medicines for advanced breast cancer</h3>
+        <p class="scope">NCT07413939 · Comparison on 21 December 2026 · Current hospital openings unconfirmed.</p>
         <p>{comparison('NCT07413939', 'The Australian New Zealand Clinical Trials Registry')} Open the BREnnA record and search for “Recruitment hospital”. For example, the registry listed two NSW hospitals even though the finder showed only a Victorian site.</p>
+        </section>
         <h3>Before you travel</h3>
         <p>Give the hospital’s trials team the study ID from the card above. Ask “Is this hospital taking people in my study group? Who can confirm the next step and whether I need a referral?”</p>
         <small class="scope">Compared 21 December 2026. We counted each Australian site entry once per study in each list. These counts do not confirm open places. <a href="hospital-list-comparison.csv" download>Download counts by state and sources (CSV)</a></small></div>"""
+
 
 def marker(m, slug):
     example = ''
