@@ -118,7 +118,22 @@ ENZA_P_PRIMARY = "https://pubmed.ncbi.nlm.nih.gov/38621400/"
 ENZA_P_PRIMARY_PDF = "https://anzup.org.au/wp-content/uploads/2024/04/ENZAp-Lancet-Onc.pdf"
 ENZA_P_FOLLOWUP_PDF = "https://anzup.org.au/wp-content/uploads/2025/03/Emmett-ENZA-p-Lancet-Oncol-2025.pdf"
 
+PREOPANC_2 = "https://pubmed.ncbi.nlm.nih.gov/40945523/"
+PREOPANC_2_PAPER = "https://doi.org/10.1016/S1470-2045(25)00363-8"
+
 def paper_context(url):
+    if url == PREOPANC_2:
+        return f"""<details class="paper-context">
+<summary>Did everyone in PREOPANC-2 have their tumour removed?</summary>
+<p id="preopanc-2-surgery">No. PREOPANC-2 enrolled people with pancreatic ductal adenocarcinoma at 19 Dutch centres. At enrolment, surgery was considered possible or borderline possible. Of 375 people assigned by chance, six were excluded from the main analysis. The survival figures above cover the remaining 369, not just those who had surgery.</p>
+<ul>
+<li><strong>Plan for FOLFIRINOX before surgery:</strong> 185 in the analysis; 156 had an operation and 142 had their tumour removed.</li>
+<li><strong>Plan for gemcitabine with radiotherapy before surgery and gemcitabine afterwards:</strong> 184 in the analysis; 166 had an operation and 138 had their tumour removed.</li>
+</ul>
+<p>The median follow-up was 42.3 months. The report did not establish that the two approaches have identical outcomes. These group counts do not predict whether one person will be able to have surgery. The study did not address cancer that had spread to distant organs at enrolment.</p>
+<p><strong>Ask your care team</strong><br>“Is surgery part of the plan for the study I am considering? Who will reassess that plan after treatment, and what happens if surgery is not possible?”</p>
+<p><a href="{PREOPANC_2_PAPER}" rel="external noreferrer">Janssen and colleagues, PREOPANC-2: Figure 1 and results</a> · Published online 10 September 2025; analysis cut-off 14 December 2023. This is a published research result, not a listing of Australian trial places.</p>
+</details>"""
     if url == ENZA_P_FOLLOWUP:
         return f"""<details class="paper-context">
 <summary>What do the two ENZA-p reports measure?</summary>
@@ -285,6 +300,8 @@ def paper_schema(url, paper):
         article['citation'] = ABC_PRIMARY
     if paper['url'] == AGILE_FOLLOWUP:
         article.update(sameAs=AGILE_FULL_TEXT, citation=AGILE_PRIMARY)
+    if paper['url'] == PREOPANC_2:
+        article['sameAs'] = PREOPANC_2_PAPER
     if paper['url'] == ENZA_P_FOLLOWUP:
         article.update(sameAs=ENZA_P_FOLLOWUP_PDF, citation=ENZA_P_PRIMARY)
     return article

@@ -562,3 +562,50 @@ test("ENZA-p reports distinguish survival, PSA progression, and safety denominat
     assert.deepEqual(p.errors, []);
   } finally { await browser.close(); }
 });
+
+test("PREOPANC-2 distinguishes surgery and tumour removal, including direct and printed notes", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry:"cancer-clinical-trials/", hash:"#research-tracker",
+      signedIn:false, viewport:{width:320,height:780}});
+    await p.selectOption("#paper-filter", "Pancreatic cancer");
+    const item = p.locator("#paper-years li:visible").filter({hasText:"PMID 40945523"});
+    const doi = "https://doi.org/10.1016/S1470-2045(25)00363-8";
+    assert.equal(await item.locator('a[href^="https://doi.org/"]').getAttribute("href"), doi);
+    await item.locator('a[href$="#preopanc-2-surgery"]').press("Enter");
+    const target = BASE + "pancreatic-cancer-clinical-trials/#preopanc-2-surgery";
+    await p.waitForURL(target);
+    const note = p.locator(".paper-context:has(#preopanc-2-surgery)");
+    await note.locator("li").first().waitFor({state:"visible"});
+    const rows = await note.locator("li").allTextContents();
+    assert.equal(rows.length, 2);
+    assert.match(rows[0], /185 in the analysis; 156 had an operation and 142 had their tumour removed/);
+    assert.match(rows[1], /184 in the analysis; 166 had an operation and 138 had their tumour removed/);
+    const content = await note.innerText();
+    assert.match(content, /375 people assigned by chance.*remaining 369, not just those who had surgery/s);
+    assert.match(content, /42\.3 months.*did not establish.*identical outcomes.*do not predict.*14 December 2023.*not a listing of Australian trial places/s);
+    assert.equal(await note.locator("a").getAttribute("href"), doi);
+    for (const width of [320,390,768,1280]) {
+      await p.setViewportSize({width,height:780});
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    }
+    await p.emulateMedia({media:"print"});
+    assert.equal(await p.locator("#research .paper:visible").count(), 1);
+    assert.ok(await note.isVisible());
+    assert.ok(await note.locator("a").isVisible());
+    await p.emulateMedia({media:"screen"});
+    await note.locator("summary").press("Space");
+    assert.ok(await note.locator("#preopanc-2-surgery").isHidden());
+    await note.locator("summary").press("Enter");
+    await note.locator("#preopanc-2-surgery").waitFor({state:"visible"});
+    assert.deepEqual(p.reg.external, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+    // Native fragment navigation also opens the evidence without scripts.
+    await p.route("**/*.js", route => route.abort());
+    await p.goto(target);
+    await p.reload();
+    await p.locator(".paper-context[open] #preopanc-2-surgery").waitFor({state:"visible"});
+    assert.ok(await note.locator("a").isVisible());
+  } finally { await browser.close(); }
+});

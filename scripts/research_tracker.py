@@ -106,6 +106,9 @@ def item(row):
     if row["doi"] == "10.1038/s41591-025-03961-8":
         evidence += ('<br><a href="../prostate-cancer-clinical-trials/#amplitude-groups">'
                      'Why did AMPLITUDE report BRCA results separately?</a>')
+    if row["pmid"] == "40945523":
+        evidence += ('<br><a href="../pancreatic-cancer-clinical-trials/#preopanc-2-surgery">'
+                     'Did everyone in PREOPANC-2 have their tumour removed?</a>')
     if row["pmid"] == "39956124":
         evidence += ('<br><a href="../prostate-cancer-clinical-trials/#enza-p-reports">'
                      'ENZA-p · What do the two reports measure?</a>')

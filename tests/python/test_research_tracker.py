@@ -127,3 +127,26 @@ class ResearchTracker(unittest.TestCase):
         self.assertEqual(html.count('id="enza-p-reports"'), 1)
         self.assertIn('NCT04419402', paper(article))
         self.assertNotIn(primary, (SITE / HUB / 'research.csv').read_text())
+
+    def test_preopanc_2_distinguishes_surgery_from_tumour_removal(self):
+        from scripts.build_priority import paper, paper_schema, PREOPANC_2, PREOPANC_2_PAPER
+        from test_discovery import Document
+        guide = 'pancreatic-cancer-clinical-trials/'
+        html = (SITE / guide / 'index.html').read_text()
+        hub = (SITE / HUB / 'index.html').read_text()
+        papers = json.loads((SITE / 'cancer-research.json').read_text())['pages']['pancreatic-cancer']['papers']
+        article = next(r for r in papers if r['url'] == PREOPANC_2)
+        rendered = paper(article)
+        self.assertIn(rendered, html)
+        schema = paper_schema(BASE + guide, article)
+        self.assertIn(schema, Document(html).schemas[0]['mentions'])
+        self.assertEqual(schema['sameAs'], PREOPANC_2_PAPER)
+        self.assertIn(PREOPANC_2_PAPER, Document(rendered).links)
+        self.assertIn(PREOPANC_2, Document(rendered).links)
+        self.assertIn('../' + guide + '#preopanc-2-surgery', Document(hub).links)
+        self.assertEqual(html.count('id="preopanc-2-surgery"'), 1)
+        self.assertIn('remaining 369, not just those who had surgery', rendered)
+        self.assertIn('185 in the analysis; 156 had an operation and 142 had their tumour removed', rendered)
+        self.assertIn('184 in the analysis; 166 had an operation and 138 had their tumour removed', rendered)
+        self.assertIn('did not establish that the two approaches have identical outcomes', rendered)
+        self.assertIn('not a listing of Australian trial places', rendered)
