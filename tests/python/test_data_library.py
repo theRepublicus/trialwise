@@ -224,6 +224,35 @@ class DataLibrary(unittest.TestCase):
             self.assertEqual(len(rows), f['count'])
             self.assertLessEqual(f['fields'].keys(), fields)
 
+    def test_teletrial_catalogue_keeps_historical_cases_out_of_location_totals(self):
+        evidence = json.loads((SITE / 'cancer-trial-hospitals/teletrial-networks.json').read_text())
+        file = self.files['teletrial-networks.json']
+        extra = file['supplementaryEvidence']
+        self.assertEqual(file['group'], 'Supplementary teletrial evidence')
+        self.assertEqual((file['collection'], file['count']), ('studies', len(evidence['studies'])))
+        self.assertEqual((file['dateField'], file['firstDate'], file['lastDate']),
+                         ('reviewedOn', evidence['reviewedOn'], evidence['reviewedOn']))
+        self.assertNotIn('studyKey', file)
+        self.assertEqual(extra['primarySatelliteRelationships'],
+                         sum(len(c['satellites']) for s in evidence['studies'] for c in s['clusters']))
+        self.assertEqual(extra['count'], len(evidence['finderEvidence']))
+        self.assertEqual(extra['collection'], 'finderEvidence')
+        self.assertEqual(extra['scope'], evidence['coverage'])
+        index = json.loads((SITE / 'study-index.json').read_text())['studies']
+        self.assertEqual(self.manifest['finderCounts']['totals']['studies'], len(index))
+        case, = evidence['finderEvidence']
+        self.assertLessEqual(extra['fields'].keys(), case.keys())
+        self.assertEqual(extra['cases'], [{k: case[k] for k in extra['cases'][0]}])
+        self.assertIn(case['studyId'], {s['id'] for s in index})
+        self.assertIn('not a new finder location', extra['fields']['satellite'])
+        page = (self.folder / 'index.html').read_text()
+        self.assertIn(file['citationURL'], (SITE / 'llms.txt').read_text())
+        for url in (extra['networkURL'], evidence['networkSource'], case['citationURL'], case['sourceURL']):
+            self.assertIn(url, Document(page).links)
+        self.assertIn('18 published primary-to-satellite relationships; plus 1 separate historical finder case', page)
+        self.assertIn('30 Jul 2025; source read 25 Dec 2026', page)
+        self.assertIn('Source reviewed date is not a site verification date', page)
+
     def test_location_counts_use_distinct_ids_per_sample(self):
         index = json.loads((SITE / 'study-index.json').read_text())
         snapshot = json.loads((self.folder / 'snapshot.json').read_text())

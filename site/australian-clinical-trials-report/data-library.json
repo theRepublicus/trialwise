@@ -347,6 +347,62 @@
         "sources": "References listed for the page.",
         "updated": "Optional page date. Missing dates are unknown."
       }
+    },
+    {
+      "group": "Supplementary teletrial evidence",
+      "title": "Published teletrial examples",
+      "url": "https://trialwise.com.au/cancer-trial-hospitals/teletrial-networks.json",
+      "filename": "teletrial-networks.json",
+      "citationURL": "https://trialwise.com.au/australian-clinical-trials-report/#data-library-teletrial-networks-json",
+      "sha256": "1c06d5ba26998ce1575a3772648a8694dce3af9decceb9458592116fc1716a17",
+      "collection": "studies",
+      "count": 6,
+      "unit": "GI Cancer Trials study examples",
+      "dateField": "reviewedOn",
+      "dateMeaning": "Network source read",
+      "firstDate": "2026-12-24",
+      "lastDate": "2026-12-24",
+      "undatedRows": 0,
+      "fields": {
+        "name": "Study name in the network source; not a registry identifier. Do not join by name.",
+        "studySource": "Original GI Cancer Trials study page.",
+        "sourceStatus": "Study-wide source label when reviewed, including conflicting labels. Not a local opening.",
+        "clusters": "Published primary and satellite site groups. Count each satellite within its primary group; these are relationships, not distinct hospitals."
+      },
+      "supplementaryEvidence": {
+        "scope": "Six study examples from one Australian research group, including historic and follow-up studies. Source reviewed date is not a site verification date. Source status is for the study overall, not a local opening. No current satellite availability or visit arrangements confirmed. Not a national directory or a subset of the Trialwise finder or dated report.",
+        "primarySatelliteRelationships": 18,
+        "collection": "finderEvidence",
+        "count": 1,
+        "unit": "separate historical finder case records",
+        "fields": {
+          "studyId": "Exact registry ID; join only to id in study-index.json. Not an additional finder or report study.",
+          "sourcePublishedOn": "Publication date of the historical account.",
+          "sourceReviewedOn": "Date that account was read. Neither date confirms an opening.",
+          "sourcePublisher": "Publisher of the historical account.",
+          "sourceURL": "Historical source; separate from the original registry studySource.",
+          "coordinatorSource": "Study coordinator source.",
+          "primary": "Primary site in the historical account.",
+          "satellite": "Satellite site in the historical account; not a new finder location.",
+          "reportedArrangement": "What the source reported; not a confirmed plan for your visits.",
+          "limitations": "Current arrangements and availability are unconfirmed.",
+          "citationURL": "Trialwise explanation with original evidence links."
+        },
+        "cases": [
+          {
+            "studyId": "ACTRN12621001444875",
+            "studyName": "SOCRATES HCC",
+            "sourcePublishedOn": "2025-07-30",
+            "sourceReviewedOn": "2026-12-25",
+            "sourceURL": "https://clinicaltrialsalliance.org.au/resource/teletrial-insights-socrates-trial/",
+            "studySource": "https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=381818",
+            "citationURL": "https://trialwise.com.au/liver-cancer-clinical-trials/#socrates-teletrial"
+          }
+        ],
+        "networkURL": "https://trialwise.com.au/cancer-trial-hospitals/#teletrial-network",
+        "networkSource": "https://gicancer.org.au/health-professionals/teletrial-model/",
+        "modelSource": "https://australianteletrialprogram.gov.au/sponsors/"
+      }
     }
   ],
   "finderCounts": {

@@ -52,6 +52,31 @@ test('Library works by keyboard, with no scripts, and links separate finder and 
  }finally{await browser.close()}
 })
 
+test('Supplementary teletrial evidence is separately downloadable with dated case provenance',async()=>{
+ const browser=await launch()
+ try{
+  const p=await openPage(browser,{entry:'australian-clinical-trials-report/',hash:'#data-library',signedIn:false,viewport:{width:320,height:740}})
+  await p.context().route('**/*.js',r=>r.abort())
+  await p.reload()
+  await p.press('#data-library nav a[href="#data-library-teletrial-networks-json"]','Enter')
+  await p.waitForURL('**/#data-library-teletrial-networks-json')
+  const row=p.locator('#data-library-teletrial-networks-json')
+  assert.match(await row.innerText(),/6 GI Cancer Trials study examples/)
+  assert.match(await row.innerText(),/18 published primary-to-satellite relationships; plus 1 separate historical finder case/)
+  assert.match(await row.innerText(),/not a site verification date/)
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  await row.locator('summary').press('Space')
+  assert.match(await row.locator('dl').innerText(),/30 Jul 2025; source read 25 Dec 2026/)
+  assert.equal(await row.getByRole('link',{name:'SOCRATES HCC case'}).getAttribute('href'),'https://trialwise.com.au/liver-cancer-clinical-trials/#socrates-teletrial')
+  assert.equal(await row.locator('a[download]').getAttribute('href'),'../cancer-trial-hospitals/teletrial-networks.json')
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.reg.external,[])
+ }finally{await browser.close()}
+})
+
 test('Finder counts lead to state listings with or without scripts',async()=>{
  const browser=await launch()
  try{

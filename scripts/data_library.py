@@ -679,8 +679,8 @@ def catalogue(site):
             dates = [snapshot_date]
             if 'study_status_' + snapshot_date.replace('-', '_') not in values[0]:
                 raise ValueError('Location CSV status date differs from the report')
-        elif date_field == 'date':
-            dates = [data['date']]
+        elif date_field in ('date', 'reviewedOn'):
+            dates = [data[date_field]]
         else:
             dates = [r.get(date_field) for r in values]
         present = sorted({date.fromisoformat(d).isoformat() for d in dates if d})
@@ -837,6 +837,38 @@ def catalogue(site):
         'updated', 'Page updates where supplied', {
             'url': 'Canonical page.', 'sources': 'References listed for the page.',
             'updated': 'Optional page date. Missing dates are unknown.'})
+    # Supplementary evidence is not an input to either location-counting sample.
+    teletrial_path = 'cancer-trial-hospitals/teletrial-networks.json'
+    networks = json.loads((site / teletrial_path).read_text(encoding='utf-8'))
+    add('Supplementary teletrial evidence', teletrial_path, 'Published teletrial examples',
+        'GI Cancer Trials study examples', 'studies', 'reviewedOn', 'Network source read', {
+            'name': 'Study name in the network source; not a registry identifier. Do not join by name.',
+            'studySource': 'Original GI Cancer Trials study page.',
+            'sourceStatus': 'Study-wide source label when reviewed, including conflicting labels. Not a local opening.',
+            'clusters': 'Published primary and satellite site groups. Count each satellite within its primary group; these are relationships, not distinct hospitals.'})
+    supplement = networks['finderEvidence']
+    files[-1]['supplementaryEvidence'] = dict(
+        scope=networks['coverage'],
+        primarySatelliteRelationships=sum(len(cluster['satellites']) for study in networks['studies'] for cluster in study['clusters']),
+        collection='finderEvidence',
+        count=len(supplement),
+        unit='separate historical finder case records',
+        fields={
+            'studyId': 'Exact registry ID; join only to id in study-index.json. Not an additional finder or report study.',
+            'sourcePublishedOn': 'Publication date of the historical account.',
+            'sourceReviewedOn': 'Date that account was read. Neither date confirms an opening.',
+            'sourcePublisher': 'Publisher of the historical account.',
+            'sourceURL': 'Historical source; separate from the original registry studySource.',
+            'coordinatorSource': 'Study coordinator source.',
+            'primary': 'Primary site in the historical account.',
+            'satellite': 'Satellite site in the historical account; not a new finder location.',
+            'reportedArrangement': 'What the source reported; not a confirmed plan for your visits.',
+            'limitations': 'Current arrangements and availability are unconfirmed.',
+            'citationURL': 'Trialwise explanation with original evidence links.'},
+        cases=[{k: case[k] for k in ('studyId', 'studyName', 'sourcePublishedOn', 'sourceReviewedOn',
+                'sourceURL', 'studySource', 'citationURL')} for case in supplement],
+        networkURL=BASE+'cancer-trial-hospitals/#teletrial-network',
+        networkSource=networks['networkSource'], modelSource=networks['modelSource'])
     studies = inputs['study-index.json']
     rows = inputs['cancer-trial-hospitals/locations.csv']
     counts = finder_counts(studies, rows)
@@ -873,11 +905,12 @@ def render(data):
     out = ['<section id="data-library" aria-labelledby="library-title">',
            '<h2 id="library-title">Open Trialwise Data Library</h2>',
            '<p class="lead">Choose the finder for study listings or the dated report to reproduce the map. '
-           'The samples overlap.</p>',
+           'The samples overlap. Published teletrial examples are supplementary evidence, not extra study listings.</p>',
            '<p>'+LIMIT+'</p>',
            '<nav aria-label="Data library shortcuts"><a href="#finder-counts">Finder counts by state</a>'
            '<a href="#compare-states">Compare two states</a>'
            '<a href="#interstate-listings">Find studies listed across states</a>'
+           '<a href="#data-library-teletrial-networks-json">Teletrial evidence</a>'
            '<a href="#check-downloads">Check your downloads offline</a></nav>']
     current = None
     for f in data['files']:
@@ -896,10 +929,28 @@ def render(data):
         href = f['url'].removeprefix(BASE)
         href = href[len(REPORT):] if href.startswith(REPORT) else '../'+href
         definitions = ''.join(f'<dt>{escape(k)}</dt><dd>{escape(v)}</dd>' for k,v in f['fields'].items())
+        extra = ''
+        if 'supplementaryEvidence' in f:
+            evidence = f['supplementaryEvidence']
+            extra = (
+                f"<p>{evidence['primarySatelliteRelationships']} published primary-to-satellite relationships; "
+                f"plus {evidence['count']} separate historical finder case. {escape(evidence['scope'])}</p>"
+                f'<p><a href="{evidence["networkURL"]}">Read the network examples</a> · '
+                f'<a href="{evidence["networkSource"]}">GI Cancer Trials source</a> · '
+                f'<a href="{evidence["modelSource"]}">Australian Teletrial Program</a></p>')
+            definitions += '<dt>finderEvidence</dt><dd>Separate historical accounts linked by exact ID; not counted in studies or either listing sample.</dd>'
+            definitions += ''.join(f'<dt>{escape(k)}</dt><dd>{escape(v)}</dd>' for k, v in evidence['fields'].items())
+            for case in evidence['cases']:
+                published = date.fromisoformat(case['sourcePublishedOn']).strftime('%d %b %Y')
+                reviewed = date.fromisoformat(case['sourceReviewedOn']).strftime('%d %b %Y')
+                definitions += (f'<dt>{escape(case["studyId"])}</dt><dd><a href="{escape(case["citationURL"])}">'
+                                f'{escape(case["studyName"])} case</a> · published {published}; source read {reviewed}. '
+                                f'<a href="{escape(case["sourceURL"])}">Historical account</a> · '
+                                f'<a href="{escape(case["studySource"])}">Registry record</a>.</dd>')
         anchor = f['citationURL'].split('#')[1]
         out.append(f"""<div class="library-item" id="{anchor}"><div><strong>{title}</strong>
 <code class="download-name">{escape(f['filename'])}</code>
-<div>{count}</div><small>{f['dateMeaning']} · {dates}</small></div>
+<div>{count}</div><small>{f['dateMeaning']} · {dates}</small>{extra}</div>
 <a href="{href}" download="{f['filename']}" aria-label="Download {title} ({fmt})">{fmt} ↓</a>
 <details><summary>Key fields and checksum<span> for {title}</span></summary><dl>{definitions}<dt>SHA-256</dt><dd><code>{f['sha256']}</code></dd></dl></details></div>""")
     out.extend([render_finder_counts(data),
