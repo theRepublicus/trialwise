@@ -33,6 +33,22 @@ class TravelSupport(unittest.TestCase):
                 self.assertIn(r['appointment_steps'], help_row)
                 self.assertEqual(r['travel_review'], '2026-12-21')
                 self.assertIn(r['travel_review'], help_row)
+                links[3:3] = [r['support_admission_url'], r['support_travel_url']]
+                pdf = 'https://www.iptaas.health.nsw.gov.au/__data/assets/pdf_file/0015/353130/IPTAAS-Assessment-Guidelines.pdf'
+                self.assertEqual(links[3:5], [pdf+'#page=21', pdf+'#page=15'])
+                support = help_row.split('id="nsw-support-person"')[1].split('</div>')[0]
+                for key in ('support_admission', 'support_travel', 'support_review'):
+                    self.assertIn(r[key], support)
+                self.assertIn('does not subsidise your hospital accommodation', r['support_admission'])
+                self.assertIn('If your visit qualifies', r['support_admission'])
+                self.assertIn('trial funding conditions above still apply', r['support_admission'])
+                self.assertIn('one adult support person', r['support_travel'])
+                self.assertIn('separate rules for air travel', r['support_travel'])
+                self.assertIn('What if they travel separately from me?', r['support_travel'])
+                self.assertEqual(r['support_review'], '2026-12-29')
+                self.assertIn('../'+report+'#nsw-support-person', Document((SITE / 'cancer-clinical-trial-costs/index.html').read_text()).links)
+                self.assertNotIn('up to two return journeys', support)
+                self.assertNotIn('commercial accommodation', support)
             elif r['home'] == 'VIC':
                 links = [r['trial_rule_url'], 'tel:1300737073', r['trial_form_url'], r['help_url']]
                 links[3:3] = [r['interstate_rule_url'], r['interstate_letter_url']]
@@ -116,7 +132,9 @@ class TravelSupport(unittest.TestCase):
             else:
                 self.assertFalse(r['trial_rule_url'] or r['appointment_steps'] or r['accommodation_steps'])
             if r['home'] != 'VIC':
-                self.assertFalse(any(v for k, v in r.items() if k.startswith(('interstate_', 'flight_', 'accommodation_invoice', 'accommodation_review', 'accommodation_rule_', 'accommodation_change', 'support_'))))
+                self.assertFalse(any(v for k, v in r.items() if k.startswith(('interstate_', 'flight_', 'accommodation_invoice', 'accommodation_review', 'accommodation_rule_', 'accommodation_change'))))
+            if r['home'] not in ('NSW', 'VIC'):
+                self.assertFalse(any(v for k, v in r.items() if k.startswith('support_')))
             if r['home'] == 'WA':
                 links.append(r['official_url'])
                 self.assertEqual(r['forms_review'], '2026-12-21')

@@ -107,7 +107,7 @@ test('NSW trial travel citation opens the claim checks and prints only the selec
   assert.match(await p.innerText('#scheme'),/Who sponsors.*ANZCTR/)
   const links=nsw.locator('a')
   await links.first().focus()
-  for(const i of [1,2,3]){
+  for(const i of [1,2,3,4,5]){
    await p.keyboard.press('Tab')
    assert.ok(await links.nth(i).evaluate(a=>a===document.activeElement && a.offsetHeight>=44))
   }
@@ -312,5 +312,65 @@ test('Victorian support-person admission checklist opens from costs and prints w
   assert.deepEqual(requests,[])
   assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
   assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})
+
+test('NSW escort accommodation question is linked, state-specific, source-backed and printable',async()=>{
+ const browser=await launch()
+ try{
+  const costs='cancer-clinical-trial-costs/'
+  const target=BASE+entry+'#nsw-support-person'
+  const p=await openPage(browser,{entry:costs,hash:'',signedIn:false,viewport:{width:320,height:740}})
+  await p.press('a[href$="#nsw-support-person"]','Enter')
+  await p.waitForURL(target)
+  await p.waitForSelector('#chooser')
+  const support=p.locator('#nsw-support-person')
+  await support.waitFor()
+  assert.equal(await p.innerText('#home-state option:checked'),'NSW')
+  assert.match(await support.innerText(),/does not subsidise your hospital accommodation.*If your visit qualifies.*support person.*trial funding conditions above still apply/s)
+  assert.match(await support.innerText(),/one adult support person.*separate rules for air travel.*1800 478 227.*What if they travel separately from me/s)
+  assert.doesNotMatch(await support.innerText(),/up to two return journeys|commercial accommodation/)
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  await p.selectOption('#jurisdiction','VIC')
+  await p.locator('#budget input').first().fill('3')
+  const admission=support.locator('a[href$="#page=21"]'), travel=support.locator('a[href$="#page=15"]')
+  await admission.focus()
+  assert.ok(await admission.evaluate(a=>a===document.activeElement && a.offsetHeight>=44))
+  await p.keyboard.press('Tab')
+  assert.ok(await travel.evaluate(a=>a===document.activeElement && a.offsetHeight>=44))
+  for(const link of [admission,travel]){
+   assert.match(await link.getAttribute('href'),/^https:\/\/www\.iptaas\.health\.nsw\.gov\.au\/.+IPTAAS-Assessment-Guidelines\.pdf#page=/)
+   assert.equal(await link.getAttribute('rel'),'noreferrer')
+  }
+  for(const width of [320,390,768,1280]){
+   await p.setViewportSize({width,height:740})
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  }
+  await p.press('#print-trip','Enter')
+  await p.emulateMedia({media:'print'})
+  assert.equal(await p.locator('#travel-help li:visible').getAttribute('data-home'),'NSW')
+  assert.ok(await admission.isVisible())
+  assert.ok(await travel.isVisible())
+  assert.ok(await p.isHidden('#vic-support-person'))
+  await p.evaluate(()=>dispatchEvent(new Event('afterprint')))
+  await p.emulateMedia({media:'screen'})
+  await p.selectOption('#home-state',{label:'VIC'})
+  assert.ok(await support.isHidden())
+  assert.ok(await p.isVisible('#vic-support-person'))
+  assert.equal(await p.inputValue('#jurisdiction'),'VIC')
+  assert.equal(await p.locator('#budget input').first().inputValue(),'3')
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+  // Navigate from the costs guide in a new document, without any scripts.
+  await p.context().route('**/*.js',r=>r.abort())
+  await p.goto(BASE+costs)
+  await p.press('a[href$="#nsw-support-person"]','Enter')
+  await p.waitForURL(target)
+  if(!await support.isVisible()) await p.press('#travel-help summary','Enter')
+  assert.ok(await admission.isVisible())
+  assert.ok(await travel.isVisible())
+  assert.ok(await p.isHidden('#print-trip'))
  }finally{await browser.close()}
 })
