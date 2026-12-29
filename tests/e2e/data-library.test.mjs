@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
-import {launch,openPage} from './harness.mjs'
+import {launch,openPage,BASE} from './harness.mjs'
 const parseComparisonRow=line=>Array.from(line.matchAll(/"((?:[^"]|"")*)"(?:,|$)/g),m=>m[1].replaceAll('""','"'))
 
 test('Library works by keyboard, with no scripts, and links separate finder and report evidence',async()=>{
@@ -694,6 +694,71 @@ test('NSW finder-only records keep original study routes accessible at four widt
   if(!await panel.isVisible())await p.locator('#map-and-finder summary').press('Enter')
   await p.locator('#map-and-finder a[href="#nsw-finder-only"]').press('Enter')
   assert.equal(await panel.locator('li:visible').count(),3)
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  assert.deepEqual(p.reg.external,[])
+  assert.deepEqual(p.errors,[])
+ }finally{await browser.close()}
+})
+
+test('Queensland finder-only comparison keeps all four dated source routes accessible on mobile and without scripts',async()=>{
+ const browser=await launch()
+ try{
+  const entry='australian-clinical-trials-report/'
+  const p=await openPage(browser,{entry,hash:'#qld-finder-only',signedIn:false,viewport:{width:320,height:800}})
+  await p.waitForSelector('#chooser')
+  const panel=p.locator('#qld-finder-only')
+  const data=await p.evaluate(async()=> (await (await fetch('data-library.json')).json()).sampleOverlap)
+  await panel.waitFor({state:'visible'})
+  const rows=panel.locator('li')
+  assert.equal(await rows.count(),4)
+  assert.equal(data.queenslandFinderOnly.length,4)
+  assert.match(await panel.innerText(),/All 4 have no matching ID anywhere in the map/)
+  assert.match(await panel.innerText(),/not a new check of recruitment or eligibility/)
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  for(const [i,study] of data.queenslandFinderOnly.entries()){
+   const row=rows.nth(i)
+   const content=await row.innerText()
+   assert.ok(content.includes(study.studyId))
+   assert.ok(content.includes(study.studyStatus))
+   assert.ok(content.includes(study.hospitals.join(', ')))
+   assert.ok(content.includes('No matching ID in the full map sample'))
+   assert.deepEqual(await row.locator('a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),[
+    '../'+study.directoryURL.replace('https://trialwise.com.au/',''),
+    '../'+study.summaryURL.replace('https://trialwise.com.au/',''),
+    study.source
+   ])
+   for(const link of await row.locator('a').all()){
+    await link.focus()
+    assert.ok(await link.evaluate(a=>a===document.activeElement))
+    assert.ok((await link.boundingBox()).height>=44)
+   }
+  }
+  for(const width of [320,390,768,1280]){
+   await p.setViewportSize({width,height:800})
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  }
+  assert.ok(await panel.getByRole('link',{name:"ANZUP's general contact page"}).isVisible())
+  assert.ok(await panel.getByRole('link',{name:'Breast Cancer Trials website'}).isVisible())
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  await p.setViewportSize({width:320,height:800})
+  for(const [i,study] of data.queenslandFinderOnly.entries()){
+   for(const [label,url] of [['Queensland hospital listing',study.directoryURL],['Study summary',study.summaryURL]]){
+    await rows.nth(i).getByRole('link',{name:label,exact:true}).press('Enter')
+    await p.waitForURL('**/'+url.replace('https://trialwise.com.au/',''))
+    await p.locator('#'+url.split('#')[1]).waitFor({state:'visible'})
+    await p.goBack()
+    await panel.waitFor({state:'visible'})
+   }
+  }
+  // Fresh, script-free navigation from a different document, not a same-hash reload.
+  await p.context().route('**/*.js',r=>r.abort())
+  await p.goto(BASE+'cancer-clinical-trials/')
+  await p.goto(BASE+entry+'#qld-finder-only')
+  if(!await panel.isVisible())await p.locator('#map-and-finder summary').press('Enter')
+  await p.locator('#map-and-finder a[href="#qld-finder-only"]').press('Enter')
+  assert.equal(await panel.locator('li:visible').count(),4)
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
   assert.deepEqual(p.reg.external,[])
   assert.deepEqual(p.errors,[])

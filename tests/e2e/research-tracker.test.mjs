@@ -601,10 +601,11 @@ test("PREOPANC-2 distinguishes surgery and tumour removal, including direct and 
     assert.deepEqual(p.reg.external, []);
     assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
     assert.deepEqual(p.errors, []);
-    // Native fragment navigation also opens the evidence without scripts.
+    // Test a fresh arrival at the cited fragment with scripts blocked.
+    // Reloading the same fragment can restore the document's disclosure/scroll state.
     await p.route("**/*.js", route => route.abort());
+    await p.goto(BASE + "cancer-clinical-trials/");
     await p.goto(target);
-    await p.reload();
     await p.locator(".paper-context[open] #preopanc-2-surgery").waitFor({state:"visible"});
     assert.ok(await note.locator("a").isVisible());
   } finally { await browser.close(); }

@@ -167,12 +167,28 @@ def sample_overlap(snapshot, locations, finder_ids, counts, finder_rows, studies
 
     vic_finder = finder_only('VIC')
     nsw_finder = finder_only('NSW')
+    qld_finder = finder_only('QLD')
 
     return dict(citationURL=BASE+REPORT+'#map-and-finder', example=example,
                 victoriaMapOnly=vic_sources, victoriaFinderOnly=vic_finder,
                 victoriaFinderOnlyCitationURL=BASE+REPORT+'#vic-finder-only',
                 newSouthWalesMapOnly=nsw_sources, newSouthWalesMapOnlyCitationURL=BASE+REPORT+'#nsw-map-only',
                 newSouthWalesFinderOnly=nsw_finder, newSouthWalesFinderOnlyCitationURL=BASE+REPORT+'#nsw-finder-only',
+                queenslandFinderOnly=qld_finder, queenslandFinderOnlyCitationURL=BASE+REPORT+'#qld-finder-only',
+                queenslandFinderOnlyRouteReview=dict(checked='2026-12-30',
+                    scope='Automated source URL access observations only, not a new study or site verification.',
+                    observations=[
+                        dict(studyId='ANZUP 1606', source='https://anzup.org.au/clinical-trial/rampart/',
+                             result='HTTP 200 on study page; selected hospital name present'),
+                        dict(studyId='ANZUP 2102', source='https://anzup.org.au/clinical-trial/geni-airspace/',
+                             result='HTTP 200 on study page; selected hospital name present'),
+                        dict(studyId='ANZUP 2205', source='https://anzup.org.au/clinical-trial/daro-lipid/',
+                             result='HTTP 403 on direct request; indexed source page included selected hospital name',
+                             alternativeURL='https://anzup.org.au/contact/'),
+                        dict(studyId='NCT05866458', source='https://www.breastcancertrials.org.au/trials/rosalie/',
+                             result='Direct request reached organisation homepage; indexed source page included selected hospital name',
+                             alternativeURL='https://www.breastcancertrials.org.au/'),
+                    ]),
                 mapSource=BASE+REPORT+'locations.csv', snapshotDate=snapshot['date'],
                 finderSource=BASE+'cancer-trial-hospitals/locations.csv',
                 firstListingCheck=counts['firstListingCheck'], lastListingCheck=counts['lastListingCheck'],
@@ -188,6 +204,7 @@ def render_sample_overlap(data):
                                         for k in ('firstListingCheck', 'lastListingCheck')))
     vic = next(r for r in data['byState'] if r['state'] == 'VIC')
     nsw = next(r for r in data['byState'] if r['state'] == 'NSW')
+    qld = next(r for r in data['byState'] if r['state'] == 'QLD')
     overall = data['overall']
     example = data['example']
     study_id = example['studyId']
@@ -244,6 +261,15 @@ def render_sample_overlap(data):
                            if nsw_finder_absent and not nsw_finder_elsewhere else
                            f'Of these, {nsw_finder_elsewhere} appear in another map jurisdiction and {nsw_finder_absent} have no matching ID anywhere in the map.')
 
+    qld_elsewhere = sum(bool(r['mapStates']) for r in data['queenslandFinderOnly'])
+    qld_absent = len(data['queenslandFinderOnly']) - qld_elsewhere
+    qld_review = data['queenslandFinderOnlyRouteReview']
+    access_date = date.fromisoformat(qld_review['checked']).strftime('%d %b %Y')
+    qld_presence = (f'All {qld_absent} have no matching ID anywhere in the map.'
+                    if qld_absent and not qld_elsewhere else
+                    f'Of these, {qld_elsewhere} appear elsewhere in the map and {qld_absent} have no matching ID anywhere in the map.')
+    alternatives = {row['studyId']: row['alternativeURL'] for row in qld_review['observations'] if 'alternativeURL' in row}
+
     def row(label, group):
         return (f'<tr><th scope="row">{label}</th><td>{len(group["mapOnly"])}</td>'
                 f'<td>{len(group["both"])}</td><td>{len(group["finderOnly"])}</td></tr>')
@@ -251,7 +277,7 @@ def render_sample_overlap(data):
     return f"""<details id="map-and-finder">
 <summary>Why can the map and trial finder show different studies?</summary>
 <p>The map is a dated sample. The <a href="../find-trials/">trial finder</a> uses a separate list of locations. Across Australia, <strong>{len(overall['both'])} study IDs appear in both lists</strong> ({overall['mapTotal']} on the map and {overall['finderTotal']} in the finder).</p>
-<p>In Victoria, the map lists {vic['mapTotal']} studies and the finder lists {vic['finderTotal']}. Of these, {len(vic['both'])} have a Victorian location in both lists. <a href="#vic-nct07135882-locations">See how one lung cancer study is counted</a> or <a href="#vic-map-only">check the {len(vic['mapOnly'])} Victorian map-only records</a> and <a href="#vic-finder-only">{len(vic['finderOnly'])} Victorian finder-only records</a>. For NSW, see <a href="#nsw-map-only">{len(nsw["mapOnly"])} map-only records and their sources</a> or <a href="#nsw-finder-only">{len(nsw["finderOnly"])} NSW finder-only records</a>.</p>
+<p>In Victoria, the map lists {vic['mapTotal']} studies and the finder lists {vic['finderTotal']}. Of these, {len(vic['both'])} have a Victorian location in both lists. <a href="#vic-nct07135882-locations">See how one lung cancer study is counted</a> or <a href="#vic-map-only">check the {len(vic['mapOnly'])} Victorian map-only records</a> and <a href="#vic-finder-only">{len(vic['finderOnly'])} Victorian finder-only records</a>. For NSW, see <a href="#nsw-map-only">{len(nsw["mapOnly"])} map-only records and their sources</a> or <a href="#nsw-finder-only">{len(nsw["finderOnly"])} NSW finder-only records</a>. In Queensland, see <a href="#qld-finder-only">{len(qld["finderOnly"])} finder-only records and their sources</a>.</p>
 <table>
 <caption>Study IDs by location · Map sample {stamp} · Finder listings checked {checked} · All statuses</caption>
 <thead><tr><th scope="col">Area</th><th scope="col">Map only</th><th scope="col">In both</th><th scope="col">Finder only</th></tr></thead>
@@ -306,6 +332,16 @@ def render_sample_overlap(data):
 {chr(10).join(finder_item(record, 'NSW') for record in data['newSouthWalesFinderOnly'])}
 </ul>
 <a href="{data['newSouthWalesFinderOnlyCitationURL']}">Cite these NSW finder records</a>
+</div>
+<div id="qld-finder-only" tabindex="-1">
+<h3>Which Queensland finder studies have no Queensland map location?</h3>
+<p>Of the {qld['finderTotal']} distinct study IDs with Queensland finder listings (checked {checked}), {len(qld['finderOnly'])} have no Queensland location in the {stamp} map sample. {qld_presence} Different identifiers can refer to the same study; a missing ID does not mean the study is unavailable.</p>
+<p>These are selected hospital listings and dated study statuses, not confirmation of local availability. For recruiting or unclear listings, ask the team whether a Queensland site is accepting enquiries for that study before travelling. A follow-up listing is not an invitation to enrol.</p>
+<ul>
+{chr(10).join(finder_item(record, 'Queensland') for record in data['queenslandFinderOnly'])}
+</ul>
+<p><strong>When a source link does not open:</strong> an automated access check on {access_date} received an access error for DARO-LIPID and reached the organisation homepage rather than the ROSALIE study page. Keep the exact study ID and use the original source, study summary or listed hospital's trial office to ask about the study. You can also try <a href="{escape(alternatives['ANZUP 2205'])}" rel="noreferrer">ANZUP's general contact page</a> or the <a href="{escape(alternatives['NCT05866458'])}" rel="noreferrer">Breast Cancer Trials website</a>. These link observations are not a new check of recruitment or eligibility.</p>
+<a href="{data['queenslandFinderOnlyCitationURL']}">Cite these Queensland finder records</a>
 </div>
 <p>To check a row, filter both files by state and compare unique <code>study_id</code> values in the <a href="locations.csv" download="report-locations.csv">map CSV</a> with <code>trialId</code> values in the <a href="../cancer-trial-hospitals/locations.csv" download="finder-locations.csv">finder CSV</a>.</p>
 <p><a href="data-library.json" download>Download ID lists (JSON, sampleOverlap)</a> · <a href="{data['citationURL']}">Cite this comparison</a></p>
