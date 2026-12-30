@@ -610,3 +610,49 @@ test("PREOPANC-2 distinguishes surgery and tumour removal, including direct and 
     assert.ok(await note.locator("a").isVisible());
   } finally { await browser.close(); }
 });
+
+test("RASolute 302 distinguishes the overlapping groups and preserves the paper route", async () => {
+  const browser = await launch();
+  try {
+    const p = await openPage(browser, {entry:"cancer-clinical-trials/", hash:"#research-tracker",
+      signedIn:false, viewport:{width:320,height:780}});
+    await p.selectOption("#paper-filter", "Pancreatic cancer");
+    const item = p.locator("#paper-years li:visible").filter({hasText:"PMID 42223072"});
+    const doi = "https://doi.org/10.1056/NEJMoa2605555";
+    assert.equal(await item.locator('a[href^="https://doi.org/"]').getAttribute("href"), doi);
+    await item.locator('a[href$="#rasolute-302-groups"]').press("Enter");
+    const target = BASE + "pancreatic-cancer-clinical-trials/#rasolute-302-groups";
+    await p.waitForURL(target);
+    const note = p.locator(".paper-context:has(#rasolute-302-groups)");
+    await note.locator("li").first().waitFor({state:"visible"});
+    const rows = await note.locator("li").allTextContents();
+    assert.equal(rows.length, 2);
+    assert.match(rows[0], /459 people.*13\.2 months.*6\.6 months/);
+    assert.match(rows[1], /500 people.*13\.2 months.*6\.7 months.*same 459 people plus 41 others/);
+    assert.match(await note.innerText(), /not a separate estimate for those 41 people.*does not predict how long someone will live.*Neither comparison establishes first-treatment results or an available Australian trial place/s);
+    assert.equal(await note.locator("a").getAttribute("href"), doi);
+    for (const width of [320,390,768,1280]) {
+      await p.setViewportSize({width,height:780});
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    }
+    await p.emulateMedia({media:"print"});
+    assert.equal(await p.locator("#research .paper:visible").count(), 1);
+    assert.ok(await note.locator("a").isVisible());
+    await p.emulateMedia({media:"screen"});
+    await note.locator("summary").press("Space");
+    assert.ok(await note.locator("#rasolute-302-groups").isHidden());
+    // Navigate to the marker before using its link, rather than reusing the same hash.
+    await p.goto(BASE + "pancreatic-cancer-clinical-trials/#marker-ras-mutations");
+    await p.locator('#marker-ras-mutations a[href="#rasolute-302-groups"]').press("Enter");
+    await note.locator("#rasolute-302-groups").waitFor({state:"visible"});
+    assert.deepEqual(p.reg.external, []);
+    assert.deepEqual(await p.evaluate(() => window.__storageWrites), []);
+    assert.deepEqual(p.errors, []);
+    // Fresh native fragment arrival without scripts.
+    await p.route("**/*.js", route => route.abort());
+    await p.goto(BASE + "cancer-clinical-trials/");
+    await p.goto(target);
+    await p.locator(".paper-context[open] #rasolute-302-groups").waitFor({state:"visible"});
+    assert.ok(await note.locator("a").isVisible());
+  } finally { await browser.close(); }
+});

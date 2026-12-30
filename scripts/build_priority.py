@@ -65,6 +65,8 @@ def marker(m, slug):
         after_source += '<p><a href="#flaura2-groups">Which EGFR changes did FLAURA2 study?</a></p>'
     if slug == 'lung-cancer' and m['name'] == 'ALK':
         after_source += '<p><a href="#alina-groups">Which stages did ALINA study after surgery?</a></p>'
+    if slug == 'pancreatic-cancer' and m['name'] == 'RAS mutations':
+        after_source = '<p><a href="#rasolute-302-groups">Which RAS changes were represented in RASolute 302?</a></p>'
     if slug == 'prostate-cancer' and m['name'] == 'PSMA':
         after_source = '<p><a href="#enza-p-reports">What do the two ENZA-p reports measure?</a></p>'
     if slug == 'prostate-cancer' and m['name'] == 'BRCA1 and BRCA2':
@@ -121,7 +123,22 @@ ENZA_P_FOLLOWUP_PDF = "https://anzup.org.au/wp-content/uploads/2025/03/Emmett-EN
 PREOPANC_2 = "https://pubmed.ncbi.nlm.nih.gov/40945523/"
 PREOPANC_2_PAPER = "https://doi.org/10.1016/S1470-2045(25)00363-8"
 
+RASOLUTE_302 = "https://pubmed.ncbi.nlm.nih.gov/42223072/"
+RASOLUTE_302_PAPER = "https://doi.org/10.1056/NEJMoa2605555"
+
 def paper_context(url):
+    if url == RASOLUTE_302:
+        return f"""<details class="paper-context">
+<summary>Which RAS changes were represented in RASolute 302?</summary>
+<p id="rasolute-302-groups">The international phase 3 trial counted 500 people with metastatic pancreatic ductal adenocarcinoma who had received earlier treatment. Of these, 91.8% had a RAS G12 change (459 of 500, calculated from the reported percentage). The main survival and progression analyses focused on this G12 group.</p>
+<ul>
+<li><strong>RAS G12 group (459 people):</strong> median overall survival was 13.2 months with daraxonrasib and 6.6 months with chemotherapy.</li>
+<li><strong>All 500 people:</strong> median overall survival was 13.2 months with daraxonrasib and 6.7 months with chemotherapy. This includes the same 459 people plus 41 others with a RAS G13 or Q61 change or no RAS change identified.</li>
+</ul>
+<p>The all-participant result is not a separate estimate for those 41 people, or for any individual RAS variant. Median survival describes the study group; it does not predict how long someone will live. Neither comparison establishes first-treatment results or an available Australian trial place.</p>
+<p><strong>Ask your care team</strong><br>“Which RAS variant, if any, is named in my tumour report? Which group in the paper does that correspond to, and how does my previous treatment compare?”</p>
+<p><a href="{RASOLUTE_302_PAPER}" rel="external noreferrer">O’Reilly and colleagues, RASolute 302: methods and results</a> · Published online 31 May 2026.</p>
+</details>"""
     if url == PREOPANC_2:
         return f"""<details class="paper-context">
 <summary>Did everyone in PREOPANC-2 have their tumour removed?</summary>
@@ -300,6 +317,8 @@ def paper_schema(url, paper):
         article['citation'] = ABC_PRIMARY
     if paper['url'] == AGILE_FOLLOWUP:
         article.update(sameAs=AGILE_FULL_TEXT, citation=AGILE_PRIMARY)
+    if paper['url'] == RASOLUTE_302:
+        article['sameAs'] = RASOLUTE_302_PAPER
     if paper['url'] == PREOPANC_2:
         article['sameAs'] = PREOPANC_2_PAPER
     if paper['url'] == ENZA_P_FOLLOWUP:

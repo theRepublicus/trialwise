@@ -150,3 +150,30 @@ class ResearchTracker(unittest.TestCase):
         self.assertIn('184 in the analysis; 166 had an operation and 138 had their tumour removed', rendered)
         self.assertIn('did not establish that the two approaches have identical outcomes', rendered)
         self.assertIn('not a listing of Australian trial places', rendered)
+
+    def test_rasolute_302_distinguishes_g12_from_full_group(self):
+        from scripts.build_priority import marker, paper, paper_schema, RASOLUTE_302, RASOLUTE_302_PAPER
+        from test_discovery import Document
+        guide = 'pancreatic-cancer-clinical-trials/'
+        html = (SITE / guide / 'index.html').read_text()
+        hub = (SITE / HUB / 'index.html').read_text()
+        data = json.loads((SITE / 'cancer-research.json').read_text())['pages']['pancreatic-cancer']
+        article = next(r for r in data['papers'] if r['url'] == RASOLUTE_302)
+        rendered = paper(article)
+        self.assertIn(rendered, html)
+        schema = paper_schema(BASE + guide, article)
+        self.assertIn(schema, Document(html).schemas[0]['mentions'])
+        self.assertEqual(schema['sameAs'], RASOLUTE_302_PAPER)
+        self.assertIn(RASOLUTE_302_PAPER, Document(rendered).links)
+        self.assertIn(RASOLUTE_302, Document(rendered).links)
+        self.assertIn('../' + guide + '#rasolute-302-groups', Document(hub).links)
+        ras = next(m for m in data['markers'] if m['name'] == 'RAS mutations')
+        marker_html = marker(ras, 'pancreatic-cancer')
+        self.assertIn(marker_html, html)
+        self.assertIn('#rasolute-302-groups', Document(marker_html).links)
+        self.assertEqual(html.count('id="rasolute-302-groups"'), 1)
+        self.assertIn('459 of 500, calculated from the reported percentage', rendered)
+        self.assertIn('same 459 people plus 41 others', rendered)
+        self.assertIn('not a separate estimate for those 41 people', rendered)
+        self.assertIn('does not predict how long someone will live', rendered)
+        self.assertIn('Neither comparison establishes first-treatment results or an available Australian trial place', rendered)
