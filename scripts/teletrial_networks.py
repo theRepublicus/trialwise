@@ -11,6 +11,8 @@ NAV = '<p><a href="#teletrial-network">Regional patients: explore teletrial hosp
 SCRIPT = '<script src="teletrial-networks.js"></script>'
 CASE_START = '<!-- socrates-teletrial:start -->'
 CASE_END = '<!-- socrates-teletrial:end -->'
+CASE_CARD_START = "/* teletrial-evidence:start */"
+CASE_CARD_END = "/* teletrial-evidence:end */"
 CASE_LINK = '<p><a href="#socrates-teletrial">Historical teletrial example: follow-up closer to home</a></p>'
 STATES = {'ACT':'Australian Capital Territory','NSW':'New South Wales','NT':'Northern Territory','QLD':'Queensland','SA':'South Australia','TAS':'Tasmania','VIC':'Victoria','WA':'Western Australia'}
 
@@ -94,6 +96,58 @@ def render_finder_link(data):
             f'{escape(case["primary"]["name"])}</a> · Historical account from {escape(published)}; current satellite availability is unconfirmed.</p></div>')
 
 
+def finder_evidence_links(data):
+    """Only exact study IDs with dated evidence, never hospital-name matches."""
+    return {
+        case['studyId']: {
+            'url': case['citationURL'],
+            'label': ('Historical teletrial account for this study (' +
+                      date.fromisoformat(case['sourcePublishedOn']).strftime('%B %Y') + ')')
+        }
+        for case in data['finderEvidence']
+    }
+
+
+def render_card_evidence(data):
+    return (CASE_CARD_START + '\n const teletrialEvidence = ' +
+            json.dumps(finder_evidence_links(data), ensure_ascii=False) +
+            '\n ' + CASE_CARD_END)
+
+
+def render_directory_evidence(link):
+    path = link["url"].removeprefix("https://trialwise.com.au/")
+    return (f'<div class="teletrial-evidence"><a href="../{escape(path)}" data-canonical="{escape(link["url"])}">'
+            f'{escape(link["label"])}</a> · Current local arrangements unconfirmed.</div>')
+
+
+def build_card_links(site, html, data):
+    links = finder_evidence_links(data)
+    # Match only a complete study ID in a state listing. Keep the hospital
+    # names, source link, listing date and status as-is.
+    for study_id, link in links.items():
+        pattern = r'(<article\s[^>]*id="[a-z]+-' + re.escape(study_id.lower()) + r'"[^>]*>.*?</article>)'
+        def attach(match):
+            row = match[0]
+            evidence = render_directory_evidence(link)
+            # Rebuild idempotently when the directory is regenerated.
+            row = re.sub(r'<div class="teletrial-evidence">.*?</div>', '', row, flags=re.S)
+            return row.replace('<label class="appointment-choice"', evidence + '<label class="appointment-choice"', 1)
+        html, n = re.subn(pattern, attach, html, flags=re.S)
+        if not n:
+            raise ValueError('No directory listings for documented finder study ' + study_id)
+    script = site / 'study-briefs.js'
+    js = script.read_text()
+    block = render_card_evidence(data)
+    if CASE_CARD_START not in js:
+        raise ValueError('Shared card evidence insertion point not found')
+    js, n = re.subn(re.escape(CASE_CARD_START) + r'.*?' + re.escape(CASE_CARD_END),
+                    lambda _: block, js, flags=re.S)
+    if n != 1:
+        raise ValueError('Expected one card evidence insertion point')
+    script.write_text(js)
+    return html
+
+
 def build_networks(site):
     folder = site / 'cancer-trial-hospitals'
     page = folder / 'index.html'
@@ -110,6 +164,7 @@ def build_networks(site):
         html = html.replace('<script src="directory.js"></script>', '<script src="directory.js"></script>' + SCRIPT, 1)
     if panel not in html or NAV not in html or SCRIPT not in html:
         raise ValueError('Teletrial insertion point not found')
+    html = build_card_links(site, html, data)
     page.write_text(html)
     case, = data['finderEvidence']
     build_finder_case(site, case)

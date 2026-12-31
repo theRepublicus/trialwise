@@ -106,3 +106,100 @@ test('Dated SOCRATES case links from the liver study and remains separate from n
     assert.deepEqual(p.errors,[]);
   } finally {await b.close()}
 });
+
+test('Exact-id historical evidence is reachable from collapsed public study cards without changing listed sites',async()=>{
+  const b=await launch();
+  try {
+    for (const entry of ['', 'find-trials/']) {
+      const p=await openPage(b,{entry,hash:'',signedIn:false,viewport:{width:320,height:800}});
+      await p.selectOption(entry?'#cancer':'#pick',{label:'Liver cancer'});
+      await p.selectOption(entry?'#state':'#region','');
+      await p.locator('#recruiting').uncheck();
+      if (!entry) await p.click('#quick-find button');
+      const cards=p.locator(entry?'#results article':'#browse-list article');
+      const link=p.getByRole('link',{name:'Historical teletrial account for this study (July 2025)'});
+      await link.waitFor({state:'visible'});
+      assert.equal(await cards.count(),2);
+      assert.equal(await link.count(),1);
+      const card=cards.filter({has:link});
+      assert.equal(await card.locator('.teletrial-badge').innerText(),'Teletrial access not verified');
+      assert.match(await card.locator('.teletrial-evidence').innerText(),/Current local arrangements unconfirmed/);
+      assert.ok(await card.locator('.study-body').isHidden());
+      assert.doesNotMatch(await card.innerText(),/Royal Darwin Hospital|Flinders Medical Centre/);
+      assert.equal(await link.getAttribute('href'),BASE+'liver-cancer-clinical-trials/#socrates-teletrial');
+      for(const width of [320,390,768,1280]){
+        await p.setViewportSize({width,height:800});
+        assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+        assert.ok((await link.boundingBox()).height>=24);
+      }
+      assert.deepEqual(p.reg.external,[]);
+      assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[]);
+      assert.deepEqual(p.errors,[]);
+      await link.press('Enter');
+      await p.waitForURL(BASE+'liver-cancer-clinical-trials/#socrates-teletrial');
+      await p.locator('#socrates-teletrial').waitFor({state:'visible'});
+      assert.match(await p.locator('#socrates-teletrial').innerText(),/not confirmation of a current satellite opening/);
+      await p.context().close();
+    }
+  } finally {await b.close()}
+});
+
+test('Hospital evidence links preserve the registry source, appointment list and historical caveat',async()=>{
+  const b=await launch();
+  try {
+    const p=await openPage(b,{entry:'cancer-trial-hospitals/',hash:'',signedIn:false,viewport:{width:320,height:800}});
+    const id='ACTRN12621001444875';
+    const target=BASE+'liver-cancer-clinical-trials/#socrates-teletrial';
+    const canonical='https://trialwise.com.au/liver-cancer-clinical-trials/#socrates-teletrial';
+    const source='https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=381818';
+    await p.fill('#find',id);
+    const cards=p.locator('article:visible');
+    assert.equal(await cards.count(),4);
+    const ids=await cards.evaluateAll(rows=>rows.map(row=>row.id));
+    assert.deepEqual(ids.map(i=>i.split('-')[0]),['nsw','qld','wa','sa']);
+    for(const card of await cards.all()){
+      assert.equal(await card.locator('small a').getAttribute('href'),source);
+      assert.match(await card.locator('.teletrial-evidence').innerText(),/Current local arrangements unconfirmed/);
+      assert.equal(await card.locator('.teletrial-evidence a').getAttribute('data-canonical'),canonical);
+      assert.doesNotMatch(await card.innerText(),/Royal Darwin Hospital|Flinders Medical Centre/);
+    }
+    await cards.first().locator('input').press('Space');
+    assert.equal(await p.locator('#appointment-count').textContent(),'1');
+    await p.fill('#find','Royal Darwin Hospital');
+    assert.equal(await cards.count(),0);
+    assert.equal(await p.locator('#appointment-count').textContent(),'1');
+    await p.locator('#appointment-list summary').press('Enter');
+    const item=p.locator('#appointment-rows li');
+    const link=item.locator('.teletrial-evidence a');
+    assert.equal(await link.getAttribute('data-canonical'),canonical);
+    assert.equal(await item.locator('small a').getAttribute('href'),source);
+    assert.match(await item.innerText(),/Current local arrangements unconfirmed/);
+    for(const width of [320,390,768,1280]){
+      await p.setViewportSize({width,height:800});
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      assert.ok((await link.boundingBox()).height>=24);
+    }
+    await p.locator('#print-appointment').press('Enter');
+    await p.emulateMedia({media:'print'});
+    assert.ok(await link.isVisible());
+    assert.match(await link.evaluate(a=>getComputedStyle(a,'::after').content),/https:\/\/trialwise\.com\.au\/liver-cancer-clinical-trials\/#socrates-teletrial/);
+    await p.emulateMedia({media:'screen'});
+    await p.evaluate(()=>dispatchEvent(new Event('afterprint')));
+    assert.deepEqual(p.reg.external,[]);
+    assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[]);
+    assert.deepEqual(p.errors,[]);
+    await link.press('Enter');
+    await p.waitForURL(target);
+    await p.locator('#socrates-teletrial').waitFor({state:'visible'});
+
+    // Fresh direct evidence route remains a native HTML link if scripts fail.
+    await p.route('**/*.js',route=>route.abort());
+    await p.goto(BASE+'cancer-trial-hospitals/#nsw-actrn12621001444875');
+    const staticLink=p.locator('#nsw-actrn12621001444875 .teletrial-evidence a');
+    await staticLink.waitFor({state:'visible'});
+    await staticLink.press('Enter');
+    await p.waitForURL(target);
+    await p.locator('#socrates-teletrial').waitFor({state:'visible'});
+    assert.match(await p.locator('#socrates-teletrial').innerText(),/30 July 2025/);
+  } finally {await b.close()}
+});

@@ -143,3 +143,6 @@ dialog.tw-review .tw-review-top button:not(#close),dialog.tw-review .tw-review-r
 .teletrial-visit-plan {margin:12px 0;padding:0 12px;border:1px solid #d8c7ce;border-radius:10px;background:#fff}
 .teletrial-visit-plan p {margin:8px 0}
 .teletrial-visit-plan a {display:inline-block;margin:8px 0 12px;overflow-wrap:anywhere}
+
+:is(#browse-list,#results) .teletrial-evidence { font-size:14px; line-height:1.5; overflow-wrap:anywhere }
+:is(#browse-list,#results) .teletrial-evidence a { text-decoration:underline; text-underline-offset:.18em; display:inline-block; min-height:24px }

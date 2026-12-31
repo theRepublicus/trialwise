@@ -326,6 +326,7 @@ function card(study) {
     studyBrief.summary(article, study)
 
   } else element(article, 'p', study.summary)
+  window.studyBrief?.evidenceLink?.(article,study)
   const sites = study.sites.filter(site => !state.value || site.state === state.value)
   const places = sites.map(site => site.name + ' (' + site.state + ')')
   locationPanel(top, places, title)

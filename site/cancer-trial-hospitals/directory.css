@@ -229,3 +229,12 @@
 .hospitals .teletrial-cluster p,.hospitals .teletrial-cluster ul {margin:6px 0 0}
 .hospitals .teletrial-cluster ul {padding-inline-start:20px}
 @media(max-width:560px){.hospitals .teletrial-network{padding:12px}.hospitals .teletrial-cluster{grid-template-columns:1fr}}
+
+/* Study-level historical evidence stays separate from the registry site row. */
+.hospitals .teletrial-evidence { display:block; margin-top:6px; font-size:14px; line-height:1.5; overflow-wrap:anywhere }
+.hospitals .teletrial-evidence a { text-decoration:underline; text-underline-offset:.18em; display:inline-block; min-height:24px }
+@media print {
+  .hospitals article .teletrial-evidence a::after, .hospitals #appointment-rows .teletrial-evidence a::after {
+    content: " (" attr(data-canonical) ")"; font-size:10pt; overflow-wrap:anywhere;
+  }
+}

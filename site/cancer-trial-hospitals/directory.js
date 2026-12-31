@@ -391,6 +391,8 @@
         const source = selector === 'p' ? row.places : row.a.querySelector(selector);
         item.append(source.cloneNode(true));
       }
+      const evidence = row.a.querySelector('.teletrial-evidence');
+      if (evidence) item.append(evidence.cloneNode(true));
       item.querySelector('h3 a').textContent = row.original;
       // Add the source wording beside its hospital, never to the whole state row.
       for (const site of item.querySelectorAll('[data-locality]')) {

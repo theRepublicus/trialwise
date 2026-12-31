@@ -50,3 +50,35 @@ class TeletrialNetworks(unittest.TestCase):
         self.assertIn(CASE_LINK, page[page.index('id="actrn12621001444875"'):page.index('id="actrn12623000762651"')])
         self.assertIn(case['citationURL'], (SITE/'cancer-trial-hospitals/index.html').read_text())
         self.assertIn(case['citationURL'], (SITE/'llms.txt').read_text())
+
+    def test_historical_card_links_are_exact_id_and_repeatable(self):
+        import re
+        import tempfile
+        import shutil
+        from scripts.teletrial_networks import build_card_links, finder_evidence_links, render_card_evidence, render_directory_evidence
+        folder = SITE/'cancer-trial-hospitals'
+        data = json.loads((folder/'teletrial-networks.json').read_text())
+        case, = data['finderEvidence']
+        links = finder_evidence_links(data)
+        self.assertEqual(list(links), [case['studyId']])
+        self.assertEqual(links[case['studyId']]['url'], case['citationURL'])
+        html = (folder/'index.html').read_text()
+        js = (SITE/'study-briefs.js').read_text()
+        self.assertIn(render_card_evidence(data), js)
+        listing_rows = re.findall(r'<article[^>]*id="([^"]+)"[^>]*>(.*?)</article>', html, re.S)
+        actual = [i for i, row in listing_rows if 'class="teletrial-evidence"' in row]
+        index = json.loads((SITE/'trial-sites.json').read_text())['records']
+        exact = [row for row in index if row['trialId'] == case['studyId']]
+        self.assertCountEqual(actual, [row['link'].split('#')[1] for row in exact])
+        for row in exact:
+            body = dict(listing_rows)[row['link'].split('#')[1]]
+            self.assertIn(render_directory_evidence(links[case['studyId']]), body)
+            self.assertIn(row['source'], body)
+            self.assertNotIn(case['satellite']['name'], body)
+            self.assertNotIn(case['primary']['name'], body)
+            self.assertIn('Current local arrangements unconfirmed.', body)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            shutil.copy(SITE/'study-briefs.js', out)
+            self.assertEqual(html, build_card_links(out, html, data))
+            self.assertEqual(js, (out/'study-briefs.js').read_text())

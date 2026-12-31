@@ -88,6 +88,7 @@
      text(card,'h3',window.studyBrief?.title(r)||r.name)
      if(window.studyBrief) studyBrief.summary(card,r)
      else text(card,'p',r.summary,'plain-summary')
+     window.studyBrief?.evidenceLink?.(card,r)
      const first=r.sites[0]
      text(card,'p',first.name+' · '+first.state+(r.sites.length>1?'  + '+(r.sites.length-1)+' more':''),'hospital-name')
      const detail=text(card,'div','','study-body')

@@ -335,7 +335,8 @@
  // No verified study-specific satellite arrangement is attached to our current finder records.
  // Do not derive one from a matching hospital name or a study-wide status.
  // Cancer guides also dynamically import this script, where currentScript is null.
- const networkURL = document.currentScript ? new URL('cancer-trial-hospitals/#teletrial-network', document.currentScript.src).href : null
+ const scriptURL = document.currentScript?.src
+ const networkURL = scriptURL ? new URL('cancer-trial-hospitals/#teletrial-network', scriptURL).href : null
  function travelQuestions(panel, closed) {
    const box=add(panel,'details','','teletrial-visit-plan')
    add(box,'summary',closed?'Exploring a similar study closer to home?':'Could I do some visits closer to home?')
@@ -354,7 +355,17 @@
    const link=add(box,'a','Explore documented teletrial networks →')
    link.href=networkURL
  }
+ /* teletrial-evidence:start */
+ const teletrialEvidence = {"ACTRN12621001444875": {"url": "https://trialwise.com.au/liver-cancer-clinical-trials/#socrates-teletrial", "label": "Historical teletrial account for this study (July 2025)"}}
+ /* teletrial-evidence:end */
  window.studyBrief = {
+   evidenceLink(parent, study) {
+     const link = Object.hasOwn(teletrialEvidence, study.id) ? teletrialEvidence[study.id] : null
+     if (!link || !scriptURL) return
+     const note = add(parent, 'p', '', 'teletrial-evidence')
+     add(note, 'a', link.label).href = new URL(link.url.replace('https://trialwise.com.au/', ''), scriptURL).href
+     note.append(document.createTextNode(' · Current local arrangements unconfirmed.'))
+   },
    accessBadge(parent) { add(parent,'span','Teletrial access not verified','teletrial-badge') },
    title(study) { return briefs[study.id]?.[5] || study.name },
    overview(study) { return briefs[study.id]?.slice(0,2).join(' ') || study.summary },
