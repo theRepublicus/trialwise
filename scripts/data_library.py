@@ -864,6 +864,16 @@ def catalogue(site):
             'support_travel': 'NSW escort claim questions or VIC specialist confirmation and separate drop-off and pick-up travel questions.',
             'support_travel_url': 'NSW IPTAAS section 3.7, page 15, or VPTAS page 10 (see also page 13).',
             'support_review': 'Date the support-person guidance was checked.',
+            'bulk_bill_booking': 'NSW direct accommodation billing conditions and questions before booking. Blank bulk_bill fields elsewhere mean no separate review.',
+            'bulk_bill_provider_url': 'NSW Health list of registered accommodation providers.',
+            'bulk_bill_approval': 'NSW Form 3 and written approval timing, including return stays.',
+            'bulk_bill_rule_url': 'IPTAAS assessment guidelines section 5.5, page 24 (see also page 25 for subsidy limits).',
+            'bulk_bill_application_url': 'IPTAAS Form 3, provider responsibilities, page 3.',
+            'bulk_bill_checkout': 'NSW Form 2 and supporting evidence to finalise accommodation billing.',
+            'bulk_bill_finalise_url': 'IPTAAS Form 2, additional travel and accommodation claims.',
+            'bulk_bill_self_pay': 'NSW tax invoice evidence for self-paid for-profit or not-for-profit accommodation.',
+            'bulk_bill_invoice_url': 'IPTAAS assessment guidelines sections 4.2.1 and 4.2.2, page 20.',
+            'bulk_bill_review': 'Date the NSW accommodation billing guidance was checked.',
             'limitation': 'Check the trial funding conditions and confirm the visit with the scheme.'})
     add(evidence, 'cancer-research.json', 'Evidence behind the cancer guides', 'cancer guides',
         'pages', 'checked', 'Guides checked', {

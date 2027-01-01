@@ -49,6 +49,31 @@ class TravelSupport(unittest.TestCase):
                 self.assertIn('../'+report+'#nsw-support-person', Document((SITE / 'cancer-clinical-trial-costs/index.html').read_text()).links)
                 self.assertNotIn('up to two return journeys', support)
                 self.assertNotIn('commercial accommodation', support)
+                bulk = help_row.split('id="nsw-bulk-bill"')[1].split('</div>')[0]
+                keys = ('bulk_bill_booking', 'bulk_bill_approval', 'bulk_bill_checkout', 'bulk_bill_self_pay', 'bulk_bill_review')
+                for key in keys:
+                    self.assertTrue(r[key])
+                    self.assertIn(r[key], bulk)
+                for key, phrases in {
+                    'bulk_bill_booking': ('trial funding conditions above', 'registered with IPTAAS', 'three nights in a row', 'still have to pay'),
+                    'bulk_bill_approval': ('Form 3', 'written approval', 'before you check out', 'not just a submitted form', 'five nights in a row'),
+                    'bulk_bill_checkout': ('Form 2', 'supporting evidence', 'approval number', 'arrival and departure dates', 'costs beyond'),
+                    'bulk_bill_self_pay': ('itemised tax invoice', 'private accommodation', 'neither route guarantees payment'),
+                }.items():
+                    for phrase in phrases:
+                        self.assertIn(phrase, r[key])
+                bulk_links = [r[k] for k in ('bulk_bill_provider_url', 'bulk_bill_rule_url', 'bulk_bill_application_url', 'bulk_bill_finalise_url', 'bulk_bill_invoice_url')]
+                self.assertEqual(Document(bulk).links, bulk_links)
+                self.assertEqual(bulk_links[1], pdf+'#page=24')
+                self.assertEqual(bulk_links[4], pdf+'#page=20')
+                self.assertTrue(bulk_links[0].endswith('/bulk-bill-accommodation-providers'))
+                self.assertTrue(bulk_links[2].endswith('/Form-3-Application-to-Bulk-Bill-Accommodation.pdf#page=3'))
+                self.assertTrue(bulk_links[3].endswith('/Form-2-Additional-Travel-and-Accommodation-Claims.pdf#page=1'))
+                self.assertTrue(all(urlsplit(url).hostname in ('www.iptaas.health.nsw.gov.au', 'iptaas.health.nsw.gov.au') for url in bulk_links))
+                self.assertEqual(r['bulk_bill_review'], '2027-01-02')
+                links[5:5] = bulk_links
+                self.assertIn('../'+report+'#nsw-bulk-bill', Document((SITE / 'cancer-clinical-trial-costs/index.html').read_text()).links)
+
             elif r['home'] == 'VIC':
                 links = [r['trial_rule_url'], 'tel:1300737073', r['trial_form_url'], r['help_url']]
                 links[3:3] = [r['interstate_rule_url'], r['interstate_letter_url']]
@@ -133,6 +158,8 @@ class TravelSupport(unittest.TestCase):
                 self.assertFalse(r['trial_rule_url'] or r['appointment_steps'] or r['accommodation_steps'])
             if r['home'] != 'VIC':
                 self.assertFalse(any(v for k, v in r.items() if k.startswith(('interstate_', 'flight_', 'accommodation_invoice', 'accommodation_review', 'accommodation_rule_', 'accommodation_change'))))
+            if r['home'] != 'NSW':
+                self.assertFalse(any(v for k, v in r.items() if k.startswith('bulk_bill_')))
             if r['home'] not in ('NSW', 'VIC'):
                 self.assertFalse(any(v for k, v in r.items() if k.startswith('support_')))
             if r['home'] == 'WA':

@@ -264,7 +264,7 @@
 }
 
 #travel-help{max-width:72ch;overflow-wrap:anywhere}
-#travel-help :is([data-home][id],#nsw-support-person){scroll-margin-top:100px}
+#travel-help :is([data-home][id],#nsw-support-person,#nsw-bulk-bill){scroll-margin-top:100px}
 #travel-help ul{list-style:none;padding:0;margin:0}
 #travel-help li{margin:0 0 12px}
 #travel-help li a{display:block;width:fit-content;padding:10px 0;min-height:44px;font-weight:600}

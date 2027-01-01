@@ -374,3 +374,64 @@ test('NSW escort accommodation question is linked, state-specific, source-backed
   assert.ok(await p.isHidden('#print-trip'))
  }finally{await browser.close()}
 })
+
+test('NSW bulk billing guidance opens from the costs guide, preserves the budget and prints with NSW only',async()=>{
+ const browser=await launch()
+ try{
+  const costs='cancer-clinical-trial-costs/'
+  const target=BASE+entry+'#nsw-bulk-bill'
+  const p=await openPage(browser,{entry:costs,hash:'',signedIn:false,viewport:{width:320,height:740}})
+  await p.press('a[href$="#nsw-bulk-bill"]','Enter')
+  await p.waitForURL(target)
+  await p.waitForSelector('#chooser')
+  const bulk=p.locator('#nsw-bulk-bill')
+  await bulk.waitFor()
+  assert.equal(await p.innerText('#home-state option:checked'),'NSW')
+  assert.match(await bulk.innerText(),/trial funding conditions above.*registered with IPTAAS.*three nights in a row.*still have to pay/s)
+  assert.match(await bulk.innerText(),/Form 3.*written approval.*before you check out.*not just a submitted form.*five nights in a row/s)
+  assert.match(await bulk.innerText(),/Form 2.*approval number.*arrival and departure dates.*costs beyond the applicable subsidy.*itemised tax invoice.*neither route guarantees payment/s)
+  const requests=[]
+  p.on('request',r=>requests.push(r.url()))
+  await p.selectOption('#jurisdiction','VIC')
+  await p.locator('#budget input').first().fill('3')
+  const links=bulk.locator('a')
+  assert.equal(await links.count(),5)
+  await links.first().focus()
+  for(let i=0;i<5;i++){
+   if(i) await p.keyboard.press('Tab')
+   const link=links.nth(i)
+   assert.ok(await link.evaluate(a=>a===document.activeElement && a.offsetHeight>=44))
+   assert.match(await link.getAttribute('href'),/^https:\/\/(www\.)?iptaas\.health\.nsw\.gov\.au\//)
+   assert.equal(await link.getAttribute('rel'),'noreferrer')
+  }
+  for(const width of [320,390,768,1280]){
+   await p.setViewportSize({width,height:740})
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  }
+  await p.press('#print-trip','Enter')
+  await p.emulateMedia({media:'print'})
+  assert.equal(await p.locator('#travel-help li:visible').getAttribute('data-home'),'NSW')
+  assert.ok(await bulk.isVisible())
+  assert.ok(await links.last().isVisible())
+  assert.ok(await p.isHidden('#vic-support-person'))
+  await p.evaluate(()=>dispatchEvent(new Event('afterprint')))
+  await p.emulateMedia({media:'screen'})
+  await p.selectOption('#home-state',{label:'VIC'})
+  assert.ok(await bulk.isHidden())
+  assert.ok(await p.isVisible('#vic-support-person'))
+  assert.equal(await p.inputValue('#jurisdiction'),'VIC')
+  assert.equal(await p.locator('#budget input').first().inputValue(),'3')
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(()=>window.__storageWrites),[])
+  assert.deepEqual(p.errors,[])
+  // With scripts blocked, the same source links remain available through the static disclosure.
+  await p.context().route('**/*.js',r=>r.abort())
+  await p.goto(BASE+costs)
+  await p.press('a[href$="#nsw-bulk-bill"]','Enter')
+  await p.waitForURL(target)
+  if(!await bulk.isVisible()) await p.press('#travel-help summary','Enter')
+  assert.ok(await links.first().isVisible())
+  assert.ok(await links.last().isVisible())
+  assert.ok(await p.isHidden('#print-trip'))
+ }finally{await browser.close()}
+})
